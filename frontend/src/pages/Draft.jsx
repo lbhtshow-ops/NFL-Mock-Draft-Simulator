@@ -15,6 +15,7 @@ import { buildDraftableProspectPool } from "../data/footballIntelligence/prospec
 import "../styles/draft-operations-restored.css";
 import DraftOperationsCenter from "../components/draftOperations/DraftOperationsCenter";
 import TradeOperationsCenter from "../components/draftOperations/TradeOperationsCenter";
+import { evaluateMDSTrade } from "../engines/tradeIntelligence/MDSTradeIntelligenceEngine.js";
 
 // Function to handle the draft process
 function Draft({ apiURL }) {
@@ -787,7 +788,7 @@ const picksDataFromIds = (pickIds) =>
 
             // Evaluate trade if there are picks selected for both teams
             if (team1Picks.length > 0 && team2Picks.length > 0) {
-                const evaluation = evaluateTrade(team1Picks, team2Picks, tradeValueChart);
+                const evaluation = evaluateMDSTrade(team1Picks, team2Picks, tradeValueChart);
                 setTradeEvaluation(evaluation);
             } else {
                 setTradeEvaluation(null);
@@ -797,126 +798,7 @@ const picksDataFromIds = (pickIds) =>
         });
     };
 
-    // Evaluate trade based on selected picks and trade value chart
-    // Evaluate trade using Trade AI Engine v1
-const evaluateTrade = (userPicks, cpuPicks, tradeValueChart) => {
-  const getPickValue = (pick) => {
-    if (!pick?.draft_pick) return 0;
-
-    if (pick.isFuturePick) {
-      const futurePickValues = {
-        1: 40,
-        2: 72,
-        3: 112,
-        4: 152,
-        5: 190,
-        6: 225,
-        7: 255,
-      };
-
-      const discountedPickNumber = futurePickValues[pick.draft_pick.round];
-      return tradeValueChart[2025]?.[discountedPickNumber] || 0;
-    }
-
-    return tradeValueChart[2025]?.[pick.draft_pick.pick_number] || 0;
-  };
-
-  const sumValues = picks =>
-    picks.reduce((sum, pick) => sum + getPickValue(pick), 0);
-
-  const userGivesValue = sumValues(userPicks);
-  const cpuGivesValue = sumValues(cpuPicks);
-
-  const userBestPick = Math.min(
-    ...userPicks
-      .filter(pick => !pick.isFuturePick)
-      .map(pick => pick.draft_pick.pick_number)
-  );
-
-  const cpuBestPick = Math.min(
-    ...cpuPicks
-      .filter(pick => !pick.isFuturePick)
-      .map(pick => pick.draft_pick.pick_number)
-  );
-
-  const userMovesUp =
-    Number.isFinite(userBestPick) &&
-    Number.isFinite(cpuBestPick) &&
-    cpuBestPick < userBestPick;
-
-  const cpuMovesUp =
-    Number.isFinite(userBestPick) &&
-    Number.isFinite(cpuBestPick) &&
-    userBestPick < cpuBestPick;
-
-  const difference = Math.abs(userGivesValue - cpuGivesValue);
-  const largerTotal = Math.max(userGivesValue, cpuGivesValue);
-  const percentDifference = largerTotal === 0 ? 100 : (difference / largerTotal) * 100;
-
-  let verdict = "Rejected";
-  let acceptedByCpu = false;
-
-  if (userMovesUp && userGivesValue <= cpuGivesValue) {
-    verdict = "Rejected";
-    acceptedByCpu = false;
-  } else if (userMovesUp && userGivesValue > cpuGivesValue) {
-    const overpayPercent = ((userGivesValue - cpuGivesValue) / cpuGivesValue) * 100;
-
-    if (overpayPercent >= 4) {
-      verdict = "CPU Favored";
-      acceptedByCpu = true;
-    } else {
-      verdict = "User Favored";
-      acceptedByCpu = false;
-    }
-  } else if (cpuMovesUp && cpuGivesValue <= userGivesValue) {
-    verdict = "Rejected";
-    acceptedByCpu = false;
-  } else if (cpuMovesUp && cpuGivesValue > userGivesValue) {
-    verdict = "CPU Favored";
-    acceptedByCpu = true;
-  } else if (percentDifference <= 5) {
-    verdict = "Fair";
-    acceptedByCpu = true;
-  } else if (userGivesValue > cpuGivesValue) {
-    verdict = "CPU Favored";
-    acceptedByCpu = true;
-  } else if (cpuGivesValue > userGivesValue && percentDifference <= 7) {
-    verdict = "Acceptable";
-    acceptedByCpu = true;
-  } else {
-    verdict = "Rejected";
-    acceptedByCpu = false;
-  }
-
-  console.log("Trade AI Evaluation:", {
-    userGivesValue,
-    cpuGivesValue,
-    userBestPick,
-    cpuBestPick,
-    userMovesUp,
-    cpuMovesUp,
-    difference,
-    percentDifference,
-    verdict,
-    acceptedByCpu,
-  });
-
-  return {
-    team1Total: userGivesValue,
-    team2Total: cpuGivesValue,
-    userGivesValue,
-    cpuGivesValue,
-    userBestPick,
-    cpuBestPick,
-    userMovesUp,
-    cpuMovesUp,
-    difference,
-    percentDifference,
-    verdict,
-    acceptedByCpu,
-  };
-};
+    // Trade evaluation is owned by the MDS Trade Intelligence Engine.
 
     // Handle trade submission
     const submitTrade = () => {
