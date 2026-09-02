@@ -788,7 +788,12 @@ const picksDataFromIds = (pickIds) =>
 
             // Evaluate trade if there are picks selected for both teams
             if (team1Picks.length > 0 && team2Picks.length > 0) {
-                const evaluation = evaluateMDSTrade(team1Picks, team2Picks, tradeValueChart);
+                const evaluation = evaluateMDSTrade(
+                    team1Picks,
+                    team2Picks,
+                    tradeValueChart,
+                    { userTeam: tradeTeam, cpuTeam: tradePartner }
+                );
                 setTradeEvaluation(evaluation);
             } else {
                 setTradeEvaluation(null);

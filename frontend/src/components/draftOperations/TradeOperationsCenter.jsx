@@ -188,8 +188,14 @@ export default function TradeOperationsCenter({
               <div><dt>CPU Decision</dt><dd>{evaluation ? (evaluation.acceptedByCpu ? "Would accept" : "Would reject") : "Pending"}</dd></div>
             </dl>
             <div className="trade-next-intel-note">
-              <strong>Current model</strong>
-              <p>Market-value logic only. Draft Intelligence, team context, scarcity, leverage, and organizational philosophy will be connected in the Trade Intelligence sprint.</p>
+              <strong>Trade Intelligence · Team Context</strong>
+              {evaluation?.reasons?.length ? (
+                <ul>
+                  {evaluation.reasons.slice(0, 3).map((reason) => <li key={reason}>{reason}</li>)}
+                </ul>
+              ) : (
+                <p>Market value, move leverage, team trade philosophy, premium-pick protection, and future-capital preference are evaluated here.</p>
+              )}
             </div>
           </section>
 
