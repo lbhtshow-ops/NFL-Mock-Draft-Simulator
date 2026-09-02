@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,7 +39,7 @@ const rams = { id: 2, name: "Rams", abbreviation: "LAR" };
 const steelers = { id: 3, name: "Steelers", abbreviation: "PIT" };
 
 check("RC2 versioned trade intelligence boundary", () => {
-  assert.match(MDS_TRADE_INTELLIGENCE_VERSION, /V1\.1-RC1/);
+  assert.match(MDS_TRADE_INTELLIGENCE_VERSION, /V1\.[12]-RC1/);
 });
 
 check("Draft passes user and CPU team context", () => {

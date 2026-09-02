@@ -792,7 +792,11 @@ const picksDataFromIds = (pickIds) =>
                     team1Picks,
                     team2Picks,
                     tradeValueChart,
-                    { userTeam: tradeTeam, cpuTeam: tradePartner }
+                    {
+                        userTeam: tradeTeam,
+                        cpuTeam: tradePartner,
+                        availablePlayers: players
+                    }
                 );
                 setTradeEvaluation(evaluation);
             } else {

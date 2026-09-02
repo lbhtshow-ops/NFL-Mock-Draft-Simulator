@@ -1,5 +1,5 @@
 ﻿/**
- * MDS Trade Intelligence Engine â€” RC2 team-context boundary.
+ * MDS Trade Intelligence Engine Ã¢â‚¬â€ RC2 team-context boundary.
  *
  * Ownership: Mock Draft Simulator.
  * FIE may supply football context in later governed integrations, but MDS owns
@@ -9,7 +9,7 @@
 import { defaultTeamAIProfile, getTeamAIProfile } from "../TeamProfiles.js";
 import { getTeamProfile } from "../../components/draftV3/WarRoom/WarRoomData.js";
 
-export const MDS_TRADE_INTELLIGENCE_VERSION = "MDS-TRADE-INTELLIGENCE-V1.1-RC1";
+export const MDS_TRADE_INTELLIGENCE_VERSION = "MDS-TRADE-INTELLIGENCE-V1.2-RC1";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const round1 = (value) => Math.round(value * 10) / 10;
@@ -140,6 +140,177 @@ function buildCpuPolicy({
   };
 }
 
+
+function prospectName(player) {
+  return player?.name || player?.player || "Unknown prospect";
+}
+
+function prospectRank(player, fallbackIndex) {
+  const candidates = [
+    player?.rank,
+    player?.consensusRank,
+    player?.consensus_rank,
+    player?.bigBoardRank,
+    player?.big_board_rank,
+  ];
+  const resolved = candidates.find((value) => Number.isFinite(Number(value)));
+  return resolved == null ? fallbackIndex + 1 : Number(resolved);
+}
+
+function prospectGrade(player) {
+  const value = Number(player?.grade ?? player?.overallGrade ?? player?.overall_grade);
+  return Number.isFinite(value) ? value : null;
+}
+
+function normalizeProspectPosition(position) {
+  if (position === "DE") return "EDGE";
+  if (position === "DL") return "DT";
+  if (position === "OL") return "IOL";
+  return position || null;
+}
+
+function positionPriority(context, position) {
+  if (!position) return 0;
+  const priorities = context?.positionalPriorities || {};
+  if (Number.isFinite(Number(priorities[position]))) return Number(priorities[position]);
+
+  const aliases = {
+    EDGE: ["DE"],
+    DT: ["DL"],
+    IOL: ["OL"],
+  };
+  for (const alias of aliases[position] || []) {
+    if (Number.isFinite(Number(priorities[alias]))) return Number(priorities[alias]);
+  }
+  return 0;
+}
+
+function needPriority(context, position) {
+  if (!position || !Array.isArray(context?.needs)) return 0;
+  const index = context.needs.findIndex((need) => {
+    const value = typeof need === "string"
+      ? need
+      : need?.position || need?.pos || need?.code || need?.name;
+    return normalizeProspectPosition(value) === position;
+  });
+  if (index < 0) return 0;
+  return Math.max(1, 5 - index);
+}
+
+function buildProspectOpportunity({
+  availablePlayers = [],
+  cpuContext,
+  cpuMovesUp,
+  cpuBestPick,
+  userBestPick,
+}) {
+  if (!cpuMovesUp || !Array.isArray(availablePlayers) || !availablePlayers.length) {
+    return {
+      available: false,
+      influencePercent: 0,
+      targetProspect: null,
+      alternativeProspect: null,
+      reasons: [],
+      limitations: ["Prospect opportunity requires a CPU move-up and an available prospect pool."],
+    };
+  }
+
+  const ordered = availablePlayers
+    .map((player, index) => ({
+      player,
+      rank: prospectRank(player, index),
+      grade: prospectGrade(player),
+      position: normalizeProspectPosition(player?.position),
+    }))
+    .sort((a, b) => a.rank - b.rank);
+
+  const targetWindow = ordered.filter((entry) => entry.rank <= userBestPick);
+  const target = targetWindow[targetWindow.length - 1] || ordered[0] || null;
+  if (!target) {
+    return {
+      available: false,
+      influencePercent: 0,
+      targetProspect: null,
+      alternativeProspect: null,
+      reasons: [],
+      limitations: ["No target prospect could be resolved for the acquired pick."],
+    };
+  }
+
+  const samePositionAlternatives = ordered.filter(
+    (entry) =>
+      entry.position === target.position &&
+      entry.rank > userBestPick &&
+      entry.rank <= cpuBestPick
+  );
+  const alternative = samePositionAlternatives[0] || null;
+
+  const priority = positionPriority(cpuContext, target.position);
+  const need = needPriority(cpuContext, target.position);
+  const gradeDrop = target.grade != null && alternative?.grade != null
+    ? Math.max(0, target.grade - alternative.grade)
+    : null;
+  const rankGap = alternative ? Math.max(0, alternative.rank - target.rank) : null;
+
+  let influencePercent = 0;
+  const reasons = [];
+
+  if (priority >= 8) {
+    influencePercent += 2;
+    reasons.push(`${target.position} is a premium organizational priority for the CPU.`);
+  }
+  if (need >= 3) {
+    influencePercent += 2;
+    reasons.push(`${target.position} addresses a high-priority team need.`);
+  }
+
+  if (!alternative) {
+    influencePercent += 3;
+    reasons.push(`No comparable ${target.position} prospect is projected to remain through the CPU's current pick.`);
+  } else if ((gradeDrop != null && gradeDrop >= 2) || (rankGap != null && rankGap >= 8)) {
+    influencePercent += 2;
+    reasons.push(`The ${target.position} tier drops meaningfully before the CPU's current pick.`);
+  } else {
+    influencePercent -= 2;
+    reasons.push(`A comparable ${target.position} option is projected to remain near the CPU's current pick.`);
+  }
+
+  influencePercent = clamp(influencePercent, -3, 7);
+
+  return {
+    available: true,
+    influencePercent,
+    targetProspect: {
+      id: target.player?.id ?? null,
+      name: prospectName(target.player),
+      position: target.position,
+      rank: target.rank,
+      grade: target.grade,
+    },
+    alternativeProspect: alternative
+      ? {
+          id: alternative.player?.id ?? null,
+          name: prospectName(alternative.player),
+          position: alternative.position,
+          rank: alternative.rank,
+          grade: alternative.grade,
+        }
+      : null,
+    scarcity: {
+      samePositionAlternativesBeforeCurrentPick: samePositionAlternatives.length,
+      rankGap,
+      gradeDrop,
+      positionPriority: priority,
+      needPriority: need,
+    },
+    reasons,
+    limitations: [
+      "RC3 scarcity is derived from the current MDS available board, ranking/grade metadata, and existing team priorities.",
+      "Canonical FIE does not select prospects or own trade acceptance.",
+    ],
+  };
+}
+
 export function evaluateMDSTrade(
   userPicks = [],
   cpuPicks = [],
@@ -188,6 +359,28 @@ export function evaluateMDSTrade(
           "Legacy market-value policy preserved because explicit team context was not supplied.",
         ],
       };
+
+  const prospectOpportunity = buildProspectOpportunity({
+    availablePlayers: context?.availablePlayers,
+    cpuContext,
+    cpuMovesUp,
+    cpuBestPick,
+    userBestPick,
+  });
+
+  if (prospectOpportunity.available) {
+    if (prospectOpportunity.influencePercent !== 0) {
+      cpuPolicy.requiredEdgePercent = round1(
+        clamp(
+          cpuPolicy.requiredEdgePercent - prospectOpportunity.influencePercent,
+          -12,
+          15
+        )
+      );
+    }
+
+    cpuPolicy.reasons.push(...prospectOpportunity.reasons);
+  }
 
   const cpuNetValue = userGivesValue - cpuGivesValue;
   const cpuEdgePercent =
@@ -275,6 +468,7 @@ export function evaluateMDSTrade(
       requiredCpuEdgePercent: cpuPolicy.requiredEdgePercent,
       meetsCpuPolicy,
     },
+    prospectOpportunityAssessment: prospectOpportunity,
     reasons,
   };
 }
