@@ -1,4 +1,4 @@
-﻿/**
+/**
  * MDS Trade Intelligence Engine Ã¢â‚¬â€ RC2 team-context boundary.
  *
  * Ownership: Mock Draft Simulator.
@@ -412,7 +412,26 @@ export function evaluateMDSTrade(
         20
       );
 
+  /*
+   * Proposal-direction safeguard:
+   *
+   * A user-initiated proposal may voluntarily give the CPU a large
+   * market-value advantage. Once that offer clears the CPU policy
+   * threshold, bilateral fairness must not reject it merely because
+   * it is unusually favorable to the CPU.
+   *
+   * CPU-generated proposals retain bilateral protection so the CPU
+   * cannot manufacture an extreme underpay to acquire a premium pick.
+   */
+  const userInitiatedProposal =
+    context?.proposalInitiator === "USER";
+
+  const favorableUserProposalClearsCpuPolicy =
+    userInitiatedProposal &&
+    cpuEdgePercent >= cpuPolicy.requiredEdgePercent;
+
   const marketSafeguardSatisfied =
+    favorableUserProposalClearsCpuPolicy ||
     withinBilateralMarketTolerance ||
     contextualCpuMoveUpTolerance;
 

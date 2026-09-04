@@ -104,6 +104,20 @@ export const teamAIProfiles = {
   },
 };
 
+const teamAIProfileKeysByAbbreviation = {
+  BAL: "Ravens",
+  LAR: "Rams",
+  PIT: "Steelers",
+};
+
 export const getTeamAIProfile = (team) => {
-  return teamAIProfiles[team?.name] || defaultTeamAIProfile;
+  const abbreviation = String(team?.abbreviation || "")
+    .trim()
+    .toUpperCase();
+
+  const profileKey =
+    teamAIProfileKeysByAbbreviation[abbreviation] ||
+    team?.name;
+
+  return teamAIProfiles[profileKey] || defaultTeamAIProfile;
 };

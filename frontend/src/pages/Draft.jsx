@@ -212,13 +212,42 @@ const getTradeAssets = (team) => {
   if (!team || !draft) return [];
 
   const existingPicks = picks.filter(pick => pick.team.id === team.id);
-  const activeDraftPickIds = new Set(picks.map(pick => pick?.draft_pick?.id).filter(Boolean));
+
+  const getCurrentPhysicalPickIdentity = (asset) => {
+    // getTradeAssets() is scoped to one active draft. For a current-year
+    // physical pick, the overall slot is therefore the canonical identity.
+    // Do not include source-row year metadata here: runtime mock_draft_picks
+    // and reference draft-order rows can disagree on that metadata while
+    // still representing the same physical slot (for example Pick 19).
+    const pickNumber = Number(asset?.draft_pick?.pick_number ?? asset?.pick_number);
+
+    if (Number.isFinite(pickNumber)) {
+      return `current-slot:${pickNumber}`;
+    }
+
+    const round = Number(asset?.draft_pick?.round ?? asset?.round);
+    if (Number.isFinite(round)) {
+      return `current-round:${round}`;
+    }
+
+    return null;
+  };
+
+  const activePhysicalPickIdentities = new Set(
+    picks
+      .map((pick) => getCurrentPhysicalPickIdentity(pick))
+      .filter(Boolean)
+  );
 
   // Build the current-year capital from the complete reference order, not
   // from mock_draft_picks. This keeps all seven rounds visible even when the
   // user is running a one-round mock.
   const referenceCurrentPicks = referenceDraftPicks
-    .filter((pick) => pick.current_team_id === team.id && !activeDraftPickIds.has(pick.id))
+    .filter(
+      (pick) =>
+        pick.current_team_id === team.id &&
+        !activePhysicalPickIdentities.has(getCurrentPhysicalPickIdentity(pick))
+    )
     .map((pick) => {
       const pickId = `current-reference-${pick.id}`;
       const ownerTeam = virtualPickOwners[pickId] || team;
@@ -307,7 +336,30 @@ const getTradeAssets = (team) => {
     ...ownedVirtualPicks,
   ];
 
-  return Array.from(new Map(allAssets.map(asset => [asset.id, asset])).values())
+  const getTradeAssetIdentity = (asset) => {
+    if (asset?.isFuturePick) {
+      return `future:${asset.id}`;
+    }
+
+    const physicalIdentity = getCurrentPhysicalPickIdentity(asset);
+    if (physicalIdentity) return physicalIdentity;
+
+    if (asset?.draft_pick?.id !== null && asset?.draft_pick?.id !== undefined) {
+      return `current-id:${String(asset.draft_pick.id)}`;
+    }
+
+    return `asset:${asset.id}`;
+  };
+
+  const uniqueAssets = new Map();
+  allAssets.forEach((asset) => {
+    const identity = getTradeAssetIdentity(asset);
+    if (!uniqueAssets.has(identity)) {
+      uniqueAssets.set(identity, asset);
+    }
+  });
+
+  return Array.from(uniqueAssets.values())
     .sort((a, b) => {
       if (Boolean(a.isFuturePick) !== Boolean(b.isFuturePick)) return a.isFuturePick ? 1 : -1;
       return (a.draft_pick?.pick_number || 9999) - (b.draft_pick?.pick_number || 9999);
@@ -795,7 +847,8 @@ const picksDataFromIds = (pickIds) =>
                     {
                         userTeam: tradeTeam,
                         cpuTeam: tradePartner,
-                        availablePlayers: players
+                        availablePlayers: players,
+                        proposalInitiator: "USER"
                     }
                 );
                 setTradeEvaluation(evaluation);
