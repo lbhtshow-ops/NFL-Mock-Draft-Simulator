@@ -14,8 +14,8 @@ for (const team of ["ARI","ATL","BAL","BUF","CAR","CHI","CIN"]) {
   check(`${team}_role_groups_populated`, context.coaching?.roleGroups && Object.keys(context.coaching.roleGroups).length >= 8);
   check(`${team}_no_numeric_adjustment`, context.coaching?.strengthScore === null && context.coaching?.adjustment === null);
 }
-const unsupported = evaluateNFLTeamContext({team:"DAL",season:2026,asOf:"2026-09-06",observations:[]});
-check("wave2_team_not_accidentally_populated", !unsupported.coaching?.staff?.length);
+const unsupported = evaluateNFLTeamContext({team:"JAX",season:2026,asOf:"2026-09-06",observations:[]});
+check("wave3_team_not_accidentally_populated", !unsupported.coaching?.staff?.length);
 
 const failed = Object.entries(checks).filter(([,ok]) => !ok).map(([name]) => name);
 console.log(JSON.stringify({

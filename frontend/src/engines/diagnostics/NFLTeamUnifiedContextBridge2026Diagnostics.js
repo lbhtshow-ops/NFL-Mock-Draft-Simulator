@@ -93,7 +93,7 @@ test("registry_backed_coaching_evidence_available", () => assert.equal(
   "AVAILABLE"
 ));
 test("uncovered_team_empty_coaching_evidence_remains_unavailable", () => assert.equal(
-  contexts.DAL.evidenceStatus,
+  contexts.JAX.evidenceStatus,
   "UNAVAILABLE"
 ));
 test("top_level_provenance_preserved", () => assert.ok(
