@@ -15,6 +15,7 @@ import {
 import {
   getNFLTeamIntelligenceResult,
 } from "../../engines/teamIntelligence/CanonicalNFLTeamIntelligenceEngine.js";
+import { resolveMDSTeamContextPresentation } from "./adapters/MDSTeamContextPresentationAdapter.js";
 
 const POSITION_ORDER = ["QB", "RB", "WR", "TE", "OT", "IOL", "EDGE", "DT", "LB", "CB", "S"];
 
@@ -172,6 +173,11 @@ export function resolveSportsTeamIntelligence(team) {
   const rosterNeeds = abbreviation ? buildDerivedTeamNeeds(abbreviation) : null;
   const legacy = teamProfiles[abbreviation] || null;
   const decisionProfile = getTeamAIProfile(team);
+  const canonicalWarRoom = abbreviation
+    ? resolveMDSTeamContextPresentation(abbreviation, { season: 2026 })
+    : null;
+  const canonicalOrganization = canonicalWarRoom?.organization?.fields || {};
+  const canonicalIdentity = canonicalWarRoom?.identity?.fields || {};
 
   const fallbackNeeds = Object.fromEntries(
     (legacy?.needs || []).map((need) => [normalizeNeedPosition(need.position), need.score])
@@ -200,19 +206,19 @@ export function resolveSportsTeamIntelligence(team) {
   const headCoach = governed?.headCoach || null;
 
   const organizationCoverage = {
-    owner: classifiedValue(governedTeam?.currentLeadership?.owner, legacy?.owner, "FOOTBALL_INTELLIGENCE_PLATFORM"),
-    president: classifiedValue(governedTeam?.currentLeadership?.president, legacy?.president, "FOOTBALL_INTELLIGENCE_PLATFORM"),
-    generalManager: classifiedValue(gm?.name, legacy?.gm, "FOOTBALL_INTELLIGENCE_PLATFORM"),
-    headCoach: classifiedValue(headCoach?.name, legacy?.headCoach, "FOOTBALL_INTELLIGENCE_PLATFORM"),
-    offensiveCoordinator: classifiedValue(governedTeam?.currentLeadership?.offensiveCoordinator, legacy?.offensiveCoordinator, "FOOTBALL_INTELLIGENCE_PLATFORM"),
-    defensiveCoordinator: classifiedValue(governedTeam?.currentLeadership?.defensiveCoordinator, legacy?.defensiveCoordinator, "FOOTBALL_INTELLIGENCE_PLATFORM"),
+    owner: classifiedValue(canonicalOrganization.owner?.value, legacy?.owner, "CANONICAL_FIE_TEAM_CONTEXT"),
+    president: classifiedValue(canonicalOrganization.president?.value, legacy?.president, "CANONICAL_FIE_TEAM_CONTEXT"),
+    generalManager: classifiedValue(canonicalOrganization.generalManager?.value, null, "CANONICAL_FIE_TEAM_CONTEXT"),
+    headCoach: classifiedValue(canonicalOrganization.headCoach?.value, legacy?.headCoach, "CANONICAL_FIE_TEAM_CONTEXT"),
+    offensiveCoordinator: classifiedValue(canonicalOrganization.offensiveCoordinator?.value, legacy?.offensiveCoordinator, "CANONICAL_FIE_TEAM_CONTEXT"),
+    defensiveCoordinator: classifiedValue(canonicalOrganization.defensiveCoordinator?.value, legacy?.defensiveCoordinator, "CANONICAL_FIE_TEAM_CONTEXT"),
     competitiveWindow: classifiedValue(governedTeam?.currentContext?.competitiveWindow || (hasTeamSpecificContext ? teamContext?.competitiveWindow : null), legacy?.window, hasTeamSpecificContext ? "TEAM_CONTEXT" : "FOOTBALL_INTELLIGENCE_PLATFORM"),
   };
   const identityCoverage = {
-    offensiveScheme: classifiedValue(hasTeamSpecificContext ? teamContext?.offensiveScheme : null, legacy?.offensiveScheme, "TEAM_CONTEXT"),
-    defensiveScheme: classifiedValue(hasTeamSpecificContext ? teamContext?.defensiveScheme : null, legacy?.defensiveScheme, "TEAM_CONTEXT"),
-    teamBuildingStyle: coverage(WAR_ROOM_COVERAGE.TRANSITIONAL, Boolean(decisionProfile?.teamBuildingStyle), "TRANSITIONAL_DECISION_PROFILE", ["Draft strategy is not yet canonical FIE team knowledge."]),
-    riskTolerance: coverage(WAR_ROOM_COVERAGE.TRANSITIONAL, Number.isFinite(decisionProfile?.aggression), "TRANSITIONAL_DECISION_PROFILE", ["Draft strategy is not yet canonical FIE team knowledge."]),
+    offensiveScheme: classifiedValue(canonicalIdentity.offensiveSystem?.value, legacy?.offensiveScheme, "CANONICAL_FIE_TEAM_CONTEXT"),
+    defensiveScheme: classifiedValue(canonicalIdentity.defensiveSystem?.value, legacy?.defensiveScheme, "CANONICAL_FIE_TEAM_CONTEXT"),
+    teamBuildingStyle: classifiedValue(canonicalIdentity.teamBuildingPhilosophy?.value, decisionProfile?.teamBuildingStyle, "CANONICAL_FIE_TEAM_CONTEXT"),
+    riskTolerance: coverage(WAR_ROOM_COVERAGE.TRANSITIONAL, Number.isFinite(decisionProfile?.aggression), "TRANSITIONAL_DECISION_PROFILE", ["Draft strategy risk tolerance is not yet canonical FIE team knowledge."]),
   };
   const needsCoverage = rosterNeeds?.available
     ? coverage(WAR_ROOM_COVERAGE.ROSTER_DERIVED, true, "DERIVED_TEAM_NEEDS_ENGINE", rosterNeeds?.coverage?.limitations || [])
@@ -246,12 +252,12 @@ export function resolveSportsTeamIntelligence(team) {
           ? "TRANSITIONAL_TEAM_CONTEXT"
           : "UNAVAILABLE",
     organization: {
-      owner: governedTeam?.currentLeadership?.owner || legacy?.owner || "Not yet established",
-      president: governedTeam?.currentLeadership?.president || legacy?.president || "Not yet established",
-      generalManager: gm?.name || legacy?.gm || "Not yet established",
-      headCoach: headCoach?.name || legacy?.headCoach || "Not yet established",
-      offensiveCoordinator: governedTeam?.currentLeadership?.offensiveCoordinator || legacy?.offensiveCoordinator || "Not yet established",
-      defensiveCoordinator: governedTeam?.currentLeadership?.defensiveCoordinator || legacy?.defensiveCoordinator || "Not yet established",
+      owner: canonicalOrganization.owner?.value || legacy?.owner || "Not yet established",
+      president: canonicalOrganization.president?.value || legacy?.president || "Not yet established",
+      generalManager: canonicalOrganization.generalManager?.value || "Not yet established",
+      headCoach: canonicalOrganization.headCoach?.value || legacy?.headCoach || "Not yet established",
+      offensiveCoordinator: canonicalOrganization.offensiveCoordinator?.value || legacy?.offensiveCoordinator || "Not yet established",
+      defensiveCoordinator: canonicalOrganization.defensiveCoordinator?.value || legacy?.defensiveCoordinator || "Not yet established",
       competitiveWindow:
         governedTeam?.currentContext?.competitiveWindow?.replace?.(/_/g, " ") ||
         (hasTeamSpecificContext ? teamContext?.competitiveWindow : null) ||
@@ -259,9 +265,9 @@ export function resolveSportsTeamIntelligence(team) {
         "Not yet established",
     },
     identity: {
-      offensiveScheme: (hasTeamSpecificContext ? teamContext?.offensiveScheme : null) || legacy?.offensiveScheme || "Not yet established",
-      defensiveScheme: (hasTeamSpecificContext ? teamContext?.defensiveScheme : null) || legacy?.defensiveScheme || "Not yet established",
-      teamBuildingStyle: decisionProfile?.teamBuildingStyle || "Not yet established",
+      offensiveScheme: canonicalIdentity.offensiveSystem?.value || legacy?.offensiveScheme || "Not yet established",
+      defensiveScheme: canonicalIdentity.defensiveSystem?.value || legacy?.defensiveScheme || "Not yet established",
+      teamBuildingStyle: canonicalIdentity.teamBuildingPhilosophy?.value || decisionProfile?.teamBuildingStyle || "Not yet established",
       riskTolerance: Number.isFinite(decisionProfile?.aggression)
         ? decisionProfile.aggression >= 8 ? "Aggressive" : decisionProfile.aggression <= 4 ? "Conservative" : "Balanced"
         : "Not yet established",
@@ -272,6 +278,9 @@ export function resolveSportsTeamIntelligence(team) {
       draftNotes: decisionProfile?.draftNotes || [],
       sourceClassification: teamAIProfiles?.[team?.name] ? "TRANSITIONAL_DECISION_PROFILE" : "DEFAULT_TRANSITIONAL_DECISION_PROFILE",
     },
+    frontOffice: canonicalWarRoom?.organization || null,
+    footballIdentity: canonicalWarRoom?.identity || null,
+    canonicalTeamContext: canonicalWarRoom?.canonicalContext || null,
     needs: {
       rows,
       sorted: [...rows].sort((a, b) => b.score - a.score),
@@ -286,8 +295,12 @@ export function resolveSportsTeamIntelligence(team) {
     },
     sportsIntelligence: {
       engine: "LBHT Sports Intelligence Engine",
-      contractVersion: "SIE-TEAM-CONTEXT-1.0.0",
+      contractVersion: "SIE-TEAM-CONTEXT-1.1.0",
       footballIntelligenceAvailable: Boolean(governed),
+      canonicalTeamContextAvailable: Boolean(canonicalWarRoom?.available),
+      canonicalOrganizationAvailable: canonicalWarRoom?.organization?.evidenceStatus === "AVAILABLE",
+      canonicalIdentityAvailable: canonicalWarRoom?.identity?.evidenceStatus === "AVAILABLE",
+      canonicalTeamContextAdapterVersion: canonicalWarRoom?.adapterVersion || null,
       rosterIntelligenceAvailable: Boolean(rosterNeeds?.available),
       teamSpecificContextAvailable: hasTeamSpecificContext,
       transitionalContextUsed: Boolean(legacy),
