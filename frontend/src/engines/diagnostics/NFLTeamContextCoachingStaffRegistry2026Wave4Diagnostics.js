@@ -8,7 +8,7 @@ for(const team of ["MIN","NE","NO","NYG","NYJ","PHI"]){
  check(`${team}_role_groups_populated`,context.coaching?.roleGroups&&Object.keys(context.coaching.roleGroups).length>=8);
  check(`${team}_no_numeric_adjustment`,context.coaching?.strengthScore===null&&context.coaching?.adjustment===null);
 }
-const unsupported=evaluateNFLTeamContext({team:"PIT",season:2026,asOf:"2026-09-07",observations:[]});
-check("wave5_team_not_accidentally_populated",!unsupported.coaching?.staff?.length);
+const unsupported = evaluateNFLTeamContext({team:"XXX",season:2026,asOf:"2026-09-07",observations:[]});
+check("unknown_team_not_accidentally_populated",!unsupported.coaching?.staff?.length);
 const failures=Object.entries(checks).filter(([,ok])=>!ok).map(([n])=>n);
 console.log(JSON.stringify({suite:"NFL Team Context Coaching Staff Registry Integration Wave 4",version:"FIE-NFL-TEAM-CONTEXT-COACHING-STAFF-WAVE4-2026-1.0.0",status:failures.length?"FAIL":"PASS",passed:Object.values(checks).filter(Boolean).length,failed:failures.length,checks,failures},null,2));

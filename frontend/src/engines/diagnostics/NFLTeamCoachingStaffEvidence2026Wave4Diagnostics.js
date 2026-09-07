@@ -15,7 +15,7 @@ const leaders={
 const minimum={MIN:27,NE:23,NO:25,NYG:23,NYJ:27,PHI:27};
 const checks={}; const check=(n,c)=>{checks[n]=Boolean(c);assert.ok(c,n);};
 const registryTeams=listNFLTeamCoachingStaffEvidenceTeams2026();
-check("registry_has_26_teams",registryTeams.length===26);
+check("wave4_teams_preserved",wave4Teams.every(t=>registryTeams.includes(t)));check("registry_expanded_beyond_wave4",registryTeams.length>=32);
 check("wave4_teams_all_registered",wave4Teams.every(t=>registryTeams.includes(t)));
 check("prior_20_teams_still_registered",["ARI","ATL","BAL","BUF","CAR","CHI","CIN","CLE","DAL","DEN","DET","GB","HOU","IND","JAX","KC","LAC","LAR","LV","MIA"].every(t=>registryTeams.includes(t)));
 let totalStaff=0;
@@ -36,7 +36,7 @@ for(const team of wave4Teams){
  check(`${team}_no_strength`,intel.strengthScore===null&&intel.adjustment===null);
 }
 check("wave4_staff_volume",totalStaff>=152);
-check("wave5_team_unavailable",getNFLTeamCoachingStaffEvidenceInput2026({team:"PIT",season:2026}).status==="UNAVAILABLE");
+check("unknown_team_unavailable",getNFLTeamCoachingStaffEvidenceInput2026({team:"XXX",season:2026}).status === "UNAVAILABLE");
 check("unsupported_season_unavailable",getNFLTeamCoachingStaffEvidenceInput2026({team:"MIN",season:2025}).status==="UNAVAILABLE");
 const failures=Object.entries(checks).filter(([,ok])=>!ok).map(([n])=>n);
 console.log(JSON.stringify({suite:"NFL 2026 Official Coaching Staff Evidence Wave 4",version:"FIE-NFL-TEAM-COACHING-STAFF-EVIDENCE-WAVE4-2026-1.0.0",status:failures.length?"FAIL":"PASS",teams:wave4Teams,registryTeams,totalStaff,passed:Object.values(checks).filter(Boolean).length,failed:failures.length,checks,failures},null,2));

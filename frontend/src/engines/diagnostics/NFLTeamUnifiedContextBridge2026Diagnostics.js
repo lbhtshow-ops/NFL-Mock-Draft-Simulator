@@ -92,9 +92,8 @@ test("registry_backed_coaching_evidence_available", () => assert.equal(
   contexts.BAL.evidenceStatus,
   "AVAILABLE"
 ));
-test("uncovered_team_empty_coaching_evidence_remains_unavailable", () => assert.equal(
-  contexts.PIT.evidenceStatus,
-  "UNAVAILABLE"
+test("all_32_registry_backed_coaching_evidence_available", () => assert.ok(
+  TEAM_CODES.every((team) => contexts[team]?.evidenceStatus === "AVAILABLE")
 ));
 test("top_level_provenance_preserved", () => assert.ok(
   contexts.BAL.provenance && Array.isArray(contexts.BAL.provenance.sourceIds)
