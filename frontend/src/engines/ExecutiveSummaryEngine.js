@@ -1,3 +1,5 @@
+import { buildCanonicalProspectExecutiveSummary } from "./playerEvaluation/presentation/CanonicalProspectExecutiveSummary.js";
+
 function formatLabel(label = "") {
   return label.replace(/([A-Z])/g, " $1").trim();
 }
@@ -135,6 +137,9 @@ export function buildExecutiveSummary(prospectIntelligence) {
   };
 }
 
+export { buildCanonicalProspectExecutiveSummary };
+
 export default {
   buildExecutiveSummary,
+  buildCanonicalProspectExecutiveSummary,
 };

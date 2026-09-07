@@ -1,3 +1,5 @@
+import { explainCanonicalProspectEvaluation } from "./playerEvaluation/presentation/CanonicalProspectExplainability.js";
+
 // src/engines/ExplainabilityEngine.js
 
 function getScore(value) {
@@ -165,3 +167,4 @@ function calculateConfidence({
 
   return Math.min(99, Math.round(confidence));
 }
+export { explainCanonicalProspectEvaluation };
