@@ -28,7 +28,8 @@ const check = (name, condition) => {
 };
 
 const registryTeams = listNFLTeamCoachingStaffEvidenceTeams2026();
-check("registry_has_14_teams", registryTeams.length === 14);
+check("wave2_teams_preserved", wave2Teams.every((team) => registryTeams.includes(team)));
+check("registry_expanded_beyond_wave2", registryTeams.length >= 20);
 check("wave2_teams_all_registered", wave2Teams.every((team) => registryTeams.includes(team)));
 check("wave1_teams_still_registered", ["ARI","ATL","BAL","BUF","CAR","CHI","CIN"].every((team) => registryTeams.includes(team)));
 
@@ -52,7 +53,7 @@ for (const team of wave2Teams) {
 }
 
 check("wave2_staff_volume", totalStaff >= 175);
-check("wave3_team_unavailable", getNFLTeamCoachingStaffEvidenceInput2026({team:"JAX",season:2026}).status === "UNAVAILABLE");
+check("wave4_team_unavailable", getNFLTeamCoachingStaffEvidenceInput2026({team:"MIN",season:2026}).status === "UNAVAILABLE");
 check("unsupported_season_unavailable", getNFLTeamCoachingStaffEvidenceInput2026({team:"CLE",season:2025}).status === "UNAVAILABLE");
 
 const failed = Object.entries(checks).filter(([,ok]) => !ok).map(([name]) => name);
