@@ -11,6 +11,7 @@ import {
   createContextualProductionResult,
 } from "./ContextualProductionContract.js";
 import { getPositionProductionSpecification } from "./PositionProductionSpecificationRegistry.js";
+import { benchmarkContextualProductionMetrics } from "./PositionProductionMetricBenchmarking.js";
 
 export const QB_CONTEXTUAL_PRODUCTION_METHOD_VERSION =
   "FIE-QB-CONTEXTUAL-PRODUCTION-1.0.0";
@@ -47,7 +48,7 @@ function invalidResult(input, errors) {
   });
 }
 
-export function deriveQBContextualProduction(productionInput) {
+export function deriveQBContextualProduction(productionInput, { benchmark = null } = {}) {
   const input = createProductionInput(productionInput);
   if (!input.validation.valid) return invalidResult(input, input.validation.errors);
 
@@ -150,8 +151,8 @@ export function deriveQBContextualProduction(productionInput) {
 
   const limitations = [
     "Contextual rates are mathematical transformations of supplied objective evidence, not player-quality grades.",
-    "No position-relative FBS benchmark population is approved in this sprint.",
-    "No canonical Production quality score or numeric quality-confidence value is authorized.",
+    "No embedded or implicit position-relative benchmark may be used; any benchmark must be supplied through the governed benchmark contract.",
+    "No canonical overall Production quality score or numeric quality-confidence value is authorized.",
   ];
   if (input.completeness.status !== PRODUCTION_COMPLETENESS.COMPLETE) {
     limitations.push("Production evidence is not declared complete for its stated scope.");
@@ -160,6 +161,32 @@ export function deriveQBContextualProduction(productionInput) {
     limitations.push("One or more supplied derived statistics differ from recomputation and require evidence reconciliation.");
   }
 
+  const flattenedMetrics = {
+    "passing.completionRate": completionRate,
+    "passing.yardsPerAttempt": yardsPerAttempt,
+    "passing.touchdownRate": touchdownRate,
+    "passing.interceptionRate": interceptionRate,
+    "passing.attemptsPerGame": attemptsPerGame,
+    "passing.passingYardsPerGame": passingYardsPerGame,
+    "rushing.rushingYardsPerAttempt": rushingYardsPerAttempt,
+    "rushing.rushingYardsPerGame": rushingYardsPerGame,
+    "opportunity.startRate": startRate,
+  };
+  const benchmarkResult = benchmark
+    ? benchmarkContextualProductionMetrics({
+        position: "QB",
+        competitionLevel: input.playerContext.competition.level,
+        metrics: flattenedMetrics,
+        benchmark,
+      })
+    : null;
+  if (!benchmark) missingEvidence.push("positionRelativeBenchmark");
+  if (benchmarkResult?.blockers?.length) {
+    limitations.push("Supplied benchmark failed one or more governance checks.");
+  }
+  const benchmarkReady = Boolean(
+    benchmarkResult && !benchmarkResult.blockers.length && benchmarkResult.readyMetricCount > 0
+  );
   const status = missingEvidence.length || reconciliation.length
     ? CONTEXTUAL_PRODUCTION_STATUS.PARTIAL
     : CONTEXTUAL_PRODUCTION_STATUS.AVAILABLE;
@@ -169,7 +196,7 @@ export function deriveQBContextualProduction(productionInput) {
     status,
     position: "QB",
     playerId: input.playerContext.playerId,
-    contextualMetrics: metrics,
+    contextualMetrics: { ...metrics, benchmark: benchmarkResult },
     context: {
       competitionLevel: input.playerContext.competition.level,
       careerStage: input.playerContext.careerStage,
@@ -189,10 +216,14 @@ export function deriveQBContextualProduction(productionInput) {
       unresolvedInputPaths: canonical?.value?.evidenceInventory?.unresolvedPaths ?? [],
       declaredScope: input.completeness.scope,
       sourceRefs: [],
+      benchmarkId: benchmarkResult?.benchmarkId ?? null,
+      benchmarkVersion: benchmarkResult?.benchmarkVersion ?? null,
     },
     missingEvidence,
     limitations,
-    qualityAuthorization: PRODUCTION_QUALITY_AUTHORIZATION.POSITION_RELATIVE_BENCHMARK_REQUIRED,
+    qualityAuthorization: benchmarkReady
+      ? PRODUCTION_QUALITY_AUTHORIZATION.PROVISIONAL_QUALITY_DERIVATION
+      : PRODUCTION_QUALITY_AUTHORIZATION.POSITION_RELATIVE_BENCHMARK_REQUIRED,
     validation: { valid: true, errors: [] },
   });
 }

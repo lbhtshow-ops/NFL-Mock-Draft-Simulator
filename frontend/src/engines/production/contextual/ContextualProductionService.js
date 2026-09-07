@@ -9,11 +9,12 @@ import {
   normalizeProductionPosition,
 } from "./PositionProductionSpecificationRegistry.js";
 import { deriveQBContextualProduction } from "./QBContextualProductionDerivation.js";
+import { deriveFoundationPositionContextualProduction } from "./FoundationPositionContextualProductionDerivations.js";
 
 export const CONTEXTUAL_PRODUCTION_SERVICE_VERSION =
-  "FIE-CONTEXTUAL-PRODUCTION-SERVICE-1.0.0";
+  "FIE-CONTEXTUAL-PRODUCTION-SERVICE-1.1.0";
 
-export function deriveContextualProduction(productionInput) {
+export function deriveContextualProduction(productionInput, options = {}) {
   const input = createProductionInput(productionInput);
   if (!input.validation.valid) {
     return createContextualProductionResult({
@@ -38,24 +39,12 @@ export function deriveContextualProduction(productionInput) {
     });
   }
 
-  if (position === "QB") return deriveQBContextualProduction(input);
+  if (position === "QB") {
+    return deriveQBContextualProduction(input, { benchmark: options?.benchmark ?? null });
+  }
 
-  return createContextualProductionResult({
-    status: CONTEXTUAL_PRODUCTION_STATUS.UNAVAILABLE,
-    position,
-    playerId: input.playerContext.playerId,
-    context: {
-      methodologyStatus: spec.status,
-      serviceVersion: CONTEXTUAL_PRODUCTION_SERVICE_VERSION,
-    },
-    sample: input.sample,
-    completeness: input.completeness,
-    qualityAuthorization: PRODUCTION_QUALITY_AUTHORIZATION.POSITION_RELATIVE_BENCHMARK_REQUIRED,
-    missingEvidence: ["positionSpecificContextualProductionMethodology"],
-    limitations: [
-      `Contextual Production methodology for ${position} is intentionally pending.`,
-      "Raw Production totals may not be substituted for a position-aware methodology.",
-    ],
+  return deriveFoundationPositionContextualProduction(input, {
+    benchmark: options?.benchmark ?? null,
   });
 }
 
