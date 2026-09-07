@@ -47,7 +47,7 @@ for (const team of expectedTeams) {
 }
 
 check("wave_staff_volume", totalStaff >= 150);
-check("unsupported_team_unavailable", getNFLTeamCoachingStaffEvidenceInput2026({team:"MIN",season:2026}).status === "UNAVAILABLE");
+check("unsupported_team_unavailable", getNFLTeamCoachingStaffEvidenceInput2026({team:"PIT",season:2026}).status === "UNAVAILABLE");
 check("unsupported_season_unavailable", getNFLTeamCoachingStaffEvidenceInput2026({team:"ARI",season:2025}).status === "UNAVAILABLE");
 
 const failed = Object.entries(checks).filter(([,ok]) => !ok).map(([name]) => name);
