@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import ProspectIntelligenceCenter from "../draftV3/Intelligence/ProspectIntelligenceCenter";
+import DraftProspectIntelligenceWorkspace from "./DraftProspectIntelligenceWorkspace";
 import DraftWire from "./DraftWire";
 import { resolveSportsCanonicalNFLTeamIntelligence, resolveSportsDraftDecision, resolveSportsDraftWire, resolveSportsFIEApplicationContext, resolveSportsProspectIntelligence, resolveSportsTeamIntelligence } from "../../data/sportsIntelligence/SportsIntelligenceEngine";
 import { getNFLRosterByTeam } from "../../data/footballIntelligence/nfl/rosters";
@@ -90,6 +90,69 @@ function coverageLabel(classification) {
 function CoverageBadge({ state, compact = false }) {
   const classification = state?.classification || state || "UNAVAILABLE";
   return <span className={`next-coverage-badge is-${String(classification).toLowerCase().replaceAll("_", "-")} ${compact ? "is-compact" : ""}`}>{coverageLabel(classification)}</span>;
+}
+
+// INT-2D.3 canonical War Room presentation
+// INT-2D.3 RC3 render-safety repair
+function formatCanonicalIntelligenceValue(value, fallback = "Not yet established") {
+  if (value === null || value === undefined || value === "") return fallback;
+  if (typeof value === "string" || typeof value === "number") return String(value);
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (Array.isArray(value)) {
+    const values = value.map((entry) => formatCanonicalIntelligenceValue(entry, "")).filter(Boolean);
+    return values.length ? values.join(" / ") : fallback;
+  }
+  if (typeof value === "object") {
+    const scalarEntries = Object.entries(value)
+      .filter(([, entry]) => entry !== null && entry !== undefined && entry !== "" && typeof entry !== "object")
+      .map(([key, entry]) => {
+        const label = key
+          .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+          .replaceAll("_", " ")
+          .replace(/w/g, (letter) => letter.toUpperCase());
+        return `${label}: ${entry}`;
+      });
+    return scalarEntries.length ? scalarEntries.join(" / ") : fallback;
+  }
+  return fallback;
+}
+
+function canonicalFieldText(field, fallback = "Not yet established") {
+  return formatCanonicalIntelligenceValue(field?.value, fallback);
+}
+
+function canonicalEvidenceLabel(field) {
+  const parts = [field?.classification, field?.sourceType].filter(Boolean);
+  return parts.length ? parts.join(" / ").replaceAll("_", " ") : "Canonical FIE";
+}
+
+// INT-2D.5 War Room presentation cleanup
+// INT-2D.5 RC3 user-facing metadata cleanup
+function canonicalFieldHasValue(field) {
+  const value = field?.value;
+  if (value === null || value === undefined || value === "") return false;
+  if (Array.isArray(value)) return value.length > 0;
+  if (typeof value === "object") return Object.keys(value).length > 0;
+  return true;
+}
+
+function canonicalFieldRow(label, field, fallback = null) {
+  const hasCanonicalValue = canonicalFieldHasValue(field);
+  if (!hasCanonicalValue && (fallback === null || fallback === undefined || fallback === "" || fallback === "Not yet established")) {
+    return null;
+  }
+  return {
+    label,
+    value: hasCanonicalValue ? canonicalFieldText(field) : formatCanonicalIntelligenceValue(fallback),
+    evidence: hasCanonicalValue ? canonicalEvidenceLabel(field) : "Context fallback",
+  };
+}
+
+function canonicalRoleLabel(role) {
+  return String(role || "Decision Maker")
+    .replaceAll("_", " ")
+    .toLowerCase()
+    .replace(/w/g, (letter) => letter.toUpperCase());
 }
 
 function Metric({ label, value, tone = "default" }) {
@@ -231,6 +294,57 @@ export default function DraftOperationsCenter({
     coachAdaptability: sportsTeamIntel?.signals?.coachAdaptability ?? null,
     coachDevelopment: sportsTeamIntel?.signals?.coachDevelopment ?? null,
   };
+  const canonicalFrontOffice = sportsTeamIntel?.frontOffice || null;
+  const canonicalFootballIdentity = sportsTeamIntel?.footballIdentity || null;
+  const canonicalFrontOfficeFields = canonicalFrontOffice?.fields || {};
+  const canonicalIdentityFields = canonicalFootballIdentity?.fields || {};
+  const canonicalDecisionMakers = canonicalFrontOffice?.decisionMakers || [];
+  const canonicalCoachingStaff = canonicalFrontOffice?.coachingStaff || [];
+  const canonicalOrgFreshness = canonicalFrontOffice?.freshness?.latestVerifiedAt || null;
+  const canonicalIdentityFreshness = canonicalFootballIdentity?.freshness?.latestVerifiedAt || null;
+
+  const executiveLeadershipRows = [
+    canonicalFieldRow("Principal Owner", canonicalFrontOfficeFields.owner),
+    canonicalFieldRow("Ownership Group", canonicalFrontOfficeFields.ownershipGroup),
+    canonicalFieldRow("Chairman", canonicalFrontOfficeFields.chairman),
+    canonicalFieldRow("President", canonicalFrontOfficeFields.president),
+    canonicalFieldRow("Chief Executive Officer", canonicalFrontOfficeFields.chiefExecutiveOfficer),
+  ].filter(Boolean);
+
+  const footballOperationsRows = [
+    canonicalFieldRow("President, Football Operations", canonicalFrontOfficeFields.presidentFootballOperations),
+    canonicalFieldRow("General Manager", canonicalFrontOfficeFields.generalManager, teamIntel.generalManager),
+  ].filter(Boolean);
+
+  const coachingLeadershipRows = [
+    canonicalFieldRow("Head Coach", canonicalFrontOfficeFields.headCoach, teamIntel.headCoach),
+    canonicalFieldRow("Offensive Coordinator", canonicalFrontOfficeFields.offensiveCoordinator, teamIntel.offensiveCoordinator),
+    canonicalFieldRow("Defensive Coordinator", canonicalFrontOfficeFields.defensiveCoordinator, teamIntel.defensiveCoordinator),
+    canonicalFieldRow("Special Teams Coordinator", canonicalFrontOfficeFields.specialTeamsCoordinator),
+  ].filter(Boolean);
+
+  const primaryFootballOperationsRow =
+    footballOperationsRows.find((row) => row.label === "President, Football Operations") ||
+    footballOperationsRows.find((row) => row.label === "General Manager") ||
+    null;
+
+  const footballOperationsDetailRows = primaryFootballOperationsRow
+    ? footballOperationsRows.filter((row) => row.label !== primaryFootballOperationsRow.label)
+    : footballOperationsRows;
+
+  const teamBuildingRows = [
+    canonicalFieldRow("Personnel Preferences", canonicalIdentityFields.personnelPreferences),
+    canonicalFieldRow("Team Building", canonicalIdentityFields.teamBuildingPhilosophy, teamIntel.teamBuildingStyle),
+    canonicalFieldRow("Draft Philosophy", canonicalIdentityFields.draftPhilosophy),
+    canonicalFieldRow("Roster Construction", canonicalIdentityFields.rosterConstructionPhilosophy),
+    canonicalFieldRow("Development", canonicalIdentityFields.developmentPhilosophy),
+  ].filter(Boolean);
+
+  const continuityRows = [
+    canonicalFieldRow("Staff Continuity", canonicalIdentityFields.staffContinuity),
+    canonicalFieldRow("System Continuity", canonicalIdentityFields.systemContinuity),
+  ].filter(Boolean);
+
   const warRoomCoverage = sportsTeamIntel?.coverageContract?.domains || {};
   const tabCoverage = {
     overview: { classification: "PARTIAL" },
@@ -678,6 +792,7 @@ export default function DraftOperationsCenter({
           </div>
         </section>
 
+        {!selectedPlayer ? (
         <aside className="next-workspace next-war-room">
           <div className="next-workspace-header next-war-header">
             <div>
@@ -734,10 +849,10 @@ export default function DraftOperationsCenter({
                 <section className="next-war-card next-war-leadership-card">
                   <div className="next-war-card-title"><h3>Front Office</h3><span>Organization</span></div>
                   <dl>
-                    <div><dt>General Manager <CoverageBadge state={warRoomCoverage.organization?.fields?.generalManager} compact /></dt><dd>{teamIntel.generalManager}</dd></div>
-                    <div><dt>Head Coach <CoverageBadge state={warRoomCoverage.organization?.fields?.headCoach} compact /></dt><dd>{teamIntel.headCoach}</dd></div>
-                    <div><dt>Offense</dt><dd>{teamIntel.offensiveScheme}</dd></div>
-                    <div><dt>Defense</dt><dd>{teamIntel.defensiveScheme}</dd></div>
+                    <div><dt>General Manager <CoverageBadge state={warRoomCoverage.organization?.fields?.generalManager} compact /></dt><dd>{formatCanonicalIntelligenceValue(teamIntel.generalManager)}</dd></div>
+                    <div><dt>Head Coach <CoverageBadge state={warRoomCoverage.organization?.fields?.headCoach} compact /></dt><dd>{formatCanonicalIntelligenceValue(teamIntel.headCoach)}</dd></div>
+                    <div><dt>Offense</dt><dd>{formatCanonicalIntelligenceValue(teamIntel.offensiveScheme)}</dd></div>
+                    <div><dt>Defense</dt><dd>{formatCanonicalIntelligenceValue(teamIntel.defensiveScheme)}</dd></div>
                   </dl>
                 </section>
 
@@ -882,45 +997,210 @@ export default function DraftOperationsCenter({
             )}
 
             {warRoomTab === "identity" && (
-              <div className="next-war-overview">
-                <section className="next-war-card next-war-identity-card">
-                  <div className="next-war-card-title"><h3>Football Identity</h3><span>Team Context</span></div>
-                  <div className="next-identity-grid">
-                    <div><span>Offensive System</span><strong>{teamIntel.offensiveScheme}</strong></div>
-                    <div><span>Defensive System</span><strong>{teamIntel.defensiveScheme}</strong></div>
-                    <div><span>Team Building</span><strong>{String(teamIntel.teamBuildingStyle).replaceAll("-", " ")}</strong></div>
-                    <div><span>Risk Profile</span><strong>{teamIntel.riskTolerance}</strong></div>
+              <div className="next-war-canonical-stack">
+                <section className="next-war-card next-war-canonical-hero">
+                  <div className="next-war-card-title">
+                    <div>
+                      <h3>Football Identity</h3>
+                      <p>Canonical team operating identity from the Football Intelligence Engine.</p>
+                    </div>
+                    <span>FIE Team Context</span>
+                  </div>
+                  <div className="next-war-canonical-primary-grid">
+                    <div className="next-war-canonical-primary">
+                      <span>Offensive System</span>
+                      <strong>{canonicalFieldText(canonicalIdentityFields.offensiveSystem, teamIntel.offensiveScheme)}</strong>
+                      <small>{canonicalEvidenceLabel(canonicalIdentityFields.offensiveSystem)}</small>
+                    </div>
+                    <div className="next-war-canonical-primary">
+                      <span>Defensive System</span>
+                      <strong>{canonicalFieldText(canonicalIdentityFields.defensiveSystem, teamIntel.defensiveScheme)}</strong>
+                      <small>{canonicalEvidenceLabel(canonicalIdentityFields.defensiveSystem)}</small>
+                    </div>
+                    <div className="next-war-canonical-primary">
+                      <span>Offensive Play Caller</span>
+                      <strong>{canonicalFieldText(canonicalIdentityFields.offensivePlayCaller)}</strong>
+
+                    </div>
+                    <div className="next-war-canonical-primary">
+                      <span>Defensive Play Caller</span>
+                      <strong>{canonicalFieldText(canonicalIdentityFields.defensivePlayCaller)}</strong>
+
+                    </div>
                   </div>
                 </section>
-                <section className="next-war-card">
-                  <div className="next-war-card-title"><h3>Draft Philosophy</h3><span>Decision Support Context</span></div>
-                  <div className="next-philosophy-list">
-                    {teamIntel.draftNotes.length ? teamIntel.draftNotes.map((note) => <div key={note}><span>◆</span><p>{note}</p></div>) : <p className="next-empty">Detailed organizational philosophy is not yet established for this team.</p>}
+
+                <div className="next-war-canonical-grid">
+                  <section className="next-war-card next-war-canonical-card">
+                    <div className="next-war-card-title"><h3>Offensive Profile</h3><span>How they operate</span></div>
+                    <dl className="next-war-canonical-list">
+                      <div><dt>Pass Game</dt><dd>{canonicalFieldText(canonicalIdentityFields.passGameIdentity)}</dd></div>
+                      <div><dt>Run Game</dt><dd>{canonicalFieldText(canonicalIdentityFields.runGameIdentity)}</dd></div>
+                      <div><dt>Formation / Personnel</dt><dd>{canonicalFieldText(canonicalIdentityFields.formationPersonnelIdentity)}</dd></div>
+                      <div><dt>Motion</dt><dd>{canonicalFieldText(canonicalIdentityFields.motionIdentity)}</dd></div>
+                      <div><dt>Play Action / RPO</dt><dd>{canonicalFieldText(canonicalIdentityFields.playActionRpoIdentity)}</dd></div>
+                    </dl>
+                  </section>
+
+                  <section className="next-war-card next-war-canonical-card">
+                    <div className="next-war-card-title"><h3>Defensive Profile</h3><span>How they defend</span></div>
+                    <dl className="next-war-canonical-list">
+                      <div><dt>Front</dt><dd>{canonicalFieldText(canonicalIdentityFields.defensiveFront)}</dd></div>
+                      <div><dt>Coverage</dt><dd>{canonicalFieldText(canonicalIdentityFields.coverageIdentity)}</dd></div>
+                      <div><dt>Pressure</dt><dd>{canonicalFieldText(canonicalIdentityFields.pressureIdentity)}</dd></div>
+                      <div><dt>Subpackages</dt><dd>{canonicalFieldText(canonicalIdentityFields.subpackageIdentity)}</dd></div>
+                    </dl>
+                  </section>
+                </div>
+
+                {teamBuildingRows.length ? (
+                  <section className="next-war-card next-war-canonical-card">
+                    <div className="next-war-card-title">
+                      <div>
+                        <h3>Team Building</h3>
+                        <p>Evidence-backed roster and development philosophy.</p>
+                      </div>
+                      <span>{canonicalIdentityFreshness ? `Verified ${canonicalIdentityFreshness.slice(0, 10)}` : "Evidence tracked"}</span>
+                    </div>
+                    <div className="next-war-canonical-detail-grid">
+                      {teamBuildingRows.map((row) => (
+                        <div key={row.label}><span>{row.label}</span><strong>{row.value}</strong></div>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+
+                {continuityRows.length ? (
+                  <section className="next-war-card next-war-canonical-card">
+                    <div className="next-war-card-title"><h3>Continuity</h3><span>Current context</span></div>
+                    <div className="next-war-canonical-detail-grid">
+                      {continuityRows.map((row) => (
+                        <div key={row.label}><span>{row.label}</span><strong>{row.value}</strong><small>{row.evidence}</small></div>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+
+                <section className="next-war-card next-war-canonical-card next-war-transitional-card">
+                  <div className="next-war-card-title"><h3>Transitional Draft Context</h3><span>Not canonical team identity</span></div>
+                  <div className="next-war-canonical-detail-grid">
+                    <div className="is-transitional"><span>Draft Risk Profile</span><strong>{teamIntel.riskTolerance}</strong><small>Transitional until Draft Intelligence</small></div>
                   </div>
                 </section>
               </div>
             )}
 
             {warRoomTab === "front-office" && (
-              <div className="next-war-overview">
-                <section className="next-war-card">
-                  <h3>Leadership</h3>
-                  <dl>
-                    <div><dt>Owner <CoverageBadge state={warRoomCoverage.organization?.fields?.owner} compact /></dt><dd>{teamIntel.owner}</dd></div>
-                    <div><dt>President</dt><dd>{teamIntel.president}</dd></div>
-                    <div><dt>General Manager <CoverageBadge state={warRoomCoverage.organization?.fields?.generalManager} compact /></dt><dd>{teamIntel.generalManager}</dd></div>
-                    <div><dt>Head Coach <CoverageBadge state={warRoomCoverage.organization?.fields?.headCoach} compact /></dt><dd>{teamIntel.headCoach}</dd></div>
-                    <div><dt>Offensive Coordinator</dt><dd>{teamIntel.offensiveCoordinator}</dd></div>
-                    <div><dt>Defensive Coordinator</dt><dd>{teamIntel.defensiveCoordinator}</dd></div>
-                  </dl>
+              <div className="next-war-canonical-stack">
+                <section className="next-war-card next-war-canonical-hero">
+                  <div className="next-war-card-title">
+                    <div>
+                      <h3>Front Office</h3>
+                      <p>Team leadership, football operations, coaching staff, and decision authority.</p>
+                    </div>
+                    <span>{canonicalOrgFreshness ? `Verified ${canonicalOrgFreshness.slice(0, 10)}` : "FIE Organization"}</span>
+                  </div>
+                  <div className="next-war-canonical-primary-grid">
+                    {primaryFootballOperationsRow ? (
+                      <div className="next-war-canonical-primary">
+                        <span>{primaryFootballOperationsRow.label}</span>
+                        <strong>{primaryFootballOperationsRow.value}</strong>
+                      </div>
+                    ) : null}
+                    {canonicalFieldHasValue(canonicalFrontOfficeFields.headCoach) || teamIntel.headCoach !== "Not yet established" ? (
+                      <div className="next-war-canonical-primary">
+                        <span>Head Coach</span>
+                        <strong>{canonicalFieldText(canonicalFrontOfficeFields.headCoach, teamIntel.headCoach)}</strong>
+                      </div>
+                    ) : null}
+                    {canonicalFieldHasValue(canonicalIdentityFields.offensivePlayCaller) ? (
+                      <div className="next-war-canonical-primary">
+                        <span>Offensive Play Caller</span>
+                        <strong>{canonicalFieldText(canonicalIdentityFields.offensivePlayCaller)}</strong>
+                      </div>
+                    ) : null}
+                    {canonicalFieldHasValue(canonicalIdentityFields.defensivePlayCaller) ? (
+                      <div className="next-war-canonical-primary">
+                        <span>Defensive Play Caller</span>
+                        <strong>{canonicalFieldText(canonicalIdentityFields.defensivePlayCaller)}</strong>
+                      </div>
+                    ) : null}
+                  </div>
                 </section>
-                <section className="next-war-card">
-                  <h3>Decision Context</h3>
-                  <dl>
-                    <div><dt>Competitive Window</dt><dd>{teamIntel.window}</dd></div>
-                    <div><dt>Offensive Identity <CoverageBadge state={warRoomCoverage.identity?.fields?.offensiveScheme} compact /></dt><dd>{teamIntel.offensiveScheme}</dd></div>
-                    <div><dt>Defensive Identity <CoverageBadge state={warRoomCoverage.identity?.fields?.defensiveScheme} compact /></dt><dd>{teamIntel.defensiveScheme}</dd></div>
-                  </dl>
+
+                <div className="next-war-canonical-grid">
+                  {executiveLeadershipRows.length ? (
+                    <section className="next-war-card next-war-canonical-card">
+                      <div className="next-war-card-title"><h3>Executive Leadership</h3></div>
+                      <dl className="next-war-canonical-list">
+                        {executiveLeadershipRows.map((row) => (
+                          <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>
+                        ))}
+                      </dl>
+                    </section>
+                  ) : null}
+
+                  {footballOperationsDetailRows.length ? (
+                    <section className="next-war-card next-war-canonical-card">
+                      <div className="next-war-card-title"><h3>Football Operations</h3></div>
+                      <dl className="next-war-canonical-list">
+                        {footballOperationsDetailRows.map((row) => (
+                          <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>
+                        ))}
+                      </dl>
+                    </section>
+                  ) : null}
+                </div>
+
+                <section className="next-war-card next-war-canonical-card">
+                  <div className="next-war-card-title">
+                    <div><h3>Coaching Staff</h3><p>Current coaching staff and football responsibilities.</p></div>
+                    <span>{canonicalCoachingStaff.length ? `${canonicalCoachingStaff.length} staff` : "Leadership only"}</span>
+                  </div>
+                  {coachingLeadershipRows.length ? (
+                    <dl className="next-war-canonical-list next-war-coaching-leaders">
+                      {coachingLeadershipRows.map((row) => (
+                        <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>
+                      ))}
+                    </dl>
+                  ) : null}
+                  {canonicalCoachingStaff.length ? (
+                    <details className="next-war-coaching-details">
+                      <summary>Full Coaching Staff ({canonicalCoachingStaff.length})</summary>
+                      <div className="next-war-coaching-staff-grid">
+                        {canonicalCoachingStaff.map((person, index) => (
+                          <div key={`${person.role || "staff"}-${person.displayName || index}`}>
+                            <span>{person.title || canonicalRoleLabel(person.role)}</span>
+                            <strong>{person.displayName || "Name unavailable"}</strong>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+                  ) : null}
+                </section>
+
+                {canonicalDecisionMakers.length ? (
+                  <section className="next-war-card next-war-canonical-card">
+                    <div className="next-war-card-title">
+                      <div><h3>Football Decision Makers</h3><p>Key people involved in football decisions.</p></div>
+                      <span>{canonicalDecisionMakers.length} modeled</span>
+                    </div>
+                    <div className="next-war-decision-makers">
+                      {canonicalDecisionMakers.slice(0, 10).map((person, index) => (
+                        <div key={`${person.role || "role"}-${person.displayName || index}`}>
+                          <span>{canonicalRoleLabel(person.role)}</span>
+                          <strong>{person.displayName || "Name unavailable"}</strong>
+                        </div>
+                      ))}
+                    </div>
+                    {canonicalDecisionMakers.length > 10 && <p className="next-war-more-note">+{canonicalDecisionMakers.length - 10} additional modeled decision makers retained in canonical FIE.</p>}
+                  </section>
+                ) : null}
+
+                <section className="next-war-card next-war-canonical-context-strip">
+                  <div><span>Competitive Window</span><strong>{teamIntel.window}</strong><small>Current decision context</small></div>
+                  <div><span>Offensive Identity</span><strong>{canonicalFieldText(canonicalIdentityFields.offensiveSystem, teamIntel.offensiveScheme)}</strong><small>Team identity</small></div>
+                  <div><span>Defensive Identity</span><strong>{canonicalFieldText(canonicalIdentityFields.defensiveSystem, teamIntel.defensiveScheme)}</strong><small>Team identity</small></div>
                 </section>
               </div>
             )}
@@ -949,87 +1229,30 @@ export default function DraftOperationsCenter({
             )}
           </div>
         </aside>
+        ) : (
+          <section ref={prospectWorkspaceRef} className="next-workspace next-prospect-workspace next-prospect-workspace--reset" aria-label="Prospect Intelligence workspace">
+            <DraftProspectIntelligenceWorkspace
+              player={selectedPlayer}
+              intelligence={selectedSportsIntel}
+              decisionContext={{
+                recommendation: selectedDecisionRecommendation,
+                teamName: warRoomTeam?.name || "Team",
+                pickNumber: decisionPick?.draft_pick?.pick_number ?? null,
+                round: decisionPick?.draft_pick?.round ?? null,
+                topNeed: needs.sorted?.[0]?.position || "Coverage pending",
+                offense: teamIntel.offensiveScheme,
+                defense: teamIntel.defensiveScheme,
+                canonicalState: selectedDraftDecision?.canonicalFIE?.state || "UNAVAILABLE",
+                provenance: selectedDraftDecision?.provenance || null,
+              }}
+              onClose={() => onPreviewPlayer(null)}
+            />
+          </section>
+        )}
 
-        <section className="next-workspace next-selected-decision-support" aria-label="Selected prospect draft decision support">
-          <div className="next-selected-decision-header">
-            <div>
-              <span className="next-kicker">Draft Decision Intelligence</span>
-              <h2>{selectedPlayer ? `Why ${selectedPlayer.name}?` : "Select a prospect"}</h2>
-              <p>{selectedPlayer && decisionPick
-                ? `${warRoomTeam?.name || "Team"} · Pick ${decisionPick?.draft_pick?.pick_number ?? "--"} · Round ${decisionPick?.draft_pick?.round ?? "--"}`
-                : "Select a prospect from the Big Board to evaluate the current team-and-pick context."}</p>
-            </div>
-            {selectedDecisionRecommendation ? (
-              <div className="next-selected-decision-metrics" aria-label="MDS draft decision metrics">
-                <span><small>MDS Decision</small><b>{selectedDecisionRecommendation.decisionScore ?? "--"}</b></span>
-                <span><small>Team Fit</small><b>{selectedDecisionRecommendation.components?.teamFitScore ?? "--"}</b></span>
-                <span><small>Confidence</small><b>{selectedDecisionRecommendation.confidence ?? "--"}{Number.isFinite(selectedDecisionRecommendation.confidence) ? "%" : ""}</b></span>
-              </div>
-            ) : null}
-          </div>
 
-          {selectedDecisionRecommendation ? (
-            <div className="next-selected-decision-grid">
-              <article>
-                <span className="next-decision-label">Why this pick</span>
-                <ul>
-                  {(selectedDecisionRecommendation.reasons || []).slice(0, 4).map((reason, index) => (
-                    <li key={`${reason}-${index}`}>{reason}</li>
-                  ))}
-                  {!selectedDecisionRecommendation.reasons?.length ? <li>No application-level decision explanation is available for this prospect yet.</li> : null}
-                </ul>
-              </article>
-              <article>
-                <span className="next-decision-label">Team context</span>
-                <dl>
-                  <div><dt>Top need</dt><dd>{needs.sorted?.[0]?.position || "Coverage pending"}</dd></div>
-                  <div><dt>Offense</dt><dd>{teamIntel.offensiveScheme}</dd></div>
-                  <div><dt>Defense</dt><dd>{teamIntel.defensiveScheme}</dd></div>
-                  <div><dt>FIE coverage</dt><dd>{selectedDraftDecision?.canonicalFIE?.state || "UNAVAILABLE"}</dd></div>
-                </dl>
-              </article>
-              <article>
-                <span className="next-decision-label">Decision provenance</span>
-                <p>Prospect selection remains MDS application decision support. Canonical FIE Team Intelligence is context-only and does not re-rank prospects in this sprint.</p>
-                <small>{selectedDraftDecision?.provenance?.canonicalFIEUsedForProspectRanking ? "Canonical FIE ranking active" : "Canonical FIE prospect re-ranking: OFF"}</small>
-              </article>
-            </div>
-          ) : (
-            <div className="next-selected-decision-empty">
-              <strong>{selectedPlayer ? "Decision context unavailable" : "No prospect selected"}</strong>
-              <p>{selectedPlayer ? "This team does not currently have an unresolved pick available for evaluation." : "Choose a Big Board prospect to open team-and-pick decision support."}</p>
-            </div>
-          )}
-        </section>
 
-        <section ref={prospectWorkspaceRef} className="next-workspace next-prospect-workspace">
-        <div className="next-workspace-header">
-          <div>
-            <span className="next-kicker">Football Intelligence</span>
-            <h2>Prospect Intelligence Center</h2>
-          </div>
-          <div className="next-header-meta next-selected-prospect">
-            <strong>{selectedSportsIntel?.profile?.bio?.playerName || selectedSportsIntel?.developmentProjection?.subject?.name || selectedPlayer?.name || "Select a prospect"}</strong>
-            <span>{selectedPlayer ? `${selectedSportsIntel?.profile?.bio?.position || selectedSportsIntel?.developmentProjection?.subject?.position || selectedPlayer.position} · ${selectedSportsIntel?.profile?.bio?.school || selectedSportsIntel?.developmentProjection?.subject?.school || selectedPlayer.school || selectedPlayer.college || "School pending"}` : "Big Board selection drives this workspace"}</span>
-            {selectedPlayer ? (
-              <em className="next-intelligence-source">
-                {selectedSportsIntel?.sportsIntelligence?.sourceClassification === "FOOTBALL_INTELLIGENCE_PLATFORM"
-                  ? "Sports Intelligence: governed football intelligence"
-                  : selectedSportsIntel?.sportsIntelligence?.sourceClassification === "DEVELOPMENT_FIXTURE_PROJECTION"
-                    ? "Sports Intelligence: 2027 development evidence · modeled grades pending"
-                    : "Sports Intelligence: coverage pending"}
-              </em>
-            ) : null}
-          </div>
-        </div>
 
-          <ProspectIntelligenceCenter
-            player={selectedPlayer}
-            getProspectGrade={getProspectGrade}
-            getProspectTier={getProspectTier}
-            getProspectProjection={getProspectProjection}
-          />
-        </section>
       </section>
 
     </div>

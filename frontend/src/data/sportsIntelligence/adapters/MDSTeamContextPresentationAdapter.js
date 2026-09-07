@@ -126,6 +126,8 @@ export function resolveMDSTeamContextPresentation(team, options = {}) {
       leadership,
       roleGroups: organization?.roleGroups || {},
       decisionMakers: organization?.decisionMakers || [],
+      coachingStaff: context?.coaching?.staff || [],
+      coachingRoleGroups: context?.coaching?.roleGroups || {},
       fields: Object.freeze({
         owner: canonicalField(principalOwner, leadership.principalOwner),
         ownershipGroup: canonicalField(ownershipGroup, leadership.ownershipGroup),
