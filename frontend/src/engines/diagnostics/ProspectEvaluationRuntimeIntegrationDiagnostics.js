@@ -28,19 +28,19 @@ const qb = {
   school: "Texas",
   draftClass: 2027,
 };
-const wr = {
-  id: "diagnostic-wr",
-  name: "Diagnostic WR",
-  position: "WR",
+const unsupportedSpecialist = {
+  id: "diagnostic-k",
+  name: "Diagnostic K",
+  position: "K",
   school: "Diagnostic",
   draftClass: 2027,
 };
 
 const positions = listSupportedProspectPositions();
 const qbDescriptor = positions.find((item) => item.position === "QB");
-const wrDescriptor = positions.find((item) => item.position === "WR");
+const kDescriptor = positions.find((item) => item.position === "K");
 check("production_registry_registers_qb", qbDescriptor?.implemented === true && qbDescriptor?.modelName === "QuarterbackProspectModel");
-check("unimplemented_positions_remain_explicit", wrDescriptor?.implemented === false && wrDescriptor?.modelName === null);
+check("unimplemented_positions_remain_explicit", kDescriptor?.implemented === false && kDescriptor?.modelName === null);
 
 const qbRuntime = evaluateCanonicalProspect({ player: qb });
 check("canonical_service_version_present", qbRuntime?.versions?.service === CANONICAL_PROSPECT_EVALUATION_SERVICE_VERSION);
@@ -56,9 +56,9 @@ const qbWithCalibration = evaluateCanonicalProspect({ player: qb, scoutingProfil
 check("stored_scouting_grade_does_not_replace_model_grade", qbWithCalibration?.modelResult?.overallGrade === qbRuntime?.modelResult?.overallGrade);
 check("stored_scouting_is_preserved_as_calibration_context", qbWithCalibration?.calibrationEvidence === scoutingCalibration);
 
-const wrRuntime = evaluateCanonicalProspect({ player: wr, scoutingProfile: { projection: { overallGrade: 99 } } });
-check("unsupported_runtime_never_fabricates_grade", wrRuntime?.available === false && wrRuntime?.modelResult?.overallGrade === null);
-check("unsupported_runtime_reports_model_not_registered", wrRuntime?.error === "MODEL_NOT_REGISTERED");
+const unsupportedRuntime = evaluateCanonicalProspect({ player: unsupportedSpecialist, scoutingProfile: { projection: { overallGrade: 99 } } });
+check("unsupported_runtime_never_fabricates_grade", unsupportedRuntime?.available === false && unsupportedRuntime?.modelResult?.overallGrade === null);
+check("unsupported_runtime_reports_model_not_registered", unsupportedRuntime?.error === "MODEL_NOT_REGISTERED");
 
 const caliber = resolveCanonicalPlayerCaliber({
   subjectKind: PLAYER_CALIBER_SUBJECT_KINDS.PROSPECT,
@@ -70,10 +70,10 @@ check("canonical_caliber_preserves_runtime_confidence", Math.abs((caliber?.confi
 check("canonical_caliber_preserves_model_version", caliber?.versions?.model === qbRuntime?.modelResult?.versions?.model);
 
 const directUnsupported = evaluateProspectByPosition({
-  position: "WR",
-  player: wr,
-  playerId: wr.id,
-  context: { playerId: wr.id, position: "WR" },
+  position: "K",
+  player: unsupportedSpecialist,
+  playerId: unsupportedSpecialist.id,
+  context: { playerId: unsupportedSpecialist.id, position: "K" },
   intelligence: {},
 });
 check("registry_unsupported_path_is_governed", directUnsupported?.available === false && directUnsupported?.overallGrade === null && directUnsupported?.validation?.errors?.some((e) => e.code === "MODEL_NOT_REGISTERED"));
@@ -105,9 +105,9 @@ const result = {
       weightVersion: qbRuntime?.modelResult?.versions?.weights ?? null,
     },
     unsupportedPosition: {
-      position: wrRuntime?.position ?? null,
-      error: wrRuntime?.error ?? null,
-      grade: wrRuntime?.modelResult?.overallGrade ?? null,
+      position: unsupportedRuntime?.position ?? null,
+      error: unsupportedRuntime?.error ?? null,
+      grade: unsupportedRuntime?.modelResult?.overallGrade ?? null,
     },
   },
 };

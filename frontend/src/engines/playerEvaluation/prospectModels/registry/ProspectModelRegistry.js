@@ -6,6 +6,9 @@ import {
 import {
   quarterbackProspectModelDescriptor,
 } from "../quarterback/QuarterbackProspectModel.js";
+import {
+  COVERAGE_PROSPECT_MODEL_DESCRIPTORS,
+} from "../foundation/CoverageProspectModels.js";
 
 export const PROSPECT_MODEL_POSITIONS = Object.freeze({
   QB: "QB",
@@ -873,7 +876,10 @@ export function createProspectModelRegistry(input = {}) {
 }
 
 const productionRegistry = createProspectModelRegistry({
-  descriptors: [quarterbackProspectModelDescriptor],
+  descriptors: [
+    quarterbackProspectModelDescriptor,
+    ...COVERAGE_PROSPECT_MODEL_DESCRIPTORS,
+  ],
 });
 
 export function getProspectModel(position) {
