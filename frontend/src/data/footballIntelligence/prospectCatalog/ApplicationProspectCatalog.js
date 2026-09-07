@@ -2,14 +2,16 @@ import { ApplicationResolverBoundary } from "../fid/prospectDatabase/phase2B/spr
 import { fixtureProspectReferences } from "../fid/prospectDatabase/phase2B/sprint2B_1/FixtureResolver.js";
 import { RESOLUTION_STATUSES } from "../fid/prospectDatabase/phase2B/sprint2B_1/ProspectResolverContract.js";
 import { getApplicationInventoryProspectByRef, listApplicationInventoryProspects } from "./ApplicationProspectInventory.js";
+import { listCanonicalApplicationProspects } from "./CanonicalApplicationProspectSource.js";
 import { APPLICATION_PROSPECT_RESOLUTION_STATUS, resolveUnifiedApplicationProspect } from "./UnifiedApplicationProspectResolver.js";
 
 export const APPLICATION_PROSPECT_CATALOG_CONTRACT = "ApplicationProspectCatalog";
-export const APPLICATION_PROSPECT_CATALOG_VERSION = "FIP-APPLICATION-PROSPECT-CATALOG-1.5.0";
+export const APPLICATION_PROSPECT_CATALOG_VERSION = "FIP-APPLICATION-PROSPECT-CATALOG-1.6.0";
 
 export const PROSPECT_INTELLIGENCE_COVERAGE = Object.freeze({
   ENRICHED_RESEARCH: "ENRICHED_RESEARCH",
   BASE_PROFILE: "BASE_PROFILE",
+  CANONICAL_PROFILE: "CANONICAL_PROFILE",
   UNAVAILABLE: "UNAVAILABLE",
 });
 
@@ -101,12 +103,19 @@ const enrichedEntries = Object.freeze(
 );
 
 const inventoryEntries = Object.freeze(listApplicationInventoryProspects());
+const canonicalEntries = Object.freeze(listCanonicalApplicationProspects());
 const combinedEntryMap = new Map(inventoryEntries.map((entry) => [entry.applicationProspectRef, entry]));
 enrichedEntries.forEach((entry) => combinedEntryMap.set(entry.applicationProspectRef, entry));
+canonicalEntries.forEach((entry) => combinedEntryMap.set(entry.applicationProspectRef, entry));
 const catalogEntries = Object.freeze([...combinedEntryMap.values()]);
 
 const byApplicationRef = new Map(catalogEntries.map((entry) => [entry.applicationProspectRef, entry]));
-const byFidRef = new Map(enrichedEntries.map((entry) => [entry.fidProspectRef, entry]));
+const byFidRef = new Map(catalogEntries.filter((entry) => entry.fidProspectRef).map((entry) => [entry.fidProspectRef, entry]));
+const byCanonicalRef = new Map();
+canonicalEntries.forEach((entry) => {
+  if (entry.canonicalIdentifier) byCanonicalRef.set(entry.canonicalIdentifier, entry);
+  if (entry.canonicalProspectRef) byCanonicalRef.set(entry.canonicalProspectRef, entry);
+});
 
 function baseRuntimeEntry(input) {
   const displayName = prospectName(input);
@@ -159,7 +168,7 @@ export function getApplicationProspectByRef(reference) {
 }
 
 export function resolveApplicationProspectResolution(input) {
-  return resolveUnifiedApplicationProspect(input, { entries: catalogEntries, byApplicationRef, byFidRef });
+  return resolveUnifiedApplicationProspect(input, { entries: catalogEntries, byApplicationRef, byFidRef, byCanonicalRef });
 }
 
 export function resolveApplicationProspect(input, { allowRuntimeBaseProfile = true } = {}) {
@@ -185,6 +194,7 @@ export function getApplicationProspectCatalogDiagnostics() {
     enrichedCount: enrichedEntries.length,
     baseInventoryCount: catalogEntries.filter((entry) => entry.intelligenceCoverage?.level === PROSPECT_INTELLIGENCE_COVERAGE.BASE_PROFILE).length,
     inventorySourceCount: inventoryEntries.length,
+    canonicalSourceCount: canonicalEntries.length,
     inventoryOverlapReplacedByEnrichment: inventoryEntries.length + enrichedEntries.length - catalogEntries.length,
     draftYears: [...new Set(catalogEntries.map((entry) => entry.draftYear))].sort(),
     uniqueApplicationReferences: new Set(catalogEntries.map((entry) => entry.applicationProspectRef)).size,

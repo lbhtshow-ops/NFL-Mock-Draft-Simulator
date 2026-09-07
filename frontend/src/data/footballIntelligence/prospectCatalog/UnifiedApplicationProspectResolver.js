@@ -1,5 +1,5 @@
 export const UNIFIED_APPLICATION_PROSPECT_RESOLVER_CONTRACT = "UnifiedApplicationProspectResolver";
-export const UNIFIED_APPLICATION_PROSPECT_RESOLVER_VERSION = "FIP-UNIFIED-APPLICATION-PROSPECT-RESOLVER-1.0.0";
+export const UNIFIED_APPLICATION_PROSPECT_RESOLVER_VERSION = "FIP-UNIFIED-APPLICATION-PROSPECT-RESOLVER-1.1.0";
 export const APPLICATION_PROSPECT_RESOLUTION_STATUS = Object.freeze({ RESOLVED: "RESOLVED", AMBIGUOUS: "AMBIGUOUS", NOT_FOUND: "NOT_FOUND" });
 
 const normalizeName = (value = "") => String(value).trim().toLowerCase().normalize("NFKD")
@@ -13,7 +13,7 @@ const normalizeText = (value = "") => String(value || "").trim().toLowerCase();
 
 const valueFrom = (input, paths) => paths.map((fn) => fn(input)).find((value) => value != null && String(value).trim() !== "");
 
-export function resolveUnifiedApplicationProspect(input, { entries = [], byApplicationRef, byFidRef } = {}) {
+export function resolveUnifiedApplicationProspect(input, { entries = [], byApplicationRef, byFidRef, byCanonicalRef } = {}) {
   const applicationRef = typeof input === "string" && input.startsWith("app-prospect:") ? input.trim() : valueFrom(input, [
     (v) => v?.application_prospect_ref, (v) => v?.applicationProspectRef, (v) => v?.appProspectRef,
   ]);
@@ -23,6 +23,15 @@ export function resolveUnifiedApplicationProspect(input, { entries = [], byAppli
     (v) => v?.fidProspectRef, (v) => v?.candidateRef, (v) => v?.reference, (v) => v?.prospectRef,
   ]);
   if (fidRef && byFidRef?.has(fidRef)) return { status: APPLICATION_PROSPECT_RESOLUTION_STATUS.RESOLVED, prospect: byFidRef.get(fidRef), matchedBy: "FID_REFERENCE", candidates: [] };
+
+  const canonicalRef = typeof input === "string" && (input.startsWith("canonical-prospect:") || input.startsWith("prospect-profile:"))
+    ? input.trim()
+    : valueFrom(input, [
+        (v) => v?.canonicalProspectRef,
+        (v) => v?.canonicalIdentifier,
+        (v) => v?.canonicalId,
+      ]);
+  if (canonicalRef && byCanonicalRef?.has(canonicalRef)) return { status: APPLICATION_PROSPECT_RESOLUTION_STATUS.RESOLVED, prospect: byCanonicalRef.get(canonicalRef), matchedBy: "CANONICAL_REFERENCE", candidates: [] };
 
   const displayName = String(valueFrom(input, [(v) => v?.displayName, (v) => v?.name, (v) => v?.player, (v) => v?.playerName, (v) => v?.identity?.name, (v) => v?.identity?.playerName]) || "").trim();
   const draftYear = Number(valueFrom(input, [(v) => v?.draftYear, (v) => v?.draftClass, (v) => v?.year, (v) => v?.identity?.draftClass, (v) => v?.identity?.year]));
