@@ -56,28 +56,28 @@ export const UNIVERSAL_PLAYER_EVALUATION_DOMAIN_POLICY = Object.freeze({
     canonicalScoreRequired: false,
     vectorPermitted: true,
     directEvaluationUsePermittedWhenGoverned: true,
-    currentState: "TRANSITIONAL_AUTHORED_VECTOR_REQUIRES_DERIVATION_GOVERNANCE",
+    currentState: "CONTROLLED_CANONICAL_DERIVATION_AVAILABLE_PROVISIONAL_UNCALIBRATED",
   }),
   [PLAYER_EVALUATION_DOMAIN_KINDS.ATHLETICISM]: Object.freeze({
     informationClass: PLAYER_EVALUATION_INFORMATION_CLASSES.FACT,
     canonicalScoreRequired: false,
     vectorPermitted: true,
     directEvaluationUsePermittedWhenGoverned: false,
-    currentState: "CANONICAL_FACTUAL_EVIDENCE_EXISTS_DERIVED_ATHLETIC_INTELLIGENCE_PENDING",
+    currentState: "CANONICAL_FACTUAL_EVIDENCE_AVAILABLE_POSITION_RELATIVE_QUALITY_DERIVATION_PENDING",
   }),
   [PLAYER_EVALUATION_DOMAIN_KINDS.FOOTBALL_IQ]: Object.freeze({
     informationClass: PLAYER_EVALUATION_INFORMATION_CLASSES.DERIVED_INTELLIGENCE,
     canonicalScoreRequired: false,
     vectorPermitted: true,
     directEvaluationUsePermittedWhenGoverned: true,
-    currentState: "TRANSITIONAL_AUTHORED_SCORES_REQUIRE_EVIDENCE_DERIVATION_GOVERNANCE",
+    currentState: "CONTROLLED_CANONICAL_DERIVATION_AVAILABLE_PROVISIONAL_UNCALIBRATED",
   }),
   [PLAYER_EVALUATION_DOMAIN_KINDS.PRODUCTION]: Object.freeze({
     informationClass: PLAYER_EVALUATION_INFORMATION_CLASSES.FACT,
     canonicalScoreRequired: false,
     vectorPermitted: true,
     directEvaluationUsePermittedWhenGoverned: false,
-    currentState: "CANONICAL_FACTUAL_REPORT_EXISTS_CONTEXTUAL_PRODUCTION_INTELLIGENCE_PENDING",
+    currentState: "CONTEXTUAL_POSITION_PRODUCTION_INTELLIGENCE_AVAILABLE_OVERALL_QUALITY_DISABLED",
   }),
 });
 

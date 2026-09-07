@@ -5,6 +5,7 @@ import { getFootballIQIntelligenceResult } from "../../FootballIQEngine.js";
 import { getSchemeFitIntelligenceResult } from "../../SchemeFitEngine.js";
 import { getPlayerTraitIntelligenceResult } from "../../PlayerTraitEngine.js";
 import { getCanonicalPlayerId } from "../../shared/getCanonicalPlayerId.js";
+import { createProspectEvaluationLifecycleIntegration } from "../universal/CanonicalPlayerEvaluationLifecycleIntegration.js";
 import {
   evaluateProspectByPosition,
   normalizeProspectPosition,
@@ -62,6 +63,7 @@ export function evaluateCanonicalProspect({
   playerContext = null,
   scoutingProfile = null,
   includeDiagnostics = false,
+  canonicalDomainResults = {},
 } = {}) {
   if (!player || typeof player !== "object") {
     return {
@@ -97,6 +99,10 @@ export function evaluateCanonicalProspect({
   }
 
   const intelligence = buildIntelligence(player, context);
+  const canonicalDomainIntegration = createProspectEvaluationLifecycleIntegration({
+    canonicalResults: canonicalDomainResults,
+    compatibilityIntelligence: intelligence,
+  });
   const modelResult = evaluateProspectByPosition({
     position,
     player,
@@ -121,6 +127,7 @@ export function evaluateCanonicalProspect({
     readiness: resolveReadiness(modelResult),
     modelResult,
     intelligence,
+    canonicalDomainIntegration,
     calibrationEvidence: scoutingProfile || null,
     error: modelResult?.available ? null :
       modelResult?.validation?.errors?.[0]?.code || "PROSPECT_MODEL_UNAVAILABLE",

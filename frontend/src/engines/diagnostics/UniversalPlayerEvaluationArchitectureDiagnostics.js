@@ -92,10 +92,10 @@ check("athletic-domain-remains-factual-until-derivation",
   UNIVERSAL_PLAYER_EVALUATION_DOMAIN_POLICY.athleticism.directEvaluationUsePermittedWhenGoverned === false);
 check("production-domain-remains-factual-until-contextual-derivation",
   UNIVERSAL_PLAYER_EVALUATION_DOMAIN_POLICY.production.directEvaluationUsePermittedWhenGoverned === false);
-check("trait-domain-requires-governed-derivation",
-  UNIVERSAL_PLAYER_EVALUATION_DOMAIN_POLICY.playerTraits.currentState.includes("REQUIRES_DERIVATION_GOVERNANCE"));
-check("football-iq-domain-requires-governed-derivation",
-  UNIVERSAL_PLAYER_EVALUATION_DOMAIN_POLICY.footballIQ.currentState.includes("REQUIRE_EVIDENCE_DERIVATION_GOVERNANCE"));
+check("trait-domain-controlled-derivation-is-provisional",
+  UNIVERSAL_PLAYER_EVALUATION_DOMAIN_POLICY.playerTraits.currentState === "CONTROLLED_CANONICAL_DERIVATION_AVAILABLE_PROVISIONAL_UNCALIBRATED");
+check("football-iq-domain-controlled-derivation-is-provisional",
+  UNIVERSAL_PLAYER_EVALUATION_DOMAIN_POLICY.footballIQ.currentState === "CONTROLLED_CANONICAL_DERIVATION_AVAILABLE_PROVISIONAL_UNCALIBRATED");
 check("lifecycle-specific-evaluation-remains-explicit",
   architecture.pipeline.includes("LIFECYCLE_SPECIFIC_PLAYER_EVALUATION"));
 check("presentation-remains-downstream-of-caliber",
@@ -105,7 +105,7 @@ check("presentation-remains-downstream-of-caliber",
 const failed = cases.filter((item) => !item.passed);
 export const universalPlayerEvaluationArchitectureDiagnostics = Object.freeze({
   suite: "Universal Player Evaluation Architecture Diagnostics",
-  version: "FIE-UNIVERSAL-PLAYER-EVALUATION-ARCHITECTURE-DIAGNOSTICS-1.0.0",
+  version: "FIE-UNIVERSAL-PLAYER-EVALUATION-ARCHITECTURE-DIAGNOSTICS-1.1.0",
   status: failed.length ? "FAIL" : "PASS",
   total: cases.length,
   passed: cases.length - failed.length,
@@ -113,8 +113,8 @@ export const universalPlayerEvaluationArchitectureDiagnostics = Object.freeze({
   cases,
   architecture,
   handoff: {
-    next: "INT4B_CANONICAL_TRAIT_ATHLETIC_FOOTBALL_IQ_DERIVATION",
-    productionContextualization: "INT4C",
+    next: "INT4D_UNIVERSAL_EVALUATION_INTEGRATION",
+    productionContextualization: "INT4C_COMPLETE",
     overallBoundary: "CanonicalPlayerCaliberResult",
   },
 });
