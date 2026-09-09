@@ -109,7 +109,7 @@ function formatCanonicalIntelligenceValue(value, fallback = "Not yet established
         const label = key
           .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
           .replaceAll("_", " ")
-          .replace(/w/g, (letter) => letter.toUpperCase());
+          .replace(/\bw/g, (letter) => letter.toUpperCase());
         return `${label}: ${entry}`;
       });
     return scalarEntries.length ? scalarEntries.join(" / ") : fallback;
@@ -152,7 +152,7 @@ function canonicalRoleLabel(role) {
   return String(role || "Decision Maker")
     .replaceAll("_", " ")
     .toLowerCase()
-    .replace(/w/g, (letter) => letter.toUpperCase());
+    .replace(/\bw/g, (letter) => letter.toUpperCase());
 }
 
 function Metric({ label, value, tone = "default" }) {
@@ -267,6 +267,14 @@ export default function DraftOperationsCenter({
     }),
     [canonicalTeamIntelligence, currentPick, warRoomTeamAbbreviation]
   );
+  const canonicalFIEView = fieApplicationContext?.application?.fie?.teamIntelligence || null;
+  const canonicalLimitingFactors = Array.isArray(canonicalFIEView?.explanation?.limitingFactors)
+    ? canonicalFIEView.explanation.limitingFactors
+    : [];
+  const canonicalEvidenceCoverage = Number.isFinite(canonicalFIEView?.evidenceCompleteness)
+    ? `${Math.round(canonicalFIEView.evidenceCompleteness * 100)}%`
+    : "Not established";
+
   const selectedSportsIntel = useMemo(() => resolveSportsProspectIntelligence(selectedPlayer), [selectedPlayer]);
   const needs = sportsTeamIntel?.needs || { rows: [], sorted: [], coverage: null, engineAvailable: false };
   const teamIntel = {
@@ -745,6 +753,22 @@ export default function DraftOperationsCenter({
             <p>{cpuDecision?.available && cpuDecision?.recommendation
               ? (cpuDecision.recommendation.reasons?.slice(0, 2).join(" · ") || "Sports Intelligence decision support selected the best available organizational fit.")
               : "Select any NFL team to inspect its War Room context."}</p>
+          </div>
+
+          <div className="next-team-context-intel next-canonical-fie-assessment" aria-label="Canonical FIE Team Assessment">
+            <span className="next-kicker">Canonical FIE Team Assessment</span>
+            <strong>{canonicalFIEView?.summary || "Canonical team summary is not established for this context."}</strong>
+            <div className="next-draft-intelligence-metrics">
+              <span><small>State</small><b>{canonicalFIEView?.state || "Not established"}</b></span>
+              <span><small>Evidence Coverage</small><b>{canonicalEvidenceCoverage}</b></span>
+              <span><small>Team Strength</small><b>{canonicalFIEView?.overallStrength ?? "Model pending"}</b></span>
+              <span><small>Confidence</small><b>{canonicalFIEView?.confidence ?? "Not established"}</b></span>
+            </div>
+            {canonicalLimitingFactors.length ? (
+              <p>Limiting factors: {canonicalLimitingFactors.join(" / ")}</p>
+            ) : (
+              <p>Limiting factors: none currently reported by the canonical FIE result.</p>
+            )}
           </div>
 
           {cpuDecision?.available && cpuDecision?.recommendation ? (
