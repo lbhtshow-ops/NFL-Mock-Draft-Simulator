@@ -378,7 +378,7 @@ def update_mock_draft_pick(db: Session, mock_draft_pick_id: int, mock_draft_pick
     if db_mock_draft_pick:
         if mock_draft_pick.mock_draft_id:
             db_mock_draft_pick.mock_draft_id = mock_draft_pick.mock_draft_id
-        if mock_draft_pick.player_id:
+        if "player_id" in mock_draft_pick.model_fields_set:
             db_mock_draft_pick.player_id = mock_draft_pick.player_id
         if mock_draft_pick.team_id:
             db_mock_draft_pick.team_id = mock_draft_pick.team_id
