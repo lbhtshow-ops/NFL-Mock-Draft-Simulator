@@ -1,0 +1,4192 @@
+{
+  "contract": "P27EvaluationIntelligenceSnapshot",
+  "contractVersion": "P27-BATCH-CONTROLLED-COMPONENT-EVALUATION-1.0.0",
+  "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+  "generatedAt": "2026-11-28T06:35:08.461Z",
+  "results": [
+    {
+      "playerRef": "app-prospect:2027:colin-simmons",
+      "position": "EDGE",
+      "components": {
+        "getOffExplosiveness": {
+          "domain": "playerTraits",
+          "traitId": "getOffExplosiveness",
+          "position": "EDGE",
+          "registeredForPosition": true,
+          "evidenceInterpretation": "POSITION_AWARE_DIRECT_OBSERVATION_SYNTHESIS",
+          "prohibitedDirectInputs": [
+            "LEGACY_AUTHORED_TRAIT_SCORE",
+            "LEGACY_FOOTBALL_IQ_SCORE",
+            "CONSENSUS_RANKING",
+            "RECOGNITION_OR_AWARD",
+            "RAW_PRODUCTION_STATISTIC",
+            "TEAM_FIT_SCORE",
+            "DRAFT_VALUE"
+          ],
+          "modelStatus": "PROVISIONAL_UNCALIBRATED",
+          "version": "FIE-CANONICAL-CONTROLLED-DOMAIN-DERIVATION-1.0.0",
+          "available": true,
+          "score": 85,
+          "confidence": 0.83,
+          "confidenceKnown": true,
+          "status": "PROVISIONAL_UNCALIBRATED",
+          "calibrationStatus": "BENCHMARK_CALIBRATION_REQUIRED",
+          "methodId": "PLAYER_TRAIT_EDGE_getOffExplosiveness_DIRECT_OBSERVATION_SYNTHESIS",
+          "methodVersion": "FIE-CANONICAL-PLAYER-TRAIT-CONTROLLED-DERIVATION-1.0.0",
+          "confidenceMethod": "FIE-CANONICAL-PLAYER-TRAIT-EVIDENCE-COVERAGE-CONFIDENCE-1.0.0",
+          "eligibleEvidenceCount": 2,
+          "rejectedEvidenceCount": 0,
+          "independentEvidenceGroups": 2,
+          "groupResults": [
+            {
+              "independenceGroup": "BLEACHER_REPORT",
+              "evidenceCount": 1,
+              "score": 86,
+              "confidence": 0.82,
+              "evidenceRefs": [
+                "evidence:p27op:colin:explosiveness:bleacher-report"
+              ],
+              "sourceRefs": [
+                "https://bleacherreport.com/articles/25504821-nfl-draft-2027-scouting-report-texas-edge-colin-simmons"
+              ]
+            },
+            {
+              "independenceGroup": "NFL_MEDIA",
+              "evidenceCount": 1,
+              "score": 83,
+              "confidence": 0.84,
+              "evidenceRefs": [
+                "evidence:p27op:colin:explosiveness:nfl-media"
+              ],
+              "sourceRefs": [
+                "https://www.nfl.com/news/senior-bowl-top-300-reveal-2027-nfl-draft-prospects-to-watch-in-2026"
+              ]
+            }
+          ],
+          "directionalSpread": 3,
+          "disagreementPresent": false,
+          "evidenceRefs": [
+            "evidence:p27op:colin:explosiveness:bleacher-report",
+            "evidence:p27op:colin:explosiveness:nfl-media"
+          ],
+          "sourceRefs": [
+            "https://bleacherreport.com/articles/25504821-nfl-draft-2027-scouting-report-texas-edge-colin-simmons",
+            "https://www.nfl.com/news/senior-bowl-top-300-reveal-2027-nfl-draft-prospects-to-watch-in-2026"
+          ],
+          "limitations": [
+            "PROVISIONAL_UNCALIBRATED_SCALE",
+            "LIVE_CONSUMER_MIGRATION_NOT_AUTHORIZED"
+          ],
+          "liveConsumerAuthorized": false
+        }
+      },
+      "qualitative": {
+        "state": "QUALITATIVE_ONLY_OR_PARTIAL_PROVISIONAL",
+        "strengths": [
+          {
+            "trait": "getOffExplosiveness",
+            "summary": null,
+            "sourceRef": "https://bleacherreport.com/articles/25504821-nfl-draft-2027-scouting-report-texas-edge-colin-simmons"
+          },
+          {
+            "trait": "getOffExplosiveness",
+            "summary": null,
+            "sourceRef": "https://www.nfl.com/news/senior-bowl-top-300-reveal-2027-nfl-draft-prospects-to-watch-in-2026"
+          }
+        ],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 1,
+      "provisionalComponentCount": 1,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:colin-simmons",
+        "position": "EDGE",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "production": 0.3,
+            "athleticism": 0.28,
+            "footballIQ": 0.1
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [
+            "getOffExplosiveness"
+          ],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED"
+          ],
+          "missingTraits": [
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:dante-moore",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:dante-moore",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:julian-sayin",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:julian-sayin",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:arch-manning",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:arch-manning",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:leonard-moore",
+      "position": "CB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:leonard-moore",
+        "position": "CB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "athleticism": 0.28,
+            "production": 0.22,
+            "footballIQ": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "coverageMirror",
+            "processing"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:carter-smith",
+      "position": "OT",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+          "anchor:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:carter-smith",
+        "position": "OT",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "athleticism": 0.3,
+            "footballIQ": 0.2,
+            "production": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+            "anchor:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "passSetFootwork",
+            "anchor"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:david-stone",
+      "position": "DL",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:david-stone",
+        "position": "DL",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.34,
+            "production": 0.28,
+            "athleticism": 0.25,
+            "footballIQ": 0.13
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "anchorRunDefense",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:drew-mestemaker",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:drew-mestemaker",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:matayo-uiagalelei",
+      "position": "EDGE",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "getOffExplosiveness:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:matayo-uiagalelei",
+        "position": "EDGE",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "production": 0.3,
+            "athleticism": 0.28,
+            "footballIQ": 0.1
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "getOffExplosiveness:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "getOffExplosiveness",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:cj-carr",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:cj-carr",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:ellis-robinson-iv",
+      "position": "CB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:ellis-robinson-iv",
+        "position": "CB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "athleticism": 0.28,
+            "production": 0.22,
+            "footballIQ": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "coverageMirror",
+            "processing"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:dylan-stewart",
+      "position": "EDGE",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "getOffExplosiveness:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:dylan-stewart",
+        "position": "EDGE",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "production": 0.3,
+            "athleticism": 0.28,
+            "footballIQ": 0.1
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "getOffExplosiveness:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "getOffExplosiveness",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:will-echoles",
+      "position": "DT",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:will-echoles",
+        "position": "DT",
+        "initialScoutingEvaluation": {
+          "authorized": false,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": null,
+          "requiredDomains": null,
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "anchorRunDefense",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:ahmad-hardy",
+      "position": "RB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "vision:CRITICAL_TRAIT_REQUIRED",
+          "contactBalance:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:ahmad-hardy",
+        "position": "RB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "production": 0.38,
+            "athleticism": 0.27,
+            "playerTraits": 0.2,
+            "footballIQ": 0.15
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "vision:CRITICAL_TRAIT_REQUIRED",
+            "contactBalance:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "vision",
+            "contactBalance"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:justin-scott",
+      "position": "DT",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:justin-scott",
+        "position": "DT",
+        "initialScoutingEvaluation": {
+          "authorized": false,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": null,
+          "requiredDomains": null,
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "anchorRunDefense",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:zabien-brown",
+      "position": "CB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:zabien-brown",
+        "position": "CB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "athleticism": 0.28,
+            "production": 0.22,
+            "footballIQ": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "coverageMirror",
+            "processing"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:trevor-goosby",
+      "position": "OT",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+          "anchor:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:trevor-goosby",
+        "position": "OT",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "athleticism": 0.3,
+            "footballIQ": 0.2,
+            "production": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+            "anchor:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "passSetFootwork",
+            "anchor"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:tae-johnson",
+      "position": "S",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "tackling:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:tae-johnson",
+        "position": "S",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.3,
+            "footballIQ": 0.27,
+            "production": 0.25,
+            "athleticism": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "tackling:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "processing",
+            "tackling"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:brice-pollock",
+      "position": "CB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:brice-pollock",
+        "position": "CB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "athleticism": 0.28,
+            "production": 0.22,
+            "footballIQ": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "coverageMirror",
+            "processing"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:boubacar-traore",
+      "position": "EDGE",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "getOffExplosiveness:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:boubacar-traore",
+        "position": "EDGE",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "production": 0.3,
+            "athleticism": 0.28,
+            "footballIQ": 0.1
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "getOffExplosiveness:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "getOffExplosiveness",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:sammy-brown",
+      "position": "LB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "tackling:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:sammy-brown",
+        "position": "LB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.3,
+            "production": 0.28,
+            "footballIQ": 0.24,
+            "athleticism": 0.18
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "tackling:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "processing",
+            "tackling"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:jadan-baugh",
+      "position": "RB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "vision:CRITICAL_TRAIT_REQUIRED",
+          "contactBalance:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:jadan-baugh",
+        "position": "RB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "production": 0.38,
+            "athleticism": 0.27,
+            "playerTraits": 0.2,
+            "footballIQ": 0.15
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "vision:CRITICAL_TRAIT_REQUIRED",
+            "contactBalance:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "vision",
+            "contactBalance"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:jyaire-hill",
+      "position": "CB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:jyaire-hill",
+        "position": "CB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "athleticism": 0.28,
+            "production": 0.22,
+            "footballIQ": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "coverageMirror",
+            "processing"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:kewan-lacy",
+      "position": "RB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "vision:CRITICAL_TRAIT_REQUIRED",
+          "contactBalance:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:kewan-lacy",
+        "position": "RB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "production": 0.38,
+            "athleticism": 0.27,
+            "playerTraits": 0.2,
+            "footballIQ": 0.15
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "vision:CRITICAL_TRAIT_REQUIRED",
+            "contactBalance:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "vision",
+            "contactBalance"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:kelley-jones",
+      "position": "CB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:kelley-jones",
+        "position": "CB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "athleticism": 0.28,
+            "production": 0.22,
+            "footballIQ": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "coverageMirror",
+            "processing"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:darian-mensah",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:darian-mensah",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:ahmad-moten-sr",
+      "position": "DL",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:ahmad-moten-sr",
+        "position": "DL",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.34,
+            "production": 0.28,
+            "athleticism": 0.25,
+            "footballIQ": 0.13
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "anchorRunDefense",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:jayden-maiava",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:jayden-maiava",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:trinidad-chambliss",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:trinidad-chambliss",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:ashton-hampton",
+      "position": "CB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:ashton-hampton",
+        "position": "CB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "athleticism": 0.28,
+            "production": 0.22,
+            "footballIQ": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "coverageMirror",
+            "processing"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:whit-weeks",
+      "position": "LB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "tackling:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:whit-weeks",
+        "position": "LB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.3,
+            "production": 0.28,
+            "footballIQ": 0.24,
+            "athleticism": 0.18
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "tackling:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "processing",
+            "tackling"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:hollywood-smothers",
+      "position": "RB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "vision:CRITICAL_TRAIT_REQUIRED",
+          "contactBalance:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:hollywood-smothers",
+        "position": "RB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "production": 0.38,
+            "athleticism": 0.27,
+            "playerTraits": 0.2,
+            "footballIQ": 0.15
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "vision:CRITICAL_TRAIT_REQUIRED",
+            "contactBalance:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "vision",
+            "contactBalance"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:justice-haynes",
+      "position": "RB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "vision:CRITICAL_TRAIT_REQUIRED",
+          "contactBalance:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:justice-haynes",
+        "position": "RB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "production": 0.38,
+            "athleticism": 0.27,
+            "playerTraits": 0.2,
+            "footballIQ": 0.15
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "vision:CRITICAL_TRAIT_REQUIRED",
+            "contactBalance:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "vision",
+            "contactBalance"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:francis-brewu",
+      "position": "DL",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:francis-brewu",
+        "position": "DL",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.34,
+            "production": 0.28,
+            "athleticism": 0.25,
+            "footballIQ": 0.13
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "anchorRunDefense",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:isaac-brown",
+      "position": "RB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "vision:CRITICAL_TRAIT_REQUIRED",
+          "contactBalance:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:isaac-brown",
+        "position": "RB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "production": 0.38,
+            "athleticism": 0.27,
+            "playerTraits": 0.2,
+            "footballIQ": 0.15
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "vision:CRITICAL_TRAIT_REQUIRED",
+            "contactBalance:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "vision",
+            "contactBalance"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:cayden-green",
+      "position": "OT",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+          "anchor:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:cayden-green",
+        "position": "OT",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "athleticism": 0.3,
+            "footballIQ": 0.2,
+            "production": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+            "anchor:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "passSetFootwork",
+            "anchor"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:chris-cole",
+      "position": "LB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "tackling:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:chris-cole",
+        "position": "LB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.3,
+            "production": 0.28,
+            "footballIQ": 0.24,
+            "athleticism": 0.18
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "tackling:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "processing",
+            "tackling"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:austin-siereveld",
+      "position": "OT",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+          "anchor:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:austin-siereveld",
+        "position": "OT",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "athleticism": 0.3,
+            "footballIQ": 0.2,
+            "production": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+            "anchor:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "passSetFootwork",
+            "anchor"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:josh-hoover",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:josh-hoover",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:nico-iamaleava",
+      "position": "QB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "accuracy:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:nico-iamaleava",
+        "position": "QB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "footballIQ": 0.3,
+            "production": 0.2,
+            "athleticism": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits",
+            "footballIQ"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "accuracy:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "decisionMaking:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "accuracy",
+            "processing",
+            "decisionMaking"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:adon-shuler",
+      "position": "S",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "tackling:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:adon-shuler",
+        "position": "S",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.3,
+            "footballIQ": 0.27,
+            "production": 0.25,
+            "athleticism": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "tackling:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "processing",
+            "tackling"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:tao-johnson",
+      "position": "S",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "tackling:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:tao-johnson",
+        "position": "S",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.3,
+            "footballIQ": 0.27,
+            "production": 0.25,
+            "athleticism": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "tackling:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "processing",
+            "tackling"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:kayin-lee",
+      "position": "CB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:kayin-lee",
+        "position": "CB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "athleticism": 0.28,
+            "production": 0.22,
+            "footballIQ": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "coverageMirror",
+            "processing"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:drew-azzopardi",
+      "position": "OT",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+          "anchor:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:drew-azzopardi",
+        "position": "OT",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "athleticism": 0.3,
+            "footballIQ": 0.2,
+            "production": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+            "anchor:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "passSetFootwork",
+            "anchor"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:james-smith",
+      "position": "DL",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:james-smith",
+        "position": "DL",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.34,
+            "production": 0.28,
+            "athleticism": 0.25,
+            "footballIQ": 0.13
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "anchorRunDefense",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:edwin-spillman",
+      "position": "LB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "tackling:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:edwin-spillman",
+        "position": "LB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.3,
+            "production": 0.28,
+            "footballIQ": 0.24,
+            "athleticism": 0.18
+          },
+          "requiredDomains": [
+            "production"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "tackling:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "processing",
+            "tackling"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:dj-mckinney",
+      "position": "CB",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+          "processing:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:dj-mckinney",
+        "position": "CB",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.32,
+            "athleticism": 0.28,
+            "production": 0.22,
+            "footballIQ": 0.18
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "coverageMirror:CRITICAL_TRAIT_REQUIRED",
+            "processing:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "coverageMirror",
+            "processing"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:david-oke",
+      "position": "DL",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+          "handUsage:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:david-oke",
+        "position": "DL",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.34,
+            "production": 0.28,
+            "athleticism": 0.25,
+            "footballIQ": 0.13
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "anchorRunDefense:CRITICAL_TRAIT_REQUIRED",
+            "handUsage:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "anchorRunDefense",
+            "handUsage"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    },
+    {
+      "playerRef": "app-prospect:2027:jordan-seaton",
+      "position": "OT",
+      "components": {},
+      "qualitative": {
+        "state": "UNAVAILABLE",
+        "strengths": [],
+        "weaknesses": [],
+        "developmentalObservations": [],
+        "roleAnnotations": [],
+        "limitations": [
+          "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+          "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+          "anchor:CRITICAL_TRAIT_REQUIRED",
+          "SOURCE_PROVENANCE_REQUIRED",
+          "EVIDENCE_REFERENCES_REQUIRED",
+          "Provisional internal scouting output; no outcome-calibrated or CPU recommendation authority."
+        ]
+      },
+      "availableComponentCount": 0,
+      "provisionalComponentCount": 0,
+      "authorizedDomains": [],
+      "overallGrade": null,
+      "overallGradeAuthorized": false,
+      "modelResult": null,
+      "evaluationBoundary": {
+        "version": "P27-SCOUTING-EVALUATION-RESOLUTION-1.0.0",
+        "playerRef": "app-prospect:2027:jordan-seaton",
+        "position": "OT",
+        "initialScoutingEvaluation": {
+          "authorized": true,
+          "outcomeValidationRequired": false,
+          "calibrationStatus": "PROVISIONAL_UNCALIBRATED",
+          "governingContract": "DomainWeightedProspectModel / CoverageProspectModels",
+          "aggregationContract": "EXCLUDE_AND_RENORMALIZE_WITH_REQUIRED_AND_CRITICAL_DOMAIN_GATES",
+          "positionDomainWeights": {
+            "playerTraits": 0.4,
+            "athleticism": 0.3,
+            "footballIQ": 0.2,
+            "production": 0.1
+          },
+          "requiredDomains": [
+            "playerTraits"
+          ],
+          "overallGradeProduced": false,
+          "overallGrade": null,
+          "overallGradeMayBePromotedToOutcomeCalibrated": false
+        },
+        "componentToDomain": {
+          "authorized": false,
+          "status": "POSITION_COHORT_EVIDENCE_GATES_NOT_MET",
+          "availableTraits": [],
+          "restriction": "A trait component is not a complete playerTraits domain scalar unless an existing subject-scoped controlled authorization names its required trait set and aggregation method.",
+          "governingContract": "GovernedProspectControlledPEAuthorization / P27ControlledPEExpansion"
+        },
+        "evidenceGap": {
+          "classification": "APPROVED_POLICY_INSUFFICIENT_EVIDENCE",
+          "policyVersion": "P27-POSITION-EVALUATION-POLICY-2.0.0",
+          "ownerApprovalRequired": false,
+          "blockers": [
+            "MINIMUM_SUPPORTED_TRAIT_WEIGHT_0.6_REQUIRED",
+            "passSetFootwork:CRITICAL_TRAIT_REQUIRED",
+            "anchor:CRITICAL_TRAIT_REQUIRED",
+            "SOURCE_PROVENANCE_REQUIRED",
+            "EVIDENCE_REFERENCES_REQUIRED"
+          ],
+          "missingTraits": [
+            "passSetFootwork",
+            "anchor"
+          ],
+          "nextAction": "TARGETED_SCOUTING_EVIDENCE_ACQUISITION",
+          "safeguardsRemain": [
+            "two-independent-group threshold",
+            "confidence threshold",
+            "critical-trait coverage",
+            "provenance",
+            "contradiction preservation",
+            "missing/partial states"
+          ]
+        },
+        "exceptionPacket": null
+      }
+    }
+  ],
+  "summary": {
+    "availableComponentCount": 1,
+    "authorizedDomainCount": 0,
+    "overallGradeCount": 0,
+    "exceptionCount": 0
+  },
+  "governance": {
+    "missingScoresFabricated": false,
+    "provisionalComponentsPromotedToCalibrated": false,
+    "overallGradesInvented": false,
+    "outcomeValidationRequiredForInitialScoutingGrade": false,
+    "liveConsumerAuthorized": false
+  }
+}

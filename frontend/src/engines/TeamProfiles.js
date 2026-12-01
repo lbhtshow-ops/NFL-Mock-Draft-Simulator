@@ -10,16 +10,20 @@ export const defaultTeamAIProfile = {
   futurePickValue: 5,
 
   positionalPriorities: {
-    QB: 8,
-    RB: 4,
-    WR: 7,
+    // Neutral fallback only. Premium positional value, derived roster needs and
+    // evidence-backed team preferences are applied by their own engines. A
+    // blanket premium-position boost here double-counted those signals for the
+    // 29 clubs without an explicit transitional profile.
+    QB: 5,
+    RB: 5,
+    WR: 5,
     TE: 5,
-    OT: 8,
-    IOL: 6,
-    DE: 8,
-    DT: 7,
+    OT: 5,
+    IOL: 5,
+    DE: 5,
+    DT: 5,
     LB: 5,
-    CB: 8,
+    CB: 5,
     S: 5,
   },
 

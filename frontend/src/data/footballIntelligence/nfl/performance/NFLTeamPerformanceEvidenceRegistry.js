@@ -113,10 +113,11 @@ export function getNFLTeamPerformanceEvidenceForSeason(team, season, { throughWe
     .sort((a,b)=>(b.throughWeek ?? 999)-(a.throughWeek ?? 999))[0] || null;
 }
 
-export function getNFLTeamPerformanceEvidenceRecordsForSeason(season, { phaseScope = null } = {}) {
+export function getNFLTeamPerformanceEvidenceRecordsForSeason(season, { phaseScope = null, throughWeek = null } = {}) {
   return nflTeamPerformanceEvidenceRecords
     .filter((record)=>record.season === Number(season))
-    .filter((record)=>phaseScope === null || record.phaseScope === phaseScope);
+    .filter((record)=>phaseScope === null || record.phaseScope === phaseScope)
+    .filter((record)=>throughWeek === null || (record.throughWeek !== null && record.throughWeek <= Number(throughWeek)));
 }
 
 export function buildNFLPerformanceIndexes(

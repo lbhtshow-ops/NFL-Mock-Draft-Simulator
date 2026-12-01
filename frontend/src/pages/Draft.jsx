@@ -1,3 +1,4 @@
+import P29WorkspaceErrorBoundary from "../components/p28/P29WorkspaceErrorBoundary.jsx";
 /* eslint-disable no-unused-vars */
 /* 
     * Draft page component. Handles draft process, including player selection, trades, and team management.
@@ -6,19 +7,40 @@
 
 // Import necessary libraries and components
 import React from "react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, useParams, useNavigate, Link } from "react-router-dom";
+import { resolveDraftSettings, writeDraftSettings } from "../utils/draftSessionSettings.js";
 import Select from "react-select";
 import axios from "axios";
-import { getSportsProspectDecisionDisplay, resolveSportsDraftDecision } from "../data/sportsIntelligence/SportsIntelligenceEngine";
+import { lbhtApi } from "../auth/lbhtApi.js";
 import { buildDraftableProspectPool } from "../data/footballIntelligence/prospectCatalog/DraftableProspectPool.js";
-import "../styles/draft-operations-restored.css";
-import DraftOperationsCenter from "../components/draftOperations/DraftOperationsCenter";
+import {
+  filterP27B2PendingIdentities,
+  validateP27B2RuntimeSelection,
+} from "../data/footballIntelligence/prospectCatalog/P27B2PendingIdentityDraftBoundary.js";
+import P28DraftOperationsCenter from "../components/p28/P28DraftOperationsCenter.jsx";
+import P28TradeOfferNotice from "../components/p28/P28TradeOfferNotice.jsx";
+import P28AutoDraftProgress from "../components/p28/P28AutoDraftProgress.jsx";
+import "../styles/p28-active.css";
 import TradeOperationsCenter from "../components/draftOperations/TradeOperationsCenter";
-import { evaluateMDSTrade } from "../engines/tradeIntelligence/MDSTradeIntelligenceEngine.js";
+import { evaluateMDSTrade as evaluateBaseMDSTrade, getMDSTradePickValue, resolveMDSLeadershipPackageAdjustment } from "../engines/tradeIntelligence/MDSTradeIntelligenceEngine.js";
+import { sortSessionPicks } from "../utils/draftRestart.js";
+import { registerMarketInventory } from "../data/footballIntelligence/market/MarketOrdering.js";
+import { getDraftClockSeconds, hasDraftCountdown, resolveBroadcastClockTransition, resolveBroadcastCpuDeliberation } from "../engines/draftRuntime/BroadcastDraftRuntimePolicy.js";
+import { createDraftAudioEventLedger, draftAudioEventId } from "../engines/draftRuntime/DraftAudioEventLedger.js";
+
+// BETA-08: the backend refuses to overwrite a pick that was already made (for example
+// by the same draft open in another tab). This copy of the draft is then stale and is
+// reloaded from the saved draft instead of retrying.
+const isStaleDraftConflict = (err) => err?.response?.status === 409 && /pick already made/i.test(String(err?.response?.data?.detail || ""));
+const STALE_DRAFT_NOTICE = { kind: "rejected", title: "Draft updated elsewhere", message: "This draft was updated in another tab or window. Reload the saved draft to continue." };
+const pauseStorageKey = (draftId) => `lbht-draft-paused:${draftId}`;
+function readPersistedPause(draftId) {
+  try { return window.sessionStorage.getItem(pauseStorageKey(draftId)) === "true"; } catch { return false; }
+}
 
 // Function to handle the draft process
-function Draft({ apiURL }) {
+function Draft({ apiURL, resolveGovernedRecommendation = null }) {
     
     // Extract draft ID from URL parameters
     const { draftId } = useParams();
@@ -26,6 +48,8 @@ function Draft({ apiURL }) {
     // Initialize location state to retrieve created draft from previous page
     const location = useLocation();
     const [draft, setDraft] = useState(location.state?.createdDraft || null);
+    const [draftLoadError, setDraftLoadError] = useState(null);
+    const [draftLoadAttempt, setDraftLoadAttempt] = useState(0);
 
     // Initialize navigate function from react-router
     const navigate = useNavigate();
@@ -43,6 +67,8 @@ function Draft({ apiURL }) {
     const [userControlledTeams, setUserControlledTeams] = useState([]);
     const [teamDirectory, setTeamDirectory] = useState([]);
     const [referenceDraftPicks, setReferenceDraftPicks] = useState([]);
+    const [sessionDraftCapital, setSessionDraftCapital] = useState([]);
+    const [durableTradeHistory, setDurableTradeHistory] = useState([]);
     
     // Initialize state variables for draft management
     const [isSelecting, setIsSelecting] = useState(false);
@@ -75,9 +101,32 @@ function Draft({ apiURL }) {
     : null);
 
     const isUserTurn = currentPick && userControlledTeams.includes(currentPick.team.id);
-    const [timeLeft, setTimeLeft] = useState(60);
-    const [autoPickDelay, setAutoPickDelay] = useState(location.state?.autoPickDelay || 1400);
-    const [draftMode] = useState(location.state?.draftMode || draft?.draft_mode || "standard");
+    // BETA-08: the mode and speed are resolved synchronously before the first render
+    // (navigation state for a new draft, otherwise this browser's saved record), so no
+    // timer or CPU pick is ever scheduled under the wrong mode while the draft loads.
+    const [initialDraftSettings] = useState(() => resolveDraftSettings(draftId, location.state));
+    const [draftMode] = useState(initialDraftSettings.draftMode);
+    // BETA-08 draft modes:
+    // - Broadcast: unchanged (countdown, announcements, broadcast pacing).
+    // - Standard: interactive, user-selected CPU speed.
+    // - Express: interactive at the fastest supported pace (Very fast); no speed choice.
+    // - Auto: fully automated. The same engine makes every pick (the user's teams
+    //   included) behind a progress screen; the Draft Room is never rendered.
+    const autoMode = draftMode === "auto";
+    const EXPRESS_CPU_DELAY = 350;
+    const [timeLeft, setTimeLeft] = useState(null);
+    const [autoPickDelay, setAutoPickDelay] = useState(() => {
+      const requested = Number(initialDraftSettings.autoPickDelay ?? location.state?.autoPickDelay);
+      if (draftMode === "broadcast") return [8000, 4000, 2000].includes(requested) ? requested : 8000;
+      if (draftMode === "express") return EXPRESS_CPU_DELAY;
+      return Number.isFinite(requested) && requested > 0 ? requested : 1400;
+    });
+    // Remember the mode and speed for this draft. A draft whose mode is unknown (opened
+    // without a record) is not recorded, so a guess never overwrites the real mode.
+    useEffect(() => {
+      if (initialDraftSettings.source === "unknown") return;
+      writeDraftSettings(draftId, { draftMode, autoPickDelay });
+    }, [draftId, draftMode, autoPickDelay, initialDraftSettings.source]);
 
     // Initialize state variables for draft tools
     const [toolsCollapsed, setToolsCollapsed] = useState(window.innerWidth <= 1300);
@@ -90,12 +139,75 @@ function Draft({ apiURL }) {
     });
     const [virtualPickOwners, setVirtualPickOwners] = useState({});
     const [tradeEvaluation, setTradeEvaluation] = useState(null);
-    const [paused, setPaused] = useState(false);
+    const [activeIncomingOfferId, setActiveIncomingOfferId] = useState(null);
+    const [dismissedIncomingOfferIds, setDismissedIncomingOfferIds] = useState(() => new Set());
+    // Pause survives a page refresh: it is read before the first CPU pick can be
+    // scheduled. Stored per draft in sessionStorage (this browser tab only).
+    const [paused, setPaused] = useState(() => readPersistedPause(draftId));
+    // BETA-08: pause holds. The Draft Room tour ("tutorial") and Standard/Express
+    // incoming-offer popups ("offer") hold the existing pause. While any hold exists
+    // nothing resumes the draft automatically; the last hold to leave resumes it only
+    // if the holds paused a running draft (pauseHoldSessionRef). pausedRef mirrors
+    // `paused` synchronously so two owners acquiring in one tick agree.
+    const pausedRef = useRef(paused);
+    pausedRef.current = paused;
+    const pauseHoldsRef = useRef(new Set());
+    const pauseHoldSessionRef = useRef(null);
+    // Whether closing the Trade Center may resume: true only when the draft was
+    // running when the Trade Center opened (or an offer popup handed it a running draft).
+    const tradeCenterResumeRef = useRef(true);
+    const blockingUiRef = useRef(false);
+    const pausedDraftIdRef = useRef(draftId);
+    useEffect(() => {
+      if (pausedDraftIdRef.current !== draftId) {
+        // Navigated to a different draft without a remount: load that draft's state
+        // instead of carrying this one's over.
+        pausedDraftIdRef.current = draftId;
+        setPaused(readPersistedPause(draftId));
+        return;
+      }
+      try { window.sessionStorage.setItem(pauseStorageKey(draftId), String(paused)); } catch { /* storage unavailable: pause stays in memory only */ }
+    }, [draftId, paused]);
     const [showConfirmUndoModal, setShowConfirmUndoModal] = useState(false);
     const [showConfirmRestartModal, setShowConfirmRestartModal] = useState(false);
-    const [soundsMuted, setSoundsMuted] = useState(false);
+    const [soundsMuted, setSoundsMuted] = useState(() => window.localStorage.getItem("lbht-draft-audio-muted") === "true");
+    const [soundVolume, setSoundVolume] = useState(() => Number(window.localStorage.getItem("lbht-draft-audio-volume") || 0.7));
     const [lastCpuDecision, setLastCpuDecision] = useState(null);
+    const [decisionTraces, setDecisionTraces] = useState(() => {
+      try { return JSON.parse(window.sessionStorage.getItem(`p28-decision-traces:${draftId}`) || "[]"); }
+      catch { return []; }
+    });
     const [tradeNotice, setTradeNotice] = useState(null);
+    const [broadcastAnnouncement, setBroadcastAnnouncement] = useState(null);
+    // BETA-07D: incoming trade offer popup (all draft modes) and the Trade Center
+    // focus request its "View offer" action sends.
+    const [tradeOfferNotice, setTradeOfferNotice] = useState(null);
+    const [tradeCenterFocus, setTradeCenterFocus] = useState(null);
+    const [tradeActivity, setTradeActivity] = useState(() => {
+      try { return JSON.parse(window.sessionStorage.getItem(`p28-trade-activity:${draftId}`) || "[]"); }
+      catch { return []; }
+    });
+    const persistedTradeActivity = durableTradeHistory.map((transaction) => {
+      const assets = Array.isArray(transaction.assets) ? transaction.assets : [];
+      const teamName = (id) => teamLookup[id]?.name || `Team ${id}`;
+      const assetNames = assets.map((asset) => {
+        let metadata = {};
+        try { metadata = JSON.parse(asset.asset_metadata_json || "{}"); } catch {}
+        const label = asset.asset_type === "CAPITAL"
+          ? `${metadata.year || "Future"} Round ${metadata.round || "?"}`
+          : `Pick ${metadata.pickNumber || asset.asset_ref}`;
+        return `${label}: ${teamName(asset.previous_team_id)} to ${teamName(asset.new_team_id)}`;
+      });
+      return {
+        id: `transaction:${transaction.transaction_uid}`,
+        occurredAt: transaction.created_at,
+        title: transaction.transaction_type === "RESTART" ? "Draft restarted" : "Trade completed",
+        message: assetNames.length ? assetNames.join("; ") : transaction.transaction_type === "RESTART"
+          ? "Selections were cleared and initial session ownership was restored."
+          : "Confirmed ownership transaction.",
+      };
+    });
+    const displayedTradeActivity = [...persistedTradeActivity, ...tradeActivity.filter((entry) => !entry.transactionUid)].slice(0, 50);
     const tradeValueChart = {
   2025: {
     1: 3000, 2: 2600, 3: 2200, 4: 1800, 5: 1700, 6: 1600, 7: 1500, 8: 1400,
@@ -138,16 +250,41 @@ function Draft({ apiURL }) {
     // Initialize state variables for position filtering and player search
 
 
-    const getPickClockSeconds = (round) => {
-      if (draftMode === "broadcast") {
-        if (round === 1) return 10 * 60;
-        if (round === 2) return 7 * 60;
-        return 5 * 60;
-      }
-      if (draftMode === "express") return 30;
-      if (draftMode === "auto") return 10;
-      return 60;
-    };
+    const getPickClockSeconds = (round) => getDraftClockSeconds({ draftMode, round });
+
+    useEffect(() => {
+      window.sessionStorage.setItem(`p28-decision-traces:${draftId}`, JSON.stringify(decisionTraces.slice(0, 300)));
+    }, [decisionTraces, draftId]);
+
+    useEffect(() => {
+      window.sessionStorage.setItem(`p28-trade-activity:${draftId}`, JSON.stringify(tradeActivity.slice(0, 20)));
+    }, [tradeActivity, draftId]);
+
+    useEffect(() => {
+      window.localStorage.setItem("lbht-draft-audio-muted", String(soundsMuted));
+      window.localStorage.setItem("lbht-draft-audio-volume", String(soundVolume));
+      [onTheClockSoundRef.current, draftPickSoundRef.current, tradeSoundRef.current, tradeOfferSoundRef.current].filter(Boolean).forEach(audio => { audio.volume = soundsMuted ? 0 : soundVolume; });
+    }, [soundsMuted, soundVolume]);
+
+    useEffect(() => {
+      if (!broadcastAnnouncement) return undefined;
+      const timeout = window.setTimeout(() => setBroadcastAnnouncement(null), broadcastAnnouncement.type === "TRADE_COMPLETED" ? 5500 : 4800);
+      return () => window.clearTimeout(timeout);
+    }, [broadcastAnnouncement]);
+
+    // BETA-08: Auto keeps the last problem visible on its progress screen (toasts expire).
+    const [autoIssue, setAutoIssue] = useState(null);
+    useEffect(() => {
+      if (autoMode && tradeNotice && tradeNotice.kind !== "success") setAutoIssue(tradeNotice);
+    }, [autoMode, tradeNotice]);
+
+    useEffect(() => {
+      if (!tradeOfferNotice) return undefined;
+      // BETA-08: in Standard and Express the popup waits for the user (it holds the pause).
+      if (draftMode === "standard" || draftMode === "express") return undefined;
+      const timeout = window.setTimeout(() => setTradeOfferNotice(null), 12000);
+      return () => window.clearTimeout(timeout);
+    }, [tradeOfferNotice]);
 
     const stableRuntimeHash = (value) => {
       const text = String(value || "");
@@ -161,14 +298,11 @@ function Draft({ apiURL }) {
 
     const getCpuDelayForMode = (pick = currentPick) => {
       if (draftMode === "broadcast") {
-        const round = pick?.draft_pick?.round || 1;
-        const ranges = round === 1 ? [45000, 95000] : round === 2 ? [30000, 70000] : [20000, 55000];
-        const seed = `${pick?.id || pick?.draft_pick?.pick_number || "pick"}|${pick?.team?.id || "team"}|${round}`;
-        const normalized = stableRuntimeHash(seed) / 0xffffffff;
-        return Math.round(ranges[0] + (ranges[1] - ranges[0]) * normalized);
+        const speed = autoPickDelay === 2000 ? "ACCELERATED_4X" : autoPickDelay === 4000 ? "ACCELERATED_2X" : "REAL_TIME";
+        return resolveBroadcastCpuDeliberation({ pick, availablePlayers: players, speed }).delayMs;
       }
-      if (draftMode === "express") return Math.min(autoPickDelay, 800);
-      if (draftMode === "auto") return 250;
+      if (draftMode === "express") return EXPRESS_CPU_DELAY;
+      if (draftMode === "auto") return 0; // no presentation delay
       return autoPickDelay;
     };
 
@@ -192,8 +326,21 @@ function Draft({ apiURL }) {
     const [isSearchHovered, setIsSearchHovered] = useState(false);
     const [isSearchFocused, setIsSearchFocused] = useState(false);
     const filteredPlayers = [...players].filter(player => (positionFilter.value === "ALL" || player.position === positionFilter.value) && player.name.toLowerCase().includes(searchQuery.toLowerCase())).sort((a, b) => a.rank - b.rank);
-const getProspectDecisionDisplay = (player) =>
-  getSportsProspectDecisionDisplay(player);
+const getProspectDecisionDisplay = (player) => {
+  const evaluation = player?.canonicalIntelligence?.evaluation || player?.evaluation || {};
+  const grade = [evaluation?.grade, evaluation?.overallGrade, player?.overallGrade]
+    .find((value) => typeof value === "number" && Number.isFinite(value)) ?? null;
+
+  return {
+    grade,
+    tier: evaluation?.tier ?? player?.tier ?? null,
+    projection:
+      evaluation?.draftProjection ??
+      evaluation?.projection ??
+      player?.draftProjection ??
+      null,
+  };
+};
 
 const getProspectGrade = (player) =>
   getProspectDecisionDisplay(player)?.grade ?? null;
@@ -208,10 +355,64 @@ const getProspectProjection = (player) =>
   ? picks.filter(pick => pick.team.id === currentTeam.id)
   : [];
 
+    // Shared inventory-aware evaluator for manual, incoming
+    // and autonomous trade decisions.
+    const evaluateMDSTrade = (
+      userAssets,
+      cpuAssets,
+      chart,
+      context = {}
+    ) => {
+      const inventoryAvailable =
+        sessionDraftCapital.length > 0 &&
+        context.cpuTeam &&
+        draft;
+
+      return evaluateBaseMDSTrade(
+        userAssets,
+        cpuAssets,
+        chart,
+        {
+          ...context,
+          cpuInventory: inventoryAvailable
+            ? getTradeAssets(context.cpuTeam)
+            : undefined,
+          draftYear: Number(draft?.year),
+        }
+      );
+    };
+
 const getTradeAssets = (team) => {
   if (!team || !draft) return [];
 
   const existingPicks = picks.filter(pick => pick.team.id === team.id);
+
+  if (sessionDraftCapital.length) {
+    const durableCapital = sessionDraftCapital
+      .filter((asset) => asset.current_team_id === team.id)
+      .map((asset) => ({
+        id: `capital:${asset.asset_uid}`,
+        assetUid: asset.asset_uid,
+        isDraftCapitalAsset: true,
+        isFuturePick: asset.draft_year > Number(draft.year),
+        team,
+        originalTeamId: asset.original_team_id,
+        originalTeamName: teamLookup[asset.original_team_id]?.name || null,
+        currentTeamId: asset.current_team_id,
+        ownershipStatus: asset.ownership_status,
+        selectionStatus: asset.selection_status,
+        conditionalRestriction: asset.conditional_restriction,
+        unavailable: Boolean(asset.forfeited || asset.conditional_restriction || asset.selection_status !== "UNEXERCISED" || ["CONDITIONAL_OWNERSHIP_UNRESOLVED", "CONFLICTING_SOURCE_CLAIMS"].includes(asset.ownership_status)),
+        sourceRefs: (() => { try { return JSON.parse(asset.source_refs_json || "[]"); } catch { return []; } })(),
+        draft_pick: { round: asset.round, pick_number: asset.overall_pick, year: asset.draft_year },
+        player: null,
+      }));
+    return [...existingPicks, ...durableCapital].sort((a, b) => {
+      const yearDelta = Number(a.draft_pick?.year || draft.year) - Number(b.draft_pick?.year || draft.year);
+      if (yearDelta) return yearDelta;
+      return Number(a.draft_pick?.round || 99) - Number(b.draft_pick?.round || 99) || Number(a.draft_pick?.pick_number || 9999) - Number(b.draft_pick?.pick_number || 9999);
+    });
+  }
 
   const getCurrentPhysicalPickIdentity = (asset) => {
     // getTradeAssets() is scoped to one active draft. For a current-year
@@ -392,25 +593,209 @@ const tradeTeamPicks = getTradeAssets(tradeTeam);
     const previousPickIdRef = useRef(null);
     const timerRef = useRef(null);
     const timeoutRef = useRef(null);
+    const clockDeadlineRef = useRef(null);
     const onTheClockRef = useRef(null);
     const onTheClockSoundRef = useRef(null);
     const draftPickSoundRef = useRef(null);
+    const tradeSoundRef = useRef(null);
+    const tradeOfferSoundRef = useRef(null);
+    const p32InitialUserPickAnnouncedRef = useRef(false);
+    const p32KnownIncomingOfferIdsRef = useRef(null);
+    const p33AudioLedgerRef = useRef(createDraftAudioEventLedger());
+    const p33AudioEpochRef = useRef(0);
+
+    // P32A2: serialized draft audio playback.
+    const p32AudioQueueRef = useRef(Promise.resolve());
+    const p32AudioGenerationRef = useRef(0);
+    const p32AudioCancelRef = useRef(null);
+    const p32AudioSettingsRef = useRef({
+      muted: soundsMuted,
+      volume: soundVolume
+    });
+
+    p32AudioSettingsRef.current = {
+      muted: soundsMuted,
+      volume: soundVolume
+    };
+
+    const p32CancelAudio = () => {
+      p32AudioGenerationRef.current += 1;
+      p32AudioCancelRef.current?.();
+      p32AudioCancelRef.current = null;
+      p32AudioQueueRef.current = Promise.resolve();
+
+      [
+        draftPickSoundRef.current,
+        onTheClockSoundRef.current,
+        tradeSoundRef.current,
+        tradeOfferSoundRef.current
+      ].filter(Boolean).forEach(audio => {
+        audio.pause();
+        try { audio.currentTime = 0; } catch {}
+      });
+    };
+
+    const p32QueueAudio = (audio, gapMs = 0, eventId = null) => {
+      if (
+        !audio ||
+        draftMode === "auto" || // BETA-08: Auto has no Draft Room presentation
+        p32AudioSettingsRef.current.muted ||
+        !userInteractedRef.current
+      ) return;
+      if (eventId && !p33AudioLedgerRef.current.claim(eventId)) return;
+
+      const generation = p32AudioGenerationRef.current;
+
+      const isValid = () =>
+        generation === p32AudioGenerationRef.current &&
+        !p32AudioSettingsRef.current.muted;
+
+      const play = async () => {
+        if (!isValid()) return;
+
+        if (gapMs > 0) {
+          await new Promise(resolve => {
+            const timer = window.setTimeout(finish, gapMs);
+
+            function finish() {
+              window.clearTimeout(timer);
+              if (p32AudioCancelRef.current === finish) {
+                p32AudioCancelRef.current = null;
+              }
+              resolve();
+            }
+
+            p32AudioCancelRef.current = finish;
+          });
+        }
+
+        if (!isValid()) return;
+
+        await new Promise(resolve => {
+          let finished = false;
+          let watchdog;
+
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+
+            window.clearTimeout(watchdog);
+
+            audio.removeEventListener("ended", finish);
+            audio.removeEventListener("error", fail);
+
+            if (p32AudioCancelRef.current === cancel) {
+              p32AudioCancelRef.current = null;
+            }
+
+            resolve();
+          };
+
+          const cancel = () => {
+            audio.pause();
+            finish();
+          };
+
+          const fail = () => {
+            console.warn(
+              "[LBHT Audio] Playback unavailable:",
+              audio.src
+            );
+            cancel();
+          };
+
+          p32AudioCancelRef.current = cancel;
+
+          audio.addEventListener("ended", finish);
+          audio.addEventListener("error", fail);
+
+          watchdog = window.setTimeout(cancel, 30000);
+
+          try {
+            const volume = Number(
+              p32AudioSettingsRef.current.volume
+            );
+
+            audio.volume = Number.isFinite(volume)
+              ? Math.min(1, Math.max(0, volume))
+              : 0.7;
+
+            audio.currentTime = 0;
+
+            Promise.resolve(audio.play()).catch(fail);
+          } catch {
+            fail();
+          }
+        });
+      };
+
+      p32AudioQueueRef.current =
+        p32AudioQueueRef.current
+          .then(play)
+          .catch(error => {
+            console.warn("[LBHT Audio]", error);
+          });
+    };
+
+    useEffect(() => {
+      p33AudioLedgerRef.current.reset();
+      p33AudioEpochRef.current = 0;
+      return () => p32CancelAudio();
+    }, [draftId]);
+
+    useEffect(() => {
+      if (soundsMuted) p32CancelAudio();
+    }, [soundsMuted]);
+
+    const p32PreviousCompletedCountRef = useRef(null);
+
+    useEffect(() => {
+      const completed = picks.filter(p => Boolean(p.player)).length;
+      const previous = p32PreviousCompletedCountRef.current;
+
+      if (previous !== null && completed < previous) {
+        p32CancelAudio();
+        p33AudioEpochRef.current += 1;
+      }
+
+      p32PreviousCompletedCountRef.current = completed;
+    }, [picks, draftId]);
+
     const autoPickInProgressRef = useRef( {id: null, active: false} );
+    const tradeExecutionRef = useRef(false);
+    const draftRecoveryRef = useRef(false);
+    const manualSelectionRef = useRef(false);
+    const draftRecoveryRequiredRef = useRef(false);
+    const cpuTradeAttemptsRef = useRef(new Set());
+    const cpuTradedAssetsRef = useRef(new Set());
+    const cpuTradeSessionRef = useRef(null);
 
     // Fetch draft data when component mounts
     useEffect(() => {
         const fetchDraft = async () => {
             try {
                 if (!draft) {
-                    const draft_result = await axios.get(`${apiURL}/mock_drafts/${draftId}`);
+                    setDraftLoadError(null);
+                    const draft_result = await lbhtApi.get(`/mock_drafts/${draftId}`);
                     setDraft(draft_result.data);
                 }
             } catch (err) {
                 console.error("Failed to load draft:", err);
+                // An expired or missing sign-in used to leave the page on "Loading draft..."
+                // forever. Say what happened and offer the way forward instead.
+                const status = err?.response?.status;
+                const message = String(err?.message || "");
+                const detail = String(err?.response?.data?.detail || "");
+                if (status === 503) setDraftLoadError("unavailable");
+                else if (status === 401 || /authentication required|session expiration|refresh token|jwt/i.test(message)) setDraftLoadError("auth");
+                else if (status === 403 && /private beta/i.test(detail)) setDraftLoadError("beta");
+                else if (status === 403) setDraftLoadError("forbidden");
+                else if (status === 404) setDraftLoadError("missing");
+                else setDraftLoadError("failed");
             }
         };
         fetchDraft();
-    }, [draftId]);
+    }, [draftId, draftLoadAttempt]);
 
     // Fetch draft picks, user-controlled teams, and players when draft data is available
     useEffect(() => {
@@ -421,12 +806,14 @@ const tradeTeamPicks = getTradeAssets(tradeTeam);
 
                 // Fetch draft picks and sort by pick number
                 const referenceYear = Math.max(2026, Number(draft.year || 2026) - 1);
-                const [picks_result, user_controlled_teams_result, players_result, teams_result, draft_capital_result] = await Promise.all([
-                    axios.get(`${apiURL}/mock_draft_picks/${draftId}`),
-                    axios.get(`${apiURL}/user_controlled_teams/${draftId}`),
+                const [picks_result, user_controlled_teams_result, players_result, teams_result, draft_capital_result, session_capital_result, transactions_result] = await Promise.all([
+                    lbhtApi.get(`/mock_draft_picks/${draftId}`),
+                    lbhtApi.get(`/user_controlled_teams/${draftId}`),
                     axios.get(`${apiURL}/players/by_year/`, { params: { year: draft.year } }),
                     axios.get(`${apiURL}/teams/`, { params: { year: referenceYear, limit: 100 } }),
-                    axios.get(`${apiURL}/draft_picks/`, { params: { year: referenceYear, limit: 300 } })
+                    axios.get(`${apiURL}/draft_picks/`, { params: { year: referenceYear, limit: 300 } }),
+                    lbhtApi.get(`/mock_drafts/${draftId}/draft-capital`),
+                    lbhtApi.get(`/mock_drafts/${draftId}/transactions`)
                 ]);
 
                 // Process picks
@@ -434,26 +821,10 @@ const picksData = Array.isArray(picks_result.data)
   ? picks_result.data
   : picks_result.data.picks || picks_result.data.data || [];
 
-const sortedPicks = picksData
-  .map(pick => ({
-    ...pick,
-    // Keep a permanent local copy of each pick's original owner.
-    // This gives Restart Draft a reliable source of truth even after trades.
-    original_team: pick.original_team || pick.team,
-    original_team_id: pick.original_team?.id || pick.team?.id
-  }))
-  .sort((a, b) => {
-    return a.draft_pick.pick_number - b.draft_pick.pick_number;
-  });
+const sortedPicks = sortSessionPicks(picksData);
 
 if (!initialPicksRef.current) {
-  initialPicksRef.current = sortedPicks.map(pick => ({
-    ...pick,
-    team: pick.original_team || pick.team,
-    team_id: pick.original_team?.id || pick.team?.id,
-    player: null,
-    player_id: null
-  }));
+  initialPicksRef.current = sortedPicks.map(pick => ({ ...pick }));
 }
 
 setPicks(sortedPicks);
@@ -481,17 +852,27 @@ const draftCapitalData = Array.isArray(draft_capital_result.data)
   : draft_capital_result.data.picks || draft_capital_result.data.data || [];
 setReferenceDraftPicks(draftCapitalData);
 
+const sessionCapitalData = Array.isArray(session_capital_result.data)
+  ? session_capital_result.data
+  : session_capital_result.data?.assets || session_capital_result.data?.data || [];
+setSessionDraftCapital(sessionCapitalData);
+
+setDurableTradeHistory(Array.isArray(transactions_result.data) ? transactions_result.data : []);
+
 // Process players
 const playersData = Array.isArray(players_result.data)
   ? players_result.data
   : players_result.data.players || players_result.data.data || [];
+
+// Shared market ordering over the FULL governed inventory (Big Board + CPU).
+registerMarketInventory(playersData);
 
 const pickedPlayers = sortedPicks
   .filter(pick => pick.player)
   .map(pick => pick.player.id);
 
 const availablePlayers = playersData.filter(player => !pickedPlayers.includes(player.id));
-const draftablePlayers = buildDraftableProspectPool(availablePlayers, { draftYear: draft.year });
+const draftablePlayers = filterP27B2PendingIdentities(buildDraftableProspectPool(availablePlayers, { draftYear: draft.year }));
 
 setPlayers(draftablePlayers);
             } catch (err) {
@@ -543,22 +924,43 @@ setPlayers(draftablePlayers);
     }, [picks]);
 
     // Redirect to results page if all picks are made
+    // BETA-07E: Results is told whether the draft was finished in this visit, so the
+    // "older drafts" grading note appears only for drafts first graded later.
+    const draftIncompleteOnOpenRef = useRef(null);
     useEffect(() => {
         // Check if all picks have a player assigned
         const allPicked = picks.length > 0 && picks.every(p => p.player);
+        if (draftIncompleteOnOpenRef.current === null && picks.length > 0) draftIncompleteOnOpenRef.current = !allPicked;
         if (allPicked) {
-            navigate(`/results/${draftId}`);
+            navigate(`/results/${draftId}`, { state: { justCompleted: draftIncompleteOnOpenRef.current === true } });
         }
     }, [picks, draftId])
 
     // Initialize audio elements for draft sounds
     useEffect(() => {
         // Create audio elements for draft pick selection and on-the-clock sounds
-        draftPickSoundRef.current = new Audio("/sounds/draft_pick.mp3");
+        draftPickSoundRef.current = new Audio("/sounds/lbht-selection-confirmed.wav");
         draftPickSoundRef.current.preload = "auto";
-        draftPickSoundRef.current.playbackRate = 1.5;
-        onTheClockSoundRef.current = new Audio("/sounds/on_the_clock.mp3");
+        onTheClockSoundRef.current = new Audio("/sounds/lbht-on-the-clock.wav");
         onTheClockSoundRef.current.preload = "auto";
+        tradeSoundRef.current = new Audio("/sounds/lbht-trade-complete.wav");
+        tradeSoundRef.current.preload = "auto";
+        tradeOfferSoundRef.current = new Audio("/sounds/lbht-trade-offer.wav");
+        tradeOfferSoundRef.current.preload = "auto";
+        [draftPickSoundRef.current, onTheClockSoundRef.current, tradeSoundRef.current, tradeOfferSoundRef.current].forEach(audio => { audio.volume = soundsMuted ? 0 : soundVolume; });
+        return () => {
+          p32CancelAudio();
+
+          [
+            draftPickSoundRef.current,
+            onTheClockSoundRef.current,
+            tradeSoundRef.current,
+            tradeOfferSoundRef.current
+          ].filter(Boolean).forEach(audio => {
+            audio.removeAttribute("src");
+            audio.load();
+          });
+        };
     }, []);
 
     // Handle timer for current pick
@@ -571,13 +973,21 @@ setPlayers(draftablePlayers);
         // Check if the current pick is assigned to a user-controlled team and if it is different from the previous pick
         const isUserPick = userControlledTeams.includes(currentPick.team.id);
         if (currentPick.id !== previousPickIdRef.current) {
-            setTimeLeft(getPickClockSeconds(currentPick?.draft_pick?.round || 1));
+            const fullClock = getPickClockSeconds(currentPick?.draft_pick?.round || 1);
+            let persistedClock = null;
+            try {
+              persistedClock = JSON.parse(window.sessionStorage.getItem(`p28-broadcast-clock:${draftId}`) || "null");
+            } catch {}
+            const nextClock = resolveBroadcastClockTransition({ previousPickId: previousPickIdRef.current, currentPickId: currentPick.id, persistedClock: hasDraftCountdown(draftMode) ? persistedClock : null, currentRemaining: timeLeft, fullClock });
+            setTimeLeft(nextClock);
+            clockDeadlineRef.current = Number.isFinite(nextClock) ? Date.now() + nextClock * 1000 : null;
 
-            if (isUserPick && !soundsMuted && userInteractedRef.current && onTheClockSoundRef.current) {
-                onTheClockSoundRef.current.currentTime = 0;
-                setTimeout(() => {
-                    onTheClockSoundRef.current.play();
-                }, 1000);
+            if (isUserPick && previousPickIdRef.current !== null) {
+                p32QueueAudio(
+                  onTheClockSoundRef.current,
+                  1000,
+                  draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "USER_ON_CLOCK", pickId: currentPick.id })
+                );
             }
 
             previousPickIdRef.current = currentPick.id;
@@ -587,15 +997,17 @@ setPlayers(draftablePlayers);
         clearInterval(timerRef.current);
         clearTimeout(timeoutRef.current);
 
-        autoPickInProgressRef.current = {id: null, active: false};
+        // An in-flight selection owns its lock until completion.
 
         // If the draft is paused, do not start a new timer
         if (paused) {
+            clockDeadlineRef.current = null;
             return;
         }
 
-        const shouldRunVisibleClock = isUserPick || draftMode === "broadcast";
+        const shouldRunVisibleClock = hasDraftCountdown(draftMode);
         if (shouldRunVisibleClock) {
+            if (!clockDeadlineRef.current && Number.isFinite(timeLeft)) clockDeadlineRef.current = Date.now() + timeLeft * 1000;
             timerRef.current = setInterval(() => {
                 setTimeLeft(prev => {
                     if (paused) {
@@ -603,7 +1015,8 @@ setPlayers(draftablePlayers);
                         return prev;
                     }
 
-                    if (prev <= 1) {
+                    const remaining = clockDeadlineRef.current ? Math.max(0, Math.ceil((clockDeadlineRef.current - Date.now()) / 1000)) : prev;
+                    if (remaining <= 0) {
                         clearInterval(timerRef.current);
                         if (!autoPickInProgressRef.current.active) {
                             handleAutoSelectPlayer(currentPick);
@@ -611,12 +1024,13 @@ setPlayers(draftablePlayers);
                         return 0;
                     }
 
-                    return prev - 1;
+                    return remaining;
                 });
             }, 1000);
         }
 
-        if (!isUserPick && !currentPick.player && players.length > 0) {
+        // Auto: the engine also makes the user's picks (no manual selection).
+        if ((!isUserPick || autoMode) && !currentPick.player && players.length > 0) {
             timeoutRef.current = setTimeout(() => {
                 if (!autoPickInProgressRef.current.active) {
                     handleAutoSelectPlayer(currentPick);
@@ -631,11 +1045,35 @@ setPlayers(draftablePlayers);
         };
     }, [currentPick?.id, currentPick, players.length, userControlledTeams, paused, draftMode, autoPickDelay]);
 
+    useEffect(() => {
+      // BETA-08: clear the saved clock only for modes without a countdown. While the
+      // draft is still loading (no current pick or time yet) keep it, so a reload can
+      // restore the remaining time instead of deleting it before it is read.
+      if (!hasDraftCountdown(draftMode)) {
+        window.sessionStorage.removeItem(`p28-broadcast-clock:${draftId}`);
+        return;
+      }
+      if (!currentPick?.id || !Number.isFinite(timeLeft)) return;
+      window.sessionStorage.setItem(`p28-broadcast-clock:${draftId}`, JSON.stringify({ pickId: currentPick.id, remaining: timeLeft, paused, savedAt: new Date().toISOString() }));
+    }, [draftId, draftMode, currentPick?.id, timeLeft, paused]);
+
     // Handle user interaction to enable sounds
     useEffect(() => {
         // If user has not interacted yet, add event listeners to enable sounds
         const handleUserInteraction = () => {
             userInteractedRef.current = true;
+            if (
+              !p32InitialUserPickAnnouncedRef.current &&
+              currentPick?.id &&
+              userControlledTeams.includes(currentPick.team?.id)
+            ) {
+              p32InitialUserPickAnnouncedRef.current = true;
+              p32QueueAudio(
+                onTheClockSoundRef.current,
+                0,
+                draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "USER_ON_CLOCK", pickId: currentPick.id })
+              );
+            }
             window.removeEventListener("click", handleUserInteraction);
             window.removeEventListener("keydown", handleUserInteraction);
         };
@@ -646,7 +1084,7 @@ setPlayers(draftablePlayers);
             window.removeEventListener("click", handleUserInteraction);
             window.removeEventListener("keydown", handleUserInteraction);
         };
-    }, []);
+    }, [currentPick?.id, currentPick?.team?.id, userControlledTeams]);
 
     // Load draft data if not already loaded
     useEffect(() => {
@@ -655,9 +1093,7 @@ setPlayers(draftablePlayers);
       return () => window.clearTimeout(timeout);
     }, [tradeNotice]);
 
-    if (!draft) {
-        return <div>Loading draft...</div>;
-    }
+
 
     // Handle manual player selection
     const handleSelectPlayer = async (selectedPlayer) => {
@@ -673,21 +1109,29 @@ setPlayers(draftablePlayers);
             return;
         }
         
-        // Check if sounds are muted and if draft pick sound is available
-        if (!soundsMuted && draftPickSoundRef.current) {
-            draftPickSoundRef.current.pause();
-            draftPickSoundRef.current.currentTime = 0;
-            setTimeout(() => {
-                draftPickSoundRef.current.play().catch(() => {});
-            }, 50);
+        const selectionCheck = validateP27B2RuntimeSelection(selectedPlayer, players);
+        if (!selectionCheck.allowed) {
+            console.warn("Manual selection rejected:", selectionCheck.reason);
+            alert("This prospect is not currently available for selection.");
+            return;
         }
 
+        if (
+            draftRecoveryRequiredRef.current ||
+            draftRecoveryRef.current ||
+            manualSelectionRef.current ||
+            tradeExecutionRef.current ||
+            autoPickInProgressRef.current.active ||
+            isSelecting
+        ) return;
+
+        manualSelectionRef.current = true;
         setIsSelecting(true);
 
         // Select player for current pick
         try {
             // Wait for player to be selected
-            await axios.put(`${apiURL}/mock_draft_picks/${currentPick.id}`, {
+            await lbhtApi.put(`/mock_draft_picks/${currentPick.id}`, {
                 player_id: selectedPlayer.id
             });
 
@@ -695,89 +1139,602 @@ setPlayers(draftablePlayers);
             const updatedPick = {...currentPick, player: selectedPlayer};
             setPicks(prevPicks => prevPicks.map(pick => pick.id === updatedPick.id ? updatedPick : pick));
             setPlayers(prevPlayers => prevPlayers.filter(player => player.id !== selectedPlayer.id));
+            p32QueueAudio(
+              draftPickSoundRef.current,
+              0,
+              draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "SELECTION", pickId: currentPick.id, subjectId: selectedPlayer.id })
+            );
+            setTradeNotice({ kind: "success", title: "Selection confirmed", message: `${selectedPlayer.name} was successfully recorded for ${currentPick.team.name}.` });
+            if (draftMode === "broadcast") setBroadcastAnnouncement({ type: "SELECTION", team: currentPick.team, player: selectedPlayer, round: currentPick?.draft_pick?.round, pickNumber: currentPick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer) });
         } catch (err) {
             console.error("Failed to select player: ", err);
-            alert("An error occurred while selecting the player. Please try again.");
+            const notAuthorized = err?.response?.status === 422
+              && /not authorized/i.test(String(err?.response?.data?.detail || ""));
+            if (isStaleDraftConflict(err)) {
+                // BETA-08: another tab or window already made this pick.
+                draftRecoveryRequiredRef.current = true;
+                setPaused(true);
+                setTradeNotice(STALE_DRAFT_NOTICE);
+            } else if (notAuthorized) {
+                // Backend is authoritative: remove the prospect from this session's board
+                // so it cannot be chosen again. The pick was not recorded.
+                setPlayers((prevPlayers) => prevPlayers.filter((player) => player.id !== selectedPlayer.id));
+                setTradeNotice({ kind: "rejected", title: "Prospect not available", message: `${selectedPlayer.name} is not authorized for this draft and was removed from the board. Choose another prospect.` });
+            } else {
+                alert("An error occurred while selecting the player. Please try again.");
+            }
         }
         
+        manualSelectionRef.current = false;
         setIsSelecting(false);
     }
 
     // Handle player auto-selection through the Sports Intelligence Engine.
     // Draft.jsx owns runtime mechanics only; football judgment belongs to the engine layer.
-    const handleAutoSelectPlayer = async (pick) => {
-        if (!pick || pick.player) {
-            autoPickInProgressRef.current = {id: null, active: false};
-            return;
-        } else if (autoPickInProgressRef.current.active && autoPickInProgressRef.current.id === pick.id) {
-            return;
+    const findAutonomousCpuTrade = (onClockPick) => {
+      if (
+        !onClockPick ||
+        onClockPick.player ||
+        !onClockPick.team ||
+        userControlledTeams.includes(onClockPick.team.id) ||
+        showTradeModal ||
+        draftRecoveryRequiredRef.current ||
+        draftRecoveryRef.current ||
+        manualSelectionRef.current ||
+        tradeExecutionRef.current ||
+        isSelecting
+      ) return null;
+
+      if (cpuTradeSessionRef.current !== draftId) {
+        cpuTradeSessionRef.current = draftId;
+        cpuTradeAttemptsRef.current.clear();
+        cpuTradedAssetsRef.current.clear();
+      }
+
+      const attemptKey = `${draftId}:${onClockPick.id}`;
+
+      if (
+        cpuTradeAttemptsRef.current.has(attemptKey) ||
+        cpuTradedAssetsRef.current.has(onClockPick.id)
+      ) return null;
+
+      cpuTradeAttemptsRef.current.add(attemptKey);
+
+      const seller = onClockPick.team;
+      const targetPosition = Number(
+        onClockPick.draft_pick?.pick_number
+      );
+
+      if (
+        !Number.isInteger(targetPosition) ||
+        targetPosition < 1
+      ) return null;
+
+      const executable = asset => {
+        if (
+          !asset ||
+          asset.player ||
+          cpuTradedAssetsRef.current.has(asset.id)
+        ) return false;
+
+        if (asset.isDraftCapitalAsset) {
+          return (
+            typeof asset.assetUid === "string" &&
+            asset.assetUid.length > 0 &&
+            asset.id === `capital:${asset.assetUid}` &&
+            sessionDraftCapital.some(entry =>
+              entry.asset_uid === asset.assetUid &&
+              entry.current_team_id === asset.team?.id &&
+              entry.ownership_status !== "SESSION_TRADE"
+            )
+          );
         }
+
+        const originalOwner = Number(
+          asset.original_team?.id ??
+          asset.original_team_id ??
+          0
+        );
+
+        const currentOwner = Number(
+          asset.team?.id ??
+          asset.team_id ??
+          0
+        );
+
+        const persistedOwnershipChanged =
+          originalOwner > 0 &&
+          currentOwner > 0 &&
+          originalOwner !== currentOwner;
+
+        return (
+          Number.isInteger(asset.id) &&
+          !asset.isFuturePick &&
+          !persistedOwnershipChanged &&
+          Number.isInteger(asset.draft_pick?.pick_number)
+        );
+      };
+
+      if (!executable(onClockPick)) return null;
+
+      const valueCache = new Map();
+
+      const value = asset => {
+        if (!valueCache.has(asset.id)) {
+          valueCache.set(
+            asset.id,
+            Number(getMDSTradePickValue(asset, tradeValueChart))
+          );
+        }
+
+        return valueCache.get(asset.id);
+      };
+
+      const targetValue = value(onClockPick);
+
+      if (
+        !Number.isFinite(targetValue) ||
+        targetValue <= 0
+      ) return null;
+
+      const buyerTeams = new Map();
+
+      for (const entry of picks) {
+        const team = entry.team;
+        const position = Number(entry.draft_pick?.pick_number);
+
+        if (
+          !executable(entry) ||
+          !team ||
+          team.id === seller.id ||
+          userControlledTeams.includes(team.id) ||
+          position <= targetPosition ||
+          position > targetPosition + 16
+        ) continue;
+
+        const previous = buyerTeams.get(team.id);
+
+        if (
+          !previous ||
+          position < previous.draft_pick.pick_number
+        ) buyerTeams.set(team.id, entry);
+      }
+
+      const candidates = [];
+
+      for (const anchor of [...buyerTeams.values()].slice(0, 8)) {
+        const buyer = anchor.team;
+
+        const extras = getTradeAssets(buyer)
+          .filter(asset =>
+            executable(asset) &&
+            asset.id !== anchor.id &&
+            (
+              asset.isDraftCapitalAsset ||
+              asset.draft_pick.pick_number >
+                anchor.draft_pick.pick_number
+            )
+          )
+          .map(asset => ({
+            asset,
+            amount: value(asset)
+          }))
+          .filter(entry =>
+            Number.isFinite(entry.amount) &&
+            entry.amount > 0
+          )
+          .sort((a, b) =>
+            Math.abs(targetValue - value(anchor) - a.amount) -
+            Math.abs(targetValue - value(anchor) - b.amount)
+          )
+          .slice(0, 12);
+
+        for (const extra of extras) {
+          const buyerPackage = [anchor, extra.asset];
+          const amount = value(anchor) + extra.amount;
+
+          const spread =
+            Math.abs(amount - targetValue) /
+            Math.max(amount, targetValue) * 100;
+
+          if (
+            !Number.isFinite(spread) ||
+            spread > 12
+          ) continue;
+
+          // The seller responds to the buyer's initiative.
+          // It must independently accept the compensation.
+
+          const sellerEvaluation = evaluateMDSTrade(
+            buyerPackage,
+            [onClockPick],
+            tradeValueChart,
+            {
+              userTeam: buyer,
+              cpuTeam: seller,
+              availablePlayers: players,
+              proposalInitiator: "CPU_RESPONSE"
+            }
+          );
+
+          // The buyer initiates the move-up and must have
+          // a material football reason for doing so.
+
+          const buyerEvaluation = evaluateMDSTrade(
+            [onClockPick],
+            buyerPackage,
+            tradeValueChart,
+            {
+              userTeam: seller,
+              cpuTeam: buyer,
+              availablePlayers: players,
+              proposalInitiator: "CPU"
+            }
+          );
+
+          const opportunity = Number(
+            buyerEvaluation.prospectOpportunityAssessment
+              ?.influencePercent || 0
+          );
+
+          if (
+            !sellerEvaluation.acceptedByCpu ||
+            !buyerEvaluation.acceptedByCpu ||
+            !buyerEvaluation.cpuMovesUp ||
+            !sellerEvaluation.userMovesUp ||
+            opportunity <= 0
+          ) continue;
+
+          candidates.push({
+            seller,
+            buyer,
+            sellerAssets: [onClockPick],
+            buyerAssets: buyerPackage,
+            score: spread - Math.min(opportunity, 5) * 0.3 + resolveMDSLeadershipPackageAdjustment({
+              team: buyer,
+              moveDirection: "UP",
+              futureIn: 0,
+              futureOut: buyerPackage.filter(asset => asset.isFuturePick).length,
+            }).scoreAdjustment
+          });
+        }
+      }
+
+      candidates.sort((a, b) => a.score - b.score);
+
+      return candidates[0] || null;
+    };
+
+    const handleAutoSelectPlayer = async (pick) => {
+        if (
+            !pick ||
+            pick.player ||
+            draftRecoveryRequiredRef.current ||
+            draftRecoveryRef.current ||
+            manualSelectionRef.current ||
+            tradeExecutionRef.current ||
+            autoPickInProgressRef.current.active ||
+            isSelecting ||
+            pick.id !== currentPick?.id
+        ) return;
 
         autoPickInProgressRef.current = {id: pick.id, active: true};
 
-        const decisionTeamPicks = picks.filter((entry) => entry?.team?.id === pick?.team?.id);
-        const draftDecision = resolveSportsDraftDecision({
-            players,
-            team: pick.team,
-            pick,
-            teamPicks: decisionTeamPicks,
-        });
-        const selectedPlayer = draftDecision?.recommendation?.player || null;
+        try {
+          const autonomousProposal = findAutonomousCpuTrade(pick);
 
-        setLastCpuDecision(draftDecision);
+          if (autonomousProposal) {
+            autoPickInProgressRef.current = {
+              id: null,
+              active: false
+            };
 
-        if (!selectedPlayer) {
-            console.warn("Sports Intelligence Engine returned no CPU draft recommendation.", draftDecision);
-            autoPickInProgressRef.current = {id: null, active: false};
-            return;
+            const outcome = await submitTrade(autonomousProposal);
+
+            if (outcome === true || outcome === "UNCERTAIN") {
+              return;
+            }
+
+            // No transaction was committed or attempted.
+            // Resume the original CPU selection.
+            autoPickInProgressRef.current = {
+              id: pick.id,
+              active: true
+            };
+          }
+        } catch (error) {
+          autoPickInProgressRef.current = {
+            id: null,
+            active: false
+          };
+
+          console.error("Autonomous trade decision failed:", error);
+          setPaused(true);
+          setTradeNotice({
+            kind: "rejected",
+            title: "CPU trade decision unavailable",
+            message: "Draft paused without making an additional selection."
+          });
+
+          return;
         }
 
         try {
-            await axios.put(`${apiURL}/mock_draft_picks/${pick.id}`, {
-                player_id: selectedPlayer.id
+
+        const decisionTeamPicks = picks.filter((entry) => entry?.team?.id === pick?.team?.id);
+        const { resolveSportsDraftDecision } = await import(
+            "../data/sportsIntelligence/SportsIntelligenceEngine.js"
+        );
+
+        // Bounded recovery: if the backend rejects a prospect as not authorized, drop it
+        // from this session's selectable pool and decide again. Nothing is recorded and
+        // the draft does not advance unless the backend accepts the selection.
+        const MAX_SELECTION_ATTEMPTS = 3;
+        const rejectedIds = new Set();
+        let candidatePlayers = players;
+
+        for (let attempt = 1; attempt <= MAX_SELECTION_ATTEMPTS; attempt += 1) {
+            const governedRecommendation = typeof resolveGovernedRecommendation === "function"
+                ? resolveGovernedRecommendation({ operation: "CPU_SELECTION", team: pick.team, pick, availablePlayers: candidatePlayers })
+                : null;
+            const draftDecision = resolveSportsDraftDecision({
+                players: filterP27B2PendingIdentities(candidatePlayers),
+                team: pick.team,
+                pick,
+                teamPicks: decisionTeamPicks,
+                governedRecommendation,
             });
+            const selectedPlayer = draftDecision?.execution?.player || null;
+
+            setLastCpuDecision(draftDecision ? { ...draftDecision, decisionTeamName: pick?.team?.name || null } : draftDecision);
+            setDecisionTraces((current) => [{
+              recordedAt: new Date().toISOString(),
+              pickNumber: pick?.draft_pick?.pick_number ?? null,
+              round: pick?.draft_pick?.round ?? null,
+              team: pick?.team?.abbreviation || pick?.team?.name || null,
+              playerId: draftDecision?.execution?.playerId ?? null,
+              playerName: draftDecision?.execution?.player?.name ?? null,
+              classification: draftDecision?.execution?.classification || "UNCLASSIFIED",
+              reason: draftDecision?.execution?.reason || null,
+              materialFactors: draftDecision?.execution?.decisionIntelligence?.materialFactors || [],
+              evidenceReferences: draftDecision?.execution?.evidenceReferences || [],
+              attempt,
+            }, ...current].slice(0, 300));
+
+            if (!selectedPlayer) {
+                console.warn("Sports Intelligence Engine returned no CPU draft recommendation.", draftDecision);
+                setPaused(true);
+                setTradeNotice({
+                  kind: "rejected",
+                  title: "CPU selection unavailable",
+                  message: "No executable prospect was returned. Draft paused; no unauthorized selection was made."
+                });
+                return;
+            }
+
+            const cpuSelectionCheck = validateP27B2RuntimeSelection(selectedPlayer, candidatePlayers);
+            if (!cpuSelectionCheck.allowed) {
+                console.warn("CPU selection rejected:", cpuSelectionCheck.reason);
+                setPaused(true);
+                setTradeNotice({
+                  kind: "rejected",
+                  title: "CPU selection blocked",
+                  message: "Prospect eligibility validation failed. Draft paused without making a selection."
+                });
+                return;
+            }
+
+            try {
+                await lbhtApi.put(`/mock_draft_picks/${pick.id}`, {
+                    player_id: selectedPlayer.id
+                });
+            } catch (err) {
+                const notAuthorized = err?.response?.status === 422
+                  && /not authorized/i.test(String(err?.response?.data?.detail || ""));
+                if (notAuthorized && attempt < MAX_SELECTION_ATTEMPTS) {
+                    // The backend is authoritative: remove this prospect for the session
+                    // and choose again from the remaining pool.
+                    console.warn(`CPU selection ${selectedPlayer.name} not authorized by the backend; choosing an alternative (attempt ${attempt}).`);
+                    rejectedIds.add(selectedPlayer.id);
+                    candidatePlayers = candidatePlayers.filter((player) => !rejectedIds.has(player.id));
+                    setPlayers((prevPlayers) => prevPlayers.filter((player) => !rejectedIds.has(player.id)));
+                    continue;
+                }
+                console.error("Failed to auto-select player: ", err);
+                setPaused(true);
+                if (isStaleDraftConflict(err)) {
+                  // BETA-08: another tab or window already made this pick.
+                  draftRecoveryRequiredRef.current = true;
+                  setTradeNotice(STALE_DRAFT_NOTICE);
+                  return;
+                }
+                setTradeNotice({
+                  kind: "rejected",
+                  title: "CPU selection not saved",
+                  message: notAuthorized
+                    ? "The backend rejected repeated CPU selections as not authorized. Draft paused; reload the draft to refresh the authorized prospect pool."
+                    : "The backend did not confirm this selection. Draft paused for recovery."
+                });
+                return;
+            }
 
             const updatedPick = {...pick, player: selectedPlayer};
             setPicks(prevPicks => prevPicks.map(entry => (entry.id === updatedPick.id ? updatedPick : entry)));
             setPlayers(prevPlayers => prevPlayers.filter(player => player.id !== selectedPlayer.id));
-        } catch (err) {
-            console.error("Failed to auto-select player: ", err);
+            if (draftMode === "broadcast") {
+              p32QueueAudio(
+                draftPickSoundRef.current,
+                0,
+                draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "CPU_SELECTION", pickId: pick.id, subjectId: selectedPlayer.id })
+              );
+            }
+            if (draftMode === "broadcast") setBroadcastAnnouncement({ type: "SELECTION", team: pick.team, player: selectedPlayer, round: pick?.draft_pick?.round, pickNumber: pick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer), analysis: draftDecision?.execution?.reason || null });
+            return;
+        }
+        } catch (error) {
+            console.error("CPU decision failed:", error);
+            setPaused(true);
+            setTradeNotice({
+                kind: "rejected",
+                title: "CPU decision unavailable",
+                message: "The draft was paused without an additional selection."
+            });
         } finally {
             autoPickInProgressRef.current = {id: null, active: false};
         }
     };
 
     // Handle undo pick action
+    // Undo always targets the most recent completed pick, whether it was made
+    // by a user-controlled team or the CPU. Opening Undo pauses the draft first
+    // so the CPU cannot move the target while the confirmation is open.
     const initiateUndoPick = () => {
-        // Find the most recent completed pick
-        const lastCompletedPickIndex = [...picks].reverse().findIndex(pick => pick.player);
-
-        // Check if there are any completed picks
-        if (lastCompletedPickIndex === -1) {
-            alert("No picks have been made yet.");
+        if (draftRecoveryRequiredRef.current) {
+            setTradeNotice({
+                kind: "warning",
+                title: "Refresh required",
+                message: "Reload the saved draft before continuing."
+            });
             return;
         }
 
-        // Set pick to undo based on last completed pick
-        const indexToUndo = picks.length - 1 - lastCompletedPickIndex;
-        setPickToUndo(picks[indexToUndo]);
+        const latestCompleted = [...picks].reverse().find(pick => pick.player);
+        if (!latestCompleted) {
+            setTradeNotice({
+                kind: "warning",
+                title: "Nothing to undo",
+                message: "No picks have been made yet."
+            });
+            return;
+        }
+
+        setPaused(true);
+        clearInterval(timerRef.current);
+        clearTimeout(timeoutRef.current);
+        setPickToUndo(latestCompleted);
         setShowConfirmUndoModal(true);
     };
 
+    // While the confirmation is open, keep it pointed at the latest completed
+    // pick (an in-flight CPU pick may land just after the draft was paused).
+    useEffect(() => {
+        if (!showConfirmUndoModal) return;
+        const latestCompleted = [...picks].reverse().find(pick => pick.player);
+        if (!latestCompleted) {
+            setShowConfirmUndoModal(false);
+            setPickToUndo(null);
+            return;
+        }
+        if (latestCompleted.id !== pickToUndo?.id || latestCompleted.player?.id !== pickToUndo?.player?.id) {
+            setPickToUndo(latestCompleted);
+        }
+    }, [picks, showConfirmUndoModal, pickToUndo]);
+
     // Handle confirm undo pick action
     const confirmUndoPick = async () => {
-        // Wait for user confirmation before proceeding with undo
-        try {
-            // Remove player for pick to undo
-            await axios.put(`${apiURL}/mock_draft_picks/${pickToUndo.id}`, { player_id: null });
+        if (
+            draftRecoveryRequiredRef.current ||
+            draftRecoveryRef.current ||
+            manualSelectionRef.current ||
+            tradeExecutionRef.current ||
+            autoPickInProgressRef.current.active ||
+            isSelecting
+        ) {
+            setTradeNotice({
+                kind: "warning",
+                title: "Draft operation in progress",
+                message: "Wait for the current operation before undoing a selection."
+            });
+            return;
+        }
 
-            // Add player back to the big board and update picks
-            setPlayers(prev => [...prev, pickToUndo.player].sort((a, b) => a.rank - b.rank));
-            setPicks(prev => prev.map(pick => pick.id === pickToUndo.id ? {...pick, player: null, player_id: null} : pick));
-        } catch (err) {
-            console.error("Failed to undo pick: ", err);
-            alert("An error occurred while undoing the pick. Please try again.");
+        const latestCompleted = [...picks]
+            .reverse()
+            .find(entry => entry.player);
+
+        if (
+            !pickToUndo?.id ||
+            !latestCompleted ||
+            latestCompleted.id !== pickToUndo.id ||
+            latestCompleted.player?.id !== pickToUndo.player?.id
+        ) {
+            setShowConfirmUndoModal(false);
+            setPickToUndo(null);
+            setTradeNotice({
+                kind: "warning",
+                title: "Selection changed",
+                message: "Open Undo again to select the latest completed pick."
+            });
+            return;
+        }
+
+        draftRecoveryRef.current = true;
+        setPaused(true);
+
+        clearInterval(timerRef.current);
+        clearTimeout(timeoutRef.current);
+
+        try {
+            await lbhtApi.put(
+                `/mock_draft_picks/${latestCompleted.id}`,
+                { player_id: null }
+            );
+
+            const response = await lbhtApi.get(
+                `/mock_draft_picks/${draftId}`
+            );
+
+            const saved = Array.isArray(response.data)
+                ? response.data.find(entry =>
+                    Number(entry.id) === Number(latestCompleted.id)
+                )
+                : null;
+
+            if (
+                !saved ||
+                saved.player_id != null ||
+                saved.player != null ||
+                Number(saved.team_id ?? saved.team?.id) !==
+                    Number(latestCompleted.team_id ?? latestCompleted.team?.id)
+            ) {
+                throw new Error(
+                    "Undo persistence or ownership could not be confirmed."
+                );
+            }
+
+            setPlayers(previous =>
+                filterP27B2PendingIdentities([
+                    ...previous.filter(player =>
+                        player.id !== latestCompleted.player.id
+                    ),
+                    latestCompleted.player
+                ]).sort((a, b) => a.rank - b.rank)
+            );
+
+            setPicks(sortSessionPicks(response.data));
+
+            previousPickIdRef.current = null;
+            clockDeadlineRef.current = null;
+
+            setBroadcastAnnouncement(null);
+            setTradeOfferNotice(null);
+            setTradeNotice({
+                kind: "success",
+                title: "Selection undone",
+                message: "The selection was reversed and ownership was preserved. Resume when ready."
+            });
+        } catch (error) {
+            draftRecoveryRequiredRef.current = true;
+
+            console.error("Undo verification failed:", error);
+
+            setTradeNotice({
+                kind: "rejected",
+                title: "Undo requires recovery",
+                message: "The saved result could not be confirmed. Refresh the draft before continuing."
+            });
         } finally {
+            draftRecoveryRef.current = false;
             setShowConfirmUndoModal(false);
             setPickToUndo(null);
         }
@@ -794,30 +1751,51 @@ setPlayers(draftablePlayers);
     //     return [...new Set(picks.map(pick => pick.team))].filter(team => team.id !== currentTeam.id).map(team => ({ value: team.id, label: team.name, team }));
     // };
 
-    const getTradePartnerOptions = () => {
-        const teamsById = {};
-        picks.forEach(pick => {
-            if (pick.team && pick.team.id !== tradeTeam?.id) {
-                teamsById[pick.team.id] = pick.team;
-            }
-        });
-        return Object.values(teamsById).map(team => ({
-            value: team.id,
-            label: team.name,
-            team,
+    const getTradePartnerOptions = () =>
+      Object.values(teamLookup)
+        .filter(team => team?.id && team.id !== tradeTeam?.id)
+        .map(team => ({
+          value: team.id,
+          label: team.name,
+          team
         }));
-    };
-
     // Handle trade partner selection
     const handleSelectTradePartner = (selectedOption) => {
         const selectedTeam = selectedOption?.team || null;
         setTradePartner(selectedTeam);
         setTradedPicks(prev => ({ ...prev, tradePartner: [] }));
         setTradeEvaluation(null);
+        setActiveIncomingOfferId(null);
+    };
+
+    const addTradeActivity = (entry) => {
+      setTradeActivity((current) => [{
+        id: `${Date.now()}-${current.length}`,
+        occurredAt: new Date().toISOString(),
+        ...entry,
+      }, ...current].slice(0, 20));
+    };
+    const recordTradeDiagnostic = (phase, detail = {}) => {
+      const key = `p28-trade-diagnostics:${draftId}`;
+      let current = [];
+      try { current = JSON.parse(window.sessionStorage.getItem(key) || "[]"); } catch { current = []; }
+      const safeDetail = JSON.parse(JSON.stringify(detail, (name, value) => /password|authorization|token|cookie/i.test(name) ? "[REDACTED]" : value));
+      window.sessionStorage.setItem(key, JSON.stringify([...current, { at: new Date().toISOString(), phase, ...safeDetail }].slice(-100)));
+    };
+    const exportTradeDiagnostics = () => {
+      const key = `p28-trade-diagnostics:${draftId}`;
+      const payload = window.sessionStorage.getItem(key) || "[]";
+      const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `p28-trade-diagnostic-draft-${draftId}.json`;
+      anchor.click();
+      URL.revokeObjectURL(url);
     };
 
     // Handle pick selection for trades
     const togglePickSelection = (teamSide, pickId) => {
+        setActiveIncomingOfferId(null);
         // Update traded picks for specified team
         setTradedPicks(prev => {
             const currentSelectedIds = prev[teamSide];
@@ -840,6 +1818,9 @@ const picksDataFromIds = (pickIds) =>
 
             // Evaluate trade if there are picks selected for both teams
             if (team1Picks.length > 0 && team2Picks.length > 0) {
+                const governedRecommendation = typeof resolveGovernedRecommendation === "function"
+                    ? resolveGovernedRecommendation({ operation: "CPU_TRADE", team: tradePartner, availablePlayers: players, userPicks: team1Picks, cpuPicks: team2Picks })
+                    : null;
                 const evaluation = evaluateMDSTrade(
                     team1Picks,
                     team2Picks,
@@ -848,7 +1829,8 @@ const picksDataFromIds = (pickIds) =>
                         userTeam: tradeTeam,
                         cpuTeam: tradePartner,
                         availablePlayers: players,
-                        proposalInitiator: "USER"
+                        proposalInitiator: "USER",
+                        governedRecommendation
                     }
                 );
                 setTradeEvaluation(evaluation);
@@ -862,156 +1844,657 @@ const picksDataFromIds = (pickIds) =>
 
     // Trade evaluation is owned by the MDS Trade Intelligence Engine.
 
-    // Handle trade submission
-    const submitTrade = () => {
-  if (tradedPicks.currentTeam.length === 0 || tradedPicks.tradePartner.length === 0) {
-    alert("Please select at least one pick from each team to trade.");
-    return;
-  }
+    // BETA-07E: offers are generated at the Draft Room level for the user's front
+    // office, whichever workspace is open (previously only while the Trade Center
+    // modal was open). Same valuation, acceptance and eligibility rules.
+    const buildIncomingTradeOffers = () => {
+      if (!tradeTeam) return [];
 
-  if (!tradeEvaluation) {
-    alert("Please select picks from both teams before submitting a trade.");
-    return;
-  }
+      const executable = pick =>
+        !pick.player &&
+        (
+          Number.isInteger(pick.id) ||
+          (
+            pick.isDraftCapitalAsset === true &&
+            typeof pick.assetUid === "string" &&
+            pick.assetUid.length > 0 &&
+            pick.id === `capital:${pick.assetUid}`
+          )
+        );
 
-  if (!tradeEvaluation.acceptedByCpu) {
-    alert(`Trade rejected by the ${tradePartner.name}. Verdict: ${tradeEvaluation.verdict}`);
-    return;
-  }
+      const position = pick =>
+        !pick.isFuturePick &&
+        Number.isInteger(pick?.draft_pick?.pick_number) &&
+        pick.draft_pick.pick_number > 0
+          ? pick.draft_pick.pick_number
+          : Infinity;
 
-  setPicks(prevPicks =>
-    prevPicks.map(pick => {
-      if (tradedPicks.currentTeam.includes(pick.id)) {
-        return {
-          ...pick,
-          team: tradePartner,
-          team_id: tradePartner.id
+      const yourAssets = getTradeAssets(tradeTeam).filter(executable);
+      const yourAnchors = yourAssets
+        .filter(pick => Number.isFinite(position(pick)))
+        .sort((a, b) => position(a) - position(b))
+        .slice(0, 2);
+
+      if (!yourAnchors.length) return [];
+
+      const offers = [];
+
+      const assetValueCache = new Map();
+
+      const value = pick => {
+        if (!assetValueCache.has(pick.id)) {
+          assetValueCache.set(
+            pick.id,
+            getMDSTradePickValue(pick, tradeValueChart)
+          );
+        }
+        return assetValueCache.get(pick.id);
+      };
+
+      const total = assets =>
+        assets.reduce((sum, pick) => sum + value(pick), 0);
+
+      const buildPackages = (anchor, assets, target, targetValue) => {
+        const extras = assets.filter(pick =>
+          pick.id !== anchor.id &&
+          position(pick) > position(target)
+        );
+
+        const candidates = [];
+
+        const add = packageAssets => {
+          const amount = total(packageAssets);
+          const spread = Math.abs(amount - targetValue) /
+            Math.max(amount, targetValue, 1) * 100;
+
+          if (spread <= 12) {
+            candidates.push({
+              assets: packageAssets,
+              spread,
+              amount
+            });
+          }
         };
-      }
 
-      if (tradedPicks.tradePartner.includes(pick.id)) {
-        return {
-          ...pick,
-          team: tradeTeam,
-          team_id: tradeTeam.id
+        for (let i = 0; i < extras.length; i++) {
+          add([anchor, extras[i]]);
+
+          for (let j = i + 1; j < extras.length; j++) {
+            add([anchor, extras[i], extras[j]]);
+          }
+        }
+
+        const ordered = candidates.sort((a, b) =>
+          a.spread - b.spread ||
+          a.assets.length - b.assets.length
+        );
+
+        const above = ordered
+          .filter(candidate => candidate.amount >= targetValue)
+          .slice(0, 4);
+
+        const below = ordered
+          .filter(candidate => candidate.amount < targetValue)
+          .slice(0, 4);
+
+        const selected = new Set([...above, ...below]);
+
+        for (const candidate of ordered) {
+          if (selected.size >= 8) break;
+          selected.add(candidate);
+        }
+
+        return [...selected].map(candidate => candidate.assets);
+      };
+
+      for (const option of getTradePartnerOptions()) {
+        const partner = option.team;
+
+        if (userControlledTeams.includes(partner.id)) continue;
+
+        const assets = getTradeAssets(partner).filter(executable);
+        const partnerAnchors = assets
+          .filter(pick => Number.isFinite(position(pick)))
+          .sort((a, b) => position(a) - position(b));
+
+        let best = null;
+
+        const consider = (yourPackage, cpuPackage) => {
+          const evaluation = evaluateMDSTrade(
+            yourPackage,
+            cpuPackage,
+            tradeValueChart,
+            {
+              userTeam: tradeTeam,
+              cpuTeam: partner,
+              availablePlayers: players,
+              proposalInitiator: "CPU"
+            }
+          );
+
+          if (!evaluation.acceptedByCpu) return;
+
+          const profile = evaluation.teamContextAssessment?.cpu;
+          const prior = profile?.historicalPrior;
+          const direction = evaluation.cpuMovesUp ? 1 : -1;
+          const leadershipPackage = resolveMDSLeadershipPackageAdjustment({
+            team: partner,
+            moveDirection: evaluation.cpuMovesUp ? "UP" : evaluation.userMovesUp ? "DOWN" : "NEUTRAL",
+            futureIn: yourPackage.filter(asset => asset.isFuturePick).length,
+            futureOut: cpuPackage.filter(asset => asset.isFuturePick).length,
+          });
+
+          const score =
+            evaluation.percentDifference +
+            (yourPackage.length + cpuPackage.length - 2) * 0.5 -
+            direction * Number(prior?.direction || 0) * 2 -
+            Number(
+              evaluation.prospectOpportunityAssessment?.influencePercent || 0
+            ) * 0.3 + leadershipPackage.scoreAdjustment;
+
+          const yourIds = yourPackage.map(pick => pick.id);
+          const partnerIds = cpuPackage.map(pick => pick.id);
+
+          const offer = {
+            id: `incoming-${partner.id}-${yourIds.slice().sort().join("|")}-${partnerIds.slice().sort().join("|")}`,
+            fromTeam: partner,
+            yourAssetIds: yourIds,
+            partnerAssetIds: partnerIds,
+            evaluation,
+            negotiationScore: score,
+            summary: `${cpuPackage.map(assetLabel).join(" + ")} for ${yourPackage.map(assetLabel).join(" + ")}`
+          };
+
+          if (!best || score < best.negotiationScore) {
+            best = offer;
+          }
         };
+
+        for (const yours of yourAnchors) {
+          const nearby = partnerAnchors
+            .filter(pick =>
+              position(pick) !== position(yours) &&
+              Math.abs(position(pick) - position(yours)) <= 32
+            )
+            .slice(0, 3);
+
+          for (const theirs of nearby) {
+            if (position(theirs) > position(yours)) {
+              for (const packageAssets of buildPackages(
+                theirs, assets, yours, value(yours)
+              )) {
+                consider([yours], packageAssets);
+              }
+            } else {
+              for (const packageAssets of buildPackages(
+                yours, yourAssets, theirs, value(theirs)
+              )) {
+                consider(packageAssets, [theirs]);
+              }
+            }
+          }
+        }
+
+        if (best) offers.push(best);
       }
 
-      return pick;
-    })
-  );
+      return offers
+        .sort((a, b) => a.negotiationScore - b.negotiationScore)
+        .slice(0, 5);
+    };
+    const assetLabel = (pick) => pick?.isDraftCapitalAsset
+      ? `${pick?.draft_pick?.year || "Future"} Round ${pick?.draft_pick?.round || "?"}`
+      : pick?.isFuturePick
+        ? `future Round ${pick?.draft_pick?.round || "?"}`
+        : `Pick ${pick?.draft_pick?.pick_number || "?"}`;
 
-  setVirtualPickOwners(prev => {
-    const updated = { ...prev };
+    // BETA-04: Persist real draft-pick trades before updating the interface.
+    const submitTrade = async (autonomousProposal = null) => {
+      const autonomous = Boolean(
+        autonomousProposal?.seller &&
+        autonomousProposal?.buyer
+      );
 
-    tradedPicks.currentTeam.forEach(pickId => {
+      const executionTradeTeam = autonomous
+        ? autonomousProposal.seller : tradeTeam;
+
+      const executionTradePartner = autonomous
+        ? autonomousProposal.buyer : tradePartner;
+
+      const executionTradedPicks = autonomous
+        ? {
+            currentTeam: autonomousProposal.sellerAssets.map(
+              asset => asset.id
+            ),
+            tradePartner: autonomousProposal.buyerAssets.map(
+              asset => asset.id
+            )
+          }
+        : tradedPicks;
+
+      const executionIncomingOfferId = autonomous
+        ? null : activeIncomingOfferId;
+
       if (
-        String(pickId).startsWith("future-") ||
-        String(pickId).startsWith("current-generated-") ||
-        String(pickId).startsWith("current-reference-")
-      ) {
-        updated[pickId] = tradePartner;
-      }
-    });
-
-    tradedPicks.tradePartner.forEach(pickId => {
+        autonomous &&
+        (
+          userControlledTeams.includes(executionTradeTeam.id) ||
+          userControlledTeams.includes(executionTradePartner.id) ||
+          showTradeModal
+        )
+      ) return false;
       if (
-        String(pickId).startsWith("future-") ||
-        String(pickId).startsWith("current-generated-") ||
-        String(pickId).startsWith("current-reference-")
+        draftRecoveryRequiredRef.current ||
+        draftRecoveryRef.current ||
+        manualSelectionRef.current ||
+        tradeExecutionRef.current ||
+        autoPickInProgressRef.current.active ||
+        isSelecting
       ) {
-        updated[pickId] = tradeTeam;
-      }
-    });
-
-    return updated;
-  });
-
-  const acceptedTradeNotice = {
-    id: Date.now(),
-    title: "Trade accepted",
-    message: `${tradeTeam?.name || "Your team"} and ${tradePartner?.name || "the trade partner"} agreed to the deal.`,
-  };
-  setTradeNotice(acceptedTradeNotice);
-
-  setShowTradeModal(false);
-  setTradePartner(null);
-  setTradedPicks({
-    currentTeam: [],
-    tradePartner: []
-  });
-  setTradeEvaluation(null);
-  setTimeLeft(getPickClockSeconds(currentPick?.draft_pick?.round || 1));
-  setPaused(false);
-};
-
-    // Handle restart draft confirmation
-    const confirmRestartDraft = async () => {
-        const resetPicks = (initialPicksRef.current || picks).map(pick => {
-            const originalTeam = pick.original_team || pick.team;
-
-            return {
-                ...pick,
-                player: null,
-                player_id: null,
-                team: originalTeam,
-                team_id: originalTeam?.id
-            };
+        setTradeNotice({
+          kind: "warning",
+          title: "Draft operation in progress",
+          message: "Wait for the current transaction to finish."
         });
+        return;
+      }
+      recordTradeDiagnostic("BUTTON_EVENT", { origin: executionIncomingOfferId ? "CPU_OFFER_ACCEPT" : "MANUAL_PROPOSAL", executionIncomingOfferId, selectedYourAssets: executionTradedPicks.currentTeam, selectedPartnerAssets: executionTradedPicks.tradePartner });
+      if (executionTradedPicks.currentTeam.length === 0 ||
+          executionTradedPicks.tradePartner.length === 0) {
+        setTradeNotice({
+          kind: "warning",
+          title: "Incomplete trade",
+          message: "Select assets from both teams."
+        });
+        return;
+      }
+
+      const sameIds = (a, b) =>
+        a.length === b.length &&
+        a.every(id => b.includes(id));
+
+      const acceptingValidatedIncomingOffer =
+        Boolean(executionIncomingOfferId) &&
+        incomingTradeOffers.some(offer =>
+          offer.id === executionIncomingOfferId &&
+          offer.fromTeam.id === executionTradePartner?.id &&
+          sameIds(offer.yourAssetIds, executionTradedPicks.currentTeam) &&
+          sameIds(offer.partnerAssetIds, executionTradedPicks.tradePartner)
+        );
+
+      if (executionIncomingOfferId && !acceptingValidatedIncomingOffer) {
+        setTradeNotice({
+          kind: "warning",
+          title: "Offer changed",
+          message: "Review the current offer or submit a counteroffer."
+        });
+        return;
+      }
+      if (!executionTradeTeam?.id || !executionTradePartner?.id ||
+          executionTradeTeam.id === executionTradePartner.id) {
+        setTradeNotice({
+          kind: "warning",
+          title: "Invalid trade",
+          message: "Choose two different teams."
+        });
+        return;
+      }
+
+      const selectedIds = [
+        ...executionTradedPicks.currentTeam,
+        ...executionTradedPicks.tradePartner
+      ];
+
+      if (selectedIds.some(id =>
+        !(Number.isInteger(id) || (typeof id === "string" && id.startsWith("capital:")))
+      )) {
+        recordTradeDiagnostic("VALIDATION_REJECTED", { reason: "UNPERSISTED_ASSET", selectedIds });
+        setTradeNotice({
+          kind: "warning",
+          title: "Unsupported trade assets",
+          message: "One or more selected assets are not backed by this saved draft session."
+        });
+        return;
+      }
+
+      if (new Set(selectedIds).size !== selectedIds.length) {
+        setTradeNotice({
+          kind: "warning",
+          title: "Invalid trade",
+          message: "The same pick cannot appear twice in a trade."
+        });
+        return;
+      }
+
+      const availableTradeAssets = [
+        ...getTradeAssets(executionTradeTeam),
+        ...getTradeAssets(executionTradePartner),
+      ];
+      const changes = selectedIds.map(id => {
+        const pick = availableTradeAssets.find(item => item.id === id);
+        const receivingTeamId =
+          executionTradedPicks.currentTeam.includes(id)
+            ? executionTradePartner.id
+            : executionTradeTeam.id;
+
+        return {
+          pick,
+          previousTeamId: pick?.team_id ?? pick?.team?.id,
+          receivingTeamId
+        };
+      });
+
+      if (changes.some(change =>
+        !change.pick ||
+        change.pick.player ||
+        !Number.isInteger(change.previousTeamId) ||
+        !Number.isInteger(change.receivingTeamId) ||
+        ![executionTradeTeam.id, executionTradePartner.id].includes(change.previousTeamId) ||
+        change.previousTeamId === change.receivingTeamId
+      )) {
+        setTradeNotice({
+          kind: "warning",
+          title: "Trade cannot be saved",
+          message: "One or more picks are unavailable or no longer owned by the expected team."
+        });
+        return;
+      }
+
+      const freshUserAssets = changes
+        .filter(change => change.previousTeamId === executionTradeTeam.id)
+        .map(change => change.pick);
+
+      const freshCpuAssets = changes
+        .filter(change => change.previousTeamId === executionTradePartner.id)
+        .map(change => change.pick);
+
+      const freshEvaluation = evaluateMDSTrade(
+        freshUserAssets,
+        freshCpuAssets,
+        tradeValueChart,
+        {
+          userTeam: executionTradeTeam,
+          cpuTeam: executionTradePartner,
+          availablePlayers: players,
+          proposalInitiator: (autonomous || acceptingValidatedIncomingOffer) ? "CPU" : "USER",
+        }
+      );
+
+      if (autonomous) {
+        const reverseEvaluation = evaluateMDSTrade(
+          freshCpuAssets,
+          freshUserAssets,
+          tradeValueChart,
+          {
+            userTeam: executionTradePartner,
+            cpuTeam: executionTradeTeam,
+            availablePlayers: players,
+            proposalInitiator: "CPU_RESPONSE"
+          }
+        );
+
+        if (
+          !reverseEvaluation.acceptedByCpu ||
+          !freshEvaluation.cpuMovesUp ||
+          Number(
+            freshEvaluation.prospectOpportunityAssessment
+              ?.influencePercent || 0
+          ) <= 0
+        ) return false;
+      } else {
+        setTradeEvaluation(freshEvaluation);
+      }
+
+      if (!freshEvaluation.acceptedByCpu) {
+        recordTradeDiagnostic("VALIDATION_REJECTED", {
+          reason: "FRESH_NEGOTIATION_EVALUATION_REJECTED",
+          evaluation: freshEvaluation
+        });
+
+        setTradeNotice({
+          kind: "rejected",
+          title: "Trade not accepted",
+          message: "The selected package no longer meets the trade decision policy."
+        });
+
+        return;
+      }
+
+      setPaused(true);
+      setTradeNotice({
+        kind: "warning",
+        title: "Saving trade",
+        message: "Saving ownership changes to the draft."
+      });
+      const transactionUid = window.crypto?.randomUUID?.() || `trade-${draftId}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      const requestBody = {
+        transaction_uid: transactionUid,
+        initiator_type: autonomous ? "AUTONOMOUS_CPU_TO_CPU" : acceptingValidatedIncomingOffer ? "INCOMING_CPU" : "USER_INITIATED",
+        changes: changes.map(change => change.pick.isDraftCapitalAsset
+        ? { asset_type: "CAPITAL", asset_uid: change.pick.assetUid, expected_team_id: change.previousTeamId, receiving_team_id: change.receivingTeamId }
+        : { asset_type: "SELECTION", mock_draft_pick_id: change.pick.id, expected_team_id: change.previousTeamId, receiving_team_id: change.receivingTeamId }
+      ) };
+      recordTradeDiagnostic("REQUEST_STARTED", { endpoint: `/mock_drafts/${draftId}/trades`, requestBody });
+
+      tradeExecutionRef.current = true;
+
+      try {
+        const response = await lbhtApi.post(`/mock_drafts/${draftId}/trades`, requestBody);
+        const confirmedCount = Number(response.data?.updated_pick_ids?.length || 0) + Number(response.data?.updated_asset_uids?.length || 0);
+        if (response.data?.status !== "TRADE_COMMITTED" || confirmedCount !== changes.length) throw new Error("Backend did not confirm the complete atomic trade.");
+        recordTradeDiagnostic("RESPONSE_CONFIRMED", { status: response.status, responseBody: response.data });
+
+        const updatedPicks = picks.map(pick => {
+          const change = changes.find(item => item.pick.id === pick.id);
+          if (!change) return pick;
+
+          const team = teamLookup[change.receivingTeamId];
+
+          return {
+            ...pick,
+            team_id: change.receivingTeamId,
+            team
+          };
+        });
+
+        setPicks(updatedPicks);
+        setSessionDraftCapital((current) => current.map((asset) => {
+          const change = changes.find((item) => item.pick.isDraftCapitalAsset && item.pick.assetUid === asset.asset_uid);
+          return change ? { ...asset, current_team_id: change.receivingTeamId, ownership_status: "SESSION_TRADE" } : asset;
+        }));
+        try {
+          const historyResponse = await lbhtApi.get(`/mock_drafts/${draftId}/transactions`);
+          setDurableTradeHistory(Array.isArray(historyResponse.data) ? historyResponse.data : []);
+        } catch (historyError) {
+          console.warn("Trade was committed, but transaction history refresh failed:", historyError);
+        }
+        recordTradeDiagnostic("CLIENT_STATE_APPLIED", { updatedPickIds: changes.map(change => change.pick.id), ownership: changes.map(change => ({ pickId: change.pick.id, teamId: change.receivingTeamId })) });
+        addTradeActivity({
+          transactionUid,
+          title: "Trade completed",
+          message: `${executionTradeTeam.name} sent ${changes.filter((change) => change.receivingTeamId === executionTradePartner.id).map((change) => assetLabel(change.pick)).join(" + ")} to ${executionTradePartner.name}; ownership was saved.`,
+        });
+        if (cpuTradeSessionRef.current !== draftId) {
+          cpuTradeSessionRef.current = draftId;
+          cpuTradeAttemptsRef.current.clear();
+          cpuTradedAssetsRef.current.clear();
+        }
+
+        for (const change of changes) {
+          cpuTradedAssetsRef.current.add(change.pick.id);
+        }
+
+        if (!autonomous) setShowTradeModal(false);
+        if (!autonomous) setTradePartner(null);
+        if (!autonomous) setTradedPicks({ currentTeam: [], tradePartner: [] });
+        if (!autonomous) setTradeEvaluation(null);
+        if (changes.some(change =>
+          !change.pick.isDraftCapitalAsset &&
+          change.pick.id === currentPick?.id
+        )) {
+          setTimeLeft(
+            getPickClockSeconds(currentPick?.draft_pick?.round || 1)
+          );
+        }
+        // BETA-08: a completed trade never resumes a draft held by the tour or an offer
+        // popup, behind an open dialog, or one the user had paused before opening the
+        // Trade Center.
+        if (autonomous ? !blockingUiRef.current : tradeCenterResumeRef.current) {
+          if (pauseHoldsRef.current.size === 0) setPaused(false);
+          else pauseHoldSessionRef.current = { resume: true }; // the remaining hold resumes it
+        }
+
+        setTradeNotice({
+          kind: "success",
+          title: "Trade saved",
+          message: "Draft-pick ownership was saved successfully."
+        });
+        p32QueueAudio(
+          tradeSoundRef.current,
+          0,
+          draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "TRADE_COMPLETE", pickId: currentPick?.id, subjectId: changes.map(change => change.pick.id).sort().join(".") })
+        );
+        if (draftMode === "broadcast" || !autonomous) setBroadcastAnnouncement({ type: "TRADE_COMPLETED", teams: [executionTradeTeam, executionTradePartner], assets: changes.map(change => ({ round: change.pick?.draft_pick?.round, pickNumber: change.pick?.draft_pick?.pick_number, fromTeamId: change.previousTeamId, toTeamId: change.receivingTeamId })) });
+        return true;
+      } catch (error) {
+        console.error("Trade persistence failed:", error);
+        recordTradeDiagnostic("REQUEST_FAILED", { status: error?.response?.status || null, detail: error?.response?.data?.detail || error?.message || "Unknown failure" });
+
+        setTradeNotice({
+          kind: "rejected",
+          title: "Trade not completed",
+          message: error?.response?.data?.detail || "The atomic ownership update was not committed. Export the trade diagnostic for review."
+        });
+        setPaused(true);
+        draftRecoveryRequiredRef.current = true;
+        return "UNCERTAIN";
+      } finally {
+        tradeExecutionRef.current = false;
+      }
+    };
+
+        // BETA-04: Restart only after backend updates are confirmed.
+    const confirmRestartDraft = async () => {
+      if (
+        draftRecoveryRequiredRef.current ||
+        draftRecoveryRef.current ||
+        manualSelectionRef.current ||
+        tradeExecutionRef.current ||
+        autoPickInProgressRef.current.active ||
+        isSelecting
+      ) {
+        setTradeNotice({
+          kind: "warning",
+          title: "Draft operation in progress",
+          message: "Wait for the current transaction before restarting."
+        });
+        return;
+      }
+      draftRecoveryRef.current = true;
+      setPaused(true);
+
+      clearInterval(timerRef.current);
+      clearTimeout(timeoutRef.current);
+
+      try {
+        const transactionUid = window.crypto?.randomUUID?.() || `restart-${draftId}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        const restartResponse = await lbhtApi.post(`/mock_drafts/${draftId}/restart`, {
+          transaction_uid: transactionUid,
+          initiator_type: "USER_INITIATED",
+        });
+        if (restartResponse.data?.status !== "RESTART_COMMITTED") {
+          throw new Error("Backend did not confirm the atomic restart.");
+        }
+
+        const [savedResponse, playersResponse, capitalResponse, historyResponse] = await Promise.all([
+          lbhtApi.get(`/mock_draft_picks/${draftId}`),
+          axios.get(`${apiURL}/players/by_year/`, {
+            params: { year: draft.year }
+          }),
+          lbhtApi.get(`/mock_drafts/${draftId}/draft-capital`),
+          lbhtApi.get(`/mock_drafts/${draftId}/transactions`),
+        ]);
+
+        const persistedPicks = savedResponse.data;
+        if (!Array.isArray(persistedPicks) || persistedPicks.some(pick => pick.player_id != null)) {
+          throw new Error("Restart verification found a persisted selection.");
+        }
+
+        const playerRows = Array.isArray(playersResponse.data)
+          ? playersResponse.data
+          : playersResponse.data?.players ||
+            playersResponse.data?.data || [];
+
+        setPicks(sortSessionPicks(persistedPicks));
+        setSessionDraftCapital(Array.isArray(capitalResponse.data) ? capitalResponse.data : []);
+        setDurableTradeHistory(Array.isArray(historyResponse.data) ? historyResponse.data : []);
+        setPlayers(
+          filterP27B2PendingIdentities(
+            buildDraftableProspectPool(playerRows, {
+              draftYear: draft.year
+            })
+          ).sort((a, b) => a.rank - b.rank)
+        );
+
+        cpuTradeAttemptsRef.current.clear();
+        cpuTradedAssetsRef.current.clear();
+        cpuTradeSessionRef.current = draftId;
+
+        previousPickIdRef.current = null;
+        clockDeadlineRef.current = null;
+
+        setTradeActivity([]);
+        setDecisionTraces([]);
+        setLastCpuDecision(null);
+        setBroadcastAnnouncement(null);
+        setTradeOfferNotice(null);
+        try { window.sessionStorage.removeItem(`lbht:announced-trade-offers:${draftId}`); } catch { /* storage unavailable */ }
+
+        try {
+          window.sessionStorage.removeItem(
+            `p28-broadcast-clock:${draftId}`
+          );
+          window.sessionStorage.removeItem(
+            `p28-trade-activity:${draftId}`
+          );
+        } catch {}
 
         setVirtualPickOwners({});
         setTradePartner(null);
         setActiveTradeTeam(null);
-        setTradedPicks({
-            currentTeam: [],
-            tradePartner: []
-        });
+        setTradedPicks({ currentTeam: [], tradePartner: [] });
         setTradeEvaluation(null);
         setShowTradeModal(false);
-        setPaused(false);
-        setTimeLeft(getPickClockSeconds(currentPick?.draft_pick?.round || 1));
         setPickToUndo(null);
         setShowConfirmUndoModal(false);
-
-        setPicks(resetPicks);
-
-        // Also reset the backend so a browser refresh does not bring traded picks back.
-        try {
-            await Promise.allSettled(
-                resetPicks
-                    .filter(pick => !String(pick.id).startsWith("future-") && !String(pick.id).startsWith("current-generated-") && !String(pick.id).startsWith("current-reference-"))
-                    .map(pick =>
-                        axios.put(`${apiURL}/mock_draft_picks/${pick.id}`, {
-                            player_id: null,
-                            team_id: pick.team_id
-                        })
-                    )
-            );
-        } catch (err) {
-            console.error("Failed to fully reset draft picks:", err);
-        }
-
-        try {
-            const players_result = await axios.get(`${apiURL}/players/by_year/`, {
-                params: { year: draft.year }
-            });
-
-            const playersData = Array.isArray(players_result.data)
-                ? players_result.data
-                : players_result.data.players || players_result.data.data || [];
-
-            setPlayers(
-                buildDraftableProspectPool(playersData, { draftYear: draft.year })
-                    .sort((a, b) => a.rank - b.rank)
-            );
-        } catch (err) {
-            console.error("Failed to fetch players:", err);
-        }
-
         setShowConfirmRestartModal(false);
+        setTimeLeft(getPickClockSeconds(1));
+        // BETA-08: restart clears offers (and their holds) but never ends a running tour's pause.
+        pauseHoldsRef.current.delete("offer");
+        if (pauseHoldsRef.current.size === 0) { pauseHoldSessionRef.current = null; setPaused(false); }
+
+        setTradeNotice({
+          kind: "success",
+          title: "Draft restarted",
+          message: "All selections were cleared and initial session ownership was restored atomically."
+        });
+      } catch (error) {
+        console.error("Draft restart failed:", error);
+
+        alert(
+          "Restart was not fully confirmed: " +
+          (error instanceof Error ? error.message : String(error)) +
+          "\nNo client-side ownership reset will be attempted. Reload the saved backend state before continuing."
+        );
+
+        draftRecoveryRequiredRef.current = true;
+        window.location.reload();
+      } finally {
+        draftRecoveryRef.current = false;
+      }
     };
 
-    // Styling for position filter dropdown
+        // Styling for position filter dropdown
     const positionFilterStyles = {
         control: (base, state) => ({
             ...base,
@@ -1074,29 +2557,199 @@ const picksDataFromIds = (pickIds) =>
     });
 
 
-    const undoLatestPick = async () => {
-      const latestPick = [...picks].reverse().find((pick) => pick.player);
-      if (!latestPick) {
-        alert("No picks have been made yet.");
+
+    // Render draft operations center
+    const incomingTradeOffers = useMemo(
+      () => {
+        // BETA-08: Auto has no interactive trade negotiation or offer popups.
+        if (!draft || autoMode) return [];
+        const started = performance.now();
+        const offers = buildIncomingTradeOffers();
+        if (import.meta.env.DEV) window.__lbhtIncomingOfferBuild = { ms: Math.round(performance.now() - started), count: offers.length };
+        return offers;
+      },
+      [
+        showTradeModal,
+        tradeTeam?.id,
+        draft,
+        picks,
+        players,
+        sessionDraftCapital,
+        referenceDraftPicks,
+        virtualPickOwners,
+        teamDirectory,
+        userControlledTeams
+      ]
+    );
+
+    useEffect(() => {
+      if (!draft) return;
+      const currentIds = new Set(incomingTradeOffers.map((offer) => offer.id));
+      const knownIds = p32KnownIncomingOfferIdsRef.current;
+
+      // Establish a silent baseline on load/restore so historical or restored
+      // offers never replay as newly delivered notifications.
+      if (knownIds === null) {
+        p32KnownIncomingOfferIdsRef.current = currentIds;
         return;
       }
 
-      if (!window.confirm(`Undo ${latestPick.player.name} to ${latestPick.team.name}?`)) return;
-
-      try {
-        await axios.put(`${apiURL}/mock_draft_picks/${latestPick.id}`, { player_id: null });
-        setPlayers((previous) => [...previous, latestPick.player].sort((a, b) => a.rank - b.rank));
-        setPicks((previous) => previous.map((pick) => pick.id === latestPick.id ? { ...pick, player: null, player_id: null } : pick));
-      } catch (error) {
-        console.error("Failed to undo pick:", error);
-        alert("An error occurred while undoing the pick. Please try again.");
+      const hasNewOffer = [...currentIds].some((id) => !knownIds.has(id));
+      p32KnownIncomingOfferIdsRef.current = new Set([...knownIds, ...currentIds]);
+      if (hasNewOffer) {
+        const newestIds = [...currentIds].filter(id => !knownIds.has(id)).sort().join(".");
+        // One popup (and one sound) per offer for this draft session: offers already announced (even
+        // before a page refresh) are not announced again.
+        const storageKey = `lbht:announced-trade-offers:${draftId}`;
+        let announced = new Set();
+        try { announced = new Set(JSON.parse(window.sessionStorage.getItem(storageKey) || "[]")); } catch { announced = new Set(); }
+        const fresh = incomingTradeOffers.filter((offer) => !knownIds.has(offer.id) && !announced.has(offer.id) && !dismissedIncomingOfferIds.has(offer.id));
+        if (fresh.length) {
+          try { window.sessionStorage.setItem(storageKey, JSON.stringify([...announced, ...fresh.map((offer) => offer.id)].slice(-200))); } catch { /* storage unavailable */ }
+          // Sound and popup are raised together.
+          p32QueueAudio(
+            tradeOfferSoundRef.current,
+            0,
+            draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "TRADE_OFFER", subjectId: newestIds })
+          );
+          // BETA-08: Standard and Express pause while the popup awaits the user.
+          if (draftMode === "standard" || draftMode === "express") acquirePauseHold("offer");
+          setTradeOfferNotice({ offer: fresh[0], additional: fresh.length - 1 });
+        }
       }
+    }, [incomingTradeOffers, draft]);
+
+    // A popup never outlives its offer (accepted, rejected, dismissed, restarted or gone).
+    useEffect(() => {
+      if (!tradeOfferNotice) return;
+      const offerId = tradeOfferNotice.offer?.id;
+      if (!incomingTradeOffers.some((offer) => offer.id === offerId) || dismissedIncomingOfferIds.has(offerId)) setTradeOfferNotice(null);
+    }, [incomingTradeOffers, dismissedIncomingOfferIds, tradeOfferNotice]);
+
+    // BETA-07E: guided-tour pause ownership. The tour uses the existing pause only.
+    // acquire(): "already-paused" (the tour owns nothing), "owned" (the tour paused a
+    // running draft) or "unavailable" (no safe pause: the tour waits).
+    // release(): resumes only when the tour still owns the pause, the draft is still
+    // paused, nothing changed except at most one selection already in flight when
+    // the tour began, and no other draft operation is running.
+    // ---------- BETA-08: pause holds (tour, offer popups, Trade Center) ----------
+    // A trade being saved pauses the draft itself; that draft still counts as running.
+    blockingUiRef.current = showTradeModal || showConfirmUndoModal || showConfirmRestartModal;
+    const draftIsRunning = () => !pausedRef.current || tradeExecutionRef.current;
+    const draftOperationInFlight = () => Boolean(draftRecoveryRequiredRef.current || draftRecoveryRef.current || tradeExecutionRef.current || manualSelectionRef.current || autoPickInProgressRef.current.active);
+    // Acquire: stops new CPU picks, CPU trades and the clock at once; a selection or
+    // trade already in flight finishes under its own lock and schedules nothing new.
+    function acquirePauseHold(owner) {
+      if (draftRecoveryRequiredRef.current || draftRecoveryRef.current) return "unavailable";
+      const holds = pauseHoldsRef.current;
+      if (!holds.has(owner)) {
+        if (holds.size === 0) pauseHoldSessionRef.current = draftIsRunning() ? { resume: true } : null;
+        holds.add(owner);
+      }
+      clearInterval(timerRef.current);
+      clearTimeout(timeoutRef.current);
+      pausedRef.current = true;
+      setPaused(true);
+      return pauseHoldSessionRef.current ? "owned" : "already-paused";
+    }
+    // Resume once in-flight work has settled (short bounded retry), never over a
+    // dialog, a new hold, a user pause or a recovery state.
+    function resumeHeldDraft(attempt = 0) {
+      if (pauseHoldsRef.current.size > 0 || !pausedRef.current || blockingUiRef.current) return;
+      if (draftOperationInFlight()) {
+        if (draftRecoveryRequiredRef.current || draftRecoveryRef.current || attempt >= 20) return;
+        window.setTimeout(() => resumeHeldDraft(attempt + 1), 250);
+        return;
+      }
+      setPaused(false);
+    }
+    // Release: the last owner resumes only when the holds paused a running draft.
+    function releasePauseHold(owner) {
+      const holds = pauseHoldsRef.current;
+      if (!holds.delete(owner) || holds.size > 0) return false;
+      const session = pauseHoldSessionRef.current;
+      pauseHoldSessionRef.current = null;
+      if (!session?.resume) return false;
+      resumeHeldDraft();
+      return true;
+    }
+    // Hand the pause to another lifecycle (View offer -> Trade Center) without resuming.
+    // Returns whether that lifecycle may resume a running draft when it closes.
+    function transferPauseHold(owner) {
+      const holds = pauseHoldsRef.current;
+      if (!holds.delete(owner)) return draftIsRunning();
+      if (holds.size > 0) return false;
+      const session = pauseHoldSessionRef.current;
+      pauseHoldSessionRef.current = null;
+      return Boolean(session?.resume);
+    }
+    useEffect(() => {
+      // A resume from outside the holds (for example an explicit user Resume) ends them.
+      if (!paused && !pausedRef.current) { pauseHoldsRef.current.clear(); pauseHoldSessionRef.current = null; }
+    }, [paused]);
+    const offerNoticeShownRef = useRef(false);
+    useEffect(() => {
+      // The offer popup closed (Not now, close, offer withdrawn or invalid, draft
+      // finished): its hold leaves. View offer transfers the hold before closing.
+      // Only a popup that was actually shown can close: the render that raises the
+      // popup still has no notice in state, and must not release the new hold.
+      if (tradeOfferNotice) { offerNoticeShownRef.current = true; return; }
+      if (!offerNoticeShownRef.current) return;
+      offerNoticeShownRef.current = false;
+      if (pauseHoldsRef.current.has("offer")) releasePauseHold("offer");
+    });
+    const tutorialPause = {
+      acquire: () => ({ status: acquirePauseHold("tutorial") }),
+      release: () => releasePauseHold("tutorial"),
     };
 
-    // Render draft operations center
+    if (!draft) {
+        if (draftLoadError === "auth") {
+            return (
+                <div className="p28-route-state" role="alert">
+                    <span>Sign in required</span>
+                    <h1>Your LBHT session has ended</h1>
+                    <p>Sign in to your LBHT account to open this draft. Your draft is saved and will be here when you return.</p>
+                    <Link className="p28-route-state__primary" to="/#lbht-member-access">Go to sign in</Link>
+                    <button type="button" className="p28-route-state__secondary" onClick={() => setDraftLoadAttempt((value) => value + 1)}>I've signed in — try again</button>
+                </div>
+            );
+        }
+        if (draftLoadError) {
+            return (
+                <div className="p28-route-state" role="alert">
+                    <span>Draft unavailable</span>
+                    <h1>{draftLoadError === "missing" ? "This draft could not be found" : draftLoadError === "forbidden" ? "This draft belongs to another account" : draftLoadError === "beta" ? "This account is not part of the private beta" : draftLoadError === "unavailable" ? "Sign-in checks are temporarily unavailable" : "This draft could not be loaded"}</h1>
+                    <p>{draftLoadError === "missing" ? "It may have been removed, or the link may be incorrect." : draftLoadError === "forbidden" ? "You can only open drafts created with your LBHT account." : draftLoadError === "beta" ? "Your LBHT account is signed in, but it does not have private beta access yet." : draftLoadError === "unavailable" ? "The simulator could not verify accounts right now. Your sign-in was not changed. Try again in a moment." : "Check your connection and try again."}</p>
+                    {draftLoadError === "failed" || draftLoadError === "unavailable" ? <button type="button" onClick={() => setDraftLoadAttempt((value) => value + 1)}>Try again</button> : null}
+                    <Link className="p28-route-state__secondary" to="/">Back to the simulator</Link>
+                </div>
+            );
+        }
+        return <div className="p28-route-state" role="status">Loading draft...</div>;
+    }
+
+    if (autoMode) {
+      return <P28AutoDraftProgress
+        draft={draft}
+        picks={picks}
+        currentPick={currentPick}
+        paused={paused}
+        issue={autoIssue}
+        recoveryRequired={Boolean(draftRecoveryRequiredRef.current)}
+        controlledTeamIds={userControlledTeams}
+        onContinue={() => {
+          if (draftRecoveryRequiredRef.current || draftOperationInFlight()) return;
+          setAutoIssue(null);
+          setPaused(false);
+        }}
+      />;
+    }
+
     return (
       <>
-        <DraftOperationsCenter
+        <P28DraftOperationsCenter
+          apiURL={apiURL}
           draft={draft}
           picks={picks}
           players={players}
@@ -1110,6 +2763,7 @@ const picksDataFromIds = (pickIds) =>
           timeLeft={timeLeft}
           autoPickDelay={autoPickDelay}
           soundsMuted={soundsMuted}
+          soundVolume={soundVolume}
           positionFilter={positionFilter}
           positionOptions={positionOptions}
           searchQuery={searchQuery}
@@ -1119,18 +2773,69 @@ const picksDataFromIds = (pickIds) =>
           onPreviewPlayer={setSelectedPlayerPreview}
           onPositionFilterChange={setPositionFilter}
           onSearchChange={setSearchQuery}
-          onPause={() => setPaused((previous) => !previous)}
-          onUndo={undoLatestPick}
+          tutorialPause={tutorialPause}
+          tutorialSuspended={showTradeModal || showConfirmUndoModal || showConfirmRestartModal}
+          onPause={() => {
+            if (draftRecoveryRequiredRef.current) {
+              setTradeNotice({
+                kind: "warning",
+                title: "Refresh required",
+                message: "Reload the saved draft before continuing."
+              });
+              return;
+            }
+
+            // Pausing is always allowed: an in-flight selection finishes, and
+            // no further CPU pick is scheduled while paused. Resuming waits
+            // until any in-flight operation has settled.
+            if (!paused) {
+              setPaused(true);
+              clearInterval(timerRef.current);
+              clearTimeout(timeoutRef.current);
+              return;
+            }
+
+            // BETA-08: the tour keeps the draft paused until it ends.
+            if (pauseHoldsRef.current.has("tutorial")) {
+              setTradeNotice({
+                kind: "warning",
+                title: "Tour in progress",
+                message: "The draft resumes when you finish or close the tour."
+              });
+              return;
+            }
+
+            if (
+              draftRecoveryRef.current ||
+              tradeExecutionRef.current ||
+              manualSelectionRef.current ||
+              autoPickInProgressRef.current.active
+            ) {
+              setTradeNotice({
+                kind: "warning",
+                title: "One moment",
+                message: "Finishing the current selection. Press Resume again in a second."
+              });
+              return;
+            }
+
+            // Resuming answers a waiting offer popup with "Not now" (the offer is kept).
+            pauseHoldsRef.current.delete("offer");
+            pauseHoldSessionRef.current = null;
+            setTradeOfferNotice(null);
+            setPaused(false);
+          }}
+          onUndo={initiateUndoPick}
           onTrade={() => {
+            tradeCenterResumeRef.current = pauseHoldsRef.current.size === 0 && draftIsRunning();
             setActiveTradeTeam(tradeTeam);
             setShowTradeModal(true);
             setPaused(true);
           }}
-          onRestart={() => {
-            if (window.confirm("Restart this draft and clear every selection?")) confirmRestartDraft();
-          }}
+          onRestart={() => setShowConfirmRestartModal(true)}
           onAutoPickDelayChange={setAutoPickDelay}
           onToggleSound={() => setSoundsMuted((previous) => !previous)}
+          onSoundVolumeChange={setSoundVolume}
           draftMode={draftMode}
           onSimCpuPick={() => {
             if (currentPick && !isUserTurn && !autoPickInProgressRef.current.active) {
@@ -1141,12 +2846,47 @@ const picksDataFromIds = (pickIds) =>
           getProspectTier={getProspectTier}
           getProspectProjection={getProspectProjection}
           cpuDecision={lastCpuDecision}
+          broadcastAnnouncement={broadcastAnnouncement}
+          onDismissBroadcastAnnouncement={() => setBroadcastAnnouncement(null)}
+          decisionTraceCount={decisionTraces.length}
           getTeamDraftCapital={getTradeAssets}
         />
 
+        {showConfirmUndoModal && pickToUndo?.player ? (
+          <div className="p28-confirm" role="presentation">
+            <section role="dialog" aria-modal="true" aria-labelledby="mds-undo-title">
+              <span>UNDO LAST PICK</span>
+              <h2 id="mds-undo-title">Undo {pickToUndo.player.name}?</h2>
+              <p>
+                {pickToUndo.team?.name || "Team"} · Pick {pickToUndo.draft_pick?.pick_number ?? pickToUndo.pick_number ?? "—"} · {pickToUndo.player.position}
+                <br />
+                The draft stays paused afterwards so you can review before resuming.
+              </p>
+              <div>
+                <button type="button" onClick={cancelUndoPick}>Cancel</button>
+                <button type="button" className="p28-button--gold" onClick={confirmUndoPick}>Undo pick</button>
+              </div>
+            </section>
+          </div>
+        ) : null}
+
+        {showConfirmRestartModal ? (
+          <div className="p28-confirm" role="presentation">
+            <section role="dialog" aria-modal="true" aria-labelledby="mds-restart-title">
+              <span>RESTART DRAFT</span>
+              <h2 id="mds-restart-title">Restart this draft?</h2>
+              <p>Every selection in this draft will be cleared. This cannot be undone.</p>
+              <div>
+                <button type="button" onClick={() => setShowConfirmRestartModal(false)}>Cancel</button>
+                <button type="button" className="p28-button--gold" onClick={() => { setShowConfirmRestartModal(false); confirmRestartDraft(); }}>Restart draft</button>
+              </div>
+            </section>
+          </div>
+        ) : null}
+
         {tradeNotice ? (
-          <div className="draft-trade-toast" role="status" aria-live="polite">
-            <div className="draft-trade-toast-icon" aria-hidden="true">✓</div>
+          <div className={`draft-trade-toast${tradeNotice.kind ? ` draft-trade-toast--${tradeNotice.kind}` : ""}`} role="status" aria-live="polite">
+            <div className="draft-trade-toast-icon" aria-hidden="true">{tradeNotice.kind === "rejected" ? "!" : tradeNotice.kind === "warning" ? "i" : "✓"}</div>
             <div>
               <strong>{tradeNotice.title}</strong>
               <span>{tradeNotice.message}</span>
@@ -1155,8 +2895,30 @@ const picksDataFromIds = (pickIds) =>
           </div>
         ) : null}
 
+        <P28TradeOfferNotice
+          notice={tradeOfferNotice}
+          onDismiss={() => setTradeOfferNotice(null)}
+          onView={(offer) => {
+            // Opens the Trade Center (from any workspace) on this offer. Opening the
+            // Trade Center pauses the simulation exactly as the Trade button does.
+            // BETA-08: the popup's pause passes to the Trade Center without resuming.
+            tradeCenterResumeRef.current = transferPauseHold("offer");
+            pausedRef.current = true;
+            setActiveTradeTeam(tradeTeam);
+            setShowTradeModal(true);
+            setPaused(true);
+            setTradePartner(offer.fromTeam);
+            setTradedPicks({ currentTeam: offer.yourAssetIds, tradePartner: offer.partnerAssetIds });
+            setTradeEvaluation(offer.evaluation);
+            setActiveIncomingOfferId(offer.id);
+            setTradeCenterFocus({ offerId: offer.id, nonce: Date.now() });
+            setTradeOfferNotice(null);
+          }}
+        />
+
         {showTradeModal && (
-          <TradeOperationsCenter
+          <P29WorkspaceErrorBoundary workspace="Trade Center" onClose={() => setShowTradeModal(false)}>
+<TradeOperationsCenter
             draft={draft}
             tradeTeam={tradeTeam}
             tradePartner={tradePartner}
@@ -1166,30 +2928,86 @@ const picksDataFromIds = (pickIds) =>
               .map((team) => ({ value: team.id, label: team.name, team }))
               .sort((a, b) => a.label.localeCompare(b.label))}
             partnerOptions={getTradePartnerOptions().sort((a, b) => a.label.localeCompare(b.label))}
-            yourAssets={tradeTeamPicks.filter((pick) => !pick.player)}
-            partnerAssets={tradePartner ? getTradeAssets(tradePartner).filter((pick) => !pick.player) : []}
+            yourAssets={tradeTeamPicks.filter((pick) => !pick.player && (Number.isInteger(pick.id) || (pick.isDraftCapitalAsset === true && typeof pick.assetUid === "string" && pick.assetUid.length > 0 && pick.id === `capital:${pick.assetUid}`)))}
+            partnerAssets={tradePartner ? getTradeAssets(tradePartner).filter((pick) => !pick.player && (Number.isInteger(pick.id) || (pick.isDraftCapitalAsset === true && typeof pick.assetUid === "string" && pick.assetUid.length > 0 && pick.id === `capital:${pick.assetUid}`))) : []}
             selectedYourAssets={tradedPicks.currentTeam}
             selectedPartnerAssets={tradedPicks.tradePartner}
             evaluation={tradeEvaluation}
+            incomingOffers={incomingTradeOffers}
+            dismissedOfferIds={[...dismissedIncomingOfferIds]}
+            activeIncomingOfferId={activeIncomingOfferId}
+            focusRequest={tradeCenterFocus}
+            activity={displayedTradeActivity}
             onSelectYourTeam={(option) => {
               const selectedTeam = option?.team || null;
               setActiveTradeTeam(selectedTeam);
               setTradePartner(null);
               setTradedPicks({ currentTeam: [], tradePartner: [] });
               setTradeEvaluation(null);
+              setActiveIncomingOfferId(null);
             }}
             onSelectPartner={handleSelectTradePartner}
             onToggleYourAsset={(pickId) => togglePickSelection("currentTeam", pickId)}
             onTogglePartnerAsset={(pickId) => togglePickSelection("tradePartner", pickId)}
+            onReviewIncomingOffer={(offer) => {
+              setTradePartner(offer.fromTeam);
+              setTradedPicks({ currentTeam: offer.yourAssetIds, tradePartner: offer.partnerAssetIds });
+              setTradeEvaluation(offer.evaluation);
+              setActiveIncomingOfferId(offer.id);
+              addTradeActivity({ title: "Incoming offer opened", message: `${offer.fromTeam.name}: ${offer.summary}` });
+            }}
+            onAcceptIncomingOffer={() => submitTrade()}
+            onRejectIncomingOffer={(offer) => {
+              setDismissedIncomingOfferIds((current) => new Set([...current, offer.id]));
+              setActiveIncomingOfferId(null);
+              setTradePartner(null);
+              setTradedPicks({ currentTeam: [], tradePartner: [] });
+              setTradeEvaluation(null);
+              addTradeActivity({ title: "Incoming offer rejected", message: `${offer.fromTeam.name}: ${offer.summary}` });
+            }}
+            onDismissIncomingOffer={(offer) => {
+              setDismissedIncomingOfferIds((current) => new Set([...current, offer.id]));
+              if (activeIncomingOfferId === offer.id) {
+                setActiveIncomingOfferId(null);
+                setTradePartner(null);
+                setTradedPicks({ currentTeam: [], tradePartner: [] });
+                setTradeEvaluation(null);
+              }
+            }}
+            onReopenIncomingOffer={(offer) => {
+              setDismissedIncomingOfferIds((current) => {
+                const next = new Set(current);
+                next.delete(offer.id);
+                return next;
+              });
+            }}
+            onCounterIncomingOffer={(offer) => {
+              setActiveIncomingOfferId(null);
+              addTradeActivity({ title: "Counteroffer started", message: `${offer.fromTeam.name}: adjust the loaded package before submitting.` });
+            }}
+            onClearPackage={() => {
+              setActiveIncomingOfferId(null);
+              setTradedPicks({ currentTeam: [], tradePartner: [] });
+              setTradeEvaluation(null);
+            }}
             onSubmit={submitTrade}
+            onExportDiagnostics={exportTradeDiagnostics}
             onCancel={() => {
               setShowTradeModal(false);
               setTradePartner(null);
               setTradedPicks({ currentTeam: [], tradePartner: [] });
               setTradeEvaluation(null);
-              setPaused(false);
+              setActiveIncomingOfferId(null);
+              // BETA-08: resume only a draft that was running when the Trade Center
+              // opened, and never while the tour or an offer popup holds the pause.
+              blockingUiRef.current = false;
+              if (tradeCenterResumeRef.current) {
+                if (pauseHoldsRef.current.size === 0) setPaused(false);
+                else pauseHoldSessionRef.current = { resume: true }; // the remaining hold resumes it
+              }
             }}
           />
+</P29WorkspaceErrorBoundary>
         )}
       </>
     );

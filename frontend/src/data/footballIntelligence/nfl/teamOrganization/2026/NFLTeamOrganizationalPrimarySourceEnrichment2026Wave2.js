@@ -40,6 +40,7 @@ const PIT = "https://www.steelers.com/team/front-office-roster/";
 
 const entries = [
   // Baltimore Ravens
+  fact({ team:"BAL", domain:"BUSINESS_OPERATIONS", role:"PRESIDENT", displayName:"Sashi Brown", title:"President", authorityScopes:["BUSINESS_OPERATIONS"], sourceId:"ravens-front-office-sashi-brown-2026", sourceLabel:"Ravens Front Office — Sashi Brown", sourceUri:"https://www.baltimoreravens.com/team/front-office-roster/sashi-brown", notes:"Official club biography states that Brown oversees the Ravens' business areas. This record does not infer football personnel or draft authority." }),
   fact({ team:"BAL", role:"GENERAL_MANAGER", displayName:"Eric DeCosta", title:"Executive Vice President & General Manager", authorityScopes:["FOOTBALL_OPERATIONS","PERSONNEL","DRAFT","ROSTER"], sourceId:"ravens-front-office-2026", sourceLabel:"Ravens Front Office Roster", sourceUri:BAL }),
   fact({ team:"BAL", role:"PLAYER_PERSONNEL_EXECUTIVE", displayName:"George Kokinis", title:"Vice President of Player Personnel", authorityScopes:["PERSONNEL","DRAFT","ROSTER"], reportsToRole:"GENERAL_MANAGER", sourceId:"ravens-front-office-2026", sourceLabel:"Ravens Front Office Roster", sourceUri:BAL }),
   fact({ team:"BAL", role:"PLAYER_PERSONNEL_EXECUTIVE", displayName:"Mark Azevedo", title:"Director of Player Personnel", authorityScopes:["PERSONNEL","DRAFT","ROSTER"], reportsToRole:"GENERAL_MANAGER", sourceId:"ravens-front-office-2026", sourceLabel:"Ravens Front Office Roster", sourceUri:BAL }),

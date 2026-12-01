@@ -174,7 +174,7 @@ export function createDomainWeightedProspectModelDescriptor({
     });
   }
 
-  return Object.freeze({ position, modelName, modelVersion, weightVersion, evaluate });
+  return Object.freeze({ position, modelName, modelVersion, weightVersion, weights: frozenWeights, requiredComponents: Object.freeze([...requiredComponents]), criticalComponents: Object.freeze([...criticalComponents]), evaluate });
 }
 
 export default { createDomainWeightedProspectModelDescriptor };

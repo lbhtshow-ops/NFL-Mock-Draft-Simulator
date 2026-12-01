@@ -1,11 +1,13 @@
-import { PROSPECT_DRAFT_ELIGIBILITY_STATUS } from "./EligibilityStatuses.js";
+﻿import { PROSPECT_DRAFT_ELIGIBILITY_STATUS } from "./EligibilityStatuses.js";
 import { VERIFICATION_AUTHORITY_TYPE } from "./VerificationAuthority.js";
+import { P27_ELIGIBILITY_EXPANSION_RECORDS } from "./P27EligibilityExpansion.js";
 
 export const PROSPECT_ELIGIBILITY_CONTRACT = "ProspectDraftEligibilityContract";
 export const PROSPECT_ELIGIBILITY_VERSION = "FIP-PROSPECT-ELIGIBILITY-1.0.0";
 export const NFL_THREE_YEARS_REMOVED_RULE = "NFL_THREE_YEARS_REMOVED_FROM_HIGH_SCHOOL";
 
 const records = Object.freeze({
+  ...P27_ELIGIBILITY_EXPANSION_RECORDS,
   "app-prospect:2027:carter-smith:source-315": Object.freeze({
     contract: PROSPECT_ELIGIBILITY_CONTRACT,
     contractVersion: PROSPECT_ELIGIBILITY_VERSION,
@@ -53,3 +55,4 @@ export function getProspectDraftEligibility(applicationProspectRef) {
 export function isKnownIneligibleForDraft(applicationProspectRef) {
   return getProspectDraftEligibility(applicationProspectRef).status === PROSPECT_DRAFT_ELIGIBILITY_STATUS.NOT_ELIGIBLE;
 }
+

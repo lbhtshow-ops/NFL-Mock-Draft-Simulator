@@ -8,6 +8,8 @@ This remains an application runtime bridge: not canonical FID persistence, not a
 Board, and not Draft Intelligence scoring. Enriched Phase 2A.3C rows retain precedence.
 """
 
+import json
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 from .application_projection_2027 import PROSPECTS_2027
@@ -15,14 +17,30 @@ from .application_prospect_reference import create_application_prospect_ref
 from .prospect_verification_2027 import apply_verified_identity
 from .prospect_eligibility_2027 import is_known_ineligible_for_2027
 
-RUNTIME_INVENTORY_CONTRACT_VERSION = "1.4.0"
-RUNTIME_INVENTORY_VERSION = "2027-application-catalog-published-336-materialized-336-eligibility-gated-v2"
+RUNTIME_INVENTORY_CONTRACT_VERSION = "1.5.0"
+RUNTIME_INVENTORY_VERSION = "2027-application-catalog-qualified-dynamic-population-v3"
 RUNTIME_INVENTORY_STATUS = "APPLICATION_CATALOG_RUNTIME_MATERIALIZATION"
 RUNTIME_INVENTORY_SOURCE = "APPLICATION_PROSPECT_CATALOG_2027_PUBLISHED_336_MATERIALIZED_336_PLUS_ENRICHED_2A3C"
 RUNTIME_INVENTORY_SOURCE_ORDINAL_AUTHORITY = "PROVENANCE_ONLY_NOT_LBHT_RANK"
 RUNTIME_RANK_AUTHORITY = "LEGACY_RUNTIME_ORDER_ONLY_NOT_LBHT_RANK"
 RUNTIME_INVENTORY_DRAFT_YEAR = 2027
 RUNTIME_INVENTORY_PUBLISHED_SOURCE_COUNT = 336
+
+QUALIFIED_POPULATION_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "frontend" / "data" / "p31g-qualified-application-population.json"
+)
+
+
+def _qualified_application_population() -> List[Dict[str, object]]:
+    """Load the governed application-level qualification manifest shared with the UI."""
+    payload = json.loads(QUALIFIED_POPULATION_PATH.read_text(encoding="utf-8"))
+    if payload.get("canonicalIdentityAuthority") is not False:
+        raise ValueError("Qualified population must not claim canonical identity authority")
+    rows = payload.get("rows")
+    if payload.get("draftYear") != RUNTIME_INVENTORY_DRAFT_YEAR or not isinstance(rows, list):
+        raise ValueError("Qualified population contract is invalid")
+    return rows
 
 BASE_INVENTORY_IDENTITY_COLLISION_EXCLUSIONS = ()
 BASE_INVENTORY_IDENTITY_DISAMBIGUATIONS = (
@@ -380,6 +398,20 @@ def runtime_inventory_rows() -> List[Dict[str, object]]:
     merged: List[Tuple[str, str, str, str, int | None, str]] = []
     seen = set()
 
+    for qualified in _qualified_application_population():
+        application_ref = _ref(qualified["displayName"])
+        if application_ref != qualified.get("applicationProspectRef") or application_ref in seen:
+            continue
+        seen.add(application_ref)
+        merged.append((
+            application_ref,
+            qualified["displayName"],
+            qualified["position"],
+            qualified["program"],
+            None,
+            "QUALIFIED_APPLICATION_PROFILE",
+        ))
+
     for prospect in PROSPECTS_2027:
         application_ref = _ref(prospect["name"], prospect.get("identity_discriminator"))
         if not application_ref or application_ref in seen:
@@ -419,6 +451,7 @@ def runtime_inventory_diagnostics() -> Dict[str, object]:
     rows = runtime_inventory_rows()
     refs = [row["application_prospect_ref"] for row in rows]
     enriched_count = sum(row["intelligence_coverage"] == "ENRICHED_RESEARCH" for row in rows)
+    qualified_count = sum(row["intelligence_coverage"] == "QUALIFIED_APPLICATION_PROFILE" for row in rows)
     base_count = sum(row["intelligence_coverage"] == "BASE_PROFILE" for row in rows)
     overlap_count = 14
     return {
@@ -440,6 +473,7 @@ def runtime_inventory_diagnostics() -> Dict[str, object]:
         "known_ineligible_excluded_count": 1,
         "known_ineligible_application_refs": ["app-prospect:2027:carter-smith:source-315"],
         "enriched_runtime_count": enriched_count,
+        "qualified_application_runtime_count": qualified_count,
         "base_runtime_count": base_count,
         "overlap_replaced_by_enrichment": overlap_count,
         "unique_application_references": len(set(refs)),

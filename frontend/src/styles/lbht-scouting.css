@@ -1,0 +1,43 @@
+/* BETA-09A: Scouting Contributor Platform UI integration (navigation, review queue,
+   member access). Builds on the existing p34 styles in App.css; no font-size reductions. */
+.lbht-scouting-links { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-left: 8px; vertical-align: middle; }
+a.lbht-help-button { text-decoration: none; font-family: inherit; font-size: .8rem; font-weight: 700; line-height: 1.2; }
+.p28-section-heading .lbht-help-button { vertical-align: middle; }
+/* Match the landing page Help & Tutorial button, which that page renders at 16px regular. */
+.p28-section-heading .lbht-scouting-links a.lbht-help-button { font-size: 16px; font-weight: 400; }
+#root .p28-doc .p28-doc-nav .lbht-scouting-link { margin-left: 8px; }
+.p28-doc .r6-more-menu a.p28-more-link { display: flex; align-items: center; min-height: 48px; padding: 12px; color: var(--r6-text, #edf2f6); background: var(--r6-card, #101c28); border: 1px solid var(--r6-line, #304050); border-radius: 8px; text-decoration: none; }
+
+.p34-contributor-admin .lbht-scouting-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: #8cc8ff; font-weight: 750; text-decoration: none; }
+.p34-contributor-admin .lbht-scouting-notice { width: min(1180px, 100%); margin: 0 auto 16px; padding: 12px 14px; border-left: 4px solid #d8b66b; border-radius: 8px; background: #10213c; }
+.lbht-scouting-muted { color: #9fb0c0; }
+.lbht-scouting-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.p34-contributor-admin .lbht-scouting-tabs button { background: #13263a; }
+.p34-contributor-admin .lbht-scouting-tabs button.is-active { background: #d8b66b; color: #171109; font-weight: 850; }
+.lbht-scouting-tabs b { margin-left: 4px; }
+.p34-report-list article.lbht-scouting-report { flex-wrap: wrap; }
+.lbht-scouting-report > div:first-child { flex: 1 1 320px; }
+.lbht-scouting-report h3 { margin: 4px 0; }
+.lbht-scouting-report p { margin: 2px 0; }
+.lbht-scouting-status { color: #8cc8ff; }
+.lbht-scouting-status.is-submitted { color: #f5b544; }
+.lbht-scouting-status.is-published { color: #6fd39b; }
+.lbht-scouting-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.p34-contributor-admin .lbht-scouting-actions button.is-primary, .p34-contributor-admin .lbht-scouting-return button.is-primary { background: #d8b66b; color: #171109; font-weight: 850; }
+.lbht-scouting-return, .lbht-scouting-preview { flex: 1 1 100%; }
+.p34-contributor-admin form.lbht-scouting-return { padding: 14px; }
+.lbht-scouting-return > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.lbht-scouting-preview { padding: 14px 16px; border: 1px solid #304050; border-radius: 10px; background: #0b1622; text-align: left; }
+.lbht-scouting-preview h4 { margin: 12px 0 4px; color: #e5c985; text-transform: capitalize; }
+.lbht-scouting-preview p { line-height: 1.5; white-space: pre-wrap; }
+.lbht-scouting-analysts, .lbht-scouting-account { width: min(1180px, 100%); margin: 0 auto 22px; }
+.lbht-scouting-analyst { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #304050; }
+.lbht-scouting-analyst h3 { margin: 0; }
+.p34-contributor-admin form.lbht-scouting-actions { padding: 0; border: 0; background: none; }
+.p34-contributor-admin label.lbht-scouting-inline { margin: 0; min-width: min(360px, 100%); }
+.lbht-scouting-account { padding: 18px; border: 1px solid rgba(216, 182, 107, .28); border-radius: 14px; background: #101c28; }
+.lbht-scouting-account code, .lbht-scouting-analyst code { padding: 4px 8px; border-radius: 6px; background: #07131f; color: #e5c985; overflow-wrap: anywhere; }
+.lbht-scouting-review-note { margin: 6px 0 10px; padding: 10px 12px; border-left: 3px solid #f5b544; border-radius: 6px; background: #10213c; }
+@media (max-width: 760px) {
+  .lbht-scouting-actions > * { flex: 1 1 auto; }
+}

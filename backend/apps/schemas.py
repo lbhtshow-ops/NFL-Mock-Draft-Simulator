@@ -4,8 +4,9 @@ Defines Pydantic schemas for creating, reading, and updating players, teams, dra
 
 
 # Import necessary packages and modules
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List
+from datetime import datetime
 
 
 # Pydantic schema to create Player
@@ -26,6 +27,9 @@ class PlayerBase(BaseModel):
     year: int
     # Deterministic application-layer bridge only; this is not a canonical FID identifier.
     application_prospect_ref: Optional[str] = None
+    # Backend-authoritative selectability (additive). None = not governed by the runtime policy.
+    draftable: Optional[bool] = None
+    draftability_reason: Optional[str] = None
 
     class Config:
         from_attributes = True
@@ -149,6 +153,7 @@ class MockDraftBase(BaseModel):
     draft_order_source_year: Optional[int] = None
     draft_order_materialized: Optional[bool] = False
     draft_order_status: Optional[str] = None
+    draft_order_snapshot_id: Optional[str] = None
     preview_limited: Optional[bool] = False
     runtime_status: Optional[str] = None
 
@@ -192,6 +197,136 @@ class MockDraftPickUpdate(BaseModel):
     team_id: Optional[int] = None
     draft_pick_id: Optional[int] = None
     original_team_id: Optional[int] = None
+
+class MockDraftTradeChange(BaseModel):
+    asset_type: str = "SELECTION"
+    mock_draft_pick_id: Optional[int] = None
+    asset_uid: Optional[str] = None
+    expected_team_id: int
+    receiving_team_id: int
+
+class MockDraftTradeCreate(BaseModel):
+    changes: list[MockDraftTradeChange]
+    transaction_uid: Optional[str] = None
+    initiator_type: str = "USER_INITIATED"
+
+class MockDraftTradeResult(BaseModel):
+    mock_draft_id: int
+    updated_pick_ids: list[int]
+    updated_asset_uids: list[str] = []
+    status: str
+    transaction_uid: Optional[str] = None
+    replayed: bool = False
+
+class DraftTransactionAssetBase(BaseModel):
+    asset_type: str
+    asset_ref: str
+    previous_team_id: int
+    new_team_id: int
+    asset_metadata_json: str
+    class Config:
+        from_attributes = True
+
+class DraftTransactionBase(BaseModel):
+    transaction_uid: str
+    mock_draft_id: int
+    transaction_type: str
+    initiator_type: str
+    status: str
+    participating_team_ids_json: str
+    created_at: datetime
+    assets: list[DraftTransactionAssetBase] = Field(default_factory=list)
+
+class MockDraftRestartCreate(BaseModel):
+    transaction_uid: str
+    initiator_type: str = "USER_INITIATED"
+
+class MockDraftRestartResult(BaseModel):
+    mock_draft_id: int
+    transaction_uid: str
+    status: str
+    restored_pick_count: int
+    restored_capital_count: int
+    cleared_selection_count: int
+    replayed: bool = False
+
+class DraftCapitalAssetBase(BaseModel):
+    id: int
+    mock_draft_id: int
+    asset_uid: str
+    draft_year: int
+    round: int
+    overall_pick: Optional[int] = None
+    original_team_id: int
+    current_team_id: int
+    ownership_status: str
+    selection_status: str
+    conditional_restriction: Optional[str] = None
+    source_refs_json: str
+    compensatory: bool
+    forfeited: bool
+    baseline_snapshot_id: str
+    class Config:
+        from_attributes = True
+
+class LBHTPromotionWrite(BaseModel):
+    headline: str
+    detail: str = ""
+    content_type: str = "LBHT"
+    sponsor_name: Optional[str] = None
+    logo_url: Optional[str] = None
+    destination_url: Optional[str] = None
+    starts_at: Optional[datetime] = None
+    ends_at: Optional[datetime] = None
+    rotation_weight: int = 1
+    paused: bool = False
+    placement_draft_wire: bool = True
+    placement_live_wire: bool = False
+
+class LBHTPromotionBase(LBHTPromotionWrite):
+    id: int
+    status: str
+    created_at: datetime
+    updated_at: datetime
+    class Config:
+        from_attributes = True
+
+class ContributorOrganizationWrite(BaseModel):
+    display_name: str
+    biography: str = ""
+    logo_url: Optional[str] = None
+    website_url: Optional[str] = None
+    social_links: list[str] = []
+
+class ContributorWrite(BaseModel):
+    organization_id: int
+    display_name: str
+    biography: str = ""
+    avatar_url: Optional[str] = None
+    website_url: Optional[str] = None
+    social_links: list[str] = []
+
+class ContributorScoutingReportWrite(BaseModel):
+    application_prospect_ref: str
+    organization_id: int
+    contributor_id: int
+    title: str
+    report_type: str = "FULL_REPORT"
+    sections: dict = {}
+    grade_value: Optional[str] = None
+    grade_scale: Optional[str] = None
+    observation_date: Optional[datetime] = None
+    film_context: str = ""
+    references: list[str] = []
+    video_url: Optional[str] = None
+    publication_permission: bool = False
+    featured: bool = False
+    change_summary: str = ""
+
+class ContributorEvidenceWrite(BaseModel):
+    trait_context: Optional[str] = None
+    position_context: Optional[str] = None
+    observation: dict
 
 # Pydantic schema to create UserControlledTeam
 class UserControlledTeamCreate(BaseModel):

@@ -1,0 +1,19 @@
+/* BETA-08: Auto mode progress screen (LBHT navy, gold grade accent, blue labels). */
+.p28-auto-draft{min-height:calc(100vh - 74px);display:grid;place-items:center;padding:28px 16px;background:radial-gradient(circle at 85% 0,rgba(61,145,232,.22),transparent 45%),#08111e;color:#f4f8fc}
+.p28-auto-draft__card{width:min(640px,100%);padding:28px;border:1px solid rgba(131,196,255,.24);border-radius:16px;background:linear-gradient(135deg,#172b42,#0d1a29);box-shadow:0 20px 50px #0006}
+.p28-auto-draft__eyebrow{color:#83c4ff;font-weight:850;letter-spacing:.12em;font-size:.8rem}
+.p28-auto-draft h1{margin:6px 0 6px;font-size:clamp(1.6rem,4vw,2.2rem)}
+.p28-auto-draft__lead{margin:0 0 18px;color:#c4d0dc;line-height:1.5}
+.p28-auto-draft__meter{height:12px;border-radius:999px;background:#091522;overflow:hidden;border:1px solid rgba(153,184,216,.18)}
+.p28-auto-draft__meter b{display:block;height:100%;background:linear-gradient(90deg,#3d91e8,#83c4ff);transition:width .2s linear}
+.p28-auto-draft__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0}
+.p28-auto-draft__stats div{padding:10px 12px;border-radius:10px;background:#091522}
+.p28-auto-draft__stats dt{color:#83c4ff;font-size:.8rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.p28-auto-draft__stats dd{margin:4px 0 0;font-weight:800}
+.p28-auto-draft__latest{margin:14px 0 0;color:#eef4fa;line-height:1.45}
+.p28-auto-draft__issue{margin-top:18px;padding:14px;border-left:4px solid #f5b544;border-radius:10px;background:#10213c}
+.p28-auto-draft__issue p{margin:0 0 12px;line-height:1.5}
+.p28-auto-draft__issue div{display:flex;flex-wrap:wrap;gap:10px}
+.p28-auto-draft .p28-button{min-height:44px;padding:10px 16px;display:inline-flex;align-items:center;border:1px solid rgba(153,184,216,.3);border-radius:9px;background:transparent;color:#eef4fa;font-weight:800;text-decoration:none;cursor:pointer}
+.p28-auto-draft .p28-button--gold{background:#f5b544;border-color:#f5b544;color:#171109}
+@media(max-width:620px){.p28-auto-draft__stats{grid-template-columns:1fr}.p28-auto-draft__card{padding:20px}}

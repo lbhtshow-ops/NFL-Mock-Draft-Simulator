@@ -7,18 +7,23 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
 import axios from "axios";
-import Home from "./pages/Home";
-import Draft from "./pages/Draft";
-import Results from "./pages/Results";
+import LBHTApplicationShell from "./components/layout/LBHTApplicationShell.jsx";
 import "./App.css";
+import "./styles/p28-foundation.css";
 
+const Home = lazy(() => import("./pages/Home.jsx"));
+const Draft = lazy(() => import("./pages/Draft.jsx"));
+const Results = lazy(() => import("./pages/Results.jsx"));
 const FootballIntelligenceOperationsCenter = lazy(() =>
   import("./pages/FootballIntelligenceOperationsCenter.jsx")
 );
 
-const DraftRoomPreview = lazy(() => import("./pages/DraftRoomPreview.jsx"));
+const DraftRoomPreview = lazy(() => import("./pages/P28DraftPreview.jsx"));
 const DraftResultsPreview = lazy(() => import("./pages/DraftResultsPreview.jsx"));
 const ProspectVerificationCenter = lazy(() => import("./pages/ProspectVerificationCenter.jsx"));
+const PromotionAdmin = lazy(() => import("./pages/PromotionAdmin.jsx"));
+const ContributorScoutingAdmin = lazy(() => import("./pages/ContributorScoutingAdmin.jsx"));
+const ContributorScoutingWorkspace = lazy(() => import("./pages/ContributorScoutingWorkspace.jsx"));
 
 const footballIntelligenceOperationsEnabled =
   import.meta.env.DEV ||
@@ -61,10 +66,15 @@ function App() {
 
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<Home apiURL={apiURL} />} />
-        <Route path="/draft/:draftId" element={<Draft apiURL={apiURL} />} />
-        <Route path="/results/:draftId" element={<Results apiURL={apiURL} />} />
+      <LBHTApplicationShell>
+       <Routes>
+        <Route path="/" element={<Suspense fallback={<div className="p28-route-state" role="status">Preparing the simulator…</div>}><Home apiURL={apiURL} /></Suspense>} />
+        <Route path="/draft/:draftId" element={<Suspense fallback={<div className="p28-route-state" role="status">Opening the Draft Operations Center…</div>}><Draft apiURL={apiURL} /></Suspense>} />
+        <Route path="/results/:draftId" element={<Suspense fallback={<div className="p28-route-state" role="status">Building the draft recap…</div>}><Results apiURL={apiURL} /></Suspense>} />
+        <Route path="/shared-results/:shareToken" element={<Suspense fallback={<div className="p28-route-state" role="status">Opening shared draft results…</div>}><Results apiURL={apiURL} shared /></Suspense>} />
+        <Route path="/admin/promotions" element={<Suspense fallback={<div className="p28-route-state" role="status">Checking administrator access…</div>}><PromotionAdmin /></Suspense>} />
+        <Route path="/admin/scouting" element={<Suspense fallback={<div className="p28-route-state" role="status">Checking scouting administrator access…</div>}><ContributorScoutingAdmin /></Suspense>} />
+        <Route path="/contributor/scouting" element={<Suspense fallback={<div className="p28-route-state" role="status">Checking contributor access…</div>}><ContributorScoutingWorkspace /></Suspense>} />
         {footballIntelligenceOperationsEnabled && (
           <Route
             path="/__dev/prospect-verification"
@@ -111,7 +121,8 @@ function App() {
             }
           />
         )}
-      </Routes>
+       </Routes>
+      </LBHTApplicationShell>
     </Router>
   );
 }

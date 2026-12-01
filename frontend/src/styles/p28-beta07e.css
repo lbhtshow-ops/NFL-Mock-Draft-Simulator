@@ -1,0 +1,131 @@
+/* BETA-07E: Big Board pager, Simulation Controls visibility and War Room "My Team".
+   Scoped additions only; no existing font size is reduced. */
+
+/* ---------- Big Board pager (Workstream A) ---------- */
+#root .p28-doc .p28-board-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line, rgba(135, 169, 205, .2));
+  min-width: 0;
+}
+#root .p28-doc .p28-board-pager__summary,
+#root .p28-doc .p28-board-pager__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+#root .p28-doc .p28-board-pager__summary small { color: #b6c4d1; font-size: .78rem; white-space: nowrap; }
+#root .p28-doc .p28-board-pager__summary label { display: flex; align-items: center; gap: 6px; color: #b6c4d1; font-size: .78rem; }
+#root .p28-doc .p28-board-pager select {
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--line, #30465b);
+  border-radius: 7px;
+  background: #07131f;
+  color: #fff;
+  font-size: .8rem;
+}
+#root .p28-doc .p28-board-pager__controls > span { color: #dbe7f2; font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#root .p28-doc .p28-board-pager__controls > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #3a5269;
+  border-radius: 7px;
+  background: #1b2d40;
+  color: #e3ecf4;
+  font-size: .8rem;
+  font-weight: 700;
+}
+#root .p28-doc .p28-board-pager__controls > button:disabled { opacity: .45; cursor: not-allowed; }
+#root .p28-doc .p28-board-pager__controls > button:not(:disabled):hover { border-color: #5fb0ff; }
+
+@media (max-width: 760px) {
+  /* Row 1: range + per page. Row 2: Prev · page of pages · Next. */
+  #root .p28-doc .p28-board-pager {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+  #root .p28-doc .p28-board-pager__summary { justify-content: space-between; }
+  #root .p28-doc .p28-board-pager__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+  }
+  #root .p28-doc .p28-board-pager__controls > button { min-height: 44px; min-width: 0; width: 100%; font-size: .85rem; }
+  #root .p28-doc .p28-board-pager select { min-height: 44px; }
+
+  /* ---------- Simulation Controls button (Workstream C) ---------- */
+  #root .p28-doc.p35-r5 .p28-command-deck > .r6-controls-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 3px 8px;
+    line-height: 1.15;
+    text-align: left;
+    border: 1px solid #5fb0ff;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(61, 145, 232, .26), rgba(61, 145, 232, .12));
+    box-shadow: inset 0 0 0 1px rgba(95, 176, 255, .12);
+    color: #eaf5ff;
+    font-size: .8rem;
+    font-weight: 750;
+    letter-spacing: .01em;
+  }
+  #root .p28-doc.p35-r5 .p28-command-deck > .r6-controls-toggle[aria-expanded="true"] {
+    background: rgba(61, 145, 232, .34);
+    border-color: #8cc8ff;
+  }
+  #root .p28-doc.p35-r5 .p28-command-deck > .r6-controls-toggle:focus-visible { outline: 2px solid #8cc8ff; outline-offset: 2px; }
+  #root .p28-doc.p35-r5 .r6-controls-toggle__icon { flex: 0 0 auto; color: #8cc8ff; }
+}
+
+/* ---------- War Room "My Team" (Workstream D) ---------- */
+#root .p28-war-room > header { flex-wrap: wrap; }
+#root .p28-war-room__team-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+#root .p28-my-team { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+#root .p28-my-team > span { color: #cdb8f3; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+#root .p28-my-team > button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #ac8ae2;
+  border-radius: 8px;
+  background: #2a2140;
+  color: #f1e9ff;
+  font-size: .82rem;
+  font-weight: 750;
+}
+#root .p28-my-team > button:hover { background: #33284f; }
+#root .p28-my-team > button.is-active { background: #3b2d5c; box-shadow: inset 0 -2px #ac8ae2; }
+#root .p28-my-team > button:focus-visible { outline: 2px solid #d9c1ff; outline-offset: 2px; }
+@media (max-width: 760px) {
+  #root .p28-war-room__team-controls { width: 100%; justify-content: stretch; }
+  #root .p28-war-room__team-controls > select { flex: 1 1 160px; min-height: 44px; }
+  #root .p28-my-team > button { min-height: 44px; }
+}
+
+/* ---------- Help & Tutorial entry in the Draft Room header (Workstream G) ---------- */
+#root .p28-doc .p28-doc-nav .p28-doc-help { margin-left: auto; }
+@media (max-width: 760px) {
+  /* Phones use More → Help & Tutorial. */
+  #root .p28-doc .p28-doc-nav .p28-doc-help { display: none; }
+}

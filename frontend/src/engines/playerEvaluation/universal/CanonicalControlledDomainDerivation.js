@@ -150,7 +150,9 @@ export function deriveControlledCanonicalDomainSignal({
   // Each independent group receives equal influence so repeated observations from
   // one source family cannot overpower genuinely independent evidence.
   const score = Math.round(groupResults.reduce((sum, item) => sum + item.score, 0) / groupResults.length);
-  const meanEvidenceConfidence = eligible.reduce((sum, item) => sum + item.confidence, 0) / eligible.length;
+  // Confidence, like ability, is consolidated once per independent publisher
+  // group so repeated articles from one group cannot inflate the composite.
+  const meanEvidenceConfidence = groupResults.reduce((sum, item) => sum + item.confidence, 0) / groupResults.length;
   const coverageFactor = clamp(eligible.length / minimumEvidenceCount, 0, 1);
   const independenceFactor = clamp(groupResults.length / minimumIndependentGroups, 0, 1);
   const confidence = Number((meanEvidenceConfidence * coverageFactor * independenceFactor).toFixed(3));

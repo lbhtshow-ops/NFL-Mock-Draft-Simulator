@@ -1,0 +1,198 @@
+/* DR-NEW-05B: independent trade UI, no legacy trade-next styles */
+.ltw-overlay,.ltw-overlay *{box-sizing:border-box}.ltw-overlay{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:center;justify-content:center;background:rgba(3,8,14,.88);padding:14px;color:#f3f6fb;font-family:inherit}.ltw-shell{width:min(1460px,100%);height:min(920px,calc(100dvh - 28px));overflow:auto;overscroll-behavior:contain;background:linear-gradient(150deg,#1c2936,#101820 52%,#16232e);border:1px solid #455260;border-radius:18px;box-shadow:0 35px 120px #000d;display:flex;flex-direction:column}.ltw-shell button,.ltw-shell select{font:inherit;color:#f3f6fb}.ltw-heading{padding:22px 26px 16px;display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #344250;background:linear-gradient(100deg,rgba(240,82,93,.12),transparent 55%)}.ltw-heading h2{margin:3px 0 5px;font-size:clamp(24px,3vw,34px);color:#fff}.ltw-heading p{color:#acbbca;margin:0;font-size:13px}.ltw-kicker{color:#f0525d;font-size:11px;font-weight:800;letter-spacing:.13em}.ltw-close{align-self:start;background:#2a3744;border:1px solid #455260;border-radius:8px;padding:9px 14px;cursor:pointer}.ltw-pair{display:grid;grid-template-columns:minmax(0,1fr) 45px minmax(0,1fr);align-items:end;gap:16px;padding:18px 26px}.ltw-pair label{display:grid;gap:8px;font-size:12px;font-weight:800;color:#aab9c8}.ltw-pair select{width:100%;min-width:0;padding:12px;background:#111c27;border:1px solid #445364;border-radius:9px}.ltw-swap{text-align:center;color:#f0525d;font-size:26px}.ltw-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.82fr) minmax(0,1fr);gap:14px;padding:0 26px 20px;flex:1;min-height:0}.ltw-team,.ltw-evaluation{min-width:0;background:#202e3c;border:1px solid #394959;border-radius:13px;padding:17px;display:flex;flex-direction:column}.ltw-team header{padding-bottom:13px;border-bottom:1px solid #384859}.ltw-team header span{color:#f0525d;font-size:10px;letter-spacing:.12em;font-weight:800}.ltw-team h3,.ltw-evaluation h3{color:#fff;margin:6px 0;font-size:19px}.ltw-team header small{color:#aab9c8}.ltw-assets{display:grid;gap:8px;align-content:start;overflow-y:auto;max-height:440px;padding-top:13px}.ltw-assets button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;background:#14212d;border:1px solid #344454;border-radius:10px;cursor:pointer}.ltw-assets button[aria-pressed=true]{background:#342a34;border-color:#f0525d}.ltw-assets button:hover{border-color:#f0525d}.ltw-assets button strong,.ltw-assets button small{display:block}.ltw-assets button strong{font-size:13px}.ltw-assets button small{color:#aab9c8;font-size:11px;margin-top:3px}.ltw-asset-icon{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:7px;background:#314353;color:#fff;font-weight:800}.ltw-asset-state{margin-left:auto;color:#f9a1a7;font-size:11px}.ltw-evaluation{background:#182633}.ltw-verdict{background:#293949;border-left:3px solid #f0525d;padding:16px;margin:14px 0;border-radius:7px}.ltw-verdict small,.ltw-verdict strong{display:block}.ltw-verdict small{color:#aab9c8}.ltw-verdict strong{font-size:19px;margin-top:6px}.ltw-stat{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #344353;padding:12px 0;font-size:12px}.ltw-stat span{color:#aab9c8}.ltw-reasons{color:#b9c7d4;font-size:12px;line-height:1.6}.ltw-reasons ul{padding-left:18px}.ltw-empty{color:#aab9c8;font-size:12px}.ltw-footer{position:sticky;bottom:0;background:#15222e;border-top:1px solid #3b4a59;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 26px}.ltw-footer>span{color:#b7c5d2;font-size:12px}.ltw-footer>div{display:flex;gap:8px}.ltw-footer button{background:#283747;border:1px solid #445364;border-radius:9px;padding:12px 16px;cursor:pointer}.ltw-footer .ltw-submit{background:#f0525d;color:#151b22;font-weight:850;border-color:#f0525d}.ltw-footer .ltw-submit:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:850px){.ltw-main{grid-template-columns:1fr}.ltw-assets{max-height:230px}.ltw-pair,.ltw-main{padding-left:14px;padding-right:14px}.ltw-heading,.ltw-footer{padding:15px}.ltw-shell{height:calc(100dvh - 16px)}.ltw-overlay{padding:8px}}
+@media(max-width:440px){.ltw-pair{gap:6px;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}.ltw-pair select{font-size:11px;padding:10px 5px}.ltw-swap{font-size:17px}.ltw-footer{align-items:stretch;flex-direction:column}.ltw-footer>div button{flex:1;padding:10px 7px;font-size:11px}}
+
+/* DR-NEW-05C: trade action footer never overlays content */
+.ltw-shell{overflow:hidden!important;min-height:0}
+.ltw-heading,.ltw-pair,.ltw-footer{flex-shrink:0}
+.ltw-main{overflow-y:auto;min-height:0;align-content:stretch;padding-bottom:16px;scrollbar-gutter:stable}
+.ltw-footer{position:relative!important;bottom:auto!important;z-index:1;flex-shrink:0;background:#162633;box-shadow:0 -6px 18px #050a102b}
+.ltw-footer .ltw-submit{color:#fff!important;background:#b83347!important;border-color:#df4b60!important}
+.ltw-footer .ltw-submit:not(:disabled){background:#f0525d!important;color:#111820!important}
+@media(max-width:850px){.ltw-main{overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr)}.ltw-team,.ltw-evaluation{min-height:180px}.ltw-assets{max-height:220px}}
+@media(max-height:680px){.ltw-heading{padding:11px 18px}.ltw-pair{padding-top:10px;padding-bottom:10px}.ltw-footer{padding:10px 18px}}
+
+/* DR-NEW-05D: trade builder uses blue for selection and teal for intelligence; red reserved for rejection */
+.ltw-overlay .ltw-heading{background:linear-gradient(100deg,#4a9eff1e,transparent 60%)}
+.ltw-overlay .ltw-kicker,.ltw-overlay .ltw-team header span{color:#86c5ff}
+.ltw-overlay .ltw-swap{color:#37c6c0}
+.ltw-overlay .ltw-assets button[aria-pressed=true]{background:#1b3e50;border-color:#4a9eff}
+.ltw-overlay .ltw-assets button:hover{border-color:#4a9eff}
+.ltw-overlay .ltw-asset-state{color:#85dcd7}
+.ltw-overlay .ltw-verdict{border-left-color:#37c6c0}
+.ltw-overlay .ltw-pair select:focus-visible,.ltw-overlay button:focus-visible{outline:2px solid #4a9eff;outline-offset:2px}
+.ltw-team header{border-top:3px solid var(--trade-team-accent,#4a9eff);padding-top:10px}.ltw-tendencies{display:grid;gap:4px;margin:12px 0;padding:12px;border:1px solid #365368;border-radius:9px;background:#122432}.ltw-tendencies span,.ltw-tendencies small{color:#aab9c8;font-size:12px}.ltw-tendencies strong{text-transform:capitalize}.ltw-secondary{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;padding:0 26px 18px}.ltw-secondary>section{min-width:0;background:#182633;border:1px solid #394959;border-radius:13px;padding:16px}.ltw-secondary h3{margin:5px 0 12px}.ltw-offer-list,.ltw-history{display:grid;gap:8px;margin:0;padding:0}.ltw-offer-list article{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px;background:#12212d;border:1px solid #33495a;border-radius:9px}.ltw-offer-list article div{display:grid}.ltw-offer-list small,.ltw-offer-list article>span{color:#aab9c8;font-size:12px}.ltw-offer-list button{padding:8px 10px;background:#1d4d67;border:1px solid #4a9eff;border-radius:7px;cursor:pointer}.ltw-history{list-style:none}.ltw-history li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 0;border-bottom:1px solid #30404d}.ltw-history li span{grid-column:1;color:#b9c7d4;font-size:12px}.ltw-history li small{grid-column:2;grid-row:1/3;color:#8799aa}.ltw-history strong{font-size:13px}
+@media(max-width:850px){.ltw-secondary{grid-template-columns:1fr;padding-left:14px;padding-right:14px}.ltw-offer-list article{grid-template-columns:1fr auto}.ltw-offer-list button{grid-column:1/-1}.ltw-secondary>section{min-height:auto}}
+.ltw-tabs{display:flex;gap:4px;padding:10px 26px;border-bottom:1px solid #344250;background:#111d28}.ltw-tabs button{min-height:40px;padding:8px 15px;border:1px solid transparent;border-radius:8px;background:transparent;color:#aebdca;cursor:pointer;font-weight:800}.ltw-tabs button.is-active{border-color:#426783;background:#1e3548;color:#fff}.ltw-tabs b{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;border-radius:10px;background:#f0525d;color:#fff;font-size:11px}.ltw-tab-panel{flex:1;min-height:0;overflow:auto;margin:16px 26px;padding:18px;background:#182633;border:1px solid #394959;border-radius:13px}.ltw-tab-panel h3{margin:5px 0 16px}.ltw-dismissed{margin-top:18px;padding-top:12px;border-top:1px solid #344553;color:#aebdca}.ltw-dismissed summary{cursor:pointer;font-weight:800}.ltw-dismissed>div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #2d3c49;font-size:12px}.ltw-dismissed button{padding:7px 10px;border:1px solid #49647a;border-radius:7px;background:#1b3041;cursor:pointer}
+@media(max-width:850px){.ltw-tabs{padding:8px 14px;overflow-x:auto}.ltw-tabs button{white-space:nowrap}.ltw-tab-panel{margin:12px 14px}.ltw-offer-list article{grid-template-columns:1fr}.ltw-offer-list article>span{grid-row:auto}.ltw-dismissed>div{align-items:flex-start;flex-direction:column}}
+.ltw-offer-list article.is-active{border-color:#4a9eff;background:#173044}.ltw-offer-actions{display:flex!important;flex-wrap:wrap;gap:6px;grid-column:1/-1}.ltw-offer-actions button{flex:1;min-width:72px}.ltw-offer-actions .is-accept{background:#176b58;border-color:#37c6a0}.ltw-offer-actions .is-reject{background:#702a38;border-color:#df4b60}
+.ltw-asset-year{border:1px solid #33495a;border-radius:10px;background:#111d28;overflow:hidden}.ltw-asset-year>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;color:#d9e7f2;font-size:12px}.ltw-asset-year>summary span{color:#8fa5b7;font-size:11px}.ltw-asset-year>div{display:grid;gap:7px;padding:0 8px 8px}.ltw-assets button:disabled{cursor:not-allowed;opacity:.58;border-style:dashed}.ltw-assets button:disabled:hover{border-color:#344454}.ltw-asset-restriction{color:#f4bd72!important}.ltw-asset-year+ .ltw-asset-year{margin-top:2px}
+
+/* P32C: each franchise owns an independent, accessible capital viewport. */
+/* P33B: the panel owns the available height; only its asset viewport scrolls. */
+.ltw-team{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.ltw-assets{display:block;min-width:0;min-height:0;max-height:none;overflow-y:scroll;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#5b819e #101a24}
+.ltw-asset-year{display:block;min-width:0;min-height:max-content;overflow:visible;contain:none}
+.ltw-asset-year>summary,.ltw-asset-year>div,.ltw-assets button{min-height:max-content;flex-shrink:0}
+.ltw-asset-year>div{overflow:visible}
+.ltw-assets::-webkit-scrollbar,.ltw-evaluation::-webkit-scrollbar{width:11px}
+.ltw-assets::-webkit-scrollbar-track,.ltw-evaluation::-webkit-scrollbar-track{background:#101a24;border-radius:8px}
+.ltw-assets::-webkit-scrollbar-thumb,.ltw-evaluation::-webkit-scrollbar-thumb{background:#4e718c;border:2px solid #101a24;border-radius:8px}
+.ltw-assets::-webkit-scrollbar-thumb:hover,.ltw-evaluation::-webkit-scrollbar-thumb:hover{background:#6d9abb}
+.ltw-assets:focus{outline:1px solid #4a9eff;outline-offset:-2px}
+.ltw-evaluation{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#5b819e #101a24}
+@media(min-width:851px){.ltw-main{overflow:hidden!important;grid-template-rows:minmax(0,1fr)}.ltw-team,.ltw-evaluation{height:100%;min-height:0;max-height:none}}
+@media(max-width:850px){.ltw-main{overflow-y:auto!important}.ltw-team{min-height:0;overflow:visible}.ltw-assets{height:min(42dvh,330px);max-height:min(42dvh,330px)}.ltw-evaluation{max-height:min(42dvh,330px)}}
+
+/* P35-R7 TRADE TYPOGRAPHY
+   Trade Center is rendered outside the Draft Room via a portal.
+   Preview-only scope follows the active R6 presentation.
+*/
+
+body:has(.p28-doc.p35-r5) .ltw-overlay {
+    font-size:17px;
+    line-height:1.5;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-heading h2 {
+    font-size:32px;
+    line-height:1.2;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-heading p {
+    font-size:16px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-kicker,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-team header span,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-pair label > span {
+    font-size:14px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-team header h3,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-evaluation h3,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-tab-panel h3 {
+    font-size:22px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-team header small {
+    font-size:15px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay button,
+body:has(.p28-doc.p35-r5) .ltw-overlay select {
+    font-size:16px;
+    min-height:44px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-assets button {
+    min-width:0;
+    padding:14px 10px;
+    gap:9px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-assets button > span {
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-assets button strong {
+    font-size:17px;
+    line-height:1.4;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-assets button small {
+    font-size:14px;
+    line-height:1.45;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-asset-state {
+    font-size:14px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-asset-year > summary {
+    font-size:16px;
+    flex-wrap:wrap;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-asset-year > summary span {
+    font-size:14px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-verdict small {
+    font-size:14px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-verdict strong {
+    font-size:22px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-stat {
+    font-size:16px;
+    flex-wrap:wrap;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-stat strong {
+    font-size:18px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-reasons,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-empty {
+    font-size:16px;
+    line-height:1.6;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-tendencies span,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-tendencies small {
+    font-size:14px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-tendencies strong {
+    font-size:18px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-offer-list strong,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-history strong {
+    font-size:18px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-offer-list small,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-offer-list article > span,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-history li span,
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-dismissed > div {
+    font-size:16px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-history li small {
+    font-size:13px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-footer > span {
+    font-size:15px;
+}
+
+body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-footer > div {
+    flex-wrap:wrap;
+}
+
+@media(max-width:850px) {
+    body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-heading h2 {
+        font-size:26px;
+    }
+
+    body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-heading p {
+        font-size:14px;
+    }
+
+    body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-pair select,
+    body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-footer button {
+        font-size:14px;
+    }
+
+    body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-footer > div button {
+        flex:1 1 120px;
+    }
+}
+
+/* END P35-R7 TRADE TYPOGRAPHY */

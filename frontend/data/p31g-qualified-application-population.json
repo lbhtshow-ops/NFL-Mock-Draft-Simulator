@@ -1,0 +1,22 @@
+{
+  "contract": "QualifiedApplicationProspectPopulation",
+  "contractVersion": "1.0.0",
+  "draftYear": 2027,
+  "qualificationDecisionRef": "LBHT_FIE_MDS_P31E_C_FINAL_QUALIFICATION_20261128-125403_V1",
+  "canonicalIdentityAuthority": false,
+  "rankAuthority": "RETAINED_EXTERNAL_MARKET_OBSERVATION_NOT_COMPOSITE_CONSENSUS",
+  "rows": [
+    { "displayName": "Xavier Gilliam", "position": "DL", "program": "Tennessee", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:xavier-gilliam", "candidateRef": "population-candidate:2027:xavier-gilliam", "seedRank": 6 },
+    { "displayName": "Deuce Alexander", "position": "WR", "program": "Ole Miss", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:deuce-alexander", "candidateRef": "population-candidate:2027:deuce-alexander", "seedRank": 20 },
+    { "displayName": "A.J. Holmes Jr.", "position": "DL", "program": "Texas Tech", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:a-j-holmes-jr", "candidateRef": "population-candidate:2027:a-j-holmes-jr", "seedRank": 21 },
+    { "displayName": "Iapani Laloulu", "position": "IOL", "program": "Oregon", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:iapani-laloulu", "candidateRef": "population-candidate:2027:iapani-laloulu", "seedRank": 21 },
+    { "displayName": "Brauntae Johnson", "position": "S", "program": "Notre Dame", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:brauntae-johnson", "candidateRef": "population-candidate:2027:brauntae-johnson", "seedRank": 25 },
+    { "displayName": "Zereoue Williams", "position": "OT", "program": "Utah", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:zereoue-williams", "candidateRef": "population-candidate:2027:zereoue-williams", "seedRank": 28 },
+    { "displayName": "Reed Harris", "position": "WR", "program": "Arizona State", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:reed-harris", "candidateRef": "population-candidate:2027:reed-harris", "seedRank": 29 },
+    { "displayName": "Austin Simmons", "position": "QB", "program": "Missouri", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:austin-simmons", "candidateRef": "population-candidate:2027:austin-simmons", "seedRank": 30 },
+    { "displayName": "Austin Siereveld", "position": "IOL", "program": "Ohio State", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:austin-siereveld", "candidateRef": "population-candidate:2027:austin-siereveld", "seedRank": 38 },
+    { "displayName": "PJ Williams", "position": "OT", "program": "SMU", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:pj-williams", "candidateRef": "population-candidate:2027:pj-williams", "seedRank": 41 },
+    { "displayName": "Mario Craver", "position": "WR", "program": "Texas A&M", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:mario-craver", "candidateRef": "population-candidate:2027:mario-craver", "seedRank": 48 },
+    { "displayName": "Isaiah Sategna III", "position": "WR", "program": "Oklahoma", "draftYear": 2027, "applicationProspectRef": "app-prospect:2027:isaiah-sategna-iii", "candidateRef": "population-candidate:2027:isaiah-sategna-iii", "seedRank": 49 }
+  ]
+}

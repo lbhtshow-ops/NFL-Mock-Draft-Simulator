@@ -1,0 +1,6 @@
+export const P28_GATE_A_DRAFT_WIRE_ITEMS = Object.freeze([
+  Object.freeze({ id:"wire-p28-drafttek-20260930", type:"prospect", headline:"DraftTek publishes expanded 2027 prospect board", detail:"The staff board provides a broad positional market reference across the projected draft range; LBHT retains it as a market observation rather than an external grade.", publisher:"DraftTek", attribution:"DraftTek Scouting Staff", publishedAt:"2026-09-30T00:00:00.000Z", href:"https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-Page-1.asp", subjectRefs:Object.freeze(["draft-class:2027"]), reportingClassification:"PUBLISHED_MARKET_ANALYSIS", priority:42 }),
+  Object.freeze({ id:"wire-p28-draftsharks-20260807", type:"prospect", headline:"Shane Hallam publishes 2027 NFL Draft Top 100", detail:"The direct analyst board adds an independent market-ranking group and position-level draft context without importing external numeric grades into LBHT evaluations.", publisher:"DraftSharks", attribution:"Shane Hallam · DraftSharks", publishedAt:"2026-08-07T00:00:00.000Z", href:"https://www.draftsharks.com/article/nfl-draft-big-board", subjectRefs:Object.freeze(["draft-class:2027"]), reportingClassification:"PUBLISHED_MARKET_ANALYSIS", priority:44 }),
+]);
+
+export default P28_GATE_A_DRAFT_WIRE_ITEMS;

@@ -6,14 +6,57 @@ Defines CRUD operations for players, teams, draft picks, mock drafts, mock draft
 # Import necessary packages
 from sqlalchemy.orm import Session
 from sqlalchemy import text
+import hashlib
+import json
+import os
 from . import models, schemas
 from .runtime_draft_order import resolve_runtime_draft_order
+from .draft_capital_materializer import materialize_session_draft_capital
+from .projected_draft_order import resolve_projected_assignments
+from .prospect_draftability import DraftabilityIndex, NOT_AUTHORIZED_DETAIL, annotate_draftability
+from fastapi import HTTPException
 from .application_inventory_2027 import (
     RUNTIME_INVENTORY_SOURCE,
     RUNTIME_INVENTORY_STATUS,
     RUNTIME_INVENTORY_VERSION,
     runtime_inventory_rows,
 )
+from .runtime_prospect_identity import is_runtime_identity_authorized
+
+
+DURABLE_TRANSACTION_ENV = "LBHT_P28_DURABLE_TRANSACTION_SCHEMA_ENABLED"
+DURABLE_INITIATORS = {"USER_INITIATED", "INCOMING_CPU", "AUTONOMOUS_CPU_TO_CPU", "SYSTEM_RESTART"}
+
+
+def _durable_transactions_enabled():
+    return os.getenv(DURABLE_TRANSACTION_ENV, "").lower() == "true"
+
+
+def _request_fingerprint(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _capture_session_ownership_baseline(db: Session, mock_draft_id: int):
+    if not _durable_transactions_enabled():
+        return 0
+    db.flush()
+    if db.query(models.DraftOwnershipBaseline.id).filter(models.DraftOwnershipBaseline.mock_draft_id == mock_draft_id).first():
+        raise ValueError("Session ownership baseline already exists")
+    rows = []
+    for pick in db.query(models.MockDraftPick).filter(models.MockDraftPick.mock_draft_id == mock_draft_id).all():
+        rows.append(models.DraftOwnershipBaseline(
+            mock_draft_id=mock_draft_id, asset_type="SELECTION", asset_ref=str(pick.id),
+            baseline_team_id=pick.team_id, baseline_selection_status="UNSELECTED",
+            baseline_metadata_json=json.dumps({"originalTeamId": pick.original_team_id}, separators=(",", ":")),
+        ))
+    for asset in db.query(models.DraftCapitalAsset).filter(models.DraftCapitalAsset.mock_draft_id == mock_draft_id).all():
+        rows.append(models.DraftOwnershipBaseline(
+            mock_draft_id=mock_draft_id, asset_type="CAPITAL", asset_ref=asset.asset_uid,
+            baseline_team_id=asset.current_team_id, baseline_selection_status=asset.selection_status,
+            baseline_metadata_json=json.dumps({"ownershipStatus": asset.ownership_status}, separators=(",", ":")),
+        ))
+    db.add_all(rows)
+    return len(rows)
 
 
 # Create player and add to database
@@ -40,6 +83,8 @@ def get_players(db: Session, year: int = 2025):
 # Update player information in the database
 def update_player(db: Session, player_id: int, player: schemas.PlayerUpdate):
     db_player = db.query(models.Player).filter(models.Player.id == player_id).first()
+    if db_player is None:  # BETA-08: missing player -> 404 (was an AttributeError/500)
+        return None
     if db_player.name:
         if player.name:
             db_player.name = player.name
@@ -236,7 +281,7 @@ def _ensure_2027_application_inventory_players(db: Session):
 # For the 2027 product-development path, the legacy runtime consumes the approved
 # Application Prospect Catalog materialization and a runtime-materialized draft-order
 # template when needed.
-def create_mock_draft_bootstrap(db: Session, payload: schemas.MockDraftBootstrapCreate):
+def create_mock_draft_bootstrap(db: Session, payload: schemas.MockDraftBootstrapCreate, owner_user_id: str | None = None):
     try:
         if not 1 <= payload.num_rounds <= 7:
             raise ValueError("num_rounds must be between 1 and 7")
@@ -255,10 +300,15 @@ def create_mock_draft_bootstrap(db: Session, payload: schemas.MockDraftBootstrap
             num_rounds=payload.num_rounds,
         )
 
+        # Session-specific projected order (read-only). Resolved before any session row
+        # is written so an invalid snapshot rejects the draft cleanly.
+        projected_order = resolve_projected_assignments(db, order_resolution.picks, payload.year)
+
         db_mock_draft = models.MockDraft(
             name=payload.name,
             num_rounds=payload.num_rounds,
-            year=payload.year
+            year=payload.year,
+            owner_user_id=owner_user_id
         )
         db.add(db_mock_draft)
         db.flush()
@@ -289,12 +339,19 @@ def create_mock_draft_bootstrap(db: Session, payload: schemas.MockDraftBootstrap
                 draft_picks = draft_picks[: len(inventory_players)]
 
         for pick in draft_picks:
+            original_team_id, current_team_id = (
+                projected_order.assignments.get(int(pick.id), (pick.original_team_id, pick.current_team_id))
+                if projected_order else (pick.original_team_id, pick.current_team_id)
+            )
             db.add(models.MockDraftPick(
                 mock_draft_id=db_mock_draft.id,
                 draft_pick_id=pick.id,
-                team_id=pick.current_team_id,
-                original_team_id=pick.original_team_id
+                team_id=current_team_id,
+                original_team_id=original_team_id
             ))
+
+        draft_capital_result = materialize_session_draft_capital(db, db_mock_draft)
+        baseline_count = _capture_session_ownership_baseline(db, db_mock_draft.id)
 
         db.commit()
         db.refresh(db_mock_draft)
@@ -306,7 +363,11 @@ def create_mock_draft_bootstrap(db: Session, payload: schemas.MockDraftBootstrap
         db_mock_draft.draft_order_source_year = order_resolution.source_year
         db_mock_draft.draft_order_materialized = order_resolution.materialized
         db_mock_draft.draft_order_status = order_resolution.status
+        db_mock_draft.draft_order_snapshot_id = projected_order.snapshot_id if projected_order else None
         db_mock_draft.preview_limited = preview_limited
+        db_mock_draft.draft_capital_status = draft_capital_result["status"]
+        db_mock_draft.draft_capital_asset_count = draft_capital_result["created"]
+        db_mock_draft.ownership_baseline_asset_count = baseline_count
         db_mock_draft.runtime_status = (
             RUNTIME_INVENTORY_STATUS if payload.year == 2027 else "LEGACY_RUNTIME"
         )
@@ -323,8 +384,8 @@ def create_mock_draft_bootstrap(db: Session, payload: schemas.MockDraftBootstrap
         raise
 
 # Create mock draft and add to database
-def create_mock_draft(db: Session, mock_draft: schemas.MockDraftCreate):
-    db_mock_draft = models.MockDraft(name=mock_draft.name, num_rounds=mock_draft.num_rounds, year=mock_draft.year)
+def create_mock_draft(db: Session, mock_draft: schemas.MockDraftCreate, owner_user_id: str | None = None):
+    db_mock_draft = models.MockDraft(name=mock_draft.name, num_rounds=mock_draft.num_rounds, year=mock_draft.year, owner_user_id=owner_user_id)
     db.add(db_mock_draft)
     db.commit()
     db.refresh(db_mock_draft)
@@ -375,25 +436,303 @@ def get_mock_draft_pick(db: Session, mock_draft_pick_id: int):
 
 # Retrieve all mock draft picks for specified mock draft from database, with pagination support
 def get_mock_draft_picks(db: Session, mock_draft_id: int, skip: int = 0, limit: int = 300):
-    return db.query(models.MockDraftPick).filter(models.MockDraftPick.mock_draft_id == mock_draft_id).offset(skip).limit(limit).all()
+    return (
+        db.query(models.MockDraftPick)
+        .join(models.DraftPick, models.MockDraftPick.draft_pick_id == models.DraftPick.id)
+        .filter(models.MockDraftPick.mock_draft_id == mock_draft_id)
+        .order_by(models.DraftPick.pick_number.asc(), models.MockDraftPick.id.asc())
+        .offset(skip)
+        .limit(limit)
+        .all()
+    )
 
 # Update mock draft pick information in the database
 def update_mock_draft_pick(db: Session, mock_draft_pick_id: int, mock_draft_pick: schemas.MockDraftPickUpdate):
-    db_mock_draft_pick = db.query(models.MockDraftPick).filter(models.MockDraftPick.id == mock_draft_pick_id).first()
-    if db_mock_draft_pick:
-        if mock_draft_pick.mock_draft_id:
-            db_mock_draft_pick.mock_draft_id = mock_draft_pick.mock_draft_id
-        if mock_draft_pick.player_id:
-            db_mock_draft_pick.player_id = mock_draft_pick.player_id
-        if mock_draft_pick.team_id:
-            db_mock_draft_pick.team_id = mock_draft_pick.team_id
-        if mock_draft_pick.draft_pick_id:
-            db_mock_draft_pick.draft_pick_id = mock_draft_pick.draft_pick_id
-        if mock_draft_pick.original_team_id:
-            db_mock_draft_pick.original_team_id = mock_draft_pick.original_team_id
-        db.commit()
-        db.refresh(db_mock_draft_pick)
+    # BETA-08: lock the pick row so two concurrent writers (for example the same Auto
+    # draft open in two tabs) are serialized instead of both being accepted.
+    db_mock_draft_pick = (
+        db.query(models.MockDraftPick)
+        .filter(models.MockDraftPick.id == mock_draft_pick_id)
+        .with_for_update()
+        .first()
+    )
+    if db_mock_draft_pick is None:
+        return None
+
+    # Distinguish an omitted player_id from an explicit null (undo).
+    supplied = getattr(mock_draft_pick, "model_fields_set", None)
+    if supplied is None:
+        supplied = getattr(mock_draft_pick, "__fields_set__", set())
+    player_supplied = "player_id" in supplied
+
+    # The pick-update endpoint cannot move a pick between sessions
+    # or substitute a different draft-order record.
+    for protected_field in ("mock_draft_id", "draft_pick_id"):
+        if protected_field in supplied:
+            raise HTTPException(
+                status_code=422,
+                detail=f"{protected_field} cannot be changed through this endpoint",
+            )
+
+    draft = (
+        db.query(models.MockDraft)
+        .filter(models.MockDraft.id == db_mock_draft_pick.mock_draft_id)
+        .first()
+    )
+    if draft is None:
+        raise HTTPException(status_code=422, detail="Draft session not found")
+
+    # BETA-08: a made pick is never overwritten with a different prospect. Re-saving the
+    # same prospect is idempotent; undo (explicit null) is unchanged.
+    if (
+        player_supplied
+        and mock_draft_pick.player_id is not None
+        and db_mock_draft_pick.player_id is not None
+        and db_mock_draft_pick.player_id != mock_draft_pick.player_id
+    ):
+        raise HTTPException(
+            status_code=409,
+            detail="Pick already made; reload the saved draft",
+        )
+
+    if player_supplied and mock_draft_pick.player_id is not None:
+        player = (
+            db.query(models.Player)
+            .filter(models.Player.id == mock_draft_pick.player_id)
+            .first()
+        )
+        if player is None:
+            raise HTTPException(status_code=422, detail="Prospect does not exist")
+        if player.year != draft.year:
+            raise HTTPException(status_code=422, detail="Prospect draft year mismatch")
+
+        # Single backend authority (also exposed as Player.draftable by the inventory API).
+        draftable, _reason = DraftabilityIndex().evaluate(player)
+        if not draftable:
+            raise HTTPException(status_code=422, detail=NOT_AUTHORIZED_DETAIL)
+
+        duplicate = (
+            db.query(models.MockDraftPick)
+            .filter(
+                models.MockDraftPick.mock_draft_id == db_mock_draft_pick.mock_draft_id,
+                models.MockDraftPick.player_id == player.id,
+                models.MockDraftPick.id != db_mock_draft_pick.id,
+            )
+            .first()
+        )
+        if duplicate is not None:
+            raise HTTPException(
+                status_code=409,
+                detail="Prospect already selected in this draft",
+            )
+
+    if player_supplied:
+        db_mock_draft_pick.player_id = mock_draft_pick.player_id
+
+    # Preserve existing trade and ownership-field update behavior.
+    if mock_draft_pick.team_id:
+        db_mock_draft_pick.team_id = mock_draft_pick.team_id
+    if mock_draft_pick.original_team_id:
+        db_mock_draft_pick.original_team_id = mock_draft_pick.original_team_id
+
+    db.commit()
+    db.refresh(db_mock_draft_pick)
     return db_mock_draft_pick
+
+def execute_mock_draft_trade(db: Session, mock_draft_id: int, trade: schemas.MockDraftTradeCreate):
+    try:
+        if not trade.changes or len(trade.changes) > 16:
+            raise HTTPException(status_code=422, detail="A trade requires between 1 and 16 pick changes")
+        if trade.initiator_type not in DURABLE_INITIATORS - {"SYSTEM_RESTART"}:
+            raise HTTPException(status_code=422, detail="Unsupported trade initiator type")
+        durable = _durable_transactions_enabled()
+        if durable and (not trade.transaction_uid or len(trade.transaction_uid) > 80):
+            raise HTTPException(status_code=422, detail="Durable trades require a bounded transaction UID")
+        fingerprint = _request_fingerprint({
+            "type": "TRADE", "initiator": trade.initiator_type,
+            "changes": [change.model_dump() for change in trade.changes],
+        })
+        if durable:
+            existing_transaction = db.query(models.DraftTransaction).filter(
+                models.DraftTransaction.mock_draft_id == mock_draft_id,
+                models.DraftTransaction.transaction_uid == trade.transaction_uid,
+            ).first()
+            if existing_transaction:
+                if existing_transaction.transaction_type != "TRADE" or existing_transaction.request_fingerprint != fingerprint:
+                    raise HTTPException(status_code=409, detail="Transaction UID was already used for a different operation")
+                existing_assets = db.query(models.DraftTransactionAsset).filter(models.DraftTransactionAsset.transaction_id == existing_transaction.id).all()
+                return {
+                    "mock_draft_id": mock_draft_id,
+                    "updated_pick_ids": [int(row.asset_ref) for row in existing_assets if row.asset_type == "SELECTION"],
+                    "updated_asset_uids": [row.asset_ref for row in existing_assets if row.asset_type == "CAPITAL"],
+                    "status": "TRADE_COMMITTED", "transaction_uid": trade.transaction_uid, "replayed": True,
+                }
+        selection_changes = [change for change in trade.changes if change.asset_type == "SELECTION"]
+        capital_changes = [change for change in trade.changes if change.asset_type == "CAPITAL"]
+        if len(selection_changes) + len(capital_changes) != len(trade.changes):
+            raise HTTPException(status_code=422, detail="Unsupported trade asset type")
+        if any(change.mock_draft_pick_id is None for change in selection_changes) or any(not change.asset_uid for change in capital_changes):
+            raise HTTPException(status_code=422, detail="Trade asset identity is incomplete")
+        ids = [change.mock_draft_pick_id for change in selection_changes]
+        asset_uids = [change.asset_uid for change in capital_changes]
+        if len(ids) != len(set(ids)):
+            raise HTTPException(status_code=422, detail="A pick cannot appear twice in one trade")
+        if len(asset_uids) != len(set(asset_uids)):
+            raise HTTPException(status_code=422, detail="A capital asset cannot appear twice in one trade")
+        rows = db.query(models.MockDraftPick).filter(models.MockDraftPick.id.in_(ids)).with_for_update().all()
+        by_id = {row.id: row for row in rows}
+        if len(by_id) != len(ids):
+            raise HTTPException(status_code=409, detail="One or more trade assets no longer exist")
+        capital_rows = db.query(models.DraftCapitalAsset).filter(models.DraftCapitalAsset.mock_draft_id == mock_draft_id, models.DraftCapitalAsset.asset_uid.in_(asset_uids)).with_for_update().all() if asset_uids else []
+        capital_by_uid = {row.asset_uid: row for row in capital_rows}
+        if len(capital_by_uid) != len(asset_uids):
+            raise HTTPException(status_code=409, detail="One or more draft-capital assets no longer exist")
+        receiving_team_ids = {change.receiving_team_id for change in trade.changes}
+        valid_team_ids = {row.id for row in db.query(models.Team.id).filter(models.Team.id.in_(receiving_team_ids)).all()}
+        if valid_team_ids != receiving_team_ids:
+            raise HTTPException(status_code=422, detail="One or more receiving teams do not exist")
+        for change in selection_changes:
+            row = by_id[change.mock_draft_pick_id]
+            if row.mock_draft_id != mock_draft_id:
+                raise HTTPException(status_code=422, detail="Trade assets must belong to the active draft session")
+            if row.player_id is not None:
+                raise HTTPException(status_code=409, detail="A selected pick cannot be traded")
+            if row.team_id != change.expected_team_id:
+                raise HTTPException(status_code=409, detail="Pick ownership changed; reload the trade package")
+            if change.receiving_team_id == change.expected_team_id:
+                raise HTTPException(status_code=422, detail="Receiving team must differ from current owner")
+        for change in capital_changes:
+            asset = capital_by_uid[change.asset_uid]
+            if asset.forfeited or asset.selection_status != "UNEXERCISED":
+                raise HTTPException(status_code=409, detail="Exercised or forfeited capital cannot be traded")
+            if asset.conditional_restriction or asset.ownership_status in {"CONDITIONAL_OWNERSHIP_UNRESOLVED", "CONFLICTING_SOURCE_CLAIMS"}:
+                raise HTTPException(status_code=409, detail="Conditional or unresolved draft capital cannot be traded")
+            if asset.current_team_id != change.expected_team_id:
+                raise HTTPException(status_code=409, detail="Draft-capital ownership changed; reload the trade package")
+            if change.receiving_team_id == change.expected_team_id:
+                raise HTTPException(status_code=422, detail="Receiving team must differ from current owner")
+        for change in selection_changes:
+            by_id[change.mock_draft_pick_id].team_id = change.receiving_team_id
+        for change in capital_changes:
+            asset = capital_by_uid[change.asset_uid]
+            asset.current_team_id = change.receiving_team_id
+            asset.ownership_status = "SESSION_TRADE"
+        if durable:
+            transaction = models.DraftTransaction(
+                transaction_uid=trade.transaction_uid, mock_draft_id=mock_draft_id,
+                transaction_type="TRADE", initiator_type=trade.initiator_type, status="CONFIRMED",
+                participating_team_ids_json=json.dumps(sorted({change.expected_team_id for change in trade.changes} | receiving_team_ids)),
+                request_fingerprint=fingerprint,
+            )
+            db.add(transaction)
+            db.flush()
+            for change in selection_changes:
+                row = by_id[change.mock_draft_pick_id]
+                db.add(models.DraftTransactionAsset(
+                    transaction_id=transaction.id, asset_type="SELECTION", asset_ref=str(row.id),
+                    previous_team_id=change.expected_team_id, new_team_id=change.receiving_team_id,
+                    asset_metadata_json=json.dumps({"round": row.draft_pick.round, "pickNumber": row.draft_pick.pick_number, "year": row.draft_pick.year}, separators=(",", ":")),
+                ))
+            for change in capital_changes:
+                asset = capital_by_uid[change.asset_uid]
+                db.add(models.DraftTransactionAsset(
+                    transaction_id=transaction.id, asset_type="CAPITAL", asset_ref=asset.asset_uid,
+                    previous_team_id=change.expected_team_id, new_team_id=change.receiving_team_id,
+                    asset_metadata_json=json.dumps({"round": asset.round, "overallPick": asset.overall_pick, "year": asset.draft_year}, separators=(",", ":")),
+                ))
+        db.commit()
+        return {"mock_draft_id": mock_draft_id, "updated_pick_ids": ids, "updated_asset_uids": asset_uids, "status": "TRADE_COMMITTED", "transaction_uid": trade.transaction_uid, "replayed": False}
+    except Exception:
+        db.rollback()
+        raise
+
+def get_draft_capital_assets(db: Session, mock_draft_id: int):
+    return db.query(models.DraftCapitalAsset).filter(models.DraftCapitalAsset.mock_draft_id == mock_draft_id).order_by(models.DraftCapitalAsset.draft_year, models.DraftCapitalAsset.round, models.DraftCapitalAsset.overall_pick.nullslast(), models.DraftCapitalAsset.asset_uid).all()
+
+
+def get_draft_transactions(db: Session, mock_draft_id: int):
+    if not _durable_transactions_enabled():
+        return []
+    transactions = db.query(models.DraftTransaction).filter(models.DraftTransaction.mock_draft_id == mock_draft_id).order_by(models.DraftTransaction.created_at.desc(), models.DraftTransaction.id.desc()).all()
+    result = []
+    for transaction in transactions:
+        assets = db.query(models.DraftTransactionAsset).filter(models.DraftTransactionAsset.transaction_id == transaction.id).order_by(models.DraftTransactionAsset.id).all()
+        result.append({
+            "transaction_uid": transaction.transaction_uid, "mock_draft_id": transaction.mock_draft_id,
+            "transaction_type": transaction.transaction_type, "initiator_type": transaction.initiator_type,
+            "status": transaction.status, "participating_team_ids_json": transaction.participating_team_ids_json,
+            "created_at": transaction.created_at, "assets": assets,
+        })
+    return result
+
+
+def restart_mock_draft(db: Session, mock_draft_id: int, restart: schemas.MockDraftRestartCreate):
+    if not _durable_transactions_enabled():
+        raise HTTPException(status_code=409, detail="Durable ownership baselines are not active for this runtime")
+    if not restart.transaction_uid or len(restart.transaction_uid) > 80:
+        raise HTTPException(status_code=422, detail="Restart requires a bounded transaction UID")
+    if restart.initiator_type not in {"USER_INITIATED", "SYSTEM_RESTART"}:
+        raise HTTPException(status_code=422, detail="Unsupported restart initiator type")
+    fingerprint = _request_fingerprint({"type": "RESTART", "initiator": restart.initiator_type})
+    try:
+        existing = db.query(models.DraftTransaction).filter(
+            models.DraftTransaction.mock_draft_id == mock_draft_id,
+            models.DraftTransaction.transaction_uid == restart.transaction_uid,
+        ).first()
+        if existing:
+            if existing.transaction_type != "RESTART" or existing.request_fingerprint != fingerprint:
+                raise HTTPException(status_code=409, detail="Transaction UID was already used for a different operation")
+            assets = db.query(models.DraftTransactionAsset).filter(models.DraftTransactionAsset.transaction_id == existing.id).all()
+            return {"mock_draft_id": mock_draft_id, "transaction_uid": restart.transaction_uid, "status": "RESTART_COMMITTED", "restored_pick_count": len([row for row in assets if row.asset_type == "SELECTION"]), "restored_capital_count": len([row for row in assets if row.asset_type == "CAPITAL"]), "cleared_selection_count": 0, "replayed": True}
+
+        draft = db.query(models.MockDraft).filter(models.MockDraft.id == mock_draft_id).with_for_update().first()
+        if not draft:
+            raise HTTPException(status_code=404, detail="Mock draft not found")
+        picks = db.query(models.MockDraftPick).filter(models.MockDraftPick.mock_draft_id == mock_draft_id).with_for_update().all()
+        capital = db.query(models.DraftCapitalAsset).filter(models.DraftCapitalAsset.mock_draft_id == mock_draft_id).with_for_update().all()
+        baselines = db.query(models.DraftOwnershipBaseline).filter(models.DraftOwnershipBaseline.mock_draft_id == mock_draft_id).with_for_update().all()
+        baseline_map = {(row.asset_type, row.asset_ref): row for row in baselines}
+        expected = {("SELECTION", str(row.id)) for row in picks} | {("CAPITAL", row.asset_uid) for row in capital}
+        if set(baseline_map) != expected:
+            raise HTTPException(status_code=409, detail="Complete pre-simulation ownership baseline is unavailable; restart refused")
+
+        transaction = models.DraftTransaction(
+            transaction_uid=restart.transaction_uid, mock_draft_id=mock_draft_id,
+            transaction_type="RESTART", initiator_type=restart.initiator_type, status="CONFIRMED",
+            participating_team_ids_json="[]", request_fingerprint=fingerprint,
+        )
+        db.add(transaction)
+        db.flush()
+        cleared = 0
+        restored_picks = 0
+        restored_capital = 0
+        participating = set()
+        for pick in picks:
+            baseline = baseline_map[("SELECTION", str(pick.id))]
+            if pick.player_id is not None:
+                cleared += 1
+            if pick.team_id != baseline.baseline_team_id:
+                restored_picks += 1
+                participating.update((pick.team_id, baseline.baseline_team_id))
+                db.add(models.DraftTransactionAsset(transaction_id=transaction.id, asset_type="SELECTION", asset_ref=str(pick.id), previous_team_id=pick.team_id, new_team_id=baseline.baseline_team_id, asset_metadata_json=json.dumps({"selectionCleared": pick.player_id is not None})))
+            pick.player_id = None
+            pick.team_id = baseline.baseline_team_id
+        for asset in capital:
+            baseline = baseline_map[("CAPITAL", asset.asset_uid)]
+            metadata = json.loads(baseline.baseline_metadata_json or "{}")
+            if asset.current_team_id != baseline.baseline_team_id:
+                restored_capital += 1
+                participating.update((asset.current_team_id, baseline.baseline_team_id))
+                db.add(models.DraftTransactionAsset(transaction_id=transaction.id, asset_type="CAPITAL", asset_ref=asset.asset_uid, previous_team_id=asset.current_team_id, new_team_id=baseline.baseline_team_id, asset_metadata_json=json.dumps({"year": asset.draft_year, "round": asset.round})))
+            asset.current_team_id = baseline.baseline_team_id
+            asset.selection_status = baseline.baseline_selection_status or "UNEXERCISED"
+            asset.ownership_status = metadata.get("ownershipStatus", asset.ownership_status)
+        transaction.participating_team_ids_json = json.dumps(sorted(participating))
+        db.commit()
+        return {"mock_draft_id": mock_draft_id, "transaction_uid": restart.transaction_uid, "status": "RESTART_COMMITTED", "restored_pick_count": restored_picks, "restored_capital_count": restored_capital, "cleared_selection_count": cleared, "replayed": False}
+    except Exception:
+        db.rollback()
+        raise
 
 # Delete mock draft pick from database by ID
 def delete_mock_draft_pick(db: Session, mock_draft_pick_id: int):

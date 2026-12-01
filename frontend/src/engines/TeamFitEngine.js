@@ -2,26 +2,36 @@
 
 import { getPositionValue } from "./PositionValues";
 import { getNeedMultiplier } from "./TeamNeeds";
-import { getCurrentNeedMultiplier } from "./TeamContextEngine";
+import { getCurrentNeedMultiplier, getCurrentTeamPositionContext } from "./TeamContextEngine";
 import { getTierMultiplier } from "./PlayerTiers";
 import { getDerivedPositionNeed } from "./DerivedTeamNeedsEngine";
+import { resolveP28CurrentTeamContext } from "../data/footballIntelligence/nfl/teamContext/P28CurrentTeamContext.js";
+import { resolveNflFranchiseCode } from "../utils/nflTeamAbbreviations.js";
 
 import {
   getArchetypeFitBonus,
   getPositionPreference,
 } from "./FootballIdentityEngine";
 
+// Recognized NFL franchise code (e.g. "LV"), resolved from abbreviation or nickname.
+// Never falls back to the numeric database id, which matched no team data and
+// silently dropped every team-specific need/preference lookup.
 function getTeamAbbreviation(team) {
-  if (typeof team === "string") return team;
+  return resolveNflFranchiseCode(team) || "UNKNOWN";
+}
 
-  return (
-    team?.abbreviation ||
-    team?.abbr ||
-    team?.team ||
-    team?.id ||
-    team?.name ||
-    "UNKNOWN"
-  );
+// Roster need comes from two overlapping sources (depth/derived need and current
+// team context). Count it once: a QB-specific current-context multiplier is the most
+// specific signal and is used alone; otherwise the stronger single signal is used.
+function combineNeedSignals({ position, needMultiplier, currentNeedMultiplier, currentTeamContext }) {
+  const need = Number.isFinite(needMultiplier) ? needMultiplier : 1;
+  const current = Number.isFinite(currentNeedMultiplier) ? currentNeedMultiplier : 1;
+  const qbContext = String(position).toUpperCase() === "QB"
+    && Number.isFinite(currentTeamContext?.quarterback?.draftNeedMultiplier);
+  if (qbContext) return { combinedNeedMultiplier: current, combinedNeedSource: "currentQuarterbackContext" };
+  return current >= need
+    ? { combinedNeedMultiplier: current, combinedNeedSource: "currentTeamContext" }
+    : { combinedNeedMultiplier: need, combinedNeedSource: "rosterNeed" };
 }
 
 function getPickRound(pick) {
@@ -37,6 +47,15 @@ function convertNeedScoreToMultiplier(needScore) {
 }
 
 function getBestNeedMultiplier(position, teamAbbreviation) {
+  const currentContext = resolveP28CurrentTeamContext(teamAbbreviation);
+  const currentDepthNeed = currentContext?.positionNeeds?.[position]?.needScore;
+  if (typeof currentDepthNeed === "number") {
+    return {
+      needMultiplier: convertNeedScoreToMultiplier(currentDepthNeed),
+      derivedNeedScore: currentDepthNeed,
+      needSource: "currentRosterDepth",
+    };
+  }
   const derivedNeedScore = getDerivedPositionNeed(
     position,
     teamAbbreviation
@@ -77,8 +96,9 @@ export function getTeamFitMultiplier({
 
   const currentNeedMultiplier = getCurrentNeedMultiplier(
     position,
-    teamAbbreviation
+    team
   );
+  const currentTeamContext = getCurrentTeamPositionContext(position, team);
 
   const tierMultiplier = getTierMultiplier(evaluatedPlayer);
 
@@ -97,7 +117,16 @@ export function getTeamFitMultiplier({
 
   let duplicatePositionMultiplier = 1;
 
-  if (positionsDrafted?.has(position.toLowerCase())) {
+  const normalizedPosition = String(position).trim().toUpperCase();
+  const positionAliases = { DE: "EDGE", DL: "DT", OL: "IOL" };
+  const draftedPosition = positionAliases[normalizedPosition] || normalizedPosition;
+  const drafted = positionsDrafted instanceof Set
+    ? [...positionsDrafted].some((value) => {
+        const key = String(value).trim().toUpperCase();
+        return (positionAliases[key] || key) === draftedPosition;
+      })
+    : false;
+  if (drafted) {
     const isPremiumPosition = [
       "QB",
       "WR",
@@ -115,8 +144,17 @@ export function getTeamFitMultiplier({
   }
 
   const roundMultiplier = getPickRound(pick) >= 4 ? 0.96 : 1;
+  const { combinedNeedMultiplier, combinedNeedSource } = combineNeedSignals({
+    position,
+    needMultiplier,
+    currentNeedMultiplier,
+    currentTeamContext,
+  });
 
   return {
+    teamAbbreviation,
+    combinedNeedMultiplier,
+    combinedNeedSource,
     positionValue,
 
     needMultiplier,
@@ -124,6 +162,7 @@ export function getTeamFitMultiplier({
     needSource,
 
     currentNeedMultiplier,
+    currentTeamContext,
     tierMultiplier,
     positionPreferenceMultiplier,
     archetypeMultiplier,

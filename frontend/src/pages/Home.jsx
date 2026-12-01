@@ -1,18 +1,15 @@
+import { lbhtApi, lbhtMemberAuth } from "../auth/lbhtApi";
+import P28LandingPage from "../components/p28/P28LandingPage.jsx";
+import "../styles/p28-active.css";
 /* 
     * Home page component. Handles mock draft creation and team selection.
 */
 
 
 // Import necessary libraries and hooks
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import LBHTCard from "../components/ui/LBHTCard";
-import HomeHero from "../components/home/HomeHero";
-import DraftSettingsCard from "../components/home/DraftSettingsCard";
-import DraftConfigurationPanel from "../components/home/DraftConfigurationPanel";
-import TeamSelectionPanel from "../components/home/TeamSelectionPanel";
-import IntelligenceCenter from "../components/home/IntelligenceCenter";
 
 
 // Function to handle the draft creation process
@@ -38,6 +35,10 @@ function Home({ apiURL }) {
 
     // Initialize state variables for draft creation status
     const [loading, setLoading] = useState(false);
+    const [memberSession, setMemberSession] = useState(null);
+    const [authChecking, setAuthChecking] = useState(true);
+    const [authError, setAuthError] = useState("");
+    const draftSubmissionRef = useRef(false);
     const [dots, setDots] = useState("");
     const [error, setError] = useState("");
 
@@ -59,7 +60,7 @@ function Home({ apiURL }) {
                 // NFL team selection is draft-class independent.
                 // Prospect/draft-year filtering happens when the draft is created and loaded,
                 // not when loading the 32 team control options.
-                const response = await axios.get(`${apiURL}/teams/`, {
+                const response = await lbhtApi.get(`/teams/`, {
                     signal: controller.signal,
                     timeout: 45000,
                     headers: {
@@ -141,15 +142,94 @@ const handleResetSettings = () => {
   setYearDropdownInteracted(false);
 };
 
+    useEffect(() => {
+        let active = true;
+
+        if (!lbhtMemberAuth.configured) {
+            setMemberSession(null);
+            setAuthChecking(false);
+            return;
+        }
+
+        const unsubscribe = lbhtMemberAuth.subscribe((_event, session) => {
+            if (active) {
+                setMemberSession(session);
+                setAuthChecking(false);
+            }
+        });
+
+        lbhtMemberAuth.getSession()
+            .then(session => {
+                if (active) {
+                    setMemberSession(session);
+                    setAuthChecking(false);
+                }
+            })
+            .catch(() => {
+                if (active) {
+                    setMemberSession(null);
+                    setAuthError("Unable to verify your LBHT session.");
+                    setAuthChecking(false);
+                }
+            });
+
+        return () => {
+            active = false;
+            unsubscribe();
+        };
+    }, []);
+
     // Handle draft creation
+    const setupReady =
+        !teamsLoading &&
+        !teamsError &&
+        teams.length > 0 &&
+        Number.isInteger(numRounds) &&
+        numRounds >= 1 &&
+        numRounds <= 7 &&
+        Boolean(draftMode) &&
+        Number.isFinite(autoPickDelay);
+
     const handleStartDraft = async () => {
+        if (draftSubmissionRef.current) return;
+
+        if (!setupReady) {
+            setError("Wait for teams to load and complete draft configuration.");
+            return;
+        }
+
+        if (authChecking || !memberSession?.user?.id) {
+            setError("Sign in to your LBHT account before creating a draft.");
+            return;
+        }
+
+        draftSubmissionRef.current = true;
+
+        let verifiedSession;
+        try {
+            verifiedSession = await lbhtMemberAuth.getSession();
+        } catch {
+            verifiedSession = null;
+        }
+
+        if (
+            !verifiedSession?.user?.id ||
+            verifiedSession.user.id !== memberSession.user.id
+        ) {
+            draftSubmissionRef.current = false;
+            setMemberSession(null);
+            setError("Your LBHT session has expired. Sign in again.");
+            return;
+        }
         
         setLoading(true);
         setError("");
 
         try {
+            await lbhtApi.get("/beta/access");
+
             // Create new mock draft with selected settings
-            const result = await axios.post(`${apiURL}/mock_drafts/bootstrap`, {
+            const result = await lbhtApi.post(`/mock_drafts/bootstrap`, {
                 name: name || "Mock Draft",
                 num_rounds: numRounds,
                 year: year,
@@ -163,53 +243,56 @@ const handleResetSettings = () => {
             navigate(`/draft/${createdDraft.id}`, { state: { createdDraft, autoPickDelay, draftMode } });
         } catch (err) {
             const detail = err?.response?.data?.detail;
-            setError(detail ? `Failed to create mock draft: ${detail}` : "Failed to create mock draft.");
+            if (err?.response?.status === 503) {
+                // Server configuration or the sign-in provider is unavailable. This is
+                // not a sign-in failure, so the member session is kept.
+                setError("The simulator could not verify your account right now. You are still signed in; try again in a moment.");
+            } else if (err?.response?.status === 403) {
+                setError("This LBHT account is not authorized for the restricted private beta.");
+            } else if (err?.response?.status === 401) {
+                setMemberSession(null);
+                setError("Your LBHT session has expired. Sign in again.");
+            } else {
+                setError(detail ? `Failed to create mock draft: ${detail}` : "Failed to create mock draft.");
+            }
         } finally {
             setLoading(false);
+            draftSubmissionRef.current = false;
         }
     };
 
     // Render home page
-    return (
-        <div className="draft_center_setup">
-  <HomeHero logoSrc="/site/Monogram.svg" />
-
-            <main className="home_main">
-  <section className="home_top_row">
-                                
-                <DraftConfigurationPanel
-  year={year}
-  setYear={setYear}
-  setSelectedTeams={setSelectedTeams}
-  setYearDropdownInteracted={setYearDropdownInteracted}
-  autoPickDelay={autoPickDelay}
-  setAutoPickDelay={setAutoPickDelay}
-  draftMode={draftMode}
-  setDraftMode={setDraftMode}
-  numRounds={numRounds}
-  setNumRounds={setNumRounds}
-  loading={loading}
-  dots={dots}
-  error={error}
-  onStartDraft={handleStartDraft}
-  onResetSettings={handleResetSettings}
-/>
-
-                <TeamSelectionPanel
-  teams={teams}
-  selectedTeams={selectedTeams}
-  teamsLoading={teamsLoading}
-  teamsError={teamsError}
-  onToggleTeam={handleToggleTeam}
-  onSelectAll={handleSelectAll}
-/>
-  </section>
-
-  <IntelligenceCenter />
-
-</main>
-        </div>
-    );
+    return <P28LandingPage
+      auth={lbhtMemberAuth}
+      memberSession={memberSession}
+      authChecking={authChecking}
+      authError={authError}
+      onAuthenticated={setMemberSession}
+      teams={teams}
+      teamsLoading={teamsLoading}
+      teamsError={teamsError}
+      selectedTeams={selectedTeams}
+      onToggleTeam={handleToggleTeam}
+      onSelectAll={handleSelectAll}
+      year={year}
+      onYearChange={(event) => {
+        setYear(Number(event.target.value));
+        setSelectedTeams([]);
+        setYearDropdownInteracted(true);
+      }}
+      numRounds={numRounds}
+      setNumRounds={setNumRounds}
+      draftMode={draftMode}
+      setDraftMode={setDraftMode}
+      autoPickDelay={autoPickDelay}
+      setAutoPickDelay={setAutoPickDelay}
+      loading={loading}
+      dots={dots}
+      error={error}
+      setupReady={setupReady}
+      onStartDraft={handleStartDraft}
+      onReset={handleResetSettings}
+    />;
 }
 
 export default Home;

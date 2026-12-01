@@ -3,60 +3,125 @@ import { evaluatePlayer } from "./PlayerEvaluationEngine";
 import { buildProspectIntelligence } from "./ProspectIntelligenceEngine";
 import { getTeamFitMultiplier } from "./TeamFitEngine";
 import { explainDraftDecision } from "./ExplainabilityEngine";
+import { resolveCompositeMarketProfile } from "../data/footballIntelligence/market/CompositeBigBoard";
+import { getMarketOrdinal } from "../data/footballIntelligence/market/MarketOrdering.js";
 
-function getNumber(value, fallback = 0) {
-  return typeof value === "number" ? value : fallback;
-}
+// ---------------------------------------------------------------------------
+// Transitional decision scoring (BETA-06C). Every contribution is bounded and
+// reported so a selection can be explained. See the BETA-06C report for the
+// before/after formula and calibration.
+// ---------------------------------------------------------------------------
+export const DECISION_SCORING_VERSION = "MDS-TRANSITIONAL-SCORING-2.0.0";
+const FIT_CORE_BOUNDS = Object.freeze({ min: 0.75, max: 1.4 });
+const FIT_SCALE = 62.5; // fit score range ~47..87.5 before the duplicate penalty
+const PREMIUM_POSITIONS = new Set(["QB", "EDGE", "DE", "OT", "CB", "WR"]);
+const REACH = Object.freeze({ premiumMultiple: 2.0, standardMultiple: 1.6, slack: 12, scale: 10, maxPenalty: 20, qualifiedIntelligence: 78 });
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-function getConsensusValue(player) {
-  const rank = player?.rank || player?.rankings?.overall || 999;
-
-  if (rank <= 3) return 96;
-  if (rank <= 5) return 94;
-  if (rank <= 10) return 91;
-  if (rank <= 15) return 88;
-  if (rank <= 25) return 84;
-  if (rank <= 40) return 80;
-  if (rank <= 75) return 74;
-
-  return 68;
+// Continuous market valuation from the shared market ordinal (1 = top of the full
+// inventory). Replaces a step table that gave every prospect ranked 76+ the same 68.
+// 1 -> 98, 3 -> 92, 10 -> 85.3, 25 -> 80.3, 75 -> 74.3, 150 -> 70.4, 340 -> 65.9.
+export function marketValueForOrdinal(ordinal) {
+  const value = Number.isFinite(ordinal) && ordinal > 0 ? ordinal : 400;
+  return clamp(98 - 5.5 * Math.log(value), 40, 98);
 }
 
 function getIntelligenceScore(prospectIntelligence) {
-  const evaluation = prospectIntelligence?.intelligence?.evaluation?.data || {};
-  const athletics = prospectIntelligence?.intelligence?.athletics?.data?.scores || {};
-  const footballIQ = prospectIntelligence?.intelligence?.footballIQ?.data?.scores || {};
-  const production = prospectIntelligence?.intelligence?.production?.data?.productionScores || {};
-  const schemeFit = prospectIntelligence?.intelligence?.schemeFit?.data?.versatility || {};
-
-  const evaluationScore = getNumber(evaluation.overallGrade || evaluation.grade, 80);
-  const athleticScore = getNumber(athletics.overallAthleticScore, 80);
-  const footballIQScore = getNumber(footballIQ.overallFootballIQ, 80);
-  const productionScore = getNumber(production.overallProductionScore, 80);
-  const schemeFitScore = getNumber(schemeFit.score, 80);
-
-  return Math.round(
-    evaluationScore * 0.35 +
-      footballIQScore * 0.18 +
-      productionScore * 0.17 +
-      schemeFitScore * 0.17 +
-      athleticScore * 0.13
-  );
+  const evaluationResult = prospectIntelligence?.intelligence?.evaluation;
+  const athleticsResult = prospectIntelligence?.intelligence?.athletics;
+  const footballIQResult = prospectIntelligence?.intelligence?.footballIQ;
+  const productionResult = prospectIntelligence?.intelligence?.production;
+  const schemeFitResult = prospectIntelligence?.intelligence?.schemeFit;
+  const evaluation = evaluationResult?.available === true ? evaluationResult.data || {} : {};
+  const athletics = athleticsResult?.available === true ? athleticsResult.data?.scores || {} : {};
+  const footballIQ = footballIQResult?.available === true ? footballIQResult.data?.scores || {} : {};
+  const production = productionResult?.available === true ? productionResult.data?.productionScores || {} : {};
+  const schemeFit = schemeFitResult?.available === true ? schemeFitResult.data?.versatility || {} : {};
+  const finite = (value) => typeof value === "number" && Number.isFinite(value) ? value : null;
+  const components = [
+    [finite(evaluation.overallGrade ?? evaluation.grade), 0.35],
+    [finite(footballIQ.overallFootballIQ), 0.18],
+    [finite(production.overallProductionScore), 0.17],
+    [finite(schemeFit.score), 0.17],
+    [finite(athletics.overallAthleticScore), 0.13],
+  ];
+  const measured = components.filter(([score]) => score !== null);
+  if (!measured.length) return null;
+  const weight = measured.reduce((total, [, part]) => total + part, 0);
+  return Math.round(measured.reduce((total, [score, part]) => total + score * part, 0) / weight);
 }
 
+// Bounded team fit. Market tier is excluded (market value is counted once, in the
+// market component) and roster need is a single combined signal (TeamFitEngine).
+// The multiplicative core is clamped, then the duplicate-position penalty applies.
 function getTeamFitScore({ fit, teamPriorityMultiplier }) {
-  return (
-    50 *
+  const need = Number.isFinite(fit.combinedNeedMultiplier) ? fit.combinedNeedMultiplier : fit.needMultiplier;
+  const core =
     fit.positionValue *
-    fit.needMultiplier *
-    fit.currentNeedMultiplier *
-    fit.tierMultiplier *
+    need *
     teamPriorityMultiplier *
     fit.positionPreferenceMultiplier *
-    fit.duplicatePositionMultiplier *
     fit.archetypeMultiplier *
-    fit.roundMultiplier
-  );
+    fit.roundMultiplier;
+  const boundedCore = clamp(core, FIT_CORE_BOUNDS.min, FIT_CORE_BOUNDS.max);
+  return { score: FIT_SCALE * boundedCore * fit.duplicatePositionMultiplier, core, boundedCore };
+}
+
+// BPA-oriented organizations weight market value more; need-oriented ones weight fit
+// more. Bounded to a 0.39..0.51 fit share around the neutral 0.45.
+function fitShareForProfile(profile) {
+  const bpa = Number(profile?.bpaPreference);
+  const need = Number(profile?.needPreference);
+  if (!Number.isFinite(bpa) || !Number.isFinite(need) || bpa + need <= 0) return 0.45;
+  const needEmphasis = clamp(need / (bpa + need), 0.3, 0.7);
+  return 0.45 + 0.3 * (needEmphasis - 0.5);
+}
+
+// Evidence-sensitive reach protection for all rounds: a prospect far below his market
+// position for this pick loses points in proportion to the size of the reach. Premium
+// positions get a wider allowance, and qualified intelligence halves the penalty.
+const REACH_EVIDENCE_AUTHORIZED = new Set(["AUTHORIZED", "APPROVED", "QUALIFIED", "VERIFIED"]);
+
+function evidenceRefs(prospectIntelligence) {
+  const sources = [
+    prospectIntelligence?.record?.evidenceReferences,
+    prospectIntelligence?.record?.evidenceRefs,
+    prospectIntelligence?.metadata?.evidenceReferences,
+    prospectIntelligence?.metadata?.evidenceRefs,
+    prospectIntelligence?.research?.evidenceReferences,
+    prospectIntelligence?.research?.evidenceRefs,
+  ];
+  return [...new Set(sources.flatMap((values) => Array.isArray(values) ? values : [])
+    .map((value) => typeof value === "string" ? value : value?.id || value?.evidenceRef)
+    .filter(Boolean))];
+}
+
+export function qualifiesForReachProtectionRelaxation(prospectIntelligence, intelligenceScore) {
+  const evaluation = prospectIntelligence?.intelligence?.evaluation;
+  if (evaluation?.available !== true || !Number.isFinite(intelligenceScore) || intelligenceScore < REACH.qualifiedIntelligence) return false;
+  if (evidenceRefs(prospectIntelligence).length === 0) return false;
+  const states = [
+    prospectIntelligence?.record?.authorizationState,
+    prospectIntelligence?.record?.qualificationStatus,
+    prospectIntelligence?.record?.reviewStatus,
+    prospectIntelligence?.metadata?.authorizationState,
+    prospectIntelligence?.metadata?.qualificationStatus,
+    prospectIntelligence?.metadata?.reviewStatus,
+    evaluation?.authorizationState,
+    evaluation?.qualificationStatus,
+    evaluation?.reviewStatus,
+  ].map((value) => String(value || "").toUpperCase());
+  return states.some((state) => REACH_EVIDENCE_AUTHORIZED.has(state));
+}
+
+export function getReachPenalty({ marketOrdinal, overallPick, position, intelligenceScore, prospectIntelligence }) {
+  if (!Number.isFinite(marketOrdinal) || !Number.isFinite(overallPick) || overallPick <= 0) return 0;
+  const multiple = PREMIUM_POSITIONS.has(String(position).toUpperCase()) ? REACH.premiumMultiple : REACH.standardMultiple;
+  const allowance = overallPick * multiple + REACH.slack;
+  if (marketOrdinal <= allowance) return 0;
+  const penalty = Math.min(REACH.maxPenalty, REACH.scale * Math.log(marketOrdinal / allowance));
+  const supported = qualifiesForReachProtectionRelaxation(prospectIntelligence, intelligenceScore);
+  return supported ? penalty / 2 : penalty;
 }
 
 function stableHash(value) {
@@ -99,13 +164,22 @@ export const scorePlayerForTeam = ({ player, team, pick, positionsDrafted, teamA
   const positionPriority = teamAIProfile?.positionalPriorities?.[evaluatedPlayer.position] || 5;
   const teamPriorityMultiplier = 1 + (positionPriority - 5) * 0.08;
   const intelligenceScore = getIntelligenceScore(prospectIntelligence);
-  const consensusValue = getConsensusValue(player);
-  const teamFitScore = getTeamFitScore({ fit, teamPriorityMultiplier });
+  const marketProfile = resolveCompositeMarketProfile(player);
+  const marketOrdinal = Number.isFinite(player?.marketOrdinal) ? player.marketOrdinal : getMarketOrdinal(player);
+  const consensusValue = marketValueForOrdinal(marketOrdinal);
+  const fitResult = getTeamFitScore({ fit, teamPriorityMultiplier });
+  const teamFitScore = fitResult.score;
+  const fitShare = fitShareForProfile(teamAIProfile);
 
-  const decisionScore =
-    intelligenceScore * 0.52 +
-    teamFitScore * 0.33 +
-    consensusValue * 0.15;
+  // No invented intelligence score: when governed evidence is unavailable the decision
+  // uses only fit and market value. Qualified intelligence, when present, takes 45%.
+  const fitAndMarket = teamFitScore * fitShare + consensusValue * (1 - fitShare);
+  const baseScore = intelligenceScore === null
+    ? fitAndMarket
+    : intelligenceScore * 0.45 + fitAndMarket * 0.55;
+  const overallPick = Number(pick?.draft_pick?.pick_number ?? pick?.pick_number);
+  const reachPenalty = getReachPenalty({ marketOrdinal, overallPick, position: evaluatedPlayer.position, intelligenceScore, prospectIntelligence });
+  const decisionScore = baseScore - reachPenalty;
 
   // Draft simulations need some organizational variation, but the same inputs must
   // remain reproducible. Use a stable, bounded variance instead of Math.random().
@@ -118,7 +192,24 @@ export const scorePlayerForTeam = ({ player, team, pick, positionsDrafted, teamA
     intelligenceScore,
     teamFitScore,
     consensusValue,
+    marketProfile,
+    marketOrdinal,
     varianceFactor,
+    contributions: {
+      scoringVersion: DECISION_SCORING_VERSION,
+      intelligenceScore,
+      fitCore: Math.round(fitResult.core * 1000) / 1000,
+      fitCoreBounded: Math.round(fitResult.boundedCore * 1000) / 1000,
+      duplicatePositionMultiplier: fit.duplicatePositionMultiplier,
+      teamFitScore: Math.round(teamFitScore * 10) / 10,
+      fitShare: Math.round(fitShare * 1000) / 1000,
+      marketOrdinal,
+      marketValue: Math.round(consensusValue * 10) / 10,
+      reachPenalty: Math.round(reachPenalty * 10) / 10,
+      reachProtectionRelaxed: qualifiesForReachProtectionRelaxation(prospectIntelligence, intelligenceScore),
+      combinedNeedSource: fit.combinedNeedSource || null,
+      teamAbbreviation: fit.teamAbbreviation || null,
+    },
     fit,
     teamAIProfile,
     prospectIntelligence,
@@ -145,6 +236,9 @@ export const buildTeamDraftBoard = ({ players, team, pick, positionsDrafted, tea
         intelligenceScore: result.intelligenceScore,
         teamFitScore: result.teamFitScore,
         consensusValue: result.consensusValue,
+        marketProfile: result.marketProfile,
+        marketOrdinal: result.marketOrdinal,
+        decisionContributions: result.contributions,
         varianceFactor: result.varianceFactor,
         draftFit: result.fit,
         draftTeamProfile: result.teamAIProfile,

@@ -18,10 +18,11 @@ export function mapNFLVerseRosterRow(row = {}) {
     rosterPhase: row.rosterPhase || null,
     depthChartRole: row.depth_chart_position || null,
     depthChartRank: row.depth_chart_rank || null,
-    starter:
-  row.depth_chart_rank == null
-    ? null
-    : row.depth_chart_rank === 1,
+    starter: typeof row.starter === "boolean"
+      ? row.starter
+      : row.depth_chart_rank == null
+        ? null
+        : row.depth_chart_rank === 1,
     rosterRole: row.roster_role || null,
 
     playerTier: row.playerTier || "unknown",

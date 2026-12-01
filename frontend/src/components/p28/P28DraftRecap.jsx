@@ -1,0 +1,193 @@
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import "../../styles/p28-results.css";
+import "../../styles/p28-beta08-results.css";
+import { summarizeTeamTrades } from "../../utils/teamTradeSummary.js";
+import { nflTeamAbbreviation } from "../../utils/nflTeamAbbreviations.js";
+import LBHTGuidedTour, { LBHTTourPrompt } from "../tutorial/LBHTGuidedTour.jsx";
+import { useTutorial } from "../tutorial/useTutorial.js";
+import { TUTORIAL_IDS } from "../tutorial/tutorialPreferences.js";
+import evaluationIntelligence from "../../data/footballIntelligence/prospectCatalog/generated/P27EvaluationIntelligenceSnapshot.json" with { type: "json" };
+
+const teamLogo = (name = "") => `/logos/nfl/${name.toLowerCase().replaceAll(" ", "_")}.png`;
+const collegeLogo = (name = "") => `/logos/college/${name.replaceAll(" ", "_")}.png`;
+const number = (pick) => Number(pick?.draft_pick?.pick_number ?? 0);
+const round = (pick) => Number(pick?.draft_pick?.round ?? 0);
+const playerRefs = (player) => [player?.playerRef, player?.applicationProspectRef, player?.application_prospect_ref, player?.canonicalRef, player?.canonical_prospect_ref].filter(Boolean);
+function evaluationLabel(player) {
+  const refs = playerRefs(player);
+  const evaluation = refs.length ? (evaluationIntelligence?.results || []).find((item) => refs.includes(item.playerRef)) : null;
+  if (!evaluation) return null;
+  if (evaluation.overallGradeAuthorized && Number.isFinite(Number(evaluation.overallGrade))) return `${Number(evaluation.overallGrade).toFixed(1)} overall`;
+  if (evaluation.availableComponentCount > 0) return `${evaluation.availableComponentCount} supported trait${evaluation.availableComponentCount === 1 ? "" : "s"} · overall pending`;
+  if ((evaluation.qualitative?.strengths?.length || 0) + (evaluation.qualitative?.weaknesses?.length || 0) > 0) return "Scouting report available";
+  return null;
+}
+
+function IdentityImage({ pick, team = false }) {
+  const source = team ? teamLogo(pick?.team?.name) : collegeLogo(pick?.player?.college);
+  return <span className="p28-recap-identity"><img src={source} alt="" onError={(event) => { event.currentTarget.hidden = true; }} /><b>{team ? nflTeamAbbreviation(pick?.team) : pick?.player?.position || "NFL"}</b></span>;
+}
+
+// BETA-07E: plain-language grading explanation. It describes the existing canonical
+// grading engine (draft value, team needs, positional roster building, trades) and
+// adds no criteria. Technical persistence notes stay in development documentation.
+const LEGACY_DRAFT_LIMITATION = "Older drafts are evaluated using the available prospect rankings and your original selections.";
+// BETA-08: category headings, icons and descriptions for "How this grade works".
+const GRADE_CATEGORIES = [
+  { key: "value", title: "Draft Value", text: "How much value you found based on where prospects were selected.", icon: <><path d="M4 18l5-6 4 3 7-9" /><path d="M15 6h5v5" /></> },
+  { key: "needs", title: "Team Needs", text: "How effectively you addressed your team's biggest needs.", icon: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="0.8" /></> },
+  { key: "roster", title: "Roster Building", text: "How well you balanced positional value and avoided unnecessary early selections at the same position.", icon: <><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></> },
+  { key: "trades", title: "Trade Value", text: "How effectively you managed draft capital through trades.", icon: <><path d="M5 8h13l-3.5-3.5" /><path d="M19 16H6l3.5 3.5" /></> },
+];
+function readableLimitation(text) {
+  const value = String(text || "");
+  if (/predates server-persisted grading|first-view evaluation/i.test(value)) return LEGACY_DRAFT_LIMITATION;
+  if (/draft-time market ranks were unavailable/i.test(value)) return "Some draft-day prospect rankings were unavailable, so those picks were graded without them instead of receiving extra credit.";
+  return value;
+}
+// BETA-07E: Draft Results tour (existing completed-draft page; nothing is created or changed).
+const DRAFT_RESULTS_STEPS = [
+  { id: "grade", target: "recap-grade", title: "Your draft grade", body: ["See how your draft decisions addressed team needs, found value and managed draft capital.", "Open How this grade works for what each category measures."] },
+  { id: "class", target: "recap-class", title: "Your draft class", body: ["Each pick gets its own grade for value, need and fit, alongside the prospect's board rank."], unavailable: "This draft has no controlled team, so there is no draft class to show." },
+  { id: "results", target: "recap-results", title: "Full Draft Results", body: ["Browse every selection in the draft. Search or filter by team and round; your picks are highlighted."] },
+  { id: "share", target: "recap-actions", title: "Share and export", body: ["Share your draft or start a new mock draft. Download the full results as CSV or JSON from Export Results."] },
+];
+
+function GradeExplanation({ evaluation }) {
+  const limitations = [...new Set((evaluation.limitations || []).map(readableLimitation).filter(Boolean))];
+  return <details className="p28-recap-method">
+    <summary>How this grade works</summary>
+    <div className="p28-recap-method__content">
+      <p className="p28-recap-method__intro">Your draft grade reflects how well you addressed team needs, found value and managed your draft capital.</p>
+      <dl className="p28-recap-method__categories">{GRADE_CATEGORIES.map((item) => <div key={item.key}>
+        <dt><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{item.icon}</svg>{item.title}</dt>
+        <dd>{item.text}</dd>
+      </div>)}</dl>
+      {evaluation.categories?.trades?.applicable === false ? <p className="p28-recap-method__note">If you didn't make any trades, trade value does not affect your overall grade.</p> : null}
+      <footer className="p28-recap-method__closing">
+        <p>Your grade evaluates your draft-day decisions, not a prediction of each player's NFL career.</p>
+        {limitations.map((item) => <p className="p28-recap-limitation" key={item}>{item}</p>)}
+      </footer>
+    </div>
+  </details>;
+}
+
+// BETA-08: "Your Trades" shows a prominent trade count and a plain summary of the
+// team's actual pick movement (never a value claim). The engine's technical summary
+// stays in the evaluation object and exports.
+function TradeSummary({ summary }) {
+  return <div className="p28-recap-trades"><dt>Your Trades</dt><dd>
+    {summary.count !== null ? <span className="p28-recap-trades__count"><strong>{summary.count}</strong><span>{summary.count === 1 ? "completed trade" : "completed trades"}</span></span> : null}
+    {summary.sentences.map((sentence) => <span className="p28-recap-trades__line" key={sentence}>{sentence}</span>)}
+  </dd></div>;
+}
+
+function GradeCard({ evaluation, tradeSummary }) {
+  if (!evaluation) return null;
+  return <section className="p28-recap-grade" data-tour="recap-grade" aria-label={`${evaluation.team?.name || "Team"} draft evaluation`}>
+    <div className="p28-recap-grade__mark"><span>{evaluation.team?.name ? `${evaluation.team.name} draft grade` : "Draft grade"}</span><strong>{evaluation.grade}</strong>{evaluation.overallScore == null ? null : <small>{evaluation.overallScore} / 100</small>}</div>
+    <div className="p28-recap-grade__body"><h2>{evaluation.assessment}</h2><div className="p28-recap-grade__categories">{Object.entries(evaluation.categories).map(([key, item]) => <article key={key}><span>{item.label}</span><strong>{item.applicable === false ? "N/A" : item.score ?? "—"}</strong>{item.applicable !== false && Number.isFinite(Number(item.score)) ? <i className="p28-recap-meter" role="meter" aria-label={`${item.label} score`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number(item.score)}><b style={{ width: `${Math.max(0, Math.min(100, Number(item.score)))}%` }} /></i> : <small>{item.applicable === false ? (key === "trades" ? "No trades made" : "Not part of this draft") : "Not graded"}</small>}</article>)}</div>
+      <dl className="p28-recap-grade__summary">
+        {evaluation.bestValue?.pick?.player?.name ? <div><dt>Best Value Pick</dt><dd>{evaluation.bestValue.pick.player.name}{Number.isFinite(number(evaluation.bestValue.pick)) && number(evaluation.bestValue.pick) > 0 ? ` at No. ${number(evaluation.bestValue.pick)}` : ""}</dd></div> : null}
+        {evaluation.keyNeed ? <div><dt>Biggest Need Filled</dt><dd>{evaluation.keyNeed.pick.player.position} — {evaluation.keyNeed.pick.player.name}</dd></div> : null}
+        {evaluation.strategy ? <div><dt>Draft Strategy</dt><dd>{evaluation.strategy}</dd></div> : null}
+        {/* Only this team's own trades; league-wide ownership changes are reported separately. */}
+        {tradeSummary ? <TradeSummary summary={tradeSummary} /> : <div><dt>Your Trades</dt><dd>{evaluation.categories.trades.summary}</dd></div>}
+        {evaluation.reaches.length > 0 ? <div><dt>Potential Reaches</dt><dd>{evaluation.reaches.map((item) => `${item.pick.player.name} at No. ${number(item.pick)}`).join(", ")}</dd></div> : null}
+      </dl>
+      <GradeExplanation evaluation={evaluation} />
+    </div>
+  </section>;
+}
+
+function ShareGraphic({ format, draft, evaluation }) {
+  const selections = evaluation?.selections || [];
+  const visible = selections.slice(0, format === "square" ? 10 : 8);
+  return <section className={`p28-share-card is-${format}`} data-share-format={format} aria-hidden="true">
+    <header><b>LBHT</b><span>{draft?.year || 2027} DRAFT RECAP</span><strong>{evaluation?.grade || "—"}</strong></header>
+    <div className="p28-share-card__team">{evaluation?.team && <img src={teamLogo(evaluation.team.name)} alt="" />}<div><span>{evaluation?.team?.name || "Your team"}</span><h2>{evaluation?.assessment || "Draft complete"}</h2></div></div>
+    <div className="p28-share-card__picks">{visible.map((item) => <div key={item.pick.id || number(item.pick)}><b>R{round(item.pick)} · #{number(item.pick)}</b><span>{item.pick.player.name}</span><small>{item.pick.player.position} · {item.pick.player.college}</small></div>)}</div>
+    {selections.length > visible.length && <p>+ {selections.length - visible.length} more selection{selections.length - visible.length === 1 ? "" : "s"}</p>}
+    <footer><b>Build your draft at LBHTShow.com</b><span>Independent simulator · Not affiliated with the NFL</span></footer>
+  </section>;
+}
+
+// eslint-disable-next-line no-unused-vars -- onExportPNG is kept for the graphic export (not a primary action).
+export default function P28DraftRecap({ draft, picks = [], controlledTeams = [], evaluations = [], onNewDraft, onExportCSV, onExportJSON, onExportPNG, onShare, getBoardRank = () => "", shared = false, transactions = [], tradeHistoryAvailable = true }) {
+  const resultsTour = useTutorial(TUTORIAL_IDS.DRAFT_RESULTS);
+  const [tourPhase, setTourPhase] = useState(null);
+  const [promptDismissed, setPromptDismissed] = useState(false);
+  // Shared (read-only) recaps never offer tutorials; signed-out visitors are never offered one (BETA-08).
+  const tourAvailable = !shared && resultsTour.available;
+  const showTourPrompt = tourAvailable && picks.length > 0 && resultsTour.shouldPrompt && !promptDismissed && tourPhase === null;
+  const startResultsTour = () => { setPromptDismissed(true); setTourPhase("tour"); };
+  const endResultsTour = (result) => {
+    setTourPhase(null);
+    setPromptDismissed(true);
+    if (result === "completed") resultsTour.markCompleted(); else resultsTour.markSkipped();
+  };
+  const [teamFilter, setTeamFilter] = useState("all");
+  const [roundFilter, setRoundFilter] = useState("all");
+  const [query, setQuery] = useState("");
+  const primaryTeam = controlledTeams[0]?.team || null;
+  const teamPicks = useMemo(() => primaryTeam ? picks.filter((pick) => pick.team?.id === primaryTeam.id) : [], [picks, primaryTeam]);
+  const filtered = useMemo(() => picks.filter((pick) => {
+    if (teamFilter !== "all" && String(pick.team?.id) !== teamFilter) return false;
+    if (roundFilter !== "all" && String(round(pick)) !== roundFilter) return false;
+    const haystack = `${pick.player?.name || ""} ${pick.player?.position || ""} ${pick.player?.college || ""} ${pick.team?.name || ""}`.toLowerCase();
+    return haystack.includes(query.trim().toLowerCase());
+  }), [picks, query, roundFilter, teamFilter]);
+  const positions = useMemo(() => Object.entries(teamPicks.reduce((map, pick) => ({ ...map, [pick.player?.position || "Other"]: (map[pick.player?.position || "Other"] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1]), [teamPicks]);
+  const tradeCount = picks.filter((pick) => pick.original_team?.id && pick.original_team.id !== pick.team?.id).length;
+  const primaryEvaluation = evaluations.find((item) => item.team?.id === primaryTeam?.id) || evaluations[0] || null;
+  const controlledIds = useMemo(() => new Set(controlledTeams.map((item) => item.team?.id).filter((id) => id !== undefined && id !== null)), [controlledTeams]);
+  const draftYear = draft?.year || 2027;
+  const rounds = Math.max(0, ...picks.map(round).filter(Number.isFinite));
+  const subtitle = [rounds ? `${rounds} round${rounds === 1 ? "" : "s"}` : null, `${picks.length} pick${picks.length === 1 ? "" : "s"}`, primaryTeam ? `${primaryTeam.name} draft class` : null].filter(Boolean).join(" · ");
+
+  return <main className="p28-recap">
+    <section className="p28-recap-hero">
+      <div className="p28-recap-hero__identity">
+        {primaryTeam ? <span className="p28-recap-team-logo"><img src={teamLogo(primaryTeam.name)} alt="" onError={(event) => { event.currentTarget.hidden = true; }} /><b>{nflTeamAbbreviation(primaryTeam)}</b></span> : <span className="p28-recap-team-logo"><b>LBHT</b></span>}
+        <div><h1>{draftYear} NFL Mock Draft</h1><p>{subtitle}</p></div>
+      </div>
+      <div className="p28-recap-actions" data-tour="recap-actions">{tourAvailable ? <button type="button" className="lbht-help-button" onClick={startResultsTour}>Help &amp; Tutorial</button> : null}<button onClick={onShare}>Share Draft</button><button className="is-primary" onClick={onNewDraft}>New Mock Draft</button></div>
+    </section>
+
+    {evaluations.map((evaluation) => <GradeCard key={evaluation.team?.id || evaluation.team?.name} evaluation={evaluation} tradeSummary={evaluation.team?.id != null ? summarizeTeamTrades({ transactions, teamId: evaluation.team.id, draftYear: draft?.year, picks, historyAvailable: tradeHistoryAvailable }) : null} />)}
+
+    <section className="p28-recap-metrics" aria-label="Draft summary">
+      <article><span>Total selections</span><strong>{picks.length}</strong><small>{(() => { const count = new Set(picks.map((pick) => pick.team?.id).filter(Boolean)).size; return `${count} team${count === 1 ? "" : "s"} represented`; })()}</small></article>
+      <article><span>Your selections</span><strong>{teamPicks.length}</strong><small>{controlledTeams.length || 0} controlled team{controlledTeams.length === 1 ? "" : "s"}</small></article>
+      <article><span>Position mix</span><strong>{positions.length}</strong><small>{positions.slice(0, 3).map(([position, count]) => `${position} ${count}`).join(" · ") || "No controlled selections"}</small></article>
+      <article><span>League-wide pick trades</span><strong>{tradeCount}</strong><small>{tradeCount ? "Picks that changed teams across the league" : "No picks changed teams"}</small></article>
+    </section>
+
+    {primaryTeam && <section className="p28-recap-class" data-tour="recap-class">
+      <header><div><span>Your draft class</span><h2>{primaryTeam.name} Draft Class</h2><p>Pick grades rate each decision on value, need and roster fit, not the player's talent.</p></div><strong>{teamPicks.length} pick{teamPicks.length === 1 ? "" : "s"}</strong></header>
+      <div className="p28-recap-class__grid">{teamPicks.length ? teamPicks.map((pick) => <article key={pick.id || number(pick)}>
+        <div className="p28-recap-pick"><span>ROUND {round(pick)}</span><strong>#{number(pick)}</strong></div>
+        <IdentityImage pick={pick} />
+        <div className="p28-recap-player"><h3>{pick.player?.name}</h3><p><b>{pick.player?.position || "—"}</b>{pick.player?.college ? ` · ${pick.player.college}` : ""}</p></div>
+        <dl><div className="p28-recap-pick-grade"><dt>Pick grade</dt><dd>{primaryEvaluation?.selections.find((item) => item.pick.id === pick.id)?.grade || "—"}</dd></div><div><dt>Board rank</dt><dd>{getBoardRank(pick.player) || "—"}</dd></div>{evaluationLabel(pick.player) ? <div><dt>Prospect evaluation</dt><dd>{evaluationLabel(pick.player)}</dd></div> : null}</dl>
+      </article>) : <p className="p28-recap-empty">No completed selection is available for this controlled team.</p>}</div>
+    </section>}
+
+    <section className="p28-recap-board" data-tour="recap-results">
+      <header><div><h2>Full Draft Results</h2></div><details className="p28-recap-export-menu"><summary>Export Results</summary><div><button onClick={onExportCSV}>Download CSV</button><button onClick={onExportJSON}>Download JSON</button></div></details></header>
+      <div className="p28-recap-filters"><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search player, team, school or position" aria-label="Search draft results" /><select value={roundFilter} onChange={(event) => setRoundFilter(event.target.value)} aria-label="Filter by round"><option value="all">All rounds</option>{[1,2,3,4,5,6,7].map((value) => <option key={value} value={value}>Round {value}</option>)}</select><select value={teamFilter} onChange={(event) => setTeamFilter(event.target.value)} aria-label="Filter by team"><option value="all">All teams</option>{[...new Map(picks.map((pick) => [pick.team?.id, pick.team])).values()].filter(Boolean).sort((a,b) => a.name.localeCompare(b.name)).map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}</select></div>
+      <div className="p28-recap-table" role="table" aria-label="Full draft results">
+        <div className="p28-recap-table__head" role="row"><span>Pick</span><span>Team</span><span>Prospect</span><span>Pos</span><span>Board</span></div>
+        {filtered.map((pick) => <div className={`p28-recap-table__row${controlledIds.has(pick.team?.id) ? " is-mine" : ""}`} role="row" key={pick.id || `${number(pick)}-${pick.player?.name}`}>
+          <strong><small>R{round(pick)}</small>#{number(pick)}</strong><div><IdentityImage pick={pick} team /><span>{pick.team?.name}{controlledIds.has(pick.team?.id) ? <em className="p28-recap-mine-tag">Your pick</em> : null}</span></div><div><IdentityImage pick={pick} /><span><b>{pick.player?.name}</b><small>{pick.player?.college}</small></span></div><span>{pick.player?.position}</span><span>{getBoardRank(pick.player) || "—"}</span>
+        </div>)}
+        {!filtered.length && <p className="p28-recap-empty">No selections match these filters.</p>}
+      </div>
+    </section>
+    <div className="p28-share-card-stage"><ShareGraphic format="square" draft={draft} evaluation={primaryEvaluation} /><ShareGraphic format="landscape" draft={draft} evaluation={primaryEvaluation} /></div>
+    <footer className="p28-recap-footer"><Link to="/">Return to simulator</Link><button onClick={onNewDraft}>New Mock Draft</button><span>Independent simulator · Not affiliated with the NFL</span></footer>
+    <LBHTTourPrompt open={showTourPrompt} title="Your draft is complete" body="Take a quick tour of your results: your draft grade, your class, the full draft and how to share it." onStart={startResultsTour} onSkip={() => endResultsTour("skipped")} />
+    <LBHTGuidedTour open={tourPhase === "tour"} label="Draft Results tour" steps={DRAFT_RESULTS_STEPS} onFinish={() => endResultsTour("completed")} onClose={() => endResultsTour("skipped")} onSkip={() => endResultsTour("skipped")} />
+  </main>;
+}

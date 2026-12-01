@@ -2,6 +2,11 @@ import { createDomainWeightedProspectModelDescriptor } from "./DomainWeightedPro
 
 const V = "1.0.0";
 
+export const quarterbackProspectModelDescriptor = createDomainWeightedProspectModelDescriptor({
+  position: "QB", modelName: "QuarterbackDomainWeightedProspectModel", modelVersion: "QB-PROSPECT-DOMAIN-MODEL-2.0.0", weightVersion: "QB-PROSPECT-DOMAIN-WEIGHTS-2.0.0",
+  weights: { playerTraits: 0.4, footballIQ: 0.3, production: 0.2, athleticism: 0.1 }, requiredComponents: ["playerTraits", "footballIQ"], criticalComponents: ["playerTraits", "footballIQ"],
+});
+
 export const runningBackProspectModelDescriptor = createDomainWeightedProspectModelDescriptor({
   position: "RB", modelName: "RunningBackProspectModel", modelVersion: `RB-PROSPECT-MODEL-${V}`, weightVersion: "RB-PROSPECT-WEIGHTS-1.0.0",
   weights: { production: 0.38, athleticism: 0.27, playerTraits: 0.2, footballIQ: 0.15 }, requiredComponents: ["production"], criticalComponents: ["production"],
@@ -53,6 +58,7 @@ export const safetyProspectModelDescriptor = createDomainWeightedProspectModelDe
 });
 
 export const COVERAGE_PROSPECT_MODEL_DESCRIPTORS = Object.freeze([
+  quarterbackProspectModelDescriptor,
   runningBackProspectModelDescriptor,
   wideReceiverProspectModelDescriptor,
   tightEndProspectModelDescriptor,

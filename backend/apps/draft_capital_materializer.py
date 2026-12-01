@@ -1,0 +1,108 @@
+"""Guarded session draft-capital materialization for the P28 local runtime."""
+
+import json
+import os
+import hashlib
+from pathlib import Path
+
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from . import models
+
+
+ARTIFACT_PATH = Path(__file__).resolve().parents[2] / "frontend" / "data" / "p28-draft-capital-ownership-reconciliation.json"
+AUTHORIZATION_ENV = "LBHT_P28_DRAFT_CAPITAL_SEED_AUTHORIZED"
+# Explicitly reviewed linear descendants that preserve the P28 tables and constraints.
+# Never replace this with open-ended or "head" acceptance.
+AUTHORIZED_REVISIONS = {
+    "f8d2c9a71b44",
+    "a91c7e4d2b10",
+    "b82d41f0c321",
+    "c34f1e2a9b01",
+    "d45a6f3b8c21",
+    "f1a7c3d9e2b4",
+    "f2b8d4e0a6c5",
+    "a3c5e7f9b2d4",  # BETA-09B.1: Data API protection only (RLS flags and grants); no P28 table or constraint change
+}
+AUTHORIZED_ARTIFACT_SHA256 = "4e389a9710e8bce6d1d608dfdc9d2297b79c9858fbd4072db2296049a24dfc52"
+TEAM_NAMES = {
+    "ARI": "Cardinals", "ATL": "Falcons", "BAL": "Ravens", "BUF": "Bills", "CAR": "Panthers", "CHI": "Bears",
+    "CIN": "Bengals", "CLE": "Browns", "DAL": "Cowboys", "DEN": "Broncos", "DET": "Lions", "GB": "Packers",
+    "HOU": "Texans", "IND": "Colts", "JAX": "Jaguars", "KC": "Chiefs", "LAC": "Chargers", "LAR": "Rams",
+    "LV": "Raiders", "MIA": "Dolphins", "MIN": "Vikings", "NE": "Patriots", "NO": "Saints", "NYG": "Giants",
+    "NYJ": "Jets", "PHI": "Eagles", "PIT": "Steelers", "SEA": "Seahawks", "SF": "49ers", "TB": "Buccaneers",
+    "TEN": "Titans", "WAS": "Commanders",
+}
+
+
+def _normalized_name(value: str) -> str:
+    return "".join(character for character in value.lower() if character.isalnum())
+
+
+def _load_artifact():
+    raw = ARTIFACT_PATH.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != AUTHORIZED_ARTIFACT_SHA256:
+        raise ValueError("Draft-capital ownership artifact hash is not authorized")
+    artifact = json.loads(raw)
+    if artifact.get("contract") != "P28_DRAFT_CAPITAL_OWNERSHIP_RECONCILIATION" or artifact.get("version") != "2.0.0":
+        raise ValueError("Draft-capital ownership artifact contract mismatch")
+    if artifact.get("coverage", {}).get("totalBaseAssets") != 448 or len(artifact.get("assets", [])) != 448:
+        raise ValueError("Draft-capital ownership artifact must contain exactly 448 base assets")
+    return artifact
+
+
+def _team_ids(db: Session):
+    rows = db.query(models.Team).filter(models.Team.year == 2026).all()
+    by_name = {_normalized_name(row.name): row.id for row in rows}
+    resolved = {}
+    for code, name in TEAM_NAMES.items():
+        team_id = by_name.get(_normalized_name(name))
+        if team_id is None:
+            raise ValueError(f"Missing unique 2026 team identity for {code}")
+        resolved[code] = team_id
+    if len(set(resolved.values())) != 32:
+        raise ValueError("Draft-capital team identity mapping is not one-to-one")
+    return resolved
+
+
+def materialize_session_draft_capital(db: Session, mock_draft: models.MockDraft):
+    """Add authorized, non-duplicative assets to a new session without committing."""
+    if os.getenv(AUTHORIZATION_ENV, "").lower() != "true":
+        return {"status": "DISABLED_PENDING_OWNER_AUTHORIZATION", "created": 0}
+    if mock_draft.year != 2027:
+        return {"status": "NOT_APPLICABLE", "created": 0}
+    revision = db.execute(text("select version_num from alembic_version limit 1")).scalar()
+    if revision not in AUTHORIZED_REVISIONS:
+        raise ValueError(f"Draft-capital schema revision mismatch: {revision}")
+    existing = db.query(models.DraftCapitalAsset.id).filter(models.DraftCapitalAsset.mock_draft_id == mock_draft.id).first()
+    if existing:
+        raise ValueError("Session draft capital already exists")
+
+    artifact = _load_artifact()
+    team_ids = _team_ids(db)
+    eligible = [asset for asset in artifact["assets"] if asset.get("seedEligible")]
+    created = 0
+    for asset in eligible:
+        # Active simulation selections remain authoritative. Capital rows cover the
+        # unexercised current-year remainder plus the complete following year.
+        if asset["draftYear"] == mock_draft.year and asset["round"] <= mock_draft.num_rounds:
+            continue
+        db.add(models.DraftCapitalAsset(
+            mock_draft_id=mock_draft.id,
+            asset_uid=asset["assetUid"],
+            draft_year=asset["draftYear"],
+            round=asset["round"],
+            overall_pick=None,
+            original_team_id=team_ids[asset["originalTeam"]],
+            current_team_id=team_ids[asset["currentTeam"]],
+            ownership_status=asset["ownershipStatus"],
+            selection_status="UNEXERCISED",
+            conditional_restriction=None,
+            source_refs_json=json.dumps(asset.get("sourceRefs", []), separators=(",", ":")),
+            compensatory=False,
+            forfeited=False,
+            baseline_snapshot_id=artifact["baselineSnapshotId"],
+        ))
+        created += 1
+    return {"status": "MATERIALIZED_PENDING_TRANSACTION_COMMIT", "created": created, "withheld": 448 - len(eligible), "baselineSnapshotId": artifact["baselineSnapshotId"]}

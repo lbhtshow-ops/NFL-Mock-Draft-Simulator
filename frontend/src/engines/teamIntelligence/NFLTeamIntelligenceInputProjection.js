@@ -11,9 +11,11 @@ import {
   createNFLTeamRosterState,
   createNFLTeamProfile,
 } from "./roster/index.js";
+import { evaluateNFLTeamContext } from
+  "./context/NFLTeamContextIntelligenceService.js";
 
 export const NFL_TEAM_INTELLIGENCE_INPUT_VERSION =
-  "NFL-TEAM-INTELLIGENCE-INPUT-1.3.0";
+  "NFL-TEAM-INTELLIGENCE-INPUT-1.4.0";
 
 function normalizeAbbreviation(team) {
   if (typeof team === "string" && team.trim()) {
@@ -70,6 +72,7 @@ function buildMissingEvidence({
   teamContext,
   performance,
   availability,
+  currentContext,
 }) {
   const missing = [];
 
@@ -102,6 +105,18 @@ function buildMissingEvidence({
   }
   if (!availability?.quarterbackState) {
     missing.push("availability.quarterbackState");
+  }
+  if (currentContext?.identity?.evidenceStatus !== "AVAILABLE") {
+    missing.push("currentContext.identity");
+  }
+  if (currentContext?.organization?.evidenceStatus !== "AVAILABLE") {
+    missing.push("currentContext.organization");
+  }
+  if (currentContext?.coaching?.status !== "AVAILABLE") {
+    missing.push("currentContext.coaching");
+  }
+  if (!currentContext?.scheme?.offense || !currentContext?.scheme?.defense) {
+    missing.push("currentContext.scheme");
   }
 
   return missing;
@@ -139,6 +154,7 @@ export function createNFLTeamIntelligenceInput(
   {
     season = null,
     throughWeek = null,
+    availabilityWeek = throughWeek,
     performanceProvider = emptyNFLTeamPerformanceEvidenceProvider,
     availabilityProvider = emptyNFLTeamAvailabilityEvidenceProvider,
   } = {}
@@ -168,6 +184,10 @@ export function createNFLTeamIntelligenceInput(
     getTeamContextSummary(teamAbbreviation);
   const rosterCoverage =
     getKnownRosterCoverage(rosterIntelligence);
+  const currentContext = evaluateNFLTeamContext({
+    team: teamAbbreviation,
+    season: Number.isInteger(season) ? season : 2026,
+  });
 
   const performance =
     performanceProvider?.resolve?.(teamAbbreviation, {
@@ -178,7 +198,7 @@ export function createNFLTeamIntelligenceInput(
   const availability =
     availabilityProvider?.resolve?.(teamAbbreviation, {
       season,
-      throughWeek,
+      throughWeek: availabilityWeek,
       roster: rosterIntelligence?.roster || [],
     }) || null;
 
@@ -207,6 +227,18 @@ export function createNFLTeamIntelligenceInput(
       domain: "TEAM_CONTEXT",
       source: "LBHT Team Context",
       lastUpdated: teamContext.lastUpdated || null,
+    });
+  }
+  if (currentContext?.evidenceStatus === "AVAILABLE") {
+    sources.push({
+      domain: "NFL_CURRENT_ORGANIZATIONAL_CONTEXT",
+      source: "CANONICAL_2026_TEAM_IDENTITY_ORGANIZATION_COACHING_SCHEME",
+      lastUpdated: currentContext.asOf || null,
+      sourceRefs: Object.freeze([
+        ...(currentContext?.identity?.provenance?.sourceRefs || []),
+        ...(currentContext?.organization?.provenance?.sourceRefs || []),
+        ...(currentContext?.provenance?.sourceRefs || []),
+      ]),
     });
   }
 
@@ -311,6 +343,8 @@ export function createNFLTeamIntelligenceInput(
     teamContext:
       teamContext && teamContext.teamId !== "default" ? teamContext : null,
     availability: projectedAvailability,
+
+    currentContext,
   });
 
   return {
@@ -364,6 +398,8 @@ export function createNFLTeamIntelligenceInput(
 
     availability: projectedAvailability,
 
+    currentContext,
+
     rosterState,
     teamProfile,
 
@@ -373,6 +409,7 @@ export function createNFLTeamIntelligenceInput(
       teamContext,
       performance: projectedPerformance,
       availability,
+      currentContext,
     }),
 
     sources,

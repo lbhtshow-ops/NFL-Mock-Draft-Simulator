@@ -1,4 +1,10 @@
 import { buildTeamDraftBoard } from "../../../engines/DraftBoardEngine.js";
+import {
+  resolveCanonicalCPUSelectionForMDS,
+  resolveTransitionalMDSSimulationFallback,
+} from "../../../engines/cpuSelection/CanonicalMDSCPUSelectionBridge.js";
+import { resolveCompositeMarketProfile } from "../../footballIntelligence/market/CompositeBigBoard.js";
+import { buildMarketOrdering, getRegisteredMarketInventorySize, getMarketOrdinal } from "../../footballIntelligence/market/MarketOrdering.js";
 
 const CONTRACT_VERSION = "SIE-DRAFT-DECISION-1.0.0";
 
@@ -22,6 +28,16 @@ function candidatePoolSize({ pick, profile, availableCount }) {
   const bpaBoost = profile?.bpaPreference >= 8 ? 8 : 0;
   const aggressionBoost = profile?.aggression >= 8 ? 5 : 0;
   return Math.min(availableCount, base + bpaBoost + aggressionBoost);
+}
+
+// Candidate ordering uses the shared market ordinal (MarketOrdering.js), the same
+// ordering the Big Board shows. Previously this used `compositeRank ?? legacyRank`,
+// which let legacy-only prospects (e.g. legacy rank 13, board position ~138) into the
+// top-20 candidate pool ahead of corroborated top-20 market prospects.
+function marketOrdinalResolver(players) {
+  if (getRegisteredMarketInventorySize() > 0) return (player) => getMarketOrdinal(player);
+  const local = buildMarketOrdering(players);
+  return (player) => local.get(String(player?.id)) ?? Number.POSITIVE_INFINITY;
 }
 
 function buildPositionsDrafted(teamPicks = []) {
@@ -52,8 +68,71 @@ function buildTopCandidateSummary(player, index) {
     consensusValue: Number.isFinite(player?.consensusValue)
       ? player.consensusValue
       : null,
+    marketProfile: player?.marketProfile || resolveCompositeMarketProfile(player),
     confidence: player?.draftExplanation?.confidence ?? null,
     reasons: player?.draftExplanation?.reasons || [],
+  };
+}
+
+function playerRef(player) {
+  return player?.id ?? player?.applicationProspectRef ?? player?.fidProspectRef ?? null;
+}
+
+function evidenceReferences(player) {
+  const intelligence = player?.prospectIntelligence || {};
+  const candidates = [
+    ...(Array.isArray(intelligence?.record?.evidenceReferences) ? intelligence.record.evidenceReferences : []),
+    ...(Array.isArray(intelligence?.research?.evidenceReferences) ? intelligence.research.evidenceReferences : []),
+    ...(Array.isArray(intelligence?.metadata?.evidenceReferences) ? intelligence.metadata.evidenceReferences : []),
+  ];
+  return [...new Set(candidates.map((value) => typeof value === "string" ? value : value?.id || value?.evidenceRef).filter(Boolean))];
+}
+
+function resolveAssistedSelection({ selected, deterministicFallback, teamIntelligence }) {
+  if (!selected || playerRef(selected) === playerRef(deterministicFallback)) {
+    return { eligible: false, materialFactors: [], evidenceReferences: [], reason: "SUPPORTED_INTELLIGENCE_DID_NOT_CHANGE_DETERMINISTIC_FALLBACK" };
+  }
+
+  const materialFactors = [];
+  if (Number.isFinite(selected.intelligenceScore)) {
+    materialFactors.push({ factor: "SUPPORTED_PROSPECT_INTELLIGENCE", value: selected.intelligenceScore });
+  }
+  if (selected?.draftFit?.needSource === "derivedRoster" && Number.isFinite(selected?.draftFit?.derivedNeedScore)) {
+    materialFactors.push({ factor: "ROSTER_DERIVED_POSITIONAL_NEED", value: selected.draftFit.derivedNeedScore });
+  }
+  if (teamIntelligence?.sportsIntelligence?.canonicalIdentityAvailable && selected?.draftFit?.archetypeMultiplier !== 1) {
+    materialFactors.push({ factor: "SUPPORTED_SCHEME_OR_ARCHETYPE_COMPATIBILITY", value: selected.draftFit.archetypeMultiplier });
+  }
+  if (teamIntelligence?.sportsIntelligence?.canonicalOrganizationAvailable) {
+    materialFactors.push({ factor: "CANONICAL_ORGANIZATIONAL_CONTEXT", value: teamIntelligence.abbreviation || null });
+  }
+  if (selected?.position === "QB" && selected?.draftFit?.currentTeamContext?.quarterback) {
+    const quarterback = selected.draftFit.currentTeamContext.quarterback;
+    materialFactors.push({
+      factor: "CURRENT_QUARTERBACK_CONTINUITY_CONTEXT",
+      value: quarterback.continuityState,
+      starter: quarterback.starter,
+      draftNeedMultiplier: quarterback.draftNeedMultiplier,
+      performanceVerified: quarterback.performanceVerified,
+      contractVerified: quarterback.contractVerified,
+    });
+  }
+  if (selected?.marketProfile?.status === "CORROBORATED_MARKET_COMPOSITE") {
+    materialFactors.push({
+      factor: "CORROBORATED_MARKET_COMPOSITE",
+      value: selected.marketProfile.compositeRank,
+      independentGroupCount: selected.marketProfile.independentGroupCount,
+      sourceIds: selected.marketProfile.sourceRanks.map(item => item.sourceId),
+    });
+  }
+
+  return {
+    eligible: materialFactors.length > 0,
+    materialFactors,
+    evidenceReferences: evidenceReferences(selected),
+    reason: materialFactors.length > 0
+      ? "SUPPORTED_INTELLIGENCE_CHANGED_SELECTION_RELATIVE_TO_DETERMINISTIC_FALLBACK"
+      : "RANKING_CHANGED_WITHOUT_ELIGIBLE_CANONICAL_INTELLIGENCE_FACTOR",
   };
 }
 
@@ -65,6 +144,7 @@ export function resolveSportsDraftDecision({
   teamIntelligence = null,
   decisionProfile = null,
   fieApplicationContext = null,
+  governedRecommendation = null,
 } = {}) {
   if (!team || !pick || !Array.isArray(players) || players.length === 0) {
     return {
@@ -81,7 +161,13 @@ export function resolveSportsDraftDecision({
     profile: decisionProfile,
     availableCount: players.length,
   });
-  const candidatePool = players.slice(0, poolSize);
+  const marketOrdinal = marketOrdinalResolver(players);
+  const orderedPlayers = [...players]
+    .map((player) => (Number.isFinite(player?.marketOrdinal) ? player : { ...player, marketOrdinal: marketOrdinal(player) }))
+    .sort((left, right) =>
+      left.marketOrdinal - right.marketOrdinal || String(playerRef(left)).localeCompare(String(playerRef(right)))
+    );
+  const candidatePool = orderedPlayers.slice(0, poolSize);
   const positionsDrafted = buildPositionsDrafted(teamPicks);
 
   const board = buildTeamDraftBoard({
@@ -94,6 +180,34 @@ export function resolveSportsDraftDecision({
 
   const selected = board[0] || null;
   const rankedCandidates = board.slice(0, 5).map(buildTopCandidateSummary);
+  const canonicalSelection = resolveCanonicalCPUSelectionForMDS({
+    governedRecommendation,
+    players,
+    team,
+    pick,
+  });
+  const transitionalFallback = resolveTransitionalMDSSimulationFallback({
+    legacyDecision: { recommendation: selected ? { player: selected } : null },
+    canonicalSelection,
+  });
+  const assistedSelection = resolveAssistedSelection({
+    selected,
+    deterministicFallback: candidatePool[0] || null,
+    teamIntelligence,
+  });
+  const decisionClassification = canonicalSelection.selectionState === "SELECTION_AUTHORIZED"
+    ? "CANONICAL_FIE_DECISION"
+    : assistedSelection.eligible
+      ? "FIE_ASSISTED_DECISION"
+      : "TRANSITIONAL_MDS_SIMULATION_FALLBACK_NONCANONICAL";
+  const executionPlayer =
+    canonicalSelection.selectionState === "SELECTION_AUTHORIZED"
+      ? canonicalSelection.selectedPlayer
+      : assistedSelection.eligible
+        ? selected
+        : transitionalFallback.allowed
+          ? transitionalFallback.player
+        : null;
 
   return {
     available: Boolean(selected),
@@ -128,10 +242,36 @@ export function resolveSportsDraftDecision({
               ? Math.round(selected.teamFitScore * 10) / 10
               : null,
             consensusValue: selected?.consensusValue ?? null,
+            marketProfile: selected?.marketProfile || null,
           },
         }
       : null,
     rankedCandidates,
+    candidatePool: {
+      availableCount: players.length,
+      evaluatedCount: candidatePool.length,
+      ordering: "SHARED_MARKET_ORDINAL_FULL_INVENTORY",
+      boundedByExistingTeamProfilePolicy: true,
+    },
+    selectionPolicy: canonicalSelection,
+    execution: {
+      player: executionPlayer,
+      playerId: executionPlayer?.id ?? null,
+      canonical: canonicalSelection.selectionState === "SELECTION_AUTHORIZED",
+      classification: decisionClassification,
+      outcome: executionPlayer ? "SELECTION_READY" : "NO_EXECUTABLE_SELECTION",
+      decisionIntelligence: {
+        materialFactors: assistedSelection.materialFactors,
+        evidenceReferences: assistedSelection.evidenceReferences,
+        confidence: selected?.draftExplanation?.confidence ?? null,
+        completeness: selected?.prospectIntelligence?.metadata?.completeness ?? null,
+        reason: canonicalSelection.selectionState === "SELECTION_AUTHORIZED"
+          ? "FULLY_AUTHORIZED_GOVERNED_CANONICAL_RECOMMENDATION"
+          : assistedSelection.reason,
+        deterministicFallbackPlayerRef: playerRef(candidatePool[0] || null),
+        selectedPlayerRef: playerRef(executionPlayer),
+      },
+    },
     teamIntelligence,
     canonicalFIE: {
       state: fieApplicationContext?.application?.fie?.teamIntelligence?.state || "UNAVAILABLE",
@@ -152,6 +292,12 @@ export function resolveSportsDraftDecision({
       canonicalFIEFootballReasoningOwner: "CANONICAL_FIE",
       mdsDraftSelectionOwner: "LBHT_MOCK_DRAFT_SIMULATOR",
       canonicalFIEUsedForProspectRanking: false,
+      canonicalFIESelectionPolicyApplied: true,
+      transitionalFallbackClassification:
+        decisionClassification !== "TRANSITIONAL_MDS_SIMULATION_FALLBACK_NONCANONICAL"
+          ? null
+          : "TRANSITIONAL_MDS_SIMULATION_FALLBACK_NONCANONICAL",
+      ownerAuthorizedLocalFIEAssistance: true,
       reproducibleVariance: true,
     },
     limitations: [

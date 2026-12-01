@@ -1,13 +1,17 @@
-import { PROSPECT_VERIFICATION_CONTRACT, PROSPECT_VERIFICATION_VERSION, PROSPECT_VERIFICATION_RULE } from "./ProspectVerificationContract.js";
+﻿import { PROSPECT_VERIFICATION_CONTRACT, PROSPECT_VERIFICATION_VERSION, PROSPECT_VERIFICATION_RULE } from "./ProspectVerificationContract.js";
 import { PROSPECT_VERIFICATION_STATUS, PROSPECT_VERIFICATION_FIELD_STATUS } from "./VerificationStatuses.js";
 import { VERIFICATION_AUTHORITY_TYPE } from "./VerificationAuthority.js";
 import { evaluateDeterministicVerificationRules } from "./VerificationRules.js";
 import { getProspectDraftEligibility } from "./ProspectEligibilityEngine.js";
 import { PROSPECT_DRAFT_ELIGIBILITY_STATUS } from "./EligibilityStatuses.js";
+import { P27_GOVERNED_IDENTITY_RECORDS } from "./P27GovernedIdentityExpansion.js";
+import { P27_POPULATION_EXPANSION_RECORDS } from "./P27PopulationExpansion.js";
 
 const VERIFIED_AT = "2026-08-09";
 
 const authoritativeRecords = Object.freeze({
+  ...P27_GOVERNED_IDENTITY_RECORDS,
+  ...P27_POPULATION_EXPANSION_RECORDS,
   "app-prospect:2027:carter-smith": Object.freeze({
     applicationProspectRef: "app-prospect:2027:carter-smith",
     verifiedIdentity: Object.freeze({ displayName: "Carter Smith", position: "OT", program: "Indiana" }),
@@ -157,3 +161,6 @@ export function footballIntelligenceVerificationGate(entry) {
   else if (allowed) reason = "VERIFIED_IDENTITY_AND_DRAFT_ELIGIBILITY";
   return deepFreeze({ allowed, status: verification.status, eligibilityStatus, applicationProspectRef: verification.applicationProspectRef, reason });
 }
+
+
+

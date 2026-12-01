@@ -88,6 +88,22 @@ function teamProfileEvidence(input) {
   };
 }
 
+function currentOrganizationalContextEvidence(input) {
+  const context = input?.currentContext;
+  if (!context?.team || context?.evidenceStatus !== "AVAILABLE") return null;
+  return {
+    type: "NFL_CURRENT_ORGANIZATIONAL_CONTEXT",
+    team: context.team,
+    season: context.season,
+    asOf: context.asOf,
+    identity: context.identity,
+    organization: context.organization,
+    coaching: context.coaching,
+    scheme: context.scheme,
+    provenance: context.provenance,
+  };
+}
+
 function determineState(input) {
   if (!input?.teamAbbreviation) {
     return NFL_TEAM_INTELLIGENCE_STATES.UNAVAILABLE;
@@ -115,6 +131,10 @@ function calculateEvidenceCompleteness(input) {
     Boolean(input?.availability?.quarterbackState),
     Array.isArray(input?.availability?.playerImpact) &&
       input.availability.playerImpact.length > 0,
+    input?.currentContext?.identity?.evidenceStatus === "AVAILABLE",
+    input?.currentContext?.organization?.evidenceStatus === "AVAILABLE",
+    input?.currentContext?.coaching?.status === "AVAILABLE",
+    Boolean(input?.currentContext?.scheme?.offense && input?.currentContext?.scheme?.defense),
   ];
 
   return checks.filter(Boolean).length / checks.length;
@@ -129,6 +149,7 @@ export function getNFLTeamIntelligenceResult(team, options = {}) {
     performanceEvidence(input),
     availabilityEvidence(input),
     teamProfileEvidence(input),
+    currentOrganizationalContextEvidence(input),
   ].filter(Boolean);
 
   const completeness = calculateEvidenceCompleteness(input);
@@ -156,6 +177,12 @@ export function getNFLTeamIntelligenceResult(team, options = {}) {
   if (input?.teamProfile?.available) {
     contextualFactors.push(
       "Canonical roster-state, position-group, and unit synthesis is available; team-strength scoring remains unmodeled."
+    );
+  }
+
+  if (input?.currentContext?.evidenceStatus === "AVAILABLE") {
+    contextualFactors.push(
+      "Current canonical identity, organization, coaching, and scheme intelligence is connected to this team evaluation.",
     );
   }
 

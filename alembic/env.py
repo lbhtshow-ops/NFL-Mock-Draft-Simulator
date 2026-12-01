@@ -12,12 +12,24 @@ from backend.apps.models import Base
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-database_url = os.getenv("DATABASE_URL")
-if not database_url:
+local_database_mode = os.getenv("LBHT_LOCAL_DATABASE_MODE", "").lower() == "true"
+if local_database_mode:
     from backend.database import DATABASE_URL
     database_url = DATABASE_URL
+else:
+    database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        from backend.database import DATABASE_URL
+        database_url = DATABASE_URL
 
-config.set_main_option("sqlalchemy.url", database_url)
+if hasattr(database_url, "render_as_string"):
+    database_url = database_url.render_as_string(hide_password=False)
+else:
+    database_url = str(database_url)
+
+# Alembic stores main options through ConfigParser. Escape percent signs so an
+# encoded password cannot be interpreted as interpolation syntax.
+config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

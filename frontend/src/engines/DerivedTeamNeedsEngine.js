@@ -1,5 +1,7 @@
 import { buildNFLRosterIntelligence } from "./NFLRosterIntelligenceEngine";
 
+const derivedTeamNeedsCache = new Map();
+
 function calculatePositionNeed(positionGroup) {
   if (
     !positionGroup ||
@@ -66,6 +68,8 @@ function calculatePositionNeed(positionGroup) {
 }
 
 export function buildDerivedTeamNeeds(teamAbbreviation) {
+  const cacheKey = String(teamAbbreviation || "").trim().toUpperCase();
+  if (derivedTeamNeedsCache.has(cacheKey)) return derivedTeamNeedsCache.get(cacheKey);
   const rosterIntelligence = buildNFLRosterIntelligence(teamAbbreviation);
   const positionGroups = rosterIntelligence?.positionGroups || {};
   
@@ -77,7 +81,7 @@ export function buildDerivedTeamNeeds(teamAbbreviation) {
     };
 
   if (!coverage.hasRosterData) {
-    return {
+    const unavailable = {
       team: teamAbbreviation,
       available: false,
       needs: {},
@@ -88,6 +92,8 @@ export function buildDerivedTeamNeeds(teamAbbreviation) {
         notes: "No roster data available. Static team needs fallback required.",
       },
     };
+    derivedTeamNeedsCache.set(cacheKey, unavailable);
+    return unavailable;
   }
 
   const coveredPositions = new Set(coverage.coveredPositions || []);
@@ -112,7 +118,7 @@ export function buildDerivedTeamNeeds(teamAbbreviation) {
     {}
   );
 
-  return {
+  const result = {
     team: teamAbbreviation,
     available: Object.keys(needs).length > 0,
     needs,
@@ -128,6 +134,8 @@ export function buildDerivedTeamNeeds(teamAbbreviation) {
           : "Full roster coverage available.",
     },
   };
+  derivedTeamNeedsCache.set(cacheKey, result);
+  return result;
 }
 
 export function getDerivedPositionNeed(position, teamAbbreviation) {

@@ -24,8 +24,13 @@ export function resolveUnifiedApplicationProspect(input, { entries = [], byAppli
   ]);
   if (fidRef && byFidRef?.has(fidRef)) return { status: APPLICATION_PROSPECT_RESOLUTION_STATUS.RESOLVED, prospect: byFidRef.get(fidRef), matchedBy: "FID_REFERENCE", candidates: [] };
 
-  const canonicalRef = typeof input === "string" && (input.startsWith("canonical-prospect:") || input.startsWith("prospect-profile:"))
-    ? input.trim()
+  const canonicalStringReference = typeof input === "string" ? input.trim() : null;
+  const canonicalRef = canonicalStringReference && (
+    canonicalStringReference.startsWith("canonical-prospect:") ||
+    canonicalStringReference.startsWith("prospect-profile:") ||
+    /^prospect:[A-Za-z0-9_-]{22}$/.test(canonicalStringReference)
+  )
+    ? canonicalStringReference
     : valueFrom(input, [
         (v) => v?.canonicalProspectRef,
         (v) => v?.canonicalIdentifier,
@@ -39,16 +44,19 @@ export function resolveUnifiedApplicationProspect(input, { entries = [], byAppli
 
   let candidates = entries.filter((entry) => entry.draftYear === draftYear && normalizeName(entry.identity?.displayName) === normalizeName(displayName));
   if (!candidates.length) return { status: APPLICATION_PROSPECT_RESOLUTION_STATUS.NOT_FOUND, prospect: null, matchedBy: null, candidates: [] };
-  if (candidates.length === 1) return { status: APPLICATION_PROSPECT_RESOLUTION_STATUS.RESOLVED, prospect: candidates[0], matchedBy: "UNIQUE_YEAR_NAME", candidates: [] };
-
   const requestedPosition = normalizePosition(valueFrom(input, [(v) => v?.position, (v) => v?.officialPosition, (v) => v?.identity?.officialPosition, (v) => v?.bio?.position]));
   const requestedProgram = normalizeText(valueFrom(input, [(v) => v?.program?.displayName, (v) => v?.program, (v) => v?.college, (v) => v?.school, (v) => v?.identity?.program?.displayName]));
   if (requestedPosition) candidates = candidates.filter((entry) => normalizePosition(entry.identity?.officialPosition) === requestedPosition);
-  if (requestedProgram && candidates.length > 1) candidates = candidates.filter((entry) => normalizeText(entry.identity?.program?.displayName) === requestedProgram);
+  if (requestedProgram) candidates = candidates.filter((entry) => normalizeText(entry.identity?.program?.displayName) === requestedProgram);
   if (candidates.length === 1) return { status: APPLICATION_PROSPECT_RESOLUTION_STATUS.RESOLVED, prospect: candidates[0], matchedBy: "STRUCTURED_IDENTITY", candidates: [] };
 
+  if (!requestedPosition && !requestedProgram) {
+    const nameCandidates = entries.filter((entry) => entry.draftYear === draftYear && normalizeName(entry.identity?.displayName) === normalizeName(displayName));
+    if (nameCandidates.length === 1) return { status: APPLICATION_PROSPECT_RESOLUTION_STATUS.RESOLVED, prospect: nameCandidates[0], matchedBy: "UNIQUE_YEAR_NAME", candidates: [] };
+  }
+
   return {
-    status: APPLICATION_PROSPECT_RESOLUTION_STATUS.AMBIGUOUS,
+    status: candidates.length ? APPLICATION_PROSPECT_RESOLUTION_STATUS.AMBIGUOUS : APPLICATION_PROSPECT_RESOLUTION_STATUS.NOT_FOUND,
     prospect: null,
     matchedBy: null,
     candidates: candidates.map((entry) => ({ applicationProspectRef: entry.applicationProspectRef, displayName: entry.identity?.displayName, officialPosition: entry.identity?.officialPosition, program: entry.identity?.program?.displayName })),

@@ -1,4 +1,7 @@
 import { buildProspectIntelligence } from "../../engines/ProspectIntelligenceEngine.js";
+import {
+  readFIER1GCanonicalRelationships,
+} from "../../engines/decisionRecommendation/FIER1GCanonicalSourceBridge.js";
 import { getPlayerEvaluationIntelligenceResult } from "../../engines/PlayerEvaluationEngine.js";
 import { buildDerivedTeamNeeds } from "../../engines/DerivedTeamNeedsEngine.js";
 import { resolveFootballIntelligence } from "../../engines/FootballIntelligenceResolver.js";
@@ -9,6 +12,7 @@ import { getTeamAIProfile, teamAIProfiles } from "../../engines/TeamProfiles.js"
 import { resolveSportsDraftDecision as resolveSportsDraftDecisionCore } from "./draft/SportsDraftDecisionEngine.js";
 import { resolveDraftWireItems } from "./draft/DraftWireEngine.js";
 import { resolveApplicationProspect } from "../footballIntelligence/prospectCatalog/ApplicationProspectCatalog.js";
+import { resolveUnifiedProspectIntelligence } from "./prospect/UnifiedProspectIntelligenceContract.js";
 import {
   createMDSFIEIntelligenceApplicationServiceResult,
 } from "./services/MDSFIEIntelligenceApplicationService.js";
@@ -61,8 +65,47 @@ function needLabel(score) {
   return "Depth";
 }
 
+// MDS draft team records may carry a franchise name but no NFL abbreviation.
+// Resolve only recognized identifiers; never infer identity from database IDs.
+const NFL_TEAM_CODES = Object.freeze({
+  cardinals: "ARI", falcons: "ATL", ravens: "BAL", bills: "BUF",
+  panthers: "CAR", bears: "CHI", bengals: "CIN", browns: "CLE",
+  cowboys: "DAL", broncos: "DEN", lions: "DET", packers: "GB",
+  texans: "HOU", colts: "IND", jaguars: "JAX", chiefs: "KC",
+  raiders: "LV", chargers: "LAC", rams: "LAR", dolphins: "MIA",
+  vikings: "MIN", patriots: "NE", saints: "NO", giants: "NYG",
+  jets: "NYJ", eagles: "PHI", steelers: "PIT", "49ers": "SF",
+  seahawks: "SEA", buccaneers: "TB", titans: "TEN", commanders: "WAS",
+  "arizona cardinals": "ARI", "atlanta falcons": "ATL", "baltimore ravens": "BAL",
+  "buffalo bills": "BUF", "carolina panthers": "CAR", "chicago bears": "CHI",
+  "cincinnati bengals": "CIN", "cleveland browns": "CLE", "dallas cowboys": "DAL",
+  "denver broncos": "DEN", "detroit lions": "DET", "green bay packers": "GB",
+  "houston texans": "HOU", "indianapolis colts": "IND", "jacksonville jaguars": "JAX",
+  "kansas city chiefs": "KC", "las vegas raiders": "LV", "los angeles chargers": "LAC",
+  "los angeles rams": "LAR", "miami dolphins": "MIA", "minnesota vikings": "MIN",
+  "new england patriots": "NE", "new orleans saints": "NO", "new york giants": "NYG",
+  "new york jets": "NYJ", "philadelphia eagles": "PHI", "pittsburgh steelers": "PIT",
+  "san francisco 49ers": "SF", "seattle seahawks": "SEA",
+  "tampa bay buccaneers": "TB", "tennessee titans": "TEN",
+  "washington commanders": "WAS", "washington football team": "WAS",
+  "washington redskins": "WAS", "oakland raiders": "LV",
+  "san diego chargers": "LAC", "st louis rams": "LAR", "st. louis rams": "LAR"
+});
+const NFL_VALID_CODES = new Set(Object.values(NFL_TEAM_CODES));
+const NFL_CODE_ALIASES = Object.freeze({ JAC: "JAX", LA: "LAR", OAK: "LV", SD: "LAC", STL: "LAR", WSH: "WAS" });
 function teamAbbreviation(team) {
-  return team?.abbreviation || team?.abbr || team?.short_name || team?.code || "";
+  if (!team) return "";
+  const candidates = [team.abbreviation, team.abbr, team.short_name, team.code, team.name, team.full_name, team.nickname];
+  for (const candidate of candidates) {
+    if (typeof candidate !== "string") continue;
+    const key = candidate.trim().toLowerCase().replace(/\s+/g, " ");
+    if (!key) continue;
+    const upper = key.toUpperCase();
+    if (NFL_VALID_CODES.has(upper)) return upper;
+    if (NFL_CODE_ALIASES[upper]) return NFL_CODE_ALIASES[upper];
+    if (NFL_TEAM_CODES[key]) return NFL_TEAM_CODES[key];
+  }
+  return "";
 }
 
 function mergeProspectProfile(base, development) {
@@ -92,7 +135,8 @@ export function resolveSportsProspectIntelligence(player) {
   const applicationProspect = resolveApplicationProspect(player);
   const football = buildProspectIntelligence(player);
   const development = resolveDevelopmentProspectProjection(player);
-  const canonicalEvaluation = getPlayerEvaluationIntelligenceResult(player);
+  const canonicalEvaluationSubject = applicationProspect || player;
+  const canonicalEvaluation = getPlayerEvaluationIntelligenceResult(canonicalEvaluationSubject);
   const canonicalRuntime = canonicalEvaluation?.rawData?.prospectRuntime || null;
   const canonicalModelResult = canonicalEvaluation?.rawData?.prospectModelResult || null;
   const canonicalDomains = canonicalRuntime?.intelligence || {};
@@ -115,7 +159,7 @@ export function resolveSportsProspectIntelligence(player) {
     traits: canonicalDomains.playerTraits || merged?.intelligence?.traits || null,
   };
 
-  return {
+  const result = {
     ...merged,
     available: canonicalProspectConnected || governedAvailable || Boolean(development),
     intelligence: canonicalIntelligence,
@@ -163,6 +207,8 @@ export function resolveSportsProspectIntelligence(player) {
     },
     developmentProjection: development,
   };
+  result.presentation = resolveUnifiedProspectIntelligence(player, { sports: result });
+  return result;
 }
 
 export function resolveSportsTeamIntelligence(team) {
@@ -182,12 +228,16 @@ export function resolveSportsTeamIntelligence(team) {
   const fallbackNeeds = Object.fromEntries(
     (legacy?.needs || []).map((need) => [normalizeNeedPosition(need.position), need.score])
   );
+  const maintainedNeeds = Object.fromEntries([
+    ...(teamContext?.urgentNeeds || []).map((need) => [normalizeNeedPosition(need.position), { score: Number(need.priority) * 10, reason: need.reason || null, horizon: "CURRENT" }]),
+    ...(teamContext?.futureNeeds || []).map((need) => [normalizeNeedPosition(need.position), { score: Number(need.priority) * 7.5, reason: need.reason || null, horizon: "FUTURE" }]),
+  ]);
 
   const rows = POSITION_ORDER.map((position) => {
     const raw = rosterNeeds?.needs?.[position];
     const score = Number.isFinite(raw)
       ? Math.round(raw <= 10 ? raw * 10 : raw)
-      : Math.round(fallbackNeeds[position] || 0);
+      : Math.round(maintainedNeeds[position]?.score || fallbackNeeds[position] || 0);
 
     return {
       position,
@@ -195,9 +245,15 @@ export function resolveSportsTeamIntelligence(team) {
       label: needLabel(score),
       source: Number.isFinite(raw)
         ? "TEAM_INTELLIGENCE_ENGINE"
+        : maintainedNeeds[position]
+          ? "MAINTAINED_TEAM_CONTEXT"
         : fallbackNeeds[position]
           ? "TRANSITIONAL_TEAM_CONTEXT"
           : "UNAVAILABLE",
+      reason: Number.isFinite(raw)
+        ? "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+        : maintainedNeeds[position]?.reason || null,
+      horizon: maintainedNeeds[position]?.horizon || "CURRENT",
     };
   });
 
@@ -309,7 +365,7 @@ export function resolveSportsTeamIntelligence(team) {
   };
 }
 
-export function resolveSportsDraftDecision({ players = [], team, pick, teamPicks = [] } = {}) {
+export function resolveSportsDraftDecision({ players = [], team, pick, teamPicks = [], governedRecommendation = null } = {}) {
   const teamIntelligence = resolveSportsTeamIntelligence(team);
   const decisionProfile = getTeamAIProfile(team);
   const canonicalTeamIntelligence = resolveSportsCanonicalNFLTeamIntelligence(team);
@@ -331,6 +387,7 @@ export function resolveSportsDraftDecision({ players = [], team, pick, teamPicks
     teamIntelligence,
     decisionProfile,
     fieApplicationContext,
+    governedRecommendation,
   });
 }
 
@@ -389,6 +446,47 @@ export function getSportsProspectDecisionDisplay(player) {
   };
 }
 
+/**
+ * Read-only canonical directional evidence for MDS consumers.
+ *
+ * Resolved source references are not independent football verification.
+ * This function never authorizes recommendations or draft actions.
+ */
+export function resolveSportsFIECanonicalDirectionalEvidence({
+  playerRef = null,
+  teamAbbreviation = null,
+} = {}) {
+  const relationships = readFIER1GCanonicalRelationships();
+
+  const filtered = relationships.filter((relationship) => {
+    if (playerRef !== null && relationship.playerRef !== playerRef) {
+      return false;
+    }
+
+    if (
+      teamAbbreviation !== null &&
+      relationship.teamAbbreviation !== teamAbbreviation
+    ) {
+      return false;
+    }
+
+    return true;
+  });
+
+  return Object.freeze({
+    contract: "MDSSportsFIECanonicalDirectionalEvidence",
+    version: "MDS-FIE-INTEGRATION-GATE02-1.0.0",
+    relationships: Object.freeze(filtered),
+    relationshipCount: filtered.length,
+    governance: Object.freeze({
+      independentFootballEvidenceVerified: false,
+      recommendationAuthorized: false,
+      cpuSelectionAuthorized: false,
+      draftWritesAuthorized: false,
+      productionEnabled: false,
+    }),
+  });
+}
 export default {
   resolveSportsProspectIntelligence,
   resolveSportsTeamIntelligence,
@@ -397,4 +495,5 @@ export default {
   resolveSportsDraftWire,
   resolveSportsCanonicalNFLTeamIntelligence,
   resolveSportsFIEApplicationContext,
+  resolveSportsFIECanonicalDirectionalEvidence,
 };

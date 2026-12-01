@@ -52,6 +52,22 @@ export function resolveDraftableProspectPolicy(player, { draftYear = 2027 } = {}
     });
   }
 
+  // Backend-authoritative selectability (GET /players/by_year annotates every row with
+  // the same check the pick endpoint enforces). Only an explicit `false` excludes; rows
+  // without the field (older API, other years) keep the existing policy below.
+  if (player.draftable === false) {
+    return Object.freeze({
+      contract: DRAFTABLE_PROSPECT_POOL_CONTRACT,
+      contractVersion: DRAFTABLE_PROSPECT_POOL_VERSION,
+      included: false,
+      reason: "BACKEND_NOT_AUTHORIZED",
+      backendReason: player.draftability_reason || null,
+      applicationProspectRef: player.application_prospect_ref || null,
+      eligibilityStatus: PROSPECT_DRAFT_ELIGIBILITY_STATUS.UNKNOWN,
+      player,
+    });
+  }
+
   const resolutionInput = {
     ...player,
     draftYear: Number(player.draftYear ?? player.draftClass ?? player.year ?? draftYear),

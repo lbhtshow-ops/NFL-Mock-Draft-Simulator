@@ -4,9 +4,6 @@ import {
   validateProspectPositionModelResult,
 } from "../ProspectPositionModelContract.js";
 import {
-  quarterbackProspectModelDescriptor,
-} from "../quarterback/QuarterbackProspectModel.js";
-import {
   COVERAGE_PROSPECT_MODEL_DESCRIPTORS,
 } from "../foundation/CoverageProspectModels.js";
 
@@ -876,10 +873,7 @@ export function createProspectModelRegistry(input = {}) {
 }
 
 const productionRegistry = createProspectModelRegistry({
-  descriptors: [
-    quarterbackProspectModelDescriptor,
-    ...COVERAGE_PROSPECT_MODEL_DESCRIPTORS,
-  ],
+  descriptors: COVERAGE_PROSPECT_MODEL_DESCRIPTORS,
 });
 
 export function getProspectModel(position) {

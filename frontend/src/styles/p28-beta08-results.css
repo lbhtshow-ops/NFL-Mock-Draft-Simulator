@@ -1,0 +1,25 @@
+/* BETA-08: Draft Results presentation corrections (no font-size reductions).
+   "Your Trades": prominent count + plain summary.
+   "How this grade works": left-aligned, separated intro, iconned category headings,
+   consistent spacing and a divided closing note. Uses the existing LBHT blue accent. */
+.p28-recap-trades dd{display:block}
+.p28-recap-trades__count{display:inline-flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.p28-recap-trades__count strong{font-size:1.9rem;line-height:1;color:#f5b544;font-weight:850}
+.p28-recap-trades__count span{color:#83c4ff;font-weight:800}
+.p28-recap-trades__line{display:block;color:#eef4fa;line-height:1.45}
+
+.p28-recap-method__content{text-align:left;margin-top:12px;padding:16px 18px;border:1px solid rgba(131,196,255,.2);border-radius:12px;background:#091522}
+.p28-recap-method__content p{margin:0;line-height:1.55;color:#c4d0dc}
+.p28-recap-method__intro{padding-bottom:14px;margin-bottom:14px !important;border-bottom:1px solid rgba(153,184,216,.16);color:#eef4fa !important}
+.p28-recap-method__categories{display:grid;gap:14px;margin:0}
+.p28-recap-method__categories div{display:grid;gap:4px}
+.p28-recap-method__categories dt{display:flex;align-items:center;gap:8px;color:#eef4fa;font-weight:850;letter-spacing:0;text-transform:none}
+.p28-recap-method__categories dt svg{flex:0 0 auto;color:#83c4ff}
+.p28-recap-method__categories dd{margin:0 0 0 26px;line-height:1.5;color:#c4d0dc}
+.p28-recap-method__note{margin-top:14px !important}
+.p28-recap-method__closing{display:grid;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(153,184,216,.2)}
+.p28-recap-method__closing .p28-recap-limitation{margin:0}
+@media(max-width:760px){
+  .p28-recap-method__content{padding:14px}
+  .p28-recap-method__categories dd{margin-left:0}
+}

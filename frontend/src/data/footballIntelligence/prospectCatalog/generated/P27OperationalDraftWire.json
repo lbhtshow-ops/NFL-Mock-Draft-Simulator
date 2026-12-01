@@ -1,0 +1,44 @@
+[
+  {
+    "id": "wire-p27-operational:news-steelers-transactions-20261121:0a277590eb95",
+    "type": "team",
+    "headline": "Steelers update active roster and personnel transactions",
+    "publisher": "Pittsburgh Steelers",
+    "attribution": "Pittsburgh Steelers",
+    "publishedAt": "2026-11-21T00:00:00.000Z",
+    "href": "https://www.steelers.com/team/transactions/2026",
+    "subjectRefs": [
+      "nfl-team:PIT"
+    ],
+    "reportingClassification": "OFFICIAL_TEAM_TRANSACTION",
+    "priority": 24
+  },
+  {
+    "id": "wire-p27-operational:news-lions-transactions-20261118:ec1735b55b35",
+    "type": "team",
+    "headline": "Lions update roster after injury and personnel moves",
+    "publisher": "Detroit Lions",
+    "attribution": "Detroit Lions",
+    "publishedAt": "2026-11-18T00:00:00.000Z",
+    "href": "https://www.detroitlions.com/team/transactions/2026",
+    "subjectRefs": [
+      "nfl-team:DET"
+    ],
+    "reportingClassification": "OFFICIAL_TEAM_TRANSACTION",
+    "priority": 25
+  },
+  {
+    "id": "wire-p27-operational:news-rams-transactions-20261117:2575717340af",
+    "type": "team",
+    "headline": "Rams publish November roster and personnel transactions",
+    "publisher": "Los Angeles Rams",
+    "attribution": "Los Angeles Rams",
+    "publishedAt": "2026-11-17T00:00:00.000Z",
+    "href": "https://www.therams.com/team/transactions/2026",
+    "subjectRefs": [
+      "nfl-team:LAR"
+    ],
+    "reportingClassification": "OFFICIAL_TEAM_TRANSACTION",
+    "priority": 26
+  }
+]

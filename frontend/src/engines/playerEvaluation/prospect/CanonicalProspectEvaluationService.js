@@ -1,10 +1,15 @@
 import { resolvePlayerContext } from "../../context/PlayerContextResolver.js";
+import { projectGovernedFidProspectEvaluationEvidence } from "./GovernedFidProspectEvaluationEvidenceProjection.js";
+import { resolveGovernedProspectDirectObservationShadowMigration } from "./GovernedProspectDirectObservationShadowMigration.js";
+import { resolveGovernedProspectControlledPEAuthorization } from "./GovernedProspectControlledPEAuthorization.js";
 import { getProductionIntelligenceResult } from "../../ProductionEngine.js";
 import { getAthleticIntelligenceResult } from "../../AthleticIntelligenceEngine.js";
 import { getFootballIQIntelligenceResult } from "../../FootballIQEngine.js";
 import { getSchemeFitIntelligenceResult } from "../../SchemeFitEngine.js";
 import { getPlayerTraitIntelligenceResult } from "../../PlayerTraitEngine.js";
 import { getCanonicalPlayerId } from "../../shared/getCanonicalPlayerId.js";
+import { scoreWideReceiverProduction } from "../prospectModels/wideReceiver/WideReceiverProductionScoring.js";
+import { scoreEdgeProduction } from "../prospectModels/edge/EdgeProductionScoring.js";
 import { createProspectEvaluationLifecycleIntegration } from "../universal/CanonicalPlayerEvaluationLifecycleIntegration.js";
 import {
   evaluateProspectByPosition,
@@ -12,7 +17,7 @@ import {
 } from "../prospectModels/registry/ProspectModelRegistry.js";
 
 export const CANONICAL_PROSPECT_EVALUATION_SERVICE_VERSION =
-  "FIE-CANONICAL-PROSPECT-EVALUATION-SERVICE-1.0.0";
+  "FIE-CANONICAL-PROSPECT-EVALUATION-SERVICE-1.1.0";
 
 function resolvePosition(player = {}, context = {}) {
   return (
@@ -30,15 +35,52 @@ function normalizeEvaluationPlayerId(value) {
   return null;
 }
 
-function buildIntelligence(player, playerContext) {
+function buildCompatibilityIntelligence(player, playerContext, canonicalDomainResults = {}) {
   const options = { playerContext };
+  const compatibilityProduction = getProductionIntelligenceResult(player, options);
+  const governedWrProduction = scoreWideReceiverProduction({
+    player,
+    playerContext,
+  });
+  const governedEdgeProduction = scoreEdgeProduction({
+    player,
+    playerContext,
+  });
+  const governedPositionProduction = governedWrProduction?.available
+    ? governedWrProduction
+    : governedEdgeProduction?.available
+      ? governedEdgeProduction
+      : compatibilityProduction;
   return {
-    production: getProductionIntelligenceResult(player, options),
-    athleticism: getAthleticIntelligenceResult(player, options),
-    footballIQ: getFootballIQIntelligenceResult(player, options),
-    schemeFit: getSchemeFitIntelligenceResult(player, options),
-    playerTraits: getPlayerTraitIntelligenceResult(player, options),
+    production:
+      canonicalDomainResults?.production || governedPositionProduction,
+    athleticism:
+      canonicalDomainResults?.athleticism ||
+      getAthleticIntelligenceResult(player, options),
+    footballIQ:
+      canonicalDomainResults?.footballIQ ||
+      getFootballIQIntelligenceResult(player, options),
+    schemeFit:
+      canonicalDomainResults?.schemeFit ||
+      getSchemeFitIntelligenceResult(player, options),
+    playerTraits:
+      canonicalDomainResults?.playerTraits ||
+      getPlayerTraitIntelligenceResult(player, options),
   };
+}
+
+function buildIntelligence(player, playerContext, canonicalDomainResults = {}) {
+  const compatibilityIntelligence = buildCompatibilityIntelligence(
+    player,
+    playerContext,
+    canonicalDomainResults
+  );
+
+  return projectGovernedFidProspectEvaluationEvidence({
+    player,
+    playerContext,
+    compatibilityIntelligence,
+  });
 }
 
 function resolveReadiness(modelResult) {
@@ -98,9 +140,32 @@ export function evaluateCanonicalProspect({
     };
   }
 
-  const intelligence = buildIntelligence(player, context);
+  const baseIntelligence = buildIntelligence(player, context, canonicalDomainResults);
+  // Preserve the pre-governed-projection evaluation as a historical record.
+  // It may be reported with its original compatibility provenance, but it is
+  // never substituted for a currently authorized canonical evaluation.
+  const historicalCompatibilityIntelligence=buildCompatibilityIntelligence(player,context,canonicalDomainResults);
+  const historicalCompatibilityModelResult=evaluateProspectByPosition({position,player,playerId,context,intelligence:historicalCompatibilityIntelligence,scouting:scoutingProfile||null,options:{includeDiagnostics},registryOptions:{includeDiagnostics}});
+  const subjectRef = baseIntelligence?.fidProjection?.identity?.applicationProspectRef || null;
+  const shadowMigration = resolveGovernedProspectDirectObservationShadowMigration({ subjectRef });
+  const controlledPeAuthorization = resolveGovernedProspectControlledPEAuthorization({
+    subjectRef,
+    shadowMigration,
+  });
+  const authorizedCanonicalResults = {
+    ...(controlledPeAuthorization?.canonicalResults || {}),
+    ...canonicalDomainResults,
+  };
+  const intelligence = Object.keys(authorizedCanonicalResults).length
+    ? buildIntelligence(player, context, authorizedCanonicalResults)
+    : baseIntelligence;
+  const lifecycleCanonicalResults = {
+    ...(shadowMigration?.canonicalResults || {}),
+    ...(controlledPeAuthorization?.canonicalResults || {}),
+    ...canonicalDomainResults,
+  };
   const canonicalDomainIntegration = createProspectEvaluationLifecycleIntegration({
-    canonicalResults: canonicalDomainResults,
+    canonicalResults: lifecycleCanonicalResults,
     compatibilityIntelligence: intelligence,
   });
   const modelResult = evaluateProspectByPosition({
@@ -128,6 +193,9 @@ export function evaluateCanonicalProspect({
     modelResult,
     intelligence,
     canonicalDomainIntegration,
+    shadowMigration,
+    controlledPeAuthorization,
+    historicalCompatibilityModelResult,
     calibrationEvidence: scoutingProfile || null,
     error: modelResult?.available ? null :
       modelResult?.validation?.errors?.[0]?.code || "PROSPECT_MODEL_UNAVAILABLE",

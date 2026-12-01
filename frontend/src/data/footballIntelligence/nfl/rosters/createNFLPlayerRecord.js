@@ -23,6 +23,7 @@ export function createNFLPlayerRecord({
 
     roster: {
       status: roster.status || "Active",
+      rosterPhase: roster.rosterPhase || null,
       depthChartRole: roster.depthChartRole || null,
       depthChartRank: roster.depthChartRank ?? null,
       starter: roster.starter ?? null,

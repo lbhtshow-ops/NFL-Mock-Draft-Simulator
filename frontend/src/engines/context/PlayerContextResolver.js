@@ -74,6 +74,7 @@ function normalizeNumber(value) {
 
 function getPlayerId(player = {}) {
   return (
+    player?.canonicalIdentifier ||
     player?.canonicalId ||
     player?.playerId ||
     player?.prospectId ||
@@ -105,7 +106,8 @@ function getPosition(player = {}) {
   const identity = getIdentity(player);
 
   return normalizeText(
-    identity?.position ||
+    identity?.officialPosition ||
+      identity?.position ||
       player?.position ||
       player?.roster?.position ||
       null
@@ -143,7 +145,8 @@ function getCompetitionLevel(player = {}, careerContext = {}) {
   const identity = getIdentity(player);
 
   const hasSchool = Boolean(
-    identity?.school ||
+    identity?.program?.displayName ||
+      identity?.school ||
       player?.school ||
       player?.college ||
       player?.collegeName
@@ -544,6 +547,7 @@ export function resolvePlayerContext(player = {}) {
       conference:
         normalizeText(
           careerContext?.competition?.conference ||
+            player?.identity?.program?.conference ||
             player?.conference ||
             null
         ) || null,

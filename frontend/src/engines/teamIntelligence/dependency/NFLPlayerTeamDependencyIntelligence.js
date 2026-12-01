@@ -1,4 +1,13 @@
-import playerStatRows from "../../../data/footballIntelligence/nfl/rosters/sources/generatedNFLVersePlayerStatsSource.json" with { type: "json" };
+import { createLazyRuntimeJson } from "../../../data/runtime/lazyRuntimeJson.js";
+// Loaded on demand (not read by the Draft Room during normal play); see lazyRuntimeJson.js.
+const runtimeProjectionData = createLazyRuntimeJson({
+  load: () => import("../../../data/runtime/P28RuntimeTeamDependencyProjection.json"),
+  relativePath: "../../../data/runtime/P28RuntimeTeamDependencyProjection.json",
+  baseUrl: import.meta.url,
+  empty: { profiles: [], lookups: {}, teams: {} },
+});
+const runtimeProjection = () => runtimeProjectionData.get();
+export const loadRuntimeProjection = runtimeProjectionData.load;
 
 import {
   buildNFLPerformanceIndexes,
@@ -95,17 +104,14 @@ function latestEligibleSeason({
   const name = normalizeName(playerName);
   const code = upper(team);
 
-  const seasons = playerStatRows
-    .filter((row) =>
-      upper(row?.team) === code &&
-      Number.isInteger(Number(row?.season)) &&
-      Number(row.season) <= Number(targetSeason) &&
-      (
-        (playerId && row?.player_id === playerId) ||
-        normalizeName(row?.player_name) === name
-      )
+  const seasons = runtimeProjection().profiles
+    .filter((profile) =>
+      upper(profile?.team) === code &&
+      Number.isInteger(Number(profile?.season)) &&
+      Number(profile.season) <= Number(targetSeason) &&
+      ((playerId && profile?.playerId === playerId) || profile?.normalizedName === name)
     )
-    .map((row) => Number(row.season));
+    .map((profile) => Number(profile.season));
 
   return seasons.length ? Math.max(...seasons) : null;
 }
@@ -118,22 +124,19 @@ function playerRowsForSeason({
 }) {
   const name = normalizeName(playerName);
   const code = upper(team);
-  return playerStatRows.filter((row) =>
-    Number(row?.season) === Number(season) &&
-    upper(row?.team) === code &&
-    (
-      (playerId && row?.player_id === playerId) ||
-      normalizeName(row?.player_name) === name
-    )
-  );
+  const key = playerId
+    ? runtimeProjection().lookups?.byId?.[`${season}|${code}|${playerId}`]
+    : runtimeProjection().lookups?.byName?.[`${season}|${code}|${name}`];
+  const fallback = runtimeProjection().lookups?.byName?.[`${season}|${code}|${name}`];
+  const index = Number.isInteger(key) ? key : fallback;
+  const profile = Number.isInteger(index) ? runtimeProjection().profiles?.[index] : null;
+  return profile ? [profile] : [];
 }
 
 function teamRowsForSeason({ season, team }) {
   const code = upper(team);
-  return playerStatRows.filter((row) =>
-    Number(row?.season) === Number(season) &&
-    upper(row?.team) === code
-  );
+  const profile = runtimeProjection().teams?.[`${season}|${code}`];
+  return profile ? [profile] : [];
 }
 
 const sum = (rows, key) =>
@@ -389,12 +392,7 @@ export function resolveNFLPlayerTeamDependencyEvidence({
     });
   }
 
-  const playerGames =
-    new Set(
-      playerRows
-        .map((row) => Number(row?.week))
-        .filter(Number.isInteger)
-    ).size;
+  const playerGames = playerRows[0]?.weeks?.length || 0;
 
   const teamGames =
     teamPerformance?.sample?.gamesPlayed ??
@@ -453,7 +451,7 @@ export function resolveNFLPlayerTeamDependencyEvidence({
       evidenceSeason,
       playerGames,
       teamGames,
-      playerStatRows: playerRows.length,
+      playerStatRows: playerRows[0]?.weeks?.length || 0,
       teamPerformanceAvailable:
         teamPerformanceContractValid,
       teamPerformanceContractValid,

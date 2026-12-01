@@ -25,6 +25,7 @@ export const positionTraitGroups = {
     "leadership",
     "pressureManagement",
     "playExtension",
+    "processing", "pocketOperation", "armTalent", "creation",
   ],
 
   RB: [
@@ -51,6 +52,7 @@ export const positionTraitGroups = {
     "blocking",
     "catchRadius",
     "redZoneValue",
+    "routeDetail", "releases", "ballSkills", "afterCatchValue",
   ],
 
   TE: [
@@ -64,6 +66,7 @@ export const positionTraitGroups = {
     "catchRadius",
     "redZoneValue",
     "versatility",
+    "receivingSeparation", "ballSkills", "inlineBlocking", "spaceBlocking", "release",
   ],
 
   OT: [
@@ -77,6 +80,7 @@ export const positionTraitGroups = {
     "awareness",
     "positionalVersatility",
     "finish",
+    "passSetFootwork", "range", "recovery",
   ],
 
   IOL: [
@@ -90,6 +94,7 @@ export const positionTraitGroups = {
     "awareness",
     "positionalVersatility",
     "finish",
+    "leverage", "processingAssignments", "movement",
   ],
 
   DL: [
@@ -103,6 +108,7 @@ export const positionTraitGroups = {
     "gapDiscipline",
     "versatility",
     "playStrength",
+    "anchorRunDefense", "pursuitMotor", "leverage",
   ],
 
   DT: [
@@ -116,6 +122,7 @@ export const positionTraitGroups = {
     "gapDiscipline",
     "versatility",
     "playStrength",
+    "anchorRunDefense", "pursuitMotor", "leverage",
   ],
 
   DE: [
@@ -142,6 +149,7 @@ export const positionTraitGroups = {
     "motor",
     "gapDiscipline",
     "versatility",
+    "getOffExplosiveness", "bendCornering", "rushPlanCounters", "pursuitMotor",
   ],
 
   LB: [
@@ -155,6 +163,7 @@ export const positionTraitGroups = {
     "athleticism",
     "playStrength",
     "leadership",
+    "blockDeconstruction", "blitzValue",
   ],
 
   CB: [
@@ -168,6 +177,7 @@ export const positionTraitGroups = {
     "physicality",
     "recoverySpeed",
     "instincts",
+    "coverageMirror", "processing", "pressTechnique", "recoveryAthleticism", "runSupportTackling",
   ],
 
   S: [
@@ -181,6 +191,7 @@ export const positionTraitGroups = {
     "physicality",
     "recoverySpeed",
     "instincts",
+    "coverageRange", "processing", "versatility",
   ],
 };
 

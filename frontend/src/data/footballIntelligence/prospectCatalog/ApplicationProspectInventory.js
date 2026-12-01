@@ -1,4 +1,4 @@
-import {
+﻿import {
   INITIAL_2027_BASE_INVENTORY_SOURCE,
   INITIAL_2027_BASE_INVENTORY_EXCLUSIONS,
   INITIAL_2027_BASE_INVENTORY_DISAMBIGUATIONS,
@@ -6,10 +6,12 @@ import {
 } from "./initial2027BaseInventory.js";
 import { getProspectDataQualityRecord, PROSPECT_DATA_QUALITY_STATUS } from "./ProspectDataQualityRegistry.js";
 import { applyVerifiedIdentity, verifyApplicationProspect } from "../verification/ProspectVerificationEngine.js";
+import { P27_SUPPLEMENTAL_INVENTORY_SOURCE, p27SupplementalInventoryRows } from "./P27SupplementalInventory.js";
+import { P30_DYNAMIC_APPLICATION_POPULATION } from "./generated/P30DynamicApplicationPopulation.js";
 
 
 export const APPLICATION_PROSPECT_INVENTORY_CONTRACT = "ApplicationProspectInventory";
-export const APPLICATION_PROSPECT_INVENTORY_VERSION = "FIP-APPLICATION-PROSPECT-INVENTORY-1.7.0";
+export const APPLICATION_PROSPECT_INVENTORY_VERSION = "FIP-APPLICATION-PROSPECT-INVENTORY-1.8.0";
 
 const normalizeRefName = (value = "") => String(value).trim().toLowerCase().normalize("NFKD")
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -90,7 +92,27 @@ export function createApplicationInventoryEntry(row, source = INITIAL_2027_BASE_
   return applyVerifiedIdentity(deepFreeze(baseEntry));
 }
 
-const initialEntries = Object.freeze(initial2027BaseInventoryRows.map((row) => createApplicationInventoryEntry(row)).filter(Boolean));
+const baseEntries = initial2027BaseInventoryRows.map((row) => createApplicationInventoryEntry(row)).filter(Boolean);
+const supplementalEntries = p27SupplementalInventoryRows
+  .map((row) => createApplicationInventoryEntry(row, P27_SUPPLEMENTAL_INVENTORY_SOURCE))
+  .filter(Boolean);
+const dynamicEntries = P30_DYNAMIC_APPLICATION_POPULATION
+  .map((row) => createApplicationInventoryEntry(row, row.source || {
+    sourceId: "P30_CONSENSUS_DYNAMIC_POPULATION",
+    publisher: "LBHT FIE governed reconciliation",
+    sourceClassification: "QUALIFIED_MULTI_SOURCE_IDENTITY_RECONCILIATION",
+    sourceDate: row.verifiedAt || null,
+    draftYear: row.draftYear || 2027,
+  }))
+  .filter(Boolean);
+// Qualified dynamic identities take precedence over older source snapshots,
+// while retaining a single stable application reference for every consumer.
+const initialEntries = Object.freeze([
+  ...new Map(
+    [...dynamicEntries, ...supplementalEntries, ...baseEntries]
+      .map((entry) => [entry.applicationProspectRef, entry]),
+  ).values(),
+]);
 const byApplicationRef = new Map(initialEntries.map((entry) => [entry.applicationProspectRef, entry]));
 const byYearAndName = new Map();
 for (const entry of initialEntries) {
@@ -124,6 +146,9 @@ export function getApplicationProspectInventoryDiagnostics() {
     contract: APPLICATION_PROSPECT_INVENTORY_CONTRACT,
     contractVersion: APPLICATION_PROSPECT_INVENTORY_VERSION,
     inventoryCount: initialEntries.length,
+    initialBaseCount: baseEntries.length,
+    supplementalCount: supplementalEntries.length,
+    dynamicCount: dynamicEntries.length,
     draftYears: [...new Set(initialEntries.map((entry) => entry.draftYear))].sort(),
     uniqueApplicationReferences: new Set(refs).size,
     uniqueSourceOrdinals: new Set(sourceOrdinals).size,
@@ -151,3 +176,4 @@ export default Object.freeze({
   listApplicationInventoryIdentityCandidates, getApplicationInventoryProspectByIdentity,
   getApplicationProspectInventoryDiagnostics,
 });
+

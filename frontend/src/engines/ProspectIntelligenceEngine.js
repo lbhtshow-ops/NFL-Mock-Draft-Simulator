@@ -1,4 +1,4 @@
-import { buildFootballIntelligenceProfile } from "../data/footballIntelligence/services/FootballIntelligenceService";
+import { buildFootballIntelligenceProfile } from "../data/footballIntelligence/services/FootballIntelligenceService.js";
 
 function buildEmptyIntelligence(playerId = null) {
   return {

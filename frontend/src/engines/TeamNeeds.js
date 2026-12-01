@@ -1,10 +1,13 @@
-import { getTeamContext } from "../data/footballIntelligence/teamContext/teamContextIndex";
+import { getTeamContext } from "../data/footballIntelligence/teamContext/teamContextIndex.js";
 
 export const defaultTeamNeeds = {
   tier1: [],
   tier2: [],
   tier3: [],
-  avoidEarly: ["RB", "LB", "S"],
+  // Unknown team need is neutral. Positional value still applies separately;
+  // treating RB/LB/S as an all-team early-round avoidance rule suppressed
+  // legitimate roster-specific selections without organizational evidence.
+  avoidEarly: [],
 };
 
 export const teamNeeds = {

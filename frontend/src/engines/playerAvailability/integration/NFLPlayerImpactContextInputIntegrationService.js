@@ -1,5 +1,14 @@
 import rosterRows from "../../../data/footballIntelligence/nfl/rosters/sources/generatedNFLVerseRosterSource.json" with { type: "json" };
-import snapRows from "../../../data/footballIntelligence/nfl/rosters/sources/generatedNFLVerseSnapCountsSource.json" with { type: "json" };
+import { createLazyRuntimeJson } from "../../../data/runtime/lazyRuntimeJson.js";
+// Loaded on demand (not read by the Draft Room during normal play); see lazyRuntimeJson.js.
+const usageProjectionData = createLazyRuntimeJson({
+  load: () => import("../../../data/runtime/P28RuntimePlayerUsageSeasonProjection.json"),
+  relativePath: "../../../data/runtime/P28RuntimePlayerUsageSeasonProjection.json",
+  baseUrl: import.meta.url,
+  empty: { profiles: {} },
+});
+const usageProjection = () => usageProjectionData.get();
+export const loadUsageProjection = usageProjectionData.load;
 
 import { evaluateCanonicalNFLPlayer } from "../../playerEvaluation/nfl/CanonicalNFLPlayerEvaluationService.js";
 import { resolveCanonicalPlayerCaliber } from "../../playerEvaluation/caliber/CanonicalPlayerCaliberService.js";
@@ -80,31 +89,24 @@ function resolveCaliber({ playerName, team }) {
 function usageForPlayer({ playerName, team, season }) {
   const name = normalizeName(playerName);
   const code = upper(team);
-  const eligible = snapRows.filter((row) =>
-    normalizeName(row?.player_name) === name &&
-    upper(row?.team) === code &&
-    Number.isInteger(Number(row?.season)) &&
-    Number(row.season) <= Number(season)
+  const eligible = Object.values(usageProjection().profiles || {}).filter((profile) =>
+    profile.normalizedName === name &&
+    upper(profile.team) === code &&
+    Number.isInteger(Number(profile.season)) &&
+    Number(profile.season) <= Number(season)
   );
   if (!eligible.length) return null;
-  const latestSeason = Math.max(...eligible.map((row) => Number(row.season)));
-  const seasonRows = eligible.filter((row) => Number(row.season) === latestSeason);
-  const average = (field) => {
-    const values = seasonRows
-      .map((row) => Number(row?.[field]))
-      .filter((value) => Number.isFinite(value));
-    if (!values.length) return null;
-    return values.reduce((sum, value) => sum + value, 0) / values.length;
-  };
+  const latestSeason = Math.max(...eligible.map((profile) => Number(profile.season)));
+  const profile = eligible.find((candidate) => Number(candidate.season) === latestSeason);
   return {
     contract: "NFLPlayerUsageEvidence",
     version: "FIE-NFL-PLAYER-USAGE-EVIDENCE-1.0.0",
     season: latestSeason,
-    gamesTracked: seasonRows.length,
+    gamesTracked: profile.gamesTracked,
     usage: {
-      offenseSnapPct: average("offense_pct"),
-      defenseSnapPct: average("defense_pct"),
-      specialTeamsSnapPct: average("st_pct"),
+      offenseSnapPct: profile.offenseSnapPct,
+      defenseSnapPct: profile.defenseSnapPct,
+      specialTeamsSnapPct: profile.specialTeamsSnapPct,
     },
     provenance: {
       source: "generatedNFLVerseSnapCountsSource",

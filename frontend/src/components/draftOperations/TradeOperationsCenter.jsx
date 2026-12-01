@@ -1,232 +1,40 @@
-import Select from "react-select";
-
-const SELECT_STYLES = {
-  control: (base, state) => ({
-    ...base,
-    minHeight: 46,
-    backgroundColor: "#0f1d30",
-    borderColor: state.isFocused ? "rgba(104, 202, 190, .78)" : "rgba(148, 163, 184, .28)",
-    boxShadow: state.isFocused ? "0 0 0 2px rgba(104, 202, 190, .12)" : "none",
-    borderRadius: 8,
-    cursor: "pointer",
-    ":hover": { borderColor: "rgba(104, 202, 190, .58)" },
-  }),
-  valueContainer: (base) => ({ ...base, padding: "2px 12px" }),
-  singleValue: (base) => ({ ...base, color: "#f8fafc", fontWeight: 800 }),
-  placeholder: (base) => ({ ...base, color: "#94a3b8", fontWeight: 700 }),
-  input: (base) => ({ ...base, color: "#f8fafc" }),
-  dropdownIndicator: (base, state) => ({
-    ...base,
-    color: state.isFocused ? "#68cabe" : "#94a3b8",
-    ":hover": { color: "#68cabe" },
-  }),
-  indicatorSeparator: (base) => ({ ...base, backgroundColor: "rgba(148, 163, 184, .22)" }),
-  menuPortal: (base) => ({ ...base, zIndex: 1200 }),
-  menu: (base) => ({
-    ...base,
-    zIndex: 1200,
-    overflow: "hidden",
-    backgroundColor: "#13243a",
-    border: "1px solid rgba(148, 163, 184, .26)",
-    borderRadius: 8,
-    boxShadow: "0 16px 40px rgba(0,0,0,.42)",
-  }),
-  menuList: (base) => ({ ...base, padding: 4, backgroundColor: "#13243a" }),
-  option: (base, state) => ({
-    ...base,
-    padding: "10px 12px",
-    borderRadius: 6,
-    backgroundColor: state.isSelected
-      ? "rgba(104, 202, 190, .22)"
-      : state.isFocused
-        ? "rgba(104, 202, 190, .10)"
-        : "#13243a",
-    color: state.isSelected ? "#8ee3d9" : "#f8fafc",
-    fontWeight: state.isSelected ? 850 : 700,
-    cursor: "pointer",
-    ":active": { backgroundColor: "rgba(104, 202, 190, .18)" },
-  }),
-  noOptionsMessage: (base) => ({ ...base, color: "#94a3b8", padding: "12px" }),
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import "../../styles/lbht-trade-workspace.css";
+import { tradeValueVerdict, expectedResponse, readableTradeReason } from "./tradePresentation.js";
+const assetName=(a,year)=>{
+  const assetYear=a?.isDraftCapitalAsset
+    ? a?.draft_pick?.year
+    : a?.isFuturePick
+      ? Number(year||2027)+1
+      : Number(year||2027);
+  const round=a?.draft_pick?.round||"?";
+  const position=a?.draft_pick?.pick_number;
+  return `${assetYear||"Unknown year"} · Round ${round}${Number.isInteger(position)&&position>0?` · Pick ${position}`:" · Pick TBD"}`;
 };
-
-function assetLabel(pick, draftYear) {
-  if (!pick?.draft_pick) return "Draft asset";
-  if (pick.isFuturePick) return `${Number(draftYear || 0) + 1} Round ${pick.draft_pick.round}`;
-  return `Round ${pick.draft_pick.round} · Pick ${pick.draft_pick.pick_number}`;
-}
-
-function AssetList({ eyebrow, team, assets, selected, onToggle, draftYear }) {
-  return (
-    <section className="trade-next-column">
-      <div className="trade-next-team-header">
-        <span>{eyebrow}</span>
-        <h3>{team?.name || "Select a team"}</h3>
-        <small>{assets.length} tradable assets · {selected.length} selected</small>
-      </div>
-      <div className="trade-next-assets">
-        {assets.length ? assets.map((pick) => {
-          const active = selected.includes(pick.id);
-          return (
-            <button
-              key={pick.id}
-              type="button"
-              className={active ? "trade-next-asset active" : "trade-next-asset"}
-              onClick={() => onToggle(pick.id)}
-            >
-              <span>{pick.isFuturePick ? "Future Pick" : "Draft Pick"}</span>
-              <strong>{assetLabel(pick, draftYear)}</strong>
-              <em>{active ? "Included" : "Add to offer"}</em>
-            </button>
-          );
-        }) : <p className="trade-next-empty">No tradable draft assets available for {team?.name || "this team"}.</p>}
-      </div>
-    </section>
-  );
-}
-
-export default function TradeOperationsCenter({
-  draft,
-  tradeTeam,
-  tradePartner,
-  yourTeamOptions,
-  partnerOptions,
-  yourAssets,
-  partnerAssets,
-  selectedYourAssets,
-  selectedPartnerAssets,
-  evaluation,
-  onSelectYourTeam,
-  onSelectPartner,
-  onToggleYourAsset,
-  onTogglePartnerAsset,
-  onSubmit,
-  onCancel,
-}) {
-  const difference = Number.isFinite(evaluation?.percentDifference)
-    ? `${evaluation.percentDifference.toFixed(1)}%`
-    : "--";
-
-  const yourTeamValue = yourTeamOptions.find((option) => option.team?.id === tradeTeam?.id) || null;
-  const partnerValue = partnerOptions.find((option) => option.team?.id === tradePartner?.id) || null;
-  const hasYourTeam = Boolean(tradeTeam);
-  const hasPartner = Boolean(tradePartner);
-
-  return (
-    <div className="trade-next-overlay" role="dialog" aria-modal="true" aria-label="Trade Operations Center">
-      <div className="trade-next-shell">
-        <header className="trade-next-header">
-          <div>
-            <span className="next-kicker">Trade Intelligence · Market Value Workspace</span>
-            <h2>Trade Operations Center</h2>
-            <p>Select your front office and a trade partner, choose draft assets, then review the current market-value evaluation.</p>
-          </div>
-          <button type="button" className="trade-next-close" onClick={onCancel}>Close</button>
-        </header>
-
-        <div className="trade-next-selectors">
-          <label className="trade-next-selector-card">
-            <span>Your Front Office</span>
-            <Select
-              aria-label="Your Front Office"
-              options={yourTeamOptions}
-              value={yourTeamValue}
-              onChange={onSelectYourTeam}
-              placeholder="Select your team"
-              styles={SELECT_STYLES}
-              menuPortalTarget={typeof document !== "undefined" ? document.body : undefined}
-              noOptionsMessage={() => "No user-controlled teams available"}
-            />
-            <small>{hasYourTeam ? `${tradeTeam.name} assets are shown below.` : "Choose a team you control in this draft."}</small>
-          </label>
-
-          <div className="trade-next-versus" aria-hidden="true">⇄</div>
-
-          <label className="trade-next-selector-card">
-            <span>Trade Partner</span>
-            <Select
-              aria-label="Trade Partner"
-              options={partnerOptions}
-              value={partnerValue}
-              onChange={onSelectPartner}
-              placeholder="Select trade partner"
-              styles={SELECT_STYLES}
-              menuPortalTarget={typeof document !== "undefined" ? document.body : undefined}
-              noOptionsMessage={() => "No eligible trade partners available"}
-            />
-            <small>{hasPartner ? `${tradePartner.name} assets are shown below.` : "Choose the NFL team you want to negotiate with."}</small>
-          </label>
-        </div>
-
-        <div className="trade-next-summary" aria-label="Trade setup summary">
-          <div><span>Your team</span><strong>{tradeTeam?.name || "Not selected"}</strong></div>
-          <div><span>Trade partner</span><strong>{tradePartner?.name || "Not selected"}</strong></div>
-          <div><span>Assets selected</span><strong>{selectedYourAssets.length} ⇄ {selectedPartnerAssets.length}</strong></div>
-          <div><span>Evaluation</span><strong>{evaluation?.verdict || "Pending"}</strong></div>
-        </div>
-
-        <div className="trade-next-grid">
-          <AssetList
-            eyebrow="Your Front Office"
-            team={tradeTeam}
-            assets={yourAssets}
-            selected={selectedYourAssets}
-            onToggle={onToggleYourAsset}
-            draftYear={draft?.year}
-          />
-
-          <section className="trade-next-intelligence">
-            <span className="next-kicker">Decision Support</span>
-            <h3>Trade Evaluation</h3>
-            <div className="trade-next-verdict">
-              <span>Current Verdict</span>
-              <strong>{evaluation?.verdict || "Build an offer"}</strong>
-            </div>
-            <dl>
-              <div><dt>Your Value</dt><dd>{evaluation?.userGivesValue?.toFixed?.(0) ?? "--"}</dd></div>
-              <div><dt>Partner Value</dt><dd>{evaluation?.cpuGivesValue?.toFixed?.(0) ?? "--"}</dd></div>
-              <div><dt>Value Difference</dt><dd>{difference}</dd></div>
-              <div><dt>CPU Decision</dt><dd>{evaluation ? (evaluation.acceptedByCpu ? "Would accept" : "Would reject") : "Pending"}</dd></div>
-            </dl>
-            <div className="trade-next-intel-note">
-              <strong>Trade Intelligence · Team Context</strong>
-              {evaluation?.reasons?.length ? (
-                <ul>
-                  {evaluation.reasons.slice(0, 3).map((reason) => <li key={reason}>{reason}</li>)}
-                </ul>
-              ) : (
-                <p>Market value, move leverage, team trade philosophy, premium-pick protection, and future-capital preference are evaluated here.</p>
-              )}
-            </div>
-          </section>
-
-          <AssetList
-            eyebrow="Trade Partner"
-            team={tradePartner}
-            assets={partnerAssets}
-            selected={selectedPartnerAssets}
-            onToggle={onTogglePartnerAsset}
-            draftYear={draft?.year}
-          />
-        </div>
-
-        <footer className="trade-next-footer">
-          <div className="trade-next-footer-copy">
-            <strong>{evaluation ? evaluation.verdict : "Select assets from both teams"}</strong>
-            <span>{evaluation ? `Market value difference: ${difference}` : "No trade is submitted until you confirm the proposal."}</span>
-          </div>
-          <div className="trade-next-footer-actions">
-            <button type="button" className="trade-next-secondary" onClick={onCancel}>Cancel</button>
-            <button
-              type="button"
-              className="trade-next-primary"
-              onClick={onSubmit}
-              disabled={!hasYourTeam || !hasPartner || !selectedYourAssets.length || !selectedPartnerAssets.length}
-            >
-              Submit Trade Proposal
-            </button>
-          </div>
-        </footer>
-      </div>
-    </div>
-  );
+function AssetPanel({label,team,assets=[],selected=[],onToggle,year}){
+ const groups=useMemo(()=>Object.entries(assets.reduce((result,asset)=>{const key=String(asset?.draft_pick?.year||year||"Unknown");(result[key]||=[]).push(asset);return result},{})).sort(([a],[b])=>Number(a)-Number(b)),[assets,year]);
+ const available=assets.filter(asset=>!asset.unavailable).length;
+ return <section className="ltw-team"><header style={{"--trade-team-accent":team?.primary_color||team?.primaryColor||"#4a9eff"}}><span>{label}</span><h3>{team?.name||"Choose a team"}</h3><small>{available} available · {selected.length} selected</small></header><div className="ltw-assets" tabIndex={0} role="region" aria-label={`${team?.name||label} draft capital`}>{groups.length?groups.map(([groupYear,groupAssets],index)=><details className="ltw-asset-year" key={groupYear} defaultOpen={index===0}><summary><strong>{groupYear} Draft Capital</strong><span>{groupAssets.filter(asset=>!asset.unavailable).length} tradable</span></summary><div>{groupAssets.map(a=>{const unavailable=Boolean(a.unavailable);const restriction=a.conditionalRestriction||(["CONDITIONAL_OWNERSHIP_UNRESOLVED","CONFLICTING_SOURCE_CLAIMS"].includes(a.ownershipStatus)?"Ownership is not confirmed":"");return <button type="button" key={a.id} aria-pressed={selected.includes(a.id)} disabled={unavailable} onClick={()=>onToggle(a.id)}><span className="ltw-asset-icon">{unavailable?"—":selected.includes(a.id)?"✓":"+"}</span><span><strong>{assetName(a,year)}</strong><small>{a.isFuturePick?"Future capital":a.isDraftCapitalAsset?"Current-year draft capital":"Current draft selection"}{a.originalTeamId&&a.currentTeamId&&a.originalTeamId!==a.currentTeamId?` · Acquired from ${a.originalTeamName||`Team ${a.originalTeamId}`}`:""}</small>{restriction?<small className="ltw-asset-restriction">{restriction}</small>:null}</span><span className="ltw-asset-state">{unavailable?"Unavailable":selected.includes(a.id)?"Included":"Add"}</span></button>})}</div></details>):<p className="ltw-empty">No draft capital is available.</p>}</div></section>}
+export default function TradeOperationsCenter({draft,tradeTeam,tradePartner,yourTeamOptions=[],partnerOptions=[],yourAssets=[],partnerAssets=[],selectedYourAssets=[],selectedPartnerAssets=[],evaluation,incomingOffers=[],dismissedOfferIds=[],activeIncomingOfferId,focusRequest=null,activity=[],onSelectYourTeam,onSelectPartner,onToggleYourAsset,onTogglePartnerAsset,onReviewIncomingOffer,onAcceptIncomingOffer,onRejectIncomingOffer,onDismissIncomingOffer,onReopenIncomingOffer,onCounterIncomingOffer,onClearPackage,onSubmit,onExportDiagnostics,onCancel}){
+ const [view,setView]=useState("builder");
+ const [readOfferIds,setReadOfferIds]=useState(()=>new Set());
+ useEffect(()=>{const prev=document.body.style.overflow;document.body.style.overflow="hidden";const onKey=e=>{if(e.key==="Escape")onCancel()};window.addEventListener("keydown",onKey);return()=>{document.body.style.overflow=prev;window.removeEventListener("keydown",onKey)}},[onCancel]);
+ const diff=Number.isFinite(evaluation?.percentDifference)?`${evaluation.percentDifference.toFixed(1)}%`:"—";
+ const dismissedSet=useMemo(()=>new Set(dismissedOfferIds),[dismissedOfferIds]);
+ const visibleOffers=incomingOffers.filter(offer=>!dismissedSet.has(offer.id));
+ const dismissedOffers=incomingOffers.filter(offer=>dismissedSet.has(offer.id));
+ const unreadCount=visibleOffers.filter(offer=>!readOfferIds.has(offer.id)).length;
+ const reviewOffer=offer=>{setReadOfferIds(current=>new Set([...current,offer.id]));onReviewIncomingOffer(offer)};
+ // BETA-07D: "View offer" from the offer popup opens Incoming Offers on that offer
+ // (the parent has already selected it for review).
+ useEffect(()=>{if(!focusRequest?.offerId)return;setView("offers");setReadOfferIds(current=>new Set([...current,focusRequest.offerId]));},[focusRequest]);
+ return createPortal(<div className="ltw-overlay" role="dialog" aria-modal="true" aria-label="Trade Center"><div className="ltw-shell">
+  <header className="ltw-heading"><div><span className="ltw-kicker">LBHT · Front Office</span><h2>Trade Center</h2><p>Build a deal, compare draft value and send your offer.</p></div><button type="button" className="ltw-close" onClick={onCancel} aria-label="Close Trade Center">✕</button></header>
+  <nav className="ltw-tabs" aria-label="Trade Center views"><button type="button" className={view==="builder"?"is-active":""} onClick={()=>setView("builder")}>Build a Trade</button><button type="button" className={view==="offers"?"is-active":""} onClick={()=>setView("offers")}>Incoming Offers {unreadCount?<b>{unreadCount}</b>:null}</button><button type="button" className={view==="history"?"is-active":""} onClick={()=>setView("history")}>Trade History</button></nav>
+  {view==="builder"?<><div className="ltw-pair"><label><span>Your Front Office</span><select aria-label="Your Front Office" value={tradeTeam?.id||""} onChange={e=>onSelectYourTeam(yourTeamOptions.find(o=>String(o.value)===e.target.value)||null)}><option value="">Select your team</option>{yourTeamOptions.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></label><span className="ltw-swap" aria-hidden="true">⇄</span><label><span>Trade Partner</span><select aria-label="Trade Partner" value={tradePartner?.id||""} onChange={e=>onSelectPartner(partnerOptions.find(o=>String(o.value)===e.target.value)||null)}><option value="">Select trade partner</option>{partnerOptions.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></label></div><div className="ltw-main"><AssetPanel label="YOUR ASSETS" team={tradeTeam} assets={yourAssets} selected={selectedYourAssets} onToggle={onToggleYourAsset} year={draft?.year}/><section className="ltw-evaluation"><span className="ltw-kicker">LIVE TRADE ANALYSIS</span><h3>Deal Analysis</h3><div className="ltw-verdict"><small>Trade value</small><strong>{tradeValueVerdict(evaluation,tradePartner?.name)||"Build your offer"}</strong></div><div className="ltw-stat"><span>Your offer value</span><strong>{evaluation?.userGivesValue?.toFixed?.(0)??"—"}</strong></div><div className="ltw-stat"><span>Partner offer value</span><strong>{evaluation?.cpuGivesValue?.toFixed?.(0)??"—"}</strong></div><div className="ltw-stat"><span>Value difference</span><strong>{diff}</strong></div><div className="ltw-stat"><span>Expected Response</span><strong>{expectedResponse(evaluation,tradePartner?.name)}</strong></div>{evaluation?.teamContextAssessment?.cpu?<div className="ltw-tendencies"><span>Partner posture</span><strong>{evaluation.teamContextAssessment.cpu.teamBuildingStyle}</strong><small>{evaluation.teamContextAssessment.cpu.competitiveWindow} · trade up {evaluation.teamContextAssessment.cpu.tradeUpWillingness}/10 · trade down {evaluation.teamContextAssessment.cpu.tradeDownWillingness}/10</small></div>:null}<div className="ltw-reasons">{evaluation?.reasons?.length?<ul>{evaluation.reasons.slice(0,6).map((v,i)=><li key={i}>{readableTradeReason(v,tradePartner?.name)}</li>)}</ul>:<p>Choose picks from both teams to see how the deal values out.</p>}</div></section><AssetPanel label="PARTNER ASSETS" team={tradePartner} assets={partnerAssets} selected={selectedPartnerAssets} onToggle={onTogglePartnerAsset} year={draft?.year}/></div></>:null}
+  {view==="offers"?<section className="ltw-tab-panel"><header><span className="ltw-kicker">INCOMING OFFERS</span><h3>Offers from other teams</h3></header>{visibleOffers.length?<div className="ltw-offer-list">{visibleOffers.map(offer=><article key={offer.id} className={activeIncomingOfferId===offer.id?"is-active":""}><div><strong>{offer.fromTeam?.name}</strong><small>{offer.summary}</small></div><span>{tradeValueVerdict(offer.evaluation,offer.fromTeam?.name)||"Offer received"}</span>{activeIncomingOfferId===offer.id?<div className="ltw-offer-actions"><button type="button" className="is-accept" onClick={()=>onAcceptIncomingOffer(offer)}>Accept offer</button><button type="button" onClick={()=>{onCounterIncomingOffer(offer);setView("builder")}}>Counter</button><button type="button" className="is-reject" onClick={()=>onRejectIncomingOffer(offer)}>Reject</button><button type="button" onClick={()=>onDismissIncomingOffer(offer)}>Dismiss</button></div>:<button type="button" onClick={()=>reviewOffer(offer)}>Review offer</button>}</article>)}</div>:<p className="ltw-empty">No teams have made you an offer right now.</p>}{dismissedOffers.length?<details className="ltw-dismissed"><summary>Dismissed offers ({dismissedOffers.length})</summary>{dismissedOffers.map(offer=><div key={offer.id}><span>{offer.fromTeam?.name}: {offer.summary}</span><button type="button" onClick={()=>onReopenIncomingOffer(offer)}>Reopen</button></div>)}</details>:null}</section>:null}
+  {view==="history"?<section className="ltw-tab-panel"><header><span className="ltw-kicker">TRANSACTION HISTORY</span><h3>Saved draft activity</h3></header>{activity.length?<ol className="ltw-history">{activity.map(item=><li key={item.id}><strong>{item.title}</strong><span>{item.message}</span><small>{item.occurredAt?new Date(item.occurredAt).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}):""}</small></li>)}</ol>:<p className="ltw-empty">No saved trades or restart events exist for this draft.</p>}</section>:null}
+  <footer className="ltw-footer"><span>{view==="builder"?`${selectedYourAssets.length} outgoing · ${selectedPartnerAssets.length} incoming`:view==="offers"?`${visibleOffers.length} active offers`:`${activity.length} recorded events`}</span><div><button type="button" onClick={onExportDiagnostics}>Export diagnostic</button>{view==="builder"?<><button type="button" onClick={onClearPackage} disabled={!selectedYourAssets.length&&!selectedPartnerAssets.length}>Clear package</button><button type="button" className="ltw-submit" disabled={!tradeTeam||!tradePartner||!selectedYourAssets.length||!selectedPartnerAssets.length} onClick={onSubmit}>Submit trade proposal</button></>:<button type="button" onClick={()=>setView("builder")}>Return to builder</button>}<button type="button" onClick={onCancel}>Close</button></div></footer>
+ </div></div>,document.body);
 }

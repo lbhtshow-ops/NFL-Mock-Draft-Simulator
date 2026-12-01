@@ -1,0 +1,21 @@
+.p28-war-tabs {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.p28-war-tabs button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .p28-war-room > header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .p28-war-metrics {
+    grid-template-columns: 1fr;
+  }
+}

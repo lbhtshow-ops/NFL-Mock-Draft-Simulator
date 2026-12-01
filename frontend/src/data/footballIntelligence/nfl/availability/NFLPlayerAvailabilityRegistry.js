@@ -1,4 +1,12 @@
-import generatedSource from "./sources/generatedNFLPlayerAvailabilitySource.js";
+// The generated evidence source is ~4 MB (6,068 records). It used to be a static
+// import, which put it in the eagerly loaded Draft Room chunk even though the Draft
+// Room never queries it. It is now loaded on demand:
+//   - Node (diagnostics/scripts): loaded synchronously at module init, so script
+//     behavior is unchanged.
+//   - Browser: fetched as a separate chunk the first time any accessor below is
+//     called. Until it arrives, accessors see an empty record set (the same state
+//     as "no evidence available"). Call loadNFLPlayerAvailabilityEvidence() and
+//     await it when evidence must be present.
 import generatedManifest from "./sources/generatedNFLPlayerAvailabilityManifest.js";
 
 import {
@@ -14,10 +22,53 @@ import {
   getNFLAvailabilityRuntimeEvidenceState,
 } from "./NFLAvailabilityRuntimeEvidenceStore.js";
 
-export const nflPlayerAvailabilityEvidenceRecords =
-  Array.isArray(generatedSource)
-    ? generatedSource.filter(isNFLPlayerAvailabilityEvidence)
-    : [];
+// Stable array instance: filled in place once the source loads, so existing
+// references (including the default export) stay valid.
+export const nflPlayerAvailabilityEvidenceRecords = [];
+
+const SOURCE_SPECIFIER = "./sources/generatedNFLPlayerAvailabilitySource.js";
+let availabilityLoad = null;
+
+function adoptGeneratedSource(generatedSource) {
+  if (nflPlayerAvailabilityEvidenceRecords.length) return;
+  if (Array.isArray(generatedSource)) {
+    nflPlayerAvailabilityEvidenceRecords.push(
+      ...generatedSource.filter(isNFLPlayerAvailabilityEvidence)
+    );
+  }
+}
+
+const nodeModuleApi =
+  typeof window === "undefined" && globalThis.process?.getBuiltinModule
+    ? globalThis.process.getBuiltinModule("module")
+    : null;
+
+if (nodeModuleApi) {
+  const requireModule = nodeModuleApi.createRequire(import.meta.url);
+  adoptGeneratedSource(requireModule(SOURCE_SPECIFIER).default);
+  availabilityLoad = Promise.resolve(nflPlayerAvailabilityEvidenceRecords);
+}
+
+export function loadNFLPlayerAvailabilityEvidence() {
+  if (!availabilityLoad) {
+    availabilityLoad = import("./sources/generatedNFLPlayerAvailabilitySource.js")
+      .then((module) => {
+        adoptGeneratedSource(module.default);
+        return nflPlayerAvailabilityEvidenceRecords;
+      })
+      .catch((error) => {
+        availabilityLoad = null;
+        console.warn("NFL player availability evidence could not be loaded", error);
+        return nflPlayerAvailabilityEvidenceRecords;
+      });
+  }
+  return availabilityLoad;
+}
+
+function availabilityRecords() {
+  if (!availabilityLoad) loadNFLPlayerAvailabilityEvidence();
+  return nflPlayerAvailabilityEvidenceRecords;
+}
 
 function normalizeTeam(team) {
   return typeof team === "string"
@@ -33,7 +84,7 @@ function generatedTeamEvidence(
     gameType = null,
   } = {}
 ) {
-  const candidates = nflPlayerAvailabilityEvidenceRecords
+  const candidates = availabilityRecords()
     .filter((record) => record.team === abbreviation)
     .filter(
       (record) =>
@@ -93,7 +144,7 @@ export function getNFLTeamAvailabilityEvidence(
 }
 
 export function getLatestNFLAvailabilityWeek(season) {
-  return nflPlayerAvailabilityEvidenceRecords
+  return availabilityRecords()
     .filter(
       (record) =>
         season === null ||
@@ -144,7 +195,7 @@ export function getNFLAvailabilityRuntimeStatus({
   }
 
   return assessNFLAvailabilityRuntime({
-    records: nflPlayerAvailabilityEvidenceRecords,
+    records: availabilityRecords(),
     manifest: generatedManifest,
     season,
     week,
@@ -158,6 +209,7 @@ export function getNFLAvailabilityAcquisitionManifest() {
 
 export default {
   nflPlayerAvailabilityEvidenceRecords,
+  loadNFLPlayerAvailabilityEvidence,
   getNFLTeamAvailabilityEvidence,
   getLatestNFLAvailabilityWeek,
   getNFLAvailabilityRuntimeStatus,

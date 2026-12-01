@@ -35,12 +35,17 @@ export function explainDraftDecision({
 
   const intelligence = prospectIntelligence?.intelligence || {};
 
-  const evaluationData = intelligence?.evaluation?.data || evaluation || {};
-  const athleticScores = intelligence?.athletics?.data?.scores || {};
-  const footballIQScores = intelligence?.footballIQ?.data?.scores || {};
+  const evaluationAvailable = intelligence?.evaluation?.available === true;
+  const athleticsAvailable = intelligence?.athletics?.available === true;
+  const footballIQAvailable = intelligence?.footballIQ?.available === true;
+  const productionAvailable = intelligence?.production?.available === true;
+  const schemeFitAvailable = intelligence?.schemeFit?.available === true;
+  const evaluationData = evaluationAvailable ? intelligence.evaluation.data || evaluation || {} : {};
+  const athleticScores = athleticsAvailable ? intelligence.athletics.data?.scores || {} : {};
+  const footballIQScores = footballIQAvailable ? intelligence.footballIQ.data?.scores || {} : {};
   const productionScores =
-    intelligence?.production?.data?.productionScores || {};
-  const schemeFit = intelligence?.schemeFit?.data?.versatility || {};
+    productionAvailable ? intelligence.production.data?.productionScores || {} : {};
+  const schemeFit = schemeFitAvailable ? intelligence.schemeFit.data?.versatility || {} : {};
 
   const overallGrade = getScore(
     evaluationData.overallGrade || evaluationData.grade
@@ -130,6 +135,7 @@ export function explainDraftDecision({
       footballIQScore,
       productionScore,
       schemeFitScore,
+      evidenceSignalCount: [overallGrade, athleticScore, footballIQScore, productionScore, schemeFitScore].filter((score) => score !== null).length,
     }),
     reasons,
   };
@@ -142,7 +148,9 @@ function calculateConfidence({
   footballIQScore,
   productionScore,
   schemeFitScore,
+  evidenceSignalCount,
 }) {
+  if (!evidenceSignalCount) return null;
   let confidence = 68;
 
   const overallGrade = evaluation?.overallGrade || evaluation?.grade;

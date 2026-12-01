@@ -1,0 +1,930 @@
+/* P35-R6: isolated structural presentation */
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 {
+    --r6-bg:#080f19;
+    --r6-panel:#101b27;
+    --r6-card:#162635;
+    --r6-line:#304357;
+    --r6-text:#edf3fa;
+    --r6-muted:#aebfd0;
+    --r6-blue:#77a9dd;
+    --r6-gold:#dfbf83;
+    --r6-purple:#b29bdc;
+    --r6-teal:#72d3ca;
+    background:var(--r6-bg);
+    color:var(--r6-text);
+    font-size:16px;
+    line-height:1.5;
+    min-width:0;
+    text-align:left;
+}
+
+.p28-doc.p35-r5 * {
+    box-sizing:border-box;
+}
+
+.p28-doc.p35-r5 button,
+.p28-doc.p35-r5 input,
+.p28-doc.p35-r5 select {
+    font-family:inherit;
+}
+
+.p28-doc.p35-r5 button:focus-visible {
+    outline:2px solid var(--r6-blue);
+    outline-offset:2px;
+}
+
+.p28-doc.p35-r5 .r6-team-logo {
+    width:42px;
+    height:42px;
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+.p28-doc.p35-r5 .p28-current-team strong {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:24px;
+    line-height:1.2;
+}
+
+.p28-doc.p35-r5 .p28-current-team p {
+    font-size:14px;
+    white-space:normal;
+    color:var(--r6-muted);
+}
+
+.p28-doc.p35-r5 .p28-command-deck {
+    gap:10px;
+    padding:8px 0;
+}
+
+.p28-doc.p35-r5 .p28-current-team,
+.p28-doc.p35-r5 .p28-draft-clock,
+.p28-doc.p35-r5 .p28-draft-status,
+.p28-doc.p35-r5 .p28-sim-controls {
+    min-width:0;
+    min-height:0;
+    padding:10px 12px;
+    border-radius:9px;
+}
+
+.p28-doc.p35-r5 .p28-draft-clock strong {
+    font-size:38px;
+}
+
+.p28-doc.p35-r5 .p28-draft-status strong {
+    font-size:19px;
+}
+
+.p28-doc.p35-r5 .p28-sim-controls button,
+.p28-doc.p35-r5 .p28-sim-controls select {
+    min-height:38px;
+    font-size:14px;
+    padding:6px 8px;
+}
+
+.p28-doc.p35-r5 .r6-controls-toggle,
+.p28-doc.p35-r5 .r6-more-menu {
+    display:none;
+}
+
+.p28-doc.p35-r5 .p28-board-pane,
+.p28-doc.p35-r5 .p28-workspace-pane {
+    background:var(--r6-panel);
+    border:1px solid var(--r6-line);
+    border-radius:10px;
+    min-width:0;
+}
+
+.p28-doc.p35-r5 .p28-board-pane {
+    border-top:3px solid var(--r6-blue);
+}
+
+.p28-doc.p35-r5 .p28-workspace-pane {
+    border-top:3px solid var(--r6-gold);
+}
+
+.p28-doc.p35-r5 .p28-board-pane > header {
+    padding:14px 16px;
+}
+
+.p28-doc.p35-r5 .p28-board-pane > header h1 {
+    font-size:25px;
+    line-height:1.25;
+}
+
+.p28-doc.p35-r5 .p28-board-tabs button,
+.p28-doc.p35-r5 .p28-board-tools input,
+.p28-doc.p35-r5 .p28-board-tools select {
+    font-size:15px;
+    min-height:42px;
+}
+
+.p28-doc.p35-r5 .p28-board-tools {
+    min-width:0;
+}
+
+.p28-doc.p35-r5 .p28-prospect-id {
+    min-width:0;
+    gap:8px;
+    align-items:center;
+}
+
+.p28-doc.p35-r5 .p29-school-logo-slot {
+    flex:0 0 36px;
+    width:36px;
+    height:36px;
+}
+
+.p28-doc.p35-r5 .p29-board-school-logo {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.p28-doc.p35-r5 .p29-prospect-name {
+    min-width:0;
+}
+
+.p28-doc.p35-r5 .p29-prospect-name strong {
+    font-size:19px;
+    line-height:1.3;
+    white-space:normal;
+    overflow-wrap:anywhere;
+}
+
+.p28-doc.p35-r5 .p29-prospect-name small {
+    font-size:15px;
+    line-height:1.4;
+    color:var(--r6-muted);
+    white-space:normal;
+}
+
+.p28-doc.p35-r5 .p28-prospect-id > i {
+    font-size:12px;
+    min-width:36px;
+}
+
+.p28-doc.p35-r5 .p28-rank,
+.p28-doc.p35-r5 .p28-range {
+    font-size:15px;
+}
+
+.p28-doc.p35-r5 .p28-board-list article {
+    background:var(--r6-card);
+    border-bottom:1px solid var(--r6-line);
+}
+
+.p28-doc.p35-r5 .p28-board-list article:hover,
+.p28-doc.p35-r5 .p28-board-list article.is-selected {
+    background:#203448;
+}
+
+.p28-doc.p35-r5 .p28-row-actions button {
+    min-height:40px;
+    font-size:14px;
+    white-space:nowrap;
+}
+
+.p28-doc.p35-r5 .p28-workspace-pane > nav {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.p28-doc.p35-r5 .p28-workspace-pane > nav button {
+    font-size:15px;
+    min-height:48px;
+    white-space:normal;
+}
+
+.p28-doc.p35-r5 .p28-workspace-pane > nav button:nth-child(3).is-active {
+    box-shadow:inset 0 -3px var(--r6-purple);
+}
+
+.p28-doc.p35-r5 .p28-workspace-pane > nav button:nth-child(4).is-active {
+    box-shadow:inset 0 -3px var(--r6-teal);
+}
+
+.p28-doc.p35-r5 .p28-workspace-content {
+    font-size:16px;
+    line-height:1.55;
+}
+
+.p28-doc.p35-r5 .dpi-player-name {
+    font-size:30px;
+    line-height:1.2;
+}
+
+.p28-doc.p35-r5 .dpi-player-meta {
+    font-size:16px;
+}
+
+.p28-doc.p35-r5 .dpi-tabs button {
+    font-size:15px;
+    min-height:44px;
+}
+
+.p28-doc.p35-r5 .p29-dossier-section h3,
+.p28-doc.p35-r5 .dpi-section h3,
+.p28-doc.p35-r5 .p28-war-room h3 {
+    font-size:22px;
+    line-height:1.3;
+}
+
+.p28-doc.p35-r5 .p29-dossier-section p,
+.p28-doc.p35-r5 .dpi-section p,
+.p28-doc.p35-r5 .p29-dossier-section li,
+.p28-doc.p35-r5 .dpi-section li {
+    font-size:16px;
+    line-height:1.6;
+}
+
+.p28-doc.p35-r5 .p28-war-room h2 {
+    font-size:28px;
+}
+
+.p28-doc.p35-r5 .p28-war-metrics strong {
+    font-size:19px;
+}
+
+.p28-doc.p35-r5 .p28-need-list i {
+    height:9px;
+}
+
+.p28-doc.p35-r5 .p28-need-list i b {
+    background:var(--r6-purple);
+}
+
+.p28-doc.p35-r5 .p35-production-table td {
+    font-size:15px;
+    padding:10px;
+}
+
+.p28-doc.p35-r5 .p35-compare-value {
+    font-size:16px;
+    overflow-wrap:anywhere;
+}
+
+/* Desktop layout */
+
+@media(min-width:761px) {
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-command-deck {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) minmax(180px,.65fr) minmax(0,1.5fr);
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-sim-controls {
+        grid-column:auto;
+        grid-template-columns:repeat(4,minmax(0,1fr));
+        gap:6px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-operations-grid {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        height:840px;
+        min-height:840px;
+        gap:14px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-pane {
+        display:flex;
+        flex-direction:column;
+        height:100%;
+        min-height:0;
+        overflow:hidden;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-list,
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-queue-workspace {
+        flex:1 1 auto;
+        min-height:0;
+        overflow:auto;
+        scrollbar-gutter:stable;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-workspace-pane {
+        display:grid;
+        grid-template-rows:auto minmax(0,1fr);
+        height:100%;
+        min-height:0;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-pane .p28-board-list article,
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-pane .p28-board-head {
+        display:grid;
+        grid-template-columns:28px minmax(0,1fr) 48px 216px;
+        gap:7px;
+        padding:10px 12px;
+        align-items:center;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-list article {
+        min-height:76px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-list .p28-row-actions {
+        display:grid;
+        grid-template-columns:80px 68px 58px;
+        gap:5px;
+        width:216px;
+        min-width:216px;
+    }
+
+    .p28-doc.p35-r5 .p28-board-list .p28-row-actions button {
+        padding:6px 3px;
+        min-width:0;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-operations-grid:has(.p34-comparison.is-expanded) {
+        grid-template-columns:minmax(0,1fr);
+    }
+}
+
+/* Smaller desktop windows retain readable names and full labels. */
+
+@media(min-width:761px) and (max-width:1399px) {
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-pane .p28-board-list article {
+        grid-template-columns:26px minmax(0,1fr) 48px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-pane .p28-board-head {
+        grid-template-columns:26px minmax(0,1fr) 48px;
+    }
+
+    .p28-doc.p35-r5 .p28-board-head > :last-child {
+        display:none;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-list .p28-row-actions {
+        grid-column:2/-1;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        width:100%;
+        min-width:0;
+    }
+}
+
+/* Dedicated mobile workspace presentation */
+
+@media(max-width:760px) {
+    .p28-app-shell.is-draft .p28-doc.p35-r5 {
+        width:100%;
+        padding:8px 8px calc(85px + env(safe-area-inset-bottom));
+        height:auto;
+        max-height:none;
+        overflow:visible;
+    }
+
+    .p28-doc.p35-r5 .p28-command-deck {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) 120px;
+        position:sticky;
+        top:0;
+        z-index:50;
+        background:var(--r6-bg);
+    }
+
+    .p28-doc.p35-r5 .p28-current-team strong {
+        font-size:19px;
+    }
+
+    .p28-doc.p35-r5 .r6-team-logo {
+        width:30px;
+        height:30px;
+    }
+
+    .p28-doc.p35-r5 .p28-current-team p {
+        font-size:12px;
+    }
+
+    .p28-doc.p35-r5 .p28-draft-clock strong {
+        font-size:30px;
+    }
+
+    .p28-doc.p35-r5 .p28-draft-status strong {
+        font-size:15px;
+    }
+
+    .p28-doc.p35-r5 .r6-controls-toggle {
+        display:block;
+        grid-column:1/-1;
+        min-height:44px;
+        border:1px solid var(--r6-line);
+        border-radius:8px;
+        background:#192b3d;
+        color:var(--r6-text);
+        font-size:14px;
+    }
+
+    .p28-doc.p35-r5 .p28-command-deck:not(.r6-controls-open) .p28-sim-controls {
+        display:none;
+    }
+
+    .p28-doc.p35-r5 .p28-command-deck.r6-controls-open .p28-sim-controls {
+        display:grid;
+        grid-column:1/-1;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+
+    .p28-doc.p35-r5 .p28-sim-controls button,
+    .p28-doc.p35-r5 .p28-sim-controls select {
+        min-height:44px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-operations-grid {
+        display:block;
+        height:auto;
+        min-height:0;
+    }
+
+    .p28-doc.p35-r5 .p28-board-pane,
+    .p28-doc.p35-r5 .p28-workspace-pane {
+        width:100%;
+        height:auto;
+        min-height:0;
+        max-height:none;
+    }
+
+    .p28-doc.p35-r5 .is-mobile-hidden {
+        display:none !important;
+    }
+
+    .p28-doc.p35-r5 .p28-board-list {
+        height:auto;
+        max-height:none;
+        overflow:visible;
+        padding:8px;
+    }
+
+    .p28-doc.p35-r5 .p28-board-head {
+        display:none;
+    }
+
+    .p28-doc.p35-r5 .p28-board-pane .p28-board-list article {
+        display:grid;
+        grid-template-columns:24px minmax(0,1fr) 44px;
+        gap:8px;
+        padding:12px 8px;
+        margin-bottom:8px;
+        border:1px solid var(--r6-line);
+        border-radius:9px;
+    }
+
+    .p28-doc.p35-r5 .p28-range {
+        display:block;
+        font-size:13px;
+    }
+
+    .p28-doc.p35-r5 .p28-prospect-id > i {
+        display:block;
+        min-width:28px;
+        font-size:11px;
+    }
+
+    .p28-doc.p35-r5 .p29-school-logo-slot {
+        flex-basis:30px;
+        width:30px;
+        height:30px;
+    }
+
+    .p28-doc.p35-r5 .p29-prospect-name strong {
+        font-size:17px;
+    }
+
+    .p28-doc.p35-r5 .p29-prospect-name small {
+        font-size:14px;
+    }
+
+    .p28-doc.p35-r5 .p28-board-list .p28-row-actions {
+        display:grid;
+        grid-column:1/-1;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        width:100%;
+        min-width:0;
+        gap:6px;
+    }
+
+    .p28-doc.p35-r5 .p28-board-list .p28-row-actions button {
+        display:block;
+        min-height:44px;
+        font-size:14px;
+    }
+
+    .p28-doc.p35-r5 .p28-workspace-content {
+        height:auto;
+        max-height:none;
+        overflow:visible;
+        padding:12px;
+    }
+
+    .p28-doc.p35-r5 .dpi-tabs {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:5px;
+    }
+
+    .p28-doc.p35-r5 .dpi-tabs button {
+        min-height:44px;
+        font-size:13px;
+        white-space:normal;
+    }
+
+    .p28-doc.p35-r5 .p28-mobile-dock {
+        display:grid;
+        grid-template-columns:repeat(5,minmax(0,1fr));
+        position:fixed;
+        bottom:0;
+        left:0;
+        right:0;
+        z-index:1000;
+        gap:4px;
+        padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+        background:#101e2d;
+    }
+
+    .p28-doc.p35-r5 .p28-mobile-dock button {
+        min-width:0;
+        min-height:48px;
+        font-size:12px;
+        white-space:normal;
+    }
+
+    .p28-doc.p35-r5 .r6-more-menu {
+        display:grid;
+        gap:12px;
+        padding:20px;
+        border:1px solid var(--r6-line);
+        border-radius:10px;
+        background:var(--r6-panel);
+    }
+
+    .p28-doc.p35-r5 .r6-more-menu h2 {
+        font-size:25px;
+        margin:0 0 8px;
+    }
+
+    .p28-doc.p35-r5 .r6-more-menu button {
+        min-height:48px;
+        padding:12px;
+        text-align:left;
+        font-size:16px;
+        color:var(--r6-text);
+        background:var(--r6-card);
+        border:1px solid var(--r6-line);
+        border-radius:8px;
+    }
+}
+
+
+/* P35-R6A TYPOGRAPHY STANDARD
+   Established desktop typography.
+   Preserve R6 layout, colors and behavior.
+*/
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 {
+    --lbht-body-size:17px;
+    --lbht-control-size:16px;
+    --lbht-player-size:19px;
+    --lbht-secondary-size:16px;
+    --lbht-section-size:22px;
+    --lbht-dossier-name-size:32px;
+}
+
+/* Draft Wire: actual ticker markup */
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-wire {
+    min-height:54px;
+    align-items:center;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-wire > strong {
+    font-size:14px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-track > span,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-track > span > a {
+    font-size:16px;
+    font-weight:500;
+    line-height:1.5;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-track > span > b {
+    font-size:12px;
+    font-weight:750;
+    padding:5px 8px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-track a {
+    text-decoration:none;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-track a:hover,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-track a:focus-visible {
+    text-decoration:underline;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-actions button {
+    font-size:16px;
+    min-height:40px;
+}
+
+/* Timeline: override existing inline typography only */
+
+.p28-doc.p35-r5 section[aria-label="Complete draft timeline"] strong {
+    font-size:16px !important;
+}
+
+.p28-doc.p35-r5 section[aria-label="Complete draft timeline"] button {
+    font-size:16px;
+}
+
+.p28-doc.p35-r5 section[aria-label="Complete draft timeline"] button span {
+    font-size:15px !important;
+}
+
+.p28-doc.p35-r5 section[aria-label="Complete draft timeline"] button small {
+    font-size:14px !important;
+    line-height:1.4;
+}
+
+.p28-doc.p35-r5 section[aria-label="Complete draft timeline"] button img {
+    width:24px !important;
+    height:24px !important;
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+.p28-doc.p35-r5 section[aria-label="Complete draft timeline"] button:has(img) {
+    min-width:176px !important;
+    min-height:96px;
+}
+
+/* Big Board */
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p29-prospect-name strong {
+    font-size:var(--lbht-player-size);
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p29-prospect-name small {
+    font-size:var(--lbht-secondary-size);
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-prospect-id > i {
+    font-size:14px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-range,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-rank {
+    font-size:16px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-head {
+    font-size:13px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-row-actions button {
+    font-size:15px;
+    min-height:42px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-tools input,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-tools select {
+    font-size:16px;
+}
+
+/* Workspace navigation and simulation controls */
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-workspace-pane > nav button,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-sim-controls button,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-sim-controls select {
+    font-size:var(--lbht-control-size);
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-current-team p {
+    font-size:16px;
+}
+
+/* Prospect Intelligence */
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .dpi-player-name {
+    font-size:var(--lbht-dossier-name-size);
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .dpi-player-meta {
+    font-size:16px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .dpi-tabs button {
+    font-size:16px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .dpi-section h3,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p29-dossier-section h3 {
+    font-size:var(--lbht-section-size);
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .dpi-section p,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .dpi-section li,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p29-dossier-section p,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p29-dossier-section li {
+    font-size:var(--lbht-body-size);
+    line-height:1.6;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p35-production-table td {
+    font-size:18px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p35-production-table th {
+    font-size:14px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p35-compare-value {
+    font-size:17px;
+}
+
+/* Team War Room */
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-war-tabs button {
+    font-size:16px;
+    min-height:44px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-war-metrics span {
+    font-size:14px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-war-metrics strong {
+    font-size:18px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-need-list small {
+    font-size:14px;
+}
+
+/* Maintain full action labels on wider desktop displays */
+
+@media(min-width:1400px) {
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-pane .p28-board-list article,
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-pane .p28-board-head {
+        grid-template-columns:28px minmax(0,1fr) 54px 230px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-board-list .p28-row-actions {
+        grid-template-columns:84px 74px 62px;
+        width:230px;
+        min-width:230px;
+    }
+}
+
+/* Mobile readability without desktop-sized controls */
+
+@media(max-width:760px) {
+    .p28-app-shell.is-draft .p28-doc.p35-r5 {
+        --lbht-body-size:16px;
+        --lbht-control-size:14px;
+        --lbht-player-size:18px;
+        --lbht-secondary-size:15px;
+        --lbht-dossier-name-size:28px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-track > span,
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-track > span > a {
+        font-size:15px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-news-actions button {
+        font-size:13px;
+        min-height:44px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-current-team p {
+        font-size:13px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .dpi-tabs button {
+        font-size:14px;
+        min-height:44px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-row-actions button {
+        min-height:44px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-prospect-id > i {
+        font-size:12px;
+    }
+}
+
+/* END P35-R6A TYPOGRAPHY STANDARD */
+
+/* P35-R7 WORKSPACE TYPOGRAPHY */
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-war-room {
+    font-size:17px;
+    line-height:1.55;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-war-room h3 {
+    font-size:22px;
+    line-height:1.3;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-organization dt {
+    font-size:14px;
+    line-height:1.4;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-organization dd {
+    font-size:18px;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-organization dl > div {
+    padding:14px;
+    min-width:0;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-organization > div > span {
+    font-size:14px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-organization > small {
+    font-size:13px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-organization p {
+    font-size:17px;
+    line-height:1.6;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-capital-list article {
+    padding:14px;
+    min-width:0;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-capital-list article strong {
+    font-size:18px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-capital-list article span {
+    font-size:16px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-capital-list article small {
+    font-size:14px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-capital-summary span {
+    font-size:14px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-capital-summary strong {
+    font-size:22px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-need-list > div > span {
+    font-size:16px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-need-list small {
+    font-size:15px;
+    line-height:1.5;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-trade-panel h2 {
+    font-size:26px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-trade-panel p {
+    font-size:17px;
+    line-height:1.6;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-trade-panel button {
+    font-size:16px;
+    min-height:44px;
+}
+
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-trade-panel > div strong,
+.p28-app-shell.is-draft .p28-doc.p35-r5 .p28-trade-panel > div span {
+    font-size:16px;
+}
+
+@media(max-width:760px) {
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-organization dd {
+        font-size:17px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-organization p {
+        font-size:16px;
+    }
+
+    .p28-app-shell.is-draft .p28-doc.p35-r5 .p28-war-tabs {
+        flex-wrap:wrap;
+    }
+}
+
+/* END P35-R7 WORKSPACE TYPOGRAPHY */

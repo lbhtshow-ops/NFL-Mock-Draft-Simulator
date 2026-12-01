@@ -3,9 +3,9 @@
 import {
   footballIdentityProfiles,
   defaultFootballIdentityProfile,
-} from "../data/footballIdentityDatabase";
+} from "../data/footballIdentityDatabase.js";
 
-import { resolveFootballIntelligence } from "./FootballIntelligenceResolver";
+import { resolveFootballIntelligence } from "./FootballIntelligenceResolver.js";
 
 export function getFootballIdentity(teamAbbr) {
   if (!teamAbbr) return defaultFootballIdentityProfile;
@@ -35,20 +35,11 @@ export function getFootballIdentity(teamAbbr) {
       headCoach: resolvedIntelligence.headCoach?.name || "",
     },
 
+    // Identity resolution establishes the current organization and coaches; it
+    // does not itself establish a team-specific positional draft preference.
+    // Retain the neutral defaults until attributable behavioral evidence exists.
     positionPreferences: {
       ...defaultFootballIdentityProfile.positionPreferences,
-
-      EDGE: 8,
-      DL: 8,
-      CB: 8,
-      S: 7,
-      LB: 7,
-      OT: 7,
-      IOL: 6,
-      WR: 6,
-      QB: 5,
-      TE: 5,
-      RB: 4,
     },
   };
 }
