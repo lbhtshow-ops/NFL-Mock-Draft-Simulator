@@ -4,6 +4,8 @@
 // (whether the partner accepts) is reported separately.
 export function tradeValueVerdict(evaluation,partnerName){
  if(!evaluation)return null;
+ // BETA-09B4 (owner preference): an offer the partner would decline reads "Rejected".
+ if(evaluation.acceptedByCpu===false)return "Rejected";
  const edge=Number(evaluation?.marketAssessment?.cpuEdgePercent);
  const fallback=Number(evaluation?.userGivesValue)>0&&Number(evaluation?.cpuGivesValue)>0?((Number(evaluation.userGivesValue)-Number(evaluation.cpuGivesValue))/Number(evaluation.cpuGivesValue))*100:NaN;
  const value=Number.isFinite(edge)?edge:fallback;

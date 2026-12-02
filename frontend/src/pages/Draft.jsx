@@ -8,6 +8,7 @@ import P29WorkspaceErrorBoundary from "../components/p28/P29WorkspaceErrorBounda
 // Import necessary libraries and components
 import React from "react";
 import { useState, useEffect, useRef, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { useLocation, useParams, useNavigate, Link } from "react-router-dom";
 import { resolveDraftSettings, writeDraftSettings } from "../utils/draftSessionSettings.js";
 import Select from "react-select";
@@ -763,6 +764,10 @@ const tradeTeamPicks = getTradeAssets(tradeTeam);
 
     const autoPickInProgressRef = useRef( {id: null, active: false} );
     const tradeExecutionRef = useRef(false);
+    // BETA-09B4: one user trade submission at a time; the latest submit closure is used
+    // after waiting for an in-flight draft operation, so validation sees fresh state.
+    const userTradeSubmitRef = useRef(false);
+    const submitTradeNowRef = useRef(null);
     const draftRecoveryRef = useRef(false);
     const manualSelectionRef = useRef(false);
     const draftRecoveryRequiredRef = useRef(false);
@@ -2049,7 +2054,43 @@ const picksDataFromIds = (pickIds) =>
         : `Pick ${pick?.draft_pick?.pick_number || "?"}`;
 
     // BETA-04: Persist real draft-pick trades before updating the interface.
+    // BETA-09B4: a user's Submit / Accept registers on the first tap. Repeat taps while
+    // the offer is being processed are ignored. A tap that lands while a pick, restart
+    // or another trade is in flight waits for it (bounded) and then submits with the
+    // latest state, instead of being refused. Autonomous CPU-to-CPU trades are unchanged.
+    const userTradeBlocked = () =>
+      draftRecoveryRef.current ||
+      manualSelectionRef.current ||
+      tradeExecutionRef.current ||
+      autoPickInProgressRef.current.active;
+
     const submitTrade = async (autonomousProposal = null) => {
+      if (autonomousProposal?.seller && autonomousProposal?.buyer) {
+        return submitTradeNow(autonomousProposal);
+      }
+      if (userTradeSubmitRef.current) return;
+      userTradeSubmitRef.current = true;
+      try {
+        if (!draftRecoveryRequiredRef.current && userTradeBlocked()) {
+          setTradeNotice({
+            kind: "warning",
+            title: "Submitting your offer",
+            message: "Your offer will be sent as soon as the current draft operation finishes."
+          });
+          const deadline = Date.now() + 15000;
+          while (userTradeBlocked() && Date.now() < deadline) {
+            await new Promise(resolve => window.setTimeout(resolve, 100));
+          }
+          // Let React render the finished operation before re-validating the offer.
+          await new Promise(resolve => window.requestAnimationFrame(() => window.setTimeout(resolve, 50)));
+        }
+        return await (submitTradeNowRef.current || submitTradeNow)(null);
+      } finally {
+        userTradeSubmitRef.current = false;
+      }
+    };
+
+    const submitTradeNow = async (autonomousProposal = null) => {
       const autonomous = Boolean(
         autonomousProposal?.seller &&
         autonomousProposal?.buyer
@@ -2253,8 +2294,8 @@ const picksDataFromIds = (pickIds) =>
 
         setTradeNotice({
           kind: "rejected",
-          title: "Trade not accepted",
-          message: "The selected package no longer meets the trade decision policy."
+          title: "Trade rejected",
+          message: `The ${executionTradePartner.name} rejected your offer. Adjust the package and try again.`
         });
 
         return;
@@ -2344,17 +2385,21 @@ const picksDataFromIds = (pickIds) =>
           else pauseHoldSessionRef.current = { resume: true }; // the remaining hold resumes it
         }
 
-        setTradeNotice({
+        // BETA-09B3 (permanent requirement): CPU-to-CPU trades are announced only in
+        // Broadcast. Standard, Express and Auto process them silently: no notice, no
+        // sound, no overlay. Trade History and ownership are updated above in every mode.
+        const announceTrade = draftMode === "broadcast" || !autonomous;
+        if (announceTrade) setTradeNotice({
           kind: "success",
           title: "Trade saved",
           message: "Draft-pick ownership was saved successfully."
         });
-        p32QueueAudio(
+        if (announceTrade) p32QueueAudio(
           tradeSoundRef.current,
           0,
           draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "TRADE_COMPLETE", pickId: currentPick?.id, subjectId: changes.map(change => change.pick.id).sort().join(".") })
         );
-        if (draftMode === "broadcast" || !autonomous) setBroadcastAnnouncement({ type: "TRADE_COMPLETED", teams: [executionTradeTeam, executionTradePartner], assets: changes.map(change => ({ round: change.pick?.draft_pick?.round, pickNumber: change.pick?.draft_pick?.pick_number, fromTeamId: change.previousTeamId, toTeamId: change.receivingTeamId })) });
+        if (announceTrade) setBroadcastAnnouncement({ type: "TRADE_COMPLETED", teams: [executionTradeTeam, executionTradePartner], assets: changes.map(change => ({ round: change.pick?.draft_pick?.round, pickNumber: change.pick?.draft_pick?.pick_number, fromTeamId: change.previousTeamId, toTeamId: change.receivingTeamId })) });
         return true;
       } catch (error) {
         console.error("Trade persistence failed:", error);
@@ -2372,6 +2417,7 @@ const picksDataFromIds = (pickIds) =>
         tradeExecutionRef.current = false;
       }
     };
+    submitTradeNowRef.current = submitTradeNow;
 
         // BETA-04: Restart only after backend updates are confirmed.
     const confirmRestartDraft = async () => {
@@ -2884,15 +2930,18 @@ const picksDataFromIds = (pickIds) =>
           </div>
         ) : null}
 
-        {tradeNotice ? (
-          <div className={`draft-trade-toast${tradeNotice.kind ? ` draft-trade-toast--${tradeNotice.kind}` : ""}`} role="status" aria-live="polite">
+        {/* BETA-09B4: rendered on top of the Trade Center (which sits at z-index 2147483000)
+            so trade results raised from inside it are visible. Styling is unchanged. */}
+        {tradeNotice ? createPortal(
+          <div className={`draft-trade-toast${tradeNotice.kind ? ` draft-trade-toast--${tradeNotice.kind}` : ""}`} role="status" aria-live="polite" style={{ zIndex: 2147483600 }}>
             <div className="draft-trade-toast-icon" aria-hidden="true">{tradeNotice.kind === "rejected" ? "!" : tradeNotice.kind === "warning" ? "i" : "✓"}</div>
             <div>
               <strong>{tradeNotice.title}</strong>
               <span>{tradeNotice.message}</span>
             </div>
             <button type="button" onClick={() => setTradeNotice(null)} aria-label="Dismiss trade notification">×</button>
-          </div>
+          </div>,
+          document.body
         ) : null}
 
         <P28TradeOfferNotice
