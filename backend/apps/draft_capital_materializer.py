@@ -106,3 +106,44 @@ def materialize_session_draft_capital(db: Session, mock_draft: models.MockDraft)
         ))
         created += 1
     return {"status": "MATERIALIZED_PENDING_TRANSACTION_COMMIT", "created": created, "withheld": 448 - len(eligible), "baselineSnapshotId": artifact["baselineSnapshotId"]}
+
+
+def ensure_session_draft_capital(db: Session, mock_draft_id: int):
+    """BETA-09B2: give a saved session that predates seeding its draft capital, then commit.
+
+    Idempotent and non-destructive. It reuses materialize_session_draft_capital, so the
+    authorization flag, schema revision, artifact hash and withheld (unresolved) assets
+    apply unchanged. A session with no capital rows cannot have traded capital, so the
+    artifact ownership is still that session's ownership. When the session already has a
+    durable ownership baseline, the new assets join it so restart stays complete.
+    """
+    if os.getenv(AUTHORIZATION_ENV, "").lower() != "true":
+        return {"status": "DISABLED_PENDING_OWNER_AUTHORIZATION", "created": 0}
+    if db.query(models.DraftCapitalAsset.id).filter(models.DraftCapitalAsset.mock_draft_id == mock_draft_id).first():
+        return {"status": "EXISTING", "created": 0}
+    # Serialize concurrent first loads of one session; the unique (session, asset) constraint is the backstop.
+    mock_draft = db.query(models.MockDraft).filter(models.MockDraft.id == mock_draft_id).with_for_update().first()
+    if mock_draft is None or mock_draft.year != 2027:
+        db.rollback()
+        return {"status": "NOT_APPLICABLE", "created": 0}
+    if db.query(models.DraftCapitalAsset.id).filter(models.DraftCapitalAsset.mock_draft_id == mock_draft_id).first():
+        db.rollback()
+        return {"status": "EXISTING", "created": 0}
+    try:
+        result = materialize_session_draft_capital(db, mock_draft)
+        db.flush()
+        baseline_count = 0
+        has_baseline = db.query(models.DraftOwnershipBaseline.id).filter(models.DraftOwnershipBaseline.mock_draft_id == mock_draft_id).first()
+        if has_baseline:
+            for asset in db.query(models.DraftCapitalAsset).filter(models.DraftCapitalAsset.mock_draft_id == mock_draft_id).all():
+                db.add(models.DraftOwnershipBaseline(
+                    mock_draft_id=mock_draft_id, asset_type="CAPITAL", asset_ref=asset.asset_uid,
+                    baseline_team_id=asset.current_team_id, baseline_selection_status=asset.selection_status,
+                    baseline_metadata_json=json.dumps({"ownershipStatus": asset.ownership_status}, separators=(",", ":")),
+                ))
+                baseline_count += 1
+        db.commit()
+        return {**result, "status": "BACKFILLED", "baselineAssetCount": baseline_count}
+    except Exception:
+        db.rollback()
+        raise

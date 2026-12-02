@@ -2,6 +2,8 @@
 Defines CRUD operations for players, teams, draft picks, mock drafts, mock draft picks, and user-controlled teams in the PostgreSQL database using SQLAlchemy ORM.
 """
 
+import logging
+
 
 # Import necessary packages
 from sqlalchemy.orm import Session
@@ -11,7 +13,7 @@ import json
 import os
 from . import models, schemas
 from .runtime_draft_order import resolve_runtime_draft_order
-from .draft_capital_materializer import materialize_session_draft_capital
+from .draft_capital_materializer import ensure_session_draft_capital, materialize_session_draft_capital
 from .projected_draft_order import resolve_projected_assignments
 from .prospect_draftability import DraftabilityIndex, NOT_AUTHORIZED_DETAIL, annotate_draftability
 from fastapi import HTTPException
@@ -647,6 +649,12 @@ def execute_mock_draft_trade(db: Session, mock_draft_id: int, trade: schemas.Moc
         raise
 
 def get_draft_capital_assets(db: Session, mock_draft_id: int):
+    # BETA-09B2: trade capital never depends on simulation length. A saved session created
+    # before seeding was authorized receives its out-of-scope capital on its next load.
+    try:
+        ensure_session_draft_capital(db, mock_draft_id)
+    except ValueError as error:
+        logging.getLogger(__name__).warning("Draft-capital backfill refused for session %s: %s", mock_draft_id, error)
     return db.query(models.DraftCapitalAsset).filter(models.DraftCapitalAsset.mock_draft_id == mock_draft_id).order_by(models.DraftCapitalAsset.draft_year, models.DraftCapitalAsset.round, models.DraftCapitalAsset.overall_pick.nullslast(), models.DraftCapitalAsset.asset_uid).all()
 
 
