@@ -8,7 +8,7 @@ export default defineConfig(({ mode, command }) => {
   const proxyTarget =
     env.VITE_API_PROXY_TARGET ||
     env.VITE_API_URL ||
-    "https://nfl-mock-draft-simulator-5q81.onrender.com";
+    "https://lbht-mds-api.onrender.com";
   const proxyHost = new URL(proxyTarget).hostname.toLowerCase();
   const localProxy = proxyHost === "127.0.0.1" || proxyHost === "localhost" || proxyHost === "::1";
   if (command === "serve" && !localProxy && env.VITE_ALLOW_REMOTE_API_MUTATION !== "true") {

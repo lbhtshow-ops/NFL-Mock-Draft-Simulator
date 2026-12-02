@@ -37,7 +37,7 @@ const draftRoomPreviewEnabled =
 function App() {
   const productionApiURL =
     import.meta.env.VITE_API_URL ||
-    "https://nfl-mock-draft-simulator-5q81.onrender.com";
+    "https://lbht-mds-api.onrender.com";
 
   // During local Vite development, use the same-origin /api proxy. This avoids
   // browser CORS enforcement while preserving the production API URL in builds.

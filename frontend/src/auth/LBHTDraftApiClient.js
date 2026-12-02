@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const PRODUCTION_ORIGIN =
-  "https://nfl-mock-draft-simulator-5q81.onrender.com";
+  "https://lbht-mds-api.onrender.com";
 
 const ROUTES = [
   /^\/beta\/access$/,

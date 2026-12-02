@@ -8,7 +8,7 @@ import { createLBHTApiRouter } from "./LBHTApiRouter.js";
 import { createLBHTUsernameEmailAuth } from "./LBHTUsernameEmailAuth.js";
 
 const PRODUCTION_ORIGIN =
-  "https://nfl-mock-draft-simulator-5q81.onrender.com";
+  "https://lbht-mds-api.onrender.com";
 
 const development = import.meta.env.DEV === true;
 

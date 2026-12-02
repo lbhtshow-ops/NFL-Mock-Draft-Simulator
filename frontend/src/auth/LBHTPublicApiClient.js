@@ -11,7 +11,7 @@ const PUBLIC_PATH_PATTERNS = [
 ];
 
 const PRODUCTION_ORIGIN =
-  "https://nfl-mock-draft-simulator-5q81.onrender.com";
+  "https://lbht-mds-api.onrender.com";
 
 export function createLBHTPublicApiClient({
   axios,
