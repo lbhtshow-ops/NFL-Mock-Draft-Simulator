@@ -195,4 +195,5 @@ body:has(.p28-doc.p35-r5) .ltw-overlay .ltw-footer > div {
     }
 }
 
-/* END P35-R7 TRADE TYPOGRAPHY */
+/* END P35-R7 TRADE TYPOGRAPHY *//* BETA-10: incoming offer preference banner and per-offer availability */
+.ltw-offer-mode{margin:0 0 10px;padding:10px 12px;border:1px solid #365368;border-left:3px solid #4a9eff;border-radius:8px;background:#122432;color:#c9d6e2;font-size:12px;line-height:1.5}.ltw-offer-list small.ltw-offer-expiry{color:#f5c46b;margin-top:3px}

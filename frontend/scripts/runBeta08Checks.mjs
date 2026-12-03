@@ -34,7 +34,8 @@ let threw = false;
 try { check("unavailable storage: read", readDraftSettings("x", new Broken()) === null); check("unavailable storage: write", writeDraftSettings("x", { draftMode: "auto", autoPickDelay: 350 }, new Broken()) === false); } catch { threw = true; }
 check("storage failures never throw", !threw);
 check("four modes supported", DRAFT_MODES.join() === "broadcast,standard,express,auto");
-check("stored record holds only mode and speed", Object.keys(JSON.parse(store.getItem("lbht:draft-settings:v1:fixture-auto"))).sort().join() === "autoPickDelay,draftMode");
+// BETA-10 adds the incoming trade-offer preference to the same record.
+check("stored record holds only mode, speed and offer preference", Object.keys(JSON.parse(store.getItem("lbht:draft-settings:v1:fixture-auto"))).sort().join() === "autoPickDelay,draftMode,tradeOffers");
 
 const draft = read("src/pages/Draft.jsx");
 check("mode resolved synchronously before first render", draft.includes("const [initialDraftSettings] = useState(() => resolveDraftSettings(draftId, location.state));") && draft.includes("const [draftMode] = useState(initialDraftSettings.draftMode);"));
@@ -88,7 +89,7 @@ check("C: no 12-second dismissal in Standard/Express; kept for Broadcast/Auto", 
 check("C: popup closing (Not now, close, invalid, finished) releases its hold, never in the render that raises it", d2.includes('if (!offerNoticeShownRef.current) return;\n      offerNoticeShownRef.current = false;\n      if (pauseHoldsRef.current.has("offer")) releasePauseHold("offer");'));
 check("C: View offer transfers the pause without resuming", d2.includes('tradeCenterResumeRef.current = transferPauseHold("offer");\n            pausedRef.current = true;'));
 check("C: Trade Center close resumes only a draft that was running", d2.includes("if (tradeCenterResumeRef.current) {\n                if (pauseHoldsRef.current.size === 0) setPaused(false);") && d2.includes("tradeCenterResumeRef.current = pauseHoldsRef.current.size === 0 && draftIsRunning();"));
-check("C: notification dedup and sound pairing unchanged", d2.includes("const storageKey = `lbht:announced-trade-offers:${draftId}`;") && d2.includes('type: "TRADE_OFFER", subjectId: newestIds'));
+check("C: notification dedup and sound pairing unchanged", d2.includes("const storageKey = `lbht:announced-trade-offers:${draftId}`;") && /type: "TRADE_OFFER", subjectId: (newestIds|covered\.map)/.test(d2));
 check("C: Not now still never rejects the offer", read("src/components/p28/P28TradeOfferNotice.jsx").includes('<button type="button" onClick={onDismiss}>Not now</button>') && d2.includes("onDismiss={() => setTradeOfferNotice(null)}"));
 
 const { summarizeTeamTrades } = await import("../src/utils/teamTradeSummary.js");
@@ -122,7 +123,7 @@ check("Modes: Express runs at Very fast with no speed choice", d3.includes("cons
 check("Modes: Express still stops for the user's pick", d3.includes("if ((!isUserPick || autoMode) && !currentPick.player && players.length > 0) {"));
 check("Modes: Auto picks for every team with the same engine call", d3.includes("if ((!isUserPick || autoMode) && !currentPick.player && players.length > 0) {\n            timeoutRef.current = setTimeout(() => {\n                if (!autoPickInProgressRef.current.active) {\n                    handleAutoSelectPlayer(currentPick);"));
 check("Modes: Auto never renders the Draft Room", /if \(autoMode\) \{\n\s*return <P28AutoDraftProgress/.test(d3) && d3.indexOf("if (autoMode) {\n      return <P28AutoDraftProgress") < d3.indexOf("<P28DraftOperationsCenter"));
-check("Modes: Auto has no offers, popups, sounds or countdown", d3.includes("if (!draft || autoMode) return [];") && d3.includes('draftMode === "auto" || // BETA-08: Auto has no Draft Room presentation') && read("src/engines/draftRuntime/BroadcastDraftRuntimePolicy.js").includes('=== "broadcast";'));
+check("Modes: Auto has no offers, popups, sounds or countdown", /if \(!draft \|\| autoMode( \|\| tradeOfferPreference === "disabled")?\) return \[\];/.test(d3) && d3.includes('draftMode === "auto" || // BETA-08: Auto has no Draft Room presentation') && read("src/engines/draftRuntime/BroadcastDraftRuntimePolicy.js").includes('=== "broadcast";'));
 check("Modes: Auto keeps autonomous trade safeguards (user teams never auto-trade)", d3.includes("userControlledTeams.includes(onClockPick.team.id) ||") && d3.includes("const autonomousProposal = findAutonomousCpuTrade(pick);"));
 check("Modes: Auto completion uses the existing Results redirect", d3.includes("navigate(`/results/${draftId}`, { state: { justCompleted: draftIncompleteOnOpenRef.current === true } });"));
 check("Modes: Auto progress has safe recovery", prog.includes("Reload saved draft") && prog.includes("Continue simulation") && d3.includes("if (draftRecoveryRequiredRef.current || draftOperationInFlight()) return;"));

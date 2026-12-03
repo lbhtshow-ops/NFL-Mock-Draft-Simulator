@@ -134,7 +134,7 @@ check(/positionalPriorities\?\.\[needPositionFor\(evaluatedPlayer\.position\)\]/
 check(/IN_PLACE_RESTART_UNAVAILABLE = \[\/durable ownership baselines are not active\/i, \/pre-simulation ownership baseline is unavailable\/i\]/.test(draft) && /error\?\.response\?\.status === 409/.test(draft), "Restart recognizes only the two backend 'no ownership baseline' refusals");
 check(/if \(!isInPlaceRestartUnavailable\(restartError\)\) throw restartError;\s*await startReplacementDraft\(\);\s*return;/.test(draft), "any other restart failure keeps the reload-from-backend safeguard");
 check(/lbhtApi\.post\(`\/mock_drafts\/bootstrap`, \{\s*name: draft\.name \|\| "Mock Draft",\s*num_rounds: draft\.num_rounds,\s*year: draft\.year,\s*user_team_ids: userControlledTeams,\s*draft_mode: draftMode,/.test(draft), "the fresh draft keeps the same name, rounds, year, teams and mode");
-check(/writeDraftSettings\(replacementId, \{ draftMode, autoPickDelay \}\)[\s\S]{0,80}window\.location\.assign\(`\/draft\/\$\{replacementId\}`\)/.test(draft), "the fresh draft keeps the speed and opens in place of the old one");
+check(/writeDraftSettings\(replacementId, \{ draftMode, autoPickDelay(, tradeOffers: tradeOfferPreference)? \}\)[\s\S]{0,80}window\.location\.assign\(`\/draft\/\$\{replacementId\}`\)/.test(draft), "the fresh draft keeps the speed and opens in place of the old one");
 check(!/startReplacementDraft[\s\S]{0,1500}(lbhtApi\.delete|\/restart`)/.test(draft.slice(draft.indexOf("const startReplacementDraft"), draft.indexOf("const confirmRestartDraft"))), "the original draft is never deleted or modified by the fallback");
 
 console.log(failures ? `RESULT: FAIL (${failures})` : "RESULT: PASS");

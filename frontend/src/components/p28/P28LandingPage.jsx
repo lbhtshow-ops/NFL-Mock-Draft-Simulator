@@ -6,6 +6,7 @@ import { useTutorial } from "../tutorial/useTutorial.js";
 import { TUTORIAL_IDS } from "../tutorial/tutorialPreferences.js";
 import { Link } from "react-router-dom";
 import { scoutingLinks, useScoutingRoles } from "../scouting/useScoutingRoles.js";
+import { TRADE_OFFER_PREFERENCE_LABELS } from "../../engines/tradeIntelligence/MDSTradeMarketPacing.js";
 
 // BETA-07E: Getting Started tour. BETA-08 modes: Broadcast runs a per-pick countdown
 // with pick announcements; Standard is interactive at the chosen speed; Express is
@@ -27,6 +28,7 @@ const GETTING_STARTED_STEPS = [
   </ul>] },
   { id: "rounds", target: "draft-rounds", title: "Set the number of rounds", body: ["Draft just the first round or go all seven. Choose the draft class above it."] },
   { id: "speed", target: "draft-speed", title: "Simulation speed", body: ["Sets how quickly CPU teams pick in Standard mode. Express always runs at its fastest interactive pace, Auto needs no speed setting, and Broadcast pacing (real time, 2× or 4×) is set inside the Draft Room."], unavailable: "Express and Auto set their own pace, so there is no speed to choose." },
+  { id: "offers", target: "draft-offers", title: "Incoming trade offers", body: ["Choose how CPU teams' offers reach you. Show notifications raises a popup with a sound. Silent offers lists them in the Trade Center without interrupting the draft. Disable incoming offers stops CPU teams from offering you trades; you can still propose your own, and CPU teams still trade with each other. You can change this inside the Draft Room."], unavailable: "Auto makes every pick for you, so it runs without incoming offers." },
   { id: "start", target: "draft-start", title: "Start the draft", body: ["Signed in and ready? Enter the Draft Room to begin. You can pause the draft at any time once it starts."] },
 ];
 
@@ -63,6 +65,8 @@ export default function P28LandingPage({
   setDraftMode,
   autoPickDelay,
   setAutoPickDelay,
+  tradeOffers = "show",
+  setTradeOffers = () => {},
   loading,
   dots,
   error,
@@ -139,6 +143,7 @@ export default function P28LandingPage({
             <fieldset data-tour="draft-rounds"><legend>Draft length</legend><div className="p28-choice-row">{[1,2,3,4,5,6,7].map(round => <button key={round} type="button" className={numRounds === round ? "is-active" : ""} onClick={() => setNumRounds(round)}>{round}</button>)}</div></fieldset>
             <fieldset data-tour="draft-modes"><legend>Draft mode</legend><div className="p28-mode-grid">{[["broadcast","Broadcast","Full draft-night control"],["standard","Standard","Interactive, your speed"],["express","Express","Fastest to your pick"],["auto","Auto","Straight to results"]].map(([id,label,detail]) => <button key={id} type="button" className={draftMode === id ? "is-active" : ""} onClick={() => setDraftMode(id)}><strong>{label}</strong><span>{detail}</span></button>)}</div>{DRAFT_MODE_DESCRIPTIONS[draftMode] ? <p className="p28-config-note">{DRAFT_MODE_DESCRIPTIONS[draftMode]}</p> : null}</fieldset>
             {draftMode === "express" || draftMode === "auto" ? null : <fieldset data-tour="draft-speed"><legend>Simulation speed</legend><div className="p28-speed-row">{[[2200,"Slow"],[1400,"Normal"],[800,"Fast"],[350,"Very fast"]].map(([value,label]) => <button key={value} type="button" className={autoPickDelay === value ? "is-active" : ""} onClick={() => setAutoPickDelay(value)}>{label}</button>)}</div></fieldset>}
+            {draftMode === "auto" ? null : <fieldset data-tour="draft-offers"><legend>Incoming trade offers</legend><div className="p28-speed-row p28-offer-row">{["show","silent","disabled"].map((value) => <button key={value} type="button" className={tradeOffers === value ? "is-active" : ""} aria-pressed={tradeOffers === value} onClick={() => setTradeOffers(value)}>{TRADE_OFFER_PREFERENCE_LABELS[value]}</button>)}</div><p className="p28-config-note">{tradeOffers === "silent" ? "Offers wait in the Trade Center with their expiry pick. No popups or sounds." : tradeOffers === "disabled" ? "CPU teams won't offer you trades. You can still propose trades, and CPU teams still trade with each other." : "A popup and sound announce each new offer."}</p></fieldset>}
             <div className="p28-config-actions" data-tour="draft-start"><button type="button" className="p28-button p28-button--quiet" onClick={onReset}>Reset</button><button type="button" className="p28-button p28-button--gold" disabled={loading || !signedIn || !setupReady} onClick={onStartDraft}>{loading ? (draftMode === "auto" ? `Starting${dots}` : `Opening room${dots}`) : draftMode === "auto" ? "Start Auto Draft" : "Enter Draft Room"}</button></div>
             {!signedIn && <p className="p28-config-note">Sign in with your LBHT account to enter the Draft Room.</p>}
             {error && <p className="p28-error" role="alert">{error}</p>}

@@ -19,8 +19,8 @@ const ROUTES = [
   /^\/me\/scouting-roles$/,
   /^\/admin\/scouting\/reports\/[0-9]+(?:\/(?:publish|unpublish|archive|reject|evidence))?$/,
   /^\/admin\/scouting\/evidence\/[0-9]+\/(?:qualify|withdraw)$/,
-  /^\/contributor\/scouting\/me$/,
-  /^\/contributor\/scouting\/reports(?:\/[0-9]+(?:\/(?:submit|retract|revisions))?)?$/,
+  /^\/contributor\/scouting\/(?:me|prospects)$/,
+  /^\/contributor\/scouting\/reports(?:\/[0-9]+(?:\/(?:submit|retract|withdraw|revisions))?)?$/,
 ];
 
 function validatePath(path) {

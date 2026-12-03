@@ -10,7 +10,8 @@ import React from "react";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useParams, useNavigate, Link } from "react-router-dom";
-import { resolveDraftSettings, writeDraftSettings } from "../utils/draftSessionSettings.js";
+import { resolveDraftSettings, resolveTradeOfferPreference, writeDraftSettings } from "../utils/draftSessionSettings.js";
+import { autonomousTradeWindowOpen, filterSuppressedOffers, incomingOfferExpiryPick, incomingOfferFamily, selectOfferAnnouncement } from "../engines/tradeIntelligence/MDSTradeMarketPacing.js";
 import Select from "react-select";
 import axios from "axios";
 import { lbhtApi } from "../auth/lbhtApi.js";
@@ -126,10 +127,15 @@ function Draft({ apiURL, resolveGovernedRecommendation = null }) {
     });
     // Remember the mode and speed for this draft. A draft whose mode is unknown (opened
     // without a record) is not recorded, so a guess never overwrites the real mode.
+    // BETA-10: incoming trade-offer preference (Show notifications / Silent offers /
+    // Disable incoming offers), saved with the mode and speed for this draft.
+    const [tradeOfferPreference, setTradeOfferPreference] = useState(() => resolveTradeOfferPreference(draftMode, initialDraftSettings.tradeOffers ?? location.state?.tradeOffers));
+    const tradeOfferPreferenceRef = useRef(tradeOfferPreference);
+    tradeOfferPreferenceRef.current = tradeOfferPreference;
     useEffect(() => {
       if (initialDraftSettings.source === "unknown") return;
-      writeDraftSettings(draftId, { draftMode, autoPickDelay });
-    }, [draftId, draftMode, autoPickDelay, initialDraftSettings.source]);
+      writeDraftSettings(draftId, { draftMode, autoPickDelay, tradeOffers: tradeOfferPreference });
+    }, [draftId, draftMode, autoPickDelay, tradeOfferPreference, initialDraftSettings.source]);
 
     // Initialize state variables for draft tools
     const [toolsCollapsed, setToolsCollapsed] = useState(window.innerWidth <= 1300);
@@ -144,6 +150,9 @@ function Draft({ apiURL, resolveGovernedRecommendation = null }) {
     const [tradeEvaluation, setTradeEvaluation] = useState(null);
     const [activeIncomingOfferId, setActiveIncomingOfferId] = useState(null);
     const [dismissedIncomingOfferIds, setDismissedIncomingOfferIds] = useState(() => new Set());
+    // BETA-10: club negotiations the user rejected, keyed by family, with the selection
+    // number at rejection (the club waits before coming back with a reshuffled package).
+    const [rejectedOfferFamilies, setRejectedOfferFamilies] = useState(() => new Map());
     // Pause survives a page refresh: it is read before the first CPU pick can be
     // scheduled. Stored per draft in sessionStorage (this browser tab only).
     const [paused, setPaused] = useState(() => readPersistedPause(draftId));
@@ -200,7 +209,8 @@ function Draft({ apiURL, resolveGovernedRecommendation = null }) {
         try { metadata = JSON.parse(asset.asset_metadata_json || "{}"); } catch {}
         const label = asset.asset_type === "CAPITAL"
           ? `${metadata.year || "Future"} Round ${metadata.round || "?"}`
-          : `Pick ${metadata.pickNumber || asset.asset_ref}`;
+          // BETA-10: restart records carry no pick number; name the slot from the session's picks.
+          : `Pick ${metadata.pickNumber || picks.find((pick) => String(pick.id) === String(asset.asset_ref))?.draft_pick?.pick_number || asset.asset_ref}`;
         return `${label}: ${teamName(asset.previous_team_id)} to ${teamName(asset.new_team_id)}`;
       });
       return {
@@ -598,6 +608,8 @@ const tradeTeamPicks = getTradeAssets(tradeTeam);
     const tradeOfferSoundRef = useRef(null);
     const p32InitialUserPickAnnouncedRef = useRef(false);
     const p32KnownIncomingOfferIdsRef = useRef(null);
+    const lastOfferAnnouncementPickRef = useRef(null);
+    const announcementWaitingRef = useRef(false);
     const p33AudioLedgerRef = useRef(createDraftAudioEventLedger());
     const p33AudioEpochRef = useRef(0);
 
@@ -645,7 +657,8 @@ const tradeTeamPicks = getTradeAssets(tradeTeam);
 
       const isValid = () =>
         generation === p32AudioGenerationRef.current &&
-        !p32AudioSettingsRef.current.muted;
+        !p32AudioSettingsRef.current.muted &&
+        !(audio === tradeOfferSoundRef.current && tradeOfferPreferenceRef.current !== "show");
 
       const play = async () => {
         if (!isValid()) return;
@@ -1203,6 +1216,10 @@ setPlayers(draftablePlayers);
       ) return null;
 
       cpuTradeAttemptsRef.current.add(attemptKey);
+
+      // BETA-10: a CPU club on the clock looks for a trade only as often as NFL clubs
+      // traded in that round (2016-2025). Both clubs must still accept the package.
+      if (!autonomousTradeWindowOpen({ sessionKey: draftId, pickId: onClockPick.id, round: onClockPick.draft_pick?.round })) return null;
 
       const seller = onClockPick.team;
       const targetPosition = Number(
@@ -1999,9 +2016,17 @@ const picksDataFromIds = (pickIds) =>
           const yourIds = yourPackage.map(pick => pick.id);
           const partnerIds = cpuPackage.map(pick => pick.id);
 
+          const anchorAsset = yourPackage
+            .filter(pick => Number.isFinite(position(pick)))
+            .sort((a, b) => position(a) - position(b))[0];
+
           const offer = {
             id: `incoming-${partner.id}-${yourIds.slice().sort().join("|")}-${partnerIds.slice().sort().join("|")}`,
             fromTeam: partner,
+            // BETA-10: one negotiation per club and pick of yours; available until the
+            // first current-year pick in the package is used.
+            anchorAssetId: anchorAsset?.id ?? null,
+            expiresAtPick: incomingOfferExpiryPick([...yourPackage, ...cpuPackage]),
             yourAssetIds: yourIds,
             partnerAssetIds: partnerIds,
             evaluation,
@@ -2447,7 +2472,7 @@ const picksDataFromIds = (pickIds) =>
       });
       const replacementId = created?.data?.id;
       if (!replacementId) throw new Error("The fresh draft was not created.");
-      writeDraftSettings(replacementId, { draftMode, autoPickDelay });
+      writeDraftSettings(replacementId, { draftMode, autoPickDelay, tradeOffers: tradeOfferPreference });
       window.location.assign(`/draft/${replacementId}`);
     };
 
@@ -2647,9 +2672,11 @@ const picksDataFromIds = (pickIds) =>
     const incomingTradeOffers = useMemo(
       () => {
         // BETA-08: Auto has no interactive trade negotiation or offer popups.
-        if (!draft || autoMode) return [];
+        // BETA-10: "Disable incoming offers" stops CPU-initiated offers to the user's
+        // teams; user proposals and CPU-to-CPU trades are unaffected.
+        if (!draft || autoMode || tradeOfferPreference === "disabled") return [];
         const started = performance.now();
-        const offers = buildIncomingTradeOffers();
+        const offers = filterSuppressedOffers(buildIncomingTradeOffers(), rejectedOfferFamilies, Number(currentPick?.draft_pick?.pick_number));
         if (import.meta.env.DEV) window.__lbhtIncomingOfferBuild = { ms: Math.round(performance.now() - started), count: offers.length };
         return offers;
       },
@@ -2663,9 +2690,25 @@ const picksDataFromIds = (pickIds) =>
         referenceDraftPicks,
         virtualPickOwners,
         teamDirectory,
-        userControlledTeams
+        userControlledTeams,
+        tradeOfferPreference,
+        rejectedOfferFamilies
       ]
     );
+
+    // BETA-10: a preference change takes effect at once (declared before the announcement
+    // effect so it runs first in the same commit). Leaving "Show" closes any open
+    // offer popup (releasing its pause) and drops a queued offer sound; offers present at
+    // the change count as known, so returning to "Show" never replays a backlog.
+    const previousTradeOfferPreferenceRef = useRef(tradeOfferPreference);
+    useEffect(() => {
+      if (previousTradeOfferPreferenceRef.current === tradeOfferPreference) return;
+      previousTradeOfferPreferenceRef.current = tradeOfferPreference;
+      announcementWaitingRef.current = false;
+      p32KnownIncomingOfferIdsRef.current = null;
+      if (tradeOfferPreference !== "show") setTradeOfferNotice(null);
+      if (tradeOfferPreference === "disabled") setActiveIncomingOfferId(null);
+    }, [tradeOfferPreference]);
 
     useEffect(() => {
       if (!draft) return;
@@ -2676,33 +2719,53 @@ const picksDataFromIds = (pickIds) =>
       // offers never replay as newly delivered notifications.
       if (knownIds === null) {
         p32KnownIncomingOfferIdsRef.current = currentIds;
+        // BETA-10: these negotiations count as announced, so a later package change
+        // from the same club does not raise a popup for an offer already on screen.
+        try {
+          const storageKey = `lbht:announced-trade-offers:${draftId}`;
+          const announced = JSON.parse(window.sessionStorage.getItem(storageKey) || "[]");
+          window.sessionStorage.setItem(storageKey, JSON.stringify([...announced, ...incomingTradeOffers.map(incomingOfferFamily)].slice(-400)));
+        } catch { /* storage unavailable */ }
         return;
       }
 
       const hasNewOffer = [...currentIds].some((id) => !knownIds.has(id));
       p32KnownIncomingOfferIdsRef.current = new Set([...knownIds, ...currentIds]);
-      if (hasNewOffer) {
-        const newestIds = [...currentIds].filter(id => !knownIds.has(id)).sort().join(".");
-        // One popup (and one sound) per offer for this draft session: offers already announced (even
-        // before a page refresh) are not announced again.
+      // BETA-10: Silent offers are listed in the Trade Center only: no popup, sound or pause.
+      if (tradeOfferPreferenceRef.current !== "show") return;
+      if (hasNewOffer || announcementWaitingRef.current) {
+        // One popup (and one sound) per club negotiation for this draft session, at least
+        // three selections apart. Families already announced (even before a page refresh)
+        // are not announced again when only the package changes.
         const storageKey = `lbht:announced-trade-offers:${draftId}`;
         let announced = new Set();
         try { announced = new Set(JSON.parse(window.sessionStorage.getItem(storageKey) || "[]")); } catch { announced = new Set(); }
-        const fresh = incomingTradeOffers.filter((offer) => !knownIds.has(offer.id) && !announced.has(offer.id) && !dismissedIncomingOfferIds.has(offer.id));
-        if (fresh.length) {
-          try { window.sessionStorage.setItem(storageKey, JSON.stringify([...announced, ...fresh.map((offer) => offer.id)].slice(-200))); } catch { /* storage unavailable */ }
+        const currentPickNumber = Number(currentPick?.draft_pick?.pick_number);
+        const choice = selectOfferAnnouncement({
+          offers: incomingTradeOffers.filter((offer) => !announced.has(offer.id)),
+          announcedFamilies: announced,
+          dismissedIds: dismissedIncomingOfferIds,
+          currentPickNumber,
+          lastAnnouncementPick: lastOfferAnnouncementPickRef.current,
+        });
+        announcementWaitingRef.current = choice.waiting > 0;
+        if (choice.offer) {
+          const covered = incomingTradeOffers.filter((offer) => !announced.has(incomingOfferFamily(offer)) && !dismissedIncomingOfferIds.has(offer.id));
+          try { window.sessionStorage.setItem(storageKey, JSON.stringify([...announced, ...covered.map((offer) => offer.id), ...covered.map(incomingOfferFamily)].slice(-400))); } catch { /* storage unavailable */ }
+          lastOfferAnnouncementPickRef.current = currentPickNumber;
           // Sound and popup are raised together.
           p32QueueAudio(
             tradeOfferSoundRef.current,
             0,
-            draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "TRADE_OFFER", subjectId: newestIds })
+            draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "TRADE_OFFER", subjectId: covered.map((offer) => offer.id).sort().join(".") })
           );
           // BETA-08: Standard and Express pause while the popup awaits the user.
           if (draftMode === "standard" || draftMode === "express") acquirePauseHold("offer");
-          setTradeOfferNotice({ offer: fresh[0], additional: fresh.length - 1 });
+          setTradeOfferNotice({ offer: choice.offer, additional: choice.additional });
         }
       }
     }, [incomingTradeOffers, draft]);
+
 
     // A popup never outlives its offer (accepted, rejected, dismissed, restarted or gone).
     useEffect(() => {
@@ -2921,6 +2984,8 @@ const picksDataFromIds = (pickIds) =>
           onAutoPickDelayChange={setAutoPickDelay}
           onToggleSound={() => setSoundsMuted((previous) => !previous)}
           onSoundVolumeChange={setSoundVolume}
+          tradeOfferPreference={tradeOfferPreference}
+          onTradeOfferPreferenceChange={setTradeOfferPreference}
           draftMode={draftMode}
           onSimCpuPick={() => {
             if (currentPick && !isUserTurn && !autoPickInProgressRef.current.active) {
@@ -3022,6 +3087,8 @@ const picksDataFromIds = (pickIds) =>
             selectedPartnerAssets={tradedPicks.tradePartner}
             evaluation={tradeEvaluation}
             incomingOffers={incomingTradeOffers}
+            tradeOfferPreference={tradeOfferPreference}
+            currentPickNumber={Number(currentPick?.draft_pick?.pick_number) || null}
             dismissedOfferIds={[...dismissedIncomingOfferIds]}
             activeIncomingOfferId={activeIncomingOfferId}
             focusRequest={tradeCenterFocus}
@@ -3047,6 +3114,7 @@ const picksDataFromIds = (pickIds) =>
             onAcceptIncomingOffer={() => submitTrade()}
             onRejectIncomingOffer={(offer) => {
               setDismissedIncomingOfferIds((current) => new Set([...current, offer.id]));
+              setRejectedOfferFamilies((current) => new Map(current).set(incomingOfferFamily(offer), Number(currentPick?.draft_pick?.pick_number)));
               setActiveIncomingOfferId(null);
               setTradePartner(null);
               setTradedPicks({ currentTeam: [], tradePartner: [] });

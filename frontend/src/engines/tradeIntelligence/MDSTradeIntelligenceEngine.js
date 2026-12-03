@@ -26,13 +26,28 @@ import {
   resolveMarketTradeThreshold
 } from "./P28DraftDayMarketCalibration.js";
 
-export const MDS_TRADE_INTELLIGENCE_VERSION = "MDS-TRADE-INTELLIGENCE-V1.10-P28";
+import { resolveNflFranchiseCode } from "../../utils/nflTeamAbbreviations.js";
+
+export const MDS_TRADE_INTELLIGENCE_VERSION = "MDS-TRADE-INTELLIGENCE-V1.11-BETA10";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const round1 = (value) => Math.round(value * 10) / 10;
 
+/*
+ * BETA-10: simulator team records carry the nickname only ("Eagles") and no
+ * abbreviation. Without a franchise code the engine resolved no historical prior,
+ * leadership-tenure prior, team needs or organizational context, so every CPU club
+ * traded as a generic team and could never justify a move up. Resolve the code
+ * strictly (never from a numeric id) and attach it before any lookup.
+ */
+export function withMDSFranchiseCode(team) {
+  if (!team || typeof team !== "object" || team.abbreviation) return team;
+  const code = resolveNflFranchiseCode(team);
+  return code ? { ...team, abbreviation: code } : team;
+}
+
 export function resolveMDSLeadershipPackageAdjustment({ team, moveDirection = "NEUTRAL", futureIn = 0, futureOut = 0 }) {
-  const code = String(team?.abbreviation || team?.abbr || team?.code || team || "").trim().toUpperCase();
+  const code = String(resolveNflFranchiseCode(team) || team?.abbreviation || team?.abbr || team?.code || (typeof team === "string" ? team : "") || "").trim().toUpperCase();
   const prior = resolveLeadershipTradePrior(code);
   if (prior?.classification !== "OBSERVED_FRANCHISE_ACTIVITY_DURING_DOCUMENTED_GM_TENURE" || prior.sample < 5) {
     return Object.freeze({ scoreAdjustment: 0, prior, classification: "NEUTRAL_INSUFFICIENT_EVIDENCE" });
@@ -382,18 +397,18 @@ function buildCpuPolicy({
   let requiredEdgePercent = 0;
 
   if (userMovesUp) {
-    // CPU is being asked to move down. A team willing to move down asks for less
-    // premium; premium-pick protection and large drops ask for more.
-    requiredEdgePercent = 4;
-    requiredEdgePercent += (cpuContext.premiumPickProtection - 6) * 0.8;
+    // CPU is being asked to move down. BETA-10: the baseline is the median value edge
+    // the team moving down actually received in completed NFL draft trades (2011-2025,
+    // 384 trades valued on this chart): top-10 targets +5.4%, picks 11-32 +1.4%, later
+    // picks about 0%. Move distance showed no consistent premium. The previous fixed 4%
+    // base, distance premium and stacked first-round premiums rejected 73% of real trades.
+    requiredEdgePercent = cpuBestPick <= 10 ? 5 : cpuBestPick <= 32 ? 1.5 : 0;
+    requiredEdgePercent += (cpuContext.premiumPickProtection - 5) * 0.8;
     requiredEdgePercent -= (cpuContext.tradeDownWillingness - 5) * 0.7;
-    requiredEdgePercent += Math.min(4, moveDistance * 0.12);
 
     if (cpuBestPick <= 10) {
-      requiredEdgePercent += 3;
       reasons.push("CPU is protecting a top-10 draft asset.");
     } else if (cpuBestPick <= 32) {
-      requiredEdgePercent += 1.5;
       reasons.push("CPU is protecting a first-round draft asset.");
     }
 
@@ -409,7 +424,7 @@ function buildCpuPolicy({
       3 +
       (cpuContext.tradeUpWillingness - 5) * 1.0 +
       (cpuContext.aggression - 5) * 0.6 -
-      (cpuContext.premiumPickProtection - 6) * 0.5;
+      (cpuContext.premiumPickProtection - 5) * 0.5;
 
     requiredEdgePercent = -clamp(allowedOverpay, 0, 10);
 
@@ -1085,8 +1100,13 @@ export function evaluateMDSTrade(
   userPicks = [],
   cpuPicks = [],
   tradeValueChart = {},
-  context = {}
+  rawContext = {}
 ) {
+  const context = {
+    ...rawContext,
+    userTeam: withMDSFranchiseCode(rawContext?.userTeam),
+    cpuTeam: withMDSFranchiseCode(rawContext?.cpuTeam),
+  };
   const sumValues = (picks) =>
     picks.reduce((sum, pick) => sum + getMDSTradePickValue(pick, tradeValueChart), 0);
 
@@ -1208,8 +1228,11 @@ export function evaluateMDSTrade(
     cpuBestPick
   });
 
+  // BETA-10: when the CPU moves down, the baseline above already is the completed-trade
+  // median on this chart, so the band premium is not added a second time.
   if (
     hasExplicitTeamContext &&
+    !userMovesUp &&
     historicalMarket.cpuThresholdAdjustment !== 0
   ) {
     cpuPolicy.requiredEdgePercent = round1(clamp(

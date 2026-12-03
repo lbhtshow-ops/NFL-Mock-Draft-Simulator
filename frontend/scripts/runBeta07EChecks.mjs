@@ -75,11 +75,12 @@ check("E: View offer opens the Trade Center on that offer", /onView=\{\(offer\) 
 check("E: per-draft announced-offer dedup kept", draft.includes("lbht:announced-trade-offers:${draftId}"));
 check("E: silent baseline on load/refresh kept", draft.includes("if (knownIds === null) {"));
 // BETA-08: the Standard/Express pause hold is taken between the sound and the popup (same tick).
-check("E: sound and popup raised together", /p32QueueAudio\([\s\S]{0,200}TRADE_OFFER[\s\S]{0,120}\);\s*(\/\/[^\n]*\n\s*if \(draftMode === "standard" \|\| draftMode === "express"\) acquirePauseHold\("offer"\);\s*)?setTradeOfferNotice\(\{ offer: fresh\[0\]/.test(draft.replace(/\r/g, "")));
+check("E: sound and popup raised together", /p32QueueAudio\([\s\S]{0,200}TRADE_OFFER[\s\S]{0,120}\);\s*(\/\/[^\n]*\n\s*if \(draftMode === "standard" \|\| draftMode === "express"\) acquirePauseHold\("offer"\);\s*)?setTradeOfferNotice\(\{ offer: (fresh\[0\]|choice\.offer)/.test(draft.replace(/\r/g, "")));
 check("E: popup never outlives its offer", draft.includes("if (!incomingTradeOffers.some((offer) => offer.id === offerId) || dismissedIncomingOfferIds.has(offerId)) setTradeOfferNotice(null);"));
 // BETA-09B3 expressed the same gate as a named constant (announceTrade); both forms are accepted.
 check("E: completed user trades announce in all modes; CPU-to-CPU Broadcast only", draft.includes('if (draftMode === "broadcast" || !autonomous) setBroadcastAnnouncement({ type: "TRADE_COMPLETED"') || (draft.includes('const announceTrade = draftMode === "broadcast" || !autonomous;') && draft.includes('if (announceTrade) setBroadcastAnnouncement({ type: "TRADE_COMPLETED"')));
-check("E: trade engine unchanged", sha("src/engines/tradeIntelligence/MDSTradeIntelligenceEngine.js") === "e869b6b492190de200d8299204aacff09be9aab434891bed9f30b1905c9b4284");
+// BETA-10 Package B recalibrated the engine (franchise identity, completed-trade baseline); re-pinned.
+check("E: trade engine unchanged", sha("src/engines/tradeIntelligence/MDSTradeIntelligenceEngine.js") === "c610d318343e450c21b5b8926d813639e5d85c1a423e8d10e553b148f98b6eb8");
 check("E: CPU selection policy unchanged", sha("src/engines/cpuSelection/CanonicalNFLCPUSelectionPolicyService.js") === "0418d4e0dc0f89c1ee3ee21d3ff1ff34dbbe00bfef32f35261797d5f5839421f");
 
 // ---------- F. Wording ----------
@@ -128,7 +129,7 @@ try {
   check("G: unavailable storage never throws (write)", setTutorialStatus(scope, TUTORIAL_IDS.DRAFT_ROOM, "completed", new BrokenStorage()) === false);
 } catch { threw = true; }
 check("G: no exception from storage failures", !threw);
-check("G: versioned tutorial ids", Object.values(TUTORIAL_IDS).every((id) => /\.v\d+$/.test(id)) && Object.values(TUTORIAL_IDS).length === 4);
+check("G: versioned tutorial ids", Object.values(TUTORIAL_IDS).every((id) => /\.v\d+$/.test(id)) && Object.values(TUTORIAL_IDS).length === 6); // BETA-10 added contributor-studio.v1 and scouting-admin.v1
 
 const tour = read("src/components/tutorial/LBHTGuidedTour.jsx");
 const landing = read("src/components/p28/P28LandingPage.jsx");

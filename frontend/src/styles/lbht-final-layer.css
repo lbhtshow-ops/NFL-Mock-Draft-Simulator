@@ -596,3 +596,9 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
 #root .p28-route-state > a, #root .p28-route-state > button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 8px; font: inherit; font-weight: 850; text-decoration: none; cursor: pointer; }
 #root .p28-route-state > .p28-route-state__primary, #root .p28-route-state > button:not(.p28-route-state__secondary) { border: 0; background: #f5b544; color: #18120a; }
 #root .p28-route-state > .p28-route-state__secondary { border: 1px solid rgba(153,184,216,.28); background: #172536; color: #f4f8fc; }
+
+/* BETA-10: incoming trade-offer preference (three choices; labels may wrap, sizes unchanged) */
+#root .p28-setup .p28-speed-row.p28-offer-row { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+#root .p28-setup .p28-speed-row.p28-offer-row > button { height: auto !important; line-height: 1.15; white-space: normal; padding-top: 6px; padding-bottom: 6px; }
+/* BETA-10: in-draft incoming-offer preference fills the rest of the Volume row in the mobile controls grid (no effect in the desktop flex row) */
+#root .p28-sim-controls > select.p28-offer-preference { grid-column: span 2; min-width: 0; }

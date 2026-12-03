@@ -13,6 +13,9 @@ export const TUTORIAL_IDS = Object.freeze({
   DRAFT_ROOM: "draft-room.v1",
   DRAFT_RESULTS: "draft-results.v1",
   TRADE_OFFER_TIP: "trade-offer-tip.v1",
+  // BETA-10: scouting workspaces (signed-in role holders only).
+  CONTRIBUTOR_STUDIO: "contributor-studio.v1",
+  SCOUTING_ADMIN: "scouting-admin.v1",
 });
 
 export const TUTORIAL_STATUSES = Object.freeze(["completed", "skipped"]);

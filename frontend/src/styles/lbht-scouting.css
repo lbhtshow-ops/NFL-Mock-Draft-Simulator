@@ -41,3 +41,80 @@ a.lbht-help-button { text-decoration: none; font-family: inherit; font-size: .8r
 @media (max-width: 760px) {
   .lbht-scouting-actions > * { flex: 1 1 auto; }
 }
+
+/* BETA-10 Package D: Contributor Studio (and shared admin header actions). LBHT navy/gold
+   identity from the existing p34 workspace; no font-size reductions. */
+.p34-contributor-admin.lbht-studio label { text-transform: none; }
+.lbht-studio-header__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.lbht-studio-header__actions .lbht-scouting-back { margin-top: 0; margin-right: auto; }
+.p34-contributor-admin button.lbht-studio-help { background: #13263a; border-color: #8cc8ff; color: #cfe7ff; }
+.p34-contributor-admin button.lbht-studio-new { background: #d8b66b; color: #171109; font-weight: 850; }
+.lbht-studio-header h1 { margin: 6px 0 4px; }
+.lbht-studio-alert { width: min(1180px, 100%); margin: 0 auto 16px; padding: 12px 14px; border-left: 4px solid #f5b544; border-radius: 8px; background: #2a1f0d; }
+.p34-contributor-admin .lbht-studio-alert button { margin-left: 8px; min-height: 40px; }
+
+.lbht-studio-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.lbht-studio-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid #304050; border-left: 4px solid #8cc8ff; border-radius: 12px; background: #101c28; }
+.lbht-studio-card.is-submitted { border-left-color: #f5b544; }
+.lbht-studio-card.is-returned { border-left-color: #ff8a6b; }
+.lbht-studio-card.is-published { border-left-color: #6fd39b; }
+.lbht-studio-card.is-withdrawn, .lbht-studio-card.is-archived { border-left-color: #6b7a88; }
+.lbht-studio-card h3 { margin: 6px 0 4px; overflow-wrap: anywhere; }
+.lbht-studio-card p { margin: 2px 0; }
+.lbht-studio-card__help { color: #c4d0da; }
+.lbht-studio-status { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #13263a; color: #8cc8ff; letter-spacing: .04em; }
+.lbht-studio-status.is-submitted { color: #f5b544; }
+.lbht-studio-status.is-returned { color: #ff8a6b; }
+.lbht-studio-status.is-published { color: #6fd39b; }
+.lbht-studio-status.is-withdrawn, .lbht-studio-status.is-archived { color: #a9b6c2; }
+
+.p34-contributor-admin form.lbht-studio-editor { padding: clamp(14px, 3vw, 24px); }
+.lbht-studio-editor__title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; }
+.lbht-studio-editor__title span { flex-basis: 100%; color: #d8b66b; font-weight: 850; letter-spacing: .12em; }
+.lbht-studio-editor__title h2 { margin: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
+.lbht-studio-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+.lbht-studio-step { margin: 0 0 18px; padding: 16px; border: 1px solid #304050; border-radius: 12px; background: #0b1622; min-width: 0; }
+.lbht-studio-step legend { display: flex; align-items: center; gap: 10px; padding: 0 6px; color: #edf2f6; font-weight: 800; }
+.lbht-studio-step legend b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #d8b66b; color: #171109; }
+.lbht-studio-badge { display: inline-block; padding: 2px 8px; border: 1px solid #405366; border-radius: 999px; color: #a9b6c2; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.lbht-studio-badge.is-required { border-color: #d8b66b; color: #e5c985; }
+.lbht-studio-field { padding: 12px 0; border-bottom: 1px solid #1d2c3a; }
+.lbht-studio-field:last-child { border-bottom: 0; }
+.lbht-studio-field__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.p34-contributor-admin .lbht-studio-field__head label { margin: 0; color: #edf2f6; font-weight: 800; }
+.lbht-studio-hint { margin: 4px 0 8px; color: #a9b6c2; }
+.lbht-studio-prompts { margin: 0 0 8px; padding-left: 20px; color: #c4d0da; columns: 2; column-gap: 24px; }
+.lbht-studio-field__foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 6px; color: #8796a5; }
+.lbht-studio-field__foot summary { cursor: pointer; color: #8cc8ff; min-height: 32px; }
+.lbht-studio-field__foot details p { margin: 6px 0 0; padding: 10px 12px; border-left: 3px solid #d8b66b; border-radius: 6px; background: #10213c; color: #c4d0da; }
+.lbht-studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.lbht-studio-links { display: grid; gap: 8px; margin-top: 10px; }
+.lbht-studio-link-row { display: flex; gap: 8px; }
+.lbht-studio-link-row input { flex: 1 1 auto; min-width: 0; }
+.p34-contributor-admin .lbht-studio-check { display: flex; align-items: flex-start; gap: 10px; }
+.p34-contributor-admin .lbht-studio-check input { width: 22px; min-height: 22px; margin-top: 2px; flex: 0 0 auto; }
+.lbht-studio-selected { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid #d8b66b; border-radius: 10px; background: #10213c; }
+.lbht-studio-selected small { display: block; color: #a9b6c2; }
+.lbht-studio-aside { position: sticky; top: 16px; display: grid; gap: 10px; padding: 16px; border: 1px solid rgba(216, 182, 107, .35); border-radius: 12px; background: #0b1622; }
+.lbht-studio-aside h3 { margin: 0; }
+.lbht-studio-checklist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; color: #a9b6c2; }
+.lbht-studio-checklist li { display: flex; gap: 8px; }
+.lbht-studio-checklist li.is-done { color: #edf2f6; }
+.lbht-studio-checklist li > span[aria-hidden] { width: 18px; color: #6b7a88; }
+.lbht-studio-checklist li.is-done > span[aria-hidden] { color: #6fd39b; }
+.p34-contributor-admin .lbht-studio-aside button[type=submit] { background: #203448; color: #fff; font-weight: 750; }
+.p34-contributor-admin .lbht-studio-aside button.is-primary { background: #d8b66b; color: #171109; font-weight: 850; }
+.p34-contributor-admin .lbht-studio-aside button:disabled, .p34-contributor-admin button.lbht-studio-help:disabled { opacity: .55; cursor: not-allowed; }
+.lbht-studio-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 900px) {
+  .lbht-studio-layout { grid-template-columns: 1fr; }
+  .lbht-studio-aside { position: static; }
+}
+@media (max-width: 760px) {
+  .lbht-studio-grid { grid-template-columns: 1fr; }
+  .lbht-studio-prompts { columns: 1; }
+  .lbht-studio-step { padding: 12px; }
+  .lbht-studio-header__actions > * { flex: 1 1 auto; }
+  .lbht-studio-header__actions .lbht-scouting-back { flex-basis: 100%; }
+}
+.lbht-studio-editor, .lbht-studio-card, .lbht-studio-reports > h2 + .lbht-scouting-tabs { text-align: left; }

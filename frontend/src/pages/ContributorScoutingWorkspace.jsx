@@ -3,48 +3,89 @@ import { Link } from "react-router-dom";
 import { lbhtApi, lbhtMemberAuth } from "../auth/lbhtApi.js";
 import "../styles/lbht-scouting.css";
 import { listApplicationProspects } from "../data/footballIntelligence/prospectCatalog/ApplicationProspectCatalog.js";
+import LBHTGuidedTour, { LBHTTourPrompt } from "../components/tutorial/LBHTGuidedTour.jsx";
+import { TUTORIAL_IDS } from "../components/tutorial/tutorialPreferences.js";
+import { useTutorial } from "../components/tutorial/useTutorial.js";
+import { REPORT_SECTIONS, STUDIO_FILTERS, STUDIO_STATUS, positionTraitGuide, reportCompleteness } from "../components/scouting/scoutingReportGuide.js";
 
-// BETA-06F-E: designated scouting contributor workspace. All permissions are enforced by
-// the backend (/contributor/scouting/*); this page only reflects what the server allows.
-const SECTIONS = [
-  ["overview", "Summary"],
-  ["strengths", "Strengths"],
-  ["development_areas", "Weaknesses and development areas"],
-  ["position_traits", "Position-specific traits"],
-  ["football_iq", "Football IQ observations"],
-  ["athletic_observations", "Athletic observations"],
-  ["projected_role", "NFL projection"],
-  ["scheme_compatibility", "Scheme fit"],
-];
+// BETA-06F-E designated scouting contributor workspace; BETA-10 Package D "Contributor Studio".
+// All permissions are enforced by the backend (/contributor/scouting/*); this page only reflects
+// what the server allows. Contributors never publish, archive or feature: those stay editorial.
 const blankReport = {
   application_prospect_ref: "", title: "", report_type: "FULL_REPORT",
-  sections: Object.fromEntries(SECTIONS.map(([key]) => [key, ""])),
+  sections: Object.fromEntries(REPORT_SECTIONS.map(({ key }) => [key, ""])),
   grade_value: "", grade_scale: "", observation_date: "", film_context: "",
   references: [""], video_url: "", publication_permission: false, change_summary: "",
 };
-const STATUS_LABELS = { DRAFT: "Draft", SUBMITTED: "Awaiting review", REJECTED: "Returned for changes", PUBLISHED: "Published", UNPUBLISHED: "Withdrawn", ARCHIVED: "Archived" };
 const EDITABLE = new Set(["DRAFT", "REJECTED"]);
 const errorText = (error) => error?.response?.data?.detail || error?.message || "Request failed";
+const formatDate = (value) => { const date = value ? new Date(value) : null; return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : ""; };
+
+const STUDIO_TOUR_STEPS = [
+  { id: "welcome", target: "studio-header", title: "Welcome to the Contributor Studio", body: ["Write scouting reports on LBHT prospects. Every report is reviewed by an LBHT editor before it appears in Prospect Intelligence with your name and organization."] },
+  { id: "reports", target: "studio-reports", title: "Your reports", body: ["Every report you start is listed here with its status. Use the filters to find drafts, reports returned for changes, and published work.", "Returned reports show the editor's note so you know what to revise."] },
+  { id: "prospect", target: "studio-prospect", title: "Choose a prospect", body: ["Search by name, position or school. Only prospects in the LBHT inventory can be selected, and the position decides which trait prompts you see."] },
+  { id: "sections", target: "studio-sections", title: "Write the report", body: ["Sections marked Required must be completed before you submit. Optional sections strengthen the report.", "Open “See an example” for a short sample of what each section should cover."] },
+  { id: "checklist", target: "studio-checklist", title: "Check and submit", body: ["The checklist shows what is still needed. Save a draft at any time; submit when every required item is complete.", "After submission you can retract a report to edit it, and you can withdraw your own published report from public view."] },
+  { id: "help", target: "studio-help", title: "Reopen this tour", body: ["Use the Tutorial button whenever you want to see this guide again."] },
+];
+
+function SectionField({ section, value, onChange, guide }) {
+  const id = `studio-section-${section.key}`;
+  return (
+    <div className="lbht-studio-field">
+      <div className="lbht-studio-field__head">
+        <label htmlFor={id}>{section.label}</label>
+        <span className={section.required ? "lbht-studio-badge is-required" : "lbht-studio-badge"}>{section.required ? "Required" : "Optional"}</span>
+      </div>
+      <p className="lbht-studio-hint" id={`${id}-hint`}>{section.key === "position_traits" && guide ? `${guide.label}: cover the traits that decide success at this position.` : section.hint}</p>
+      {section.key === "position_traits" && guide ? <ul className="lbht-studio-prompts">{guide.prompts.map((prompt) => <li key={prompt}>{prompt}</li>)}</ul> : null}
+      {section.key === "position_traits" && !guide ? <p className="lbht-studio-hint">Select a prospect to see prompts for his position.</p> : null}
+      <textarea id={id} aria-describedby={`${id}-hint`} aria-required={section.required || undefined} rows={section.rows} maxLength={20000} value={value} onChange={(event) => onChange(section.key, event.target.value)} />
+      <div className="lbht-studio-field__foot">
+        {section.example ? <details><summary>See an example</summary><p>{section.example}</p></details> : <span />}
+        <small>{String(value || "").length.toLocaleString()} characters</small>
+      </div>
+    </div>
+  );
+}
 
 export default function ContributorScoutingWorkspace() {
   const [profile, setProfile] = useState(null);
   const [reports, setReports] = useState([]);
   const [report, setReport] = useState(blankReport);
   const [editing, setEditing] = useState(null);
+  const [editingStatus, setEditingStatus] = useState(null);
   const [notice, setNotice] = useState("Checking contributor access…");
   const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [busy, setBusy] = useState(false);
+  const [authorizedRefs, setAuthorizedRefs] = useState(null);
   // BETA-09A: a member who is not yet designated sees their own account ID to give an administrator.
   const [accountId, setAccountId] = useState(null);
   const [copied, setCopied] = useState(false);
   useEffect(() => { let active = true; Promise.resolve().then(() => lbhtMemberAuth.getSession()).then((session) => { if (active) setAccountId(session?.user?.id || null); }).catch(() => {}); return () => { active = false; }; }, []);
-  const prospects = useMemo(() => listApplicationProspects(), []);
-  const prospectName = useCallback((ref) => prospects.find((row) => row.applicationProspectRef === ref)?.identity?.displayName || ref, [prospects]);
+
+  // BETA-10: first-visit tutorial (signed-in contributors only) with a persistent reopen button.
+  const tutorial = useTutorial(TUTORIAL_IDS.CONTRIBUTOR_STUDIO);
+  const [tourOpen, setTourOpen] = useState(false);
+  const [promptDismissed, setPromptDismissed] = useState(false);
+  const endTour = (result) => { setTourOpen(false); setPromptDismissed(true); if (result === "completed") tutorial.markCompleted(); else tutorial.markSkipped(); };
+
+  const catalog = useMemo(() => listApplicationProspects(), []);
+  // Only prospects the server accepts (the governed LBHT inventory) can be chosen.
+  const prospects = useMemo(() => (authorizedRefs ? catalog.filter((row) => authorizedRefs.has(row.applicationProspectRef)) : catalog), [catalog, authorizedRefs]);
+  const prospectRow = useCallback((ref) => catalog.find((row) => row.applicationProspectRef === ref) || null, [catalog]);
+  const prospectName = useCallback((ref) => prospectRow(ref)?.identity?.displayName || ref, [prospectRow]);
   const matches = useMemo(() => {
     const query = search.trim().toLowerCase();
     if (query.length < 2) return [];
     return prospects.filter((row) => [row.identity?.displayName, row.identity?.officialPosition, row.identity?.program?.displayName]
       .some((value) => String(value || "").toLowerCase().includes(query))).slice(0, 12);
   }, [prospects, search]);
+  const selected = report.application_prospect_ref ? prospectRow(report.application_prospect_ref) : null;
+  const guide = positionTraitGuide(selected?.identity?.officialPosition);
+  const completeness = reportCompleteness(report);
 
   const load = useCallback(async () => {
     try {
@@ -59,116 +100,208 @@ export default function ContributorScoutingWorkspace() {
     }
   }, []);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!profile || authorizedRefs) return;
+    lbhtApi.get("/contributor/scouting/prospects").then((response) => setAuthorizedRefs(new Set(response.data || []))).catch(() => {}); // the server still validates every save
+  }, [profile, authorizedRefs]);
   useEffect(() => { window.scrollTo(0, 0); }, []); // open at the top when reached from another page
 
   const setSection = (key, value) => setReport((current) => ({ ...current, sections: { ...current.sections, [key]: value } }));
-  const reset = () => { setReport(blankReport); setEditing(null); setSearch(""); };
+  const setField = (key, value) => setReport((current) => ({ ...current, [key]: value }));
+  const reset = () => { setReport(blankReport); setEditing(null); setEditingStatus(null); setSearch(""); };
+  const scrollToEditor = () => window.requestAnimationFrame(() => document.getElementById("lbht-studio-editor")?.scrollIntoView({ block: "start", behavior: "smooth" }));
 
-  const save = async (event) => {
-    event.preventDefault();
+  const payload = () => ({
+    ...report,
+    observation_date: report.observation_date ? new Date(report.observation_date).toISOString() : null,
+    references: report.references.map((value) => value.trim()).filter(Boolean),
+    grade_value: report.grade_value || null,
+    grade_scale: report.grade_scale || null,
+    video_url: report.video_url || null,
+  });
+
+  const save = async (submitAfter) => {
+    if (busy) return;
+    setBusy(true);
     try {
-      const payload = {
-        ...report,
-        observation_date: report.observation_date ? new Date(report.observation_date).toISOString() : null,
-        references: report.references.map((value) => value.trim()).filter(Boolean),
-        grade_value: report.grade_value || null,
-        grade_scale: report.grade_scale || null,
-        video_url: report.video_url || null,
-      };
-      if (editing) await lbhtApi.put(`/contributor/scouting/reports/${editing}`, payload);
-      else await lbhtApi.post("/contributor/scouting/reports", payload);
+      const response = editing
+        ? await lbhtApi.put(`/contributor/scouting/reports/${editing}`, payload())
+        : await lbhtApi.post("/contributor/scouting/reports", payload());
+      const id = response?.data?.id ?? editing;
+      if (submitAfter && id) await lbhtApi.post(`/contributor/scouting/reports/${id}/submit`, {});
       reset();
-      setNotice("Draft saved.");
+      setNotice(submitAfter ? "Report submitted for editorial review." : "Draft saved.");
       await load();
-    } catch (error) { setNotice(errorText(error)); }
+      window.scrollTo(0, 0);
+    } catch (error) {
+      setNotice(errorText(error));
+      if (submitAfter) await load(); // the draft may have been saved even if submission was refused
+    } finally { setBusy(false); }
   };
 
   const transition = async (id, action) => {
+    if (action === "withdraw" && !window.confirm("Withdraw this report from Prospect Intelligence? It will no longer be public. An LBHT editor can republish or archive it.")) return;
     try {
       await lbhtApi.post(`/contributor/scouting/reports/${id}/${action}`, {});
-      setNotice(action === "submit" ? "Submitted for editorial review." : "Returned to draft.");
+      setNotice(action === "submit" ? "Submitted for editorial review." : action === "withdraw" ? "Report withdrawn from public view." : "Returned to draft. You can edit it now.");
       await load();
     } catch (error) { setNotice(errorText(error)); }
   };
 
   const edit = (row) => {
     setEditing(row.id);
-    setSearch(prospectName(row.application_prospect_ref));
+    setEditingStatus(row.status);
+    setSearch("");
     setReport({
       ...blankReport, ...row,
       sections: { ...blankReport.sections, ...(row.sections || {}) },
-      grade_value: row.grade_value || "", grade_scale: row.grade_scale || "", video_url: row.video_url || "",
+      grade_value: row.grade_value || "", grade_scale: row.grade_scale || "", video_url: row.video_url || "", film_context: row.film_context || "",
       observation_date: row.observation_date ? String(row.observation_date).slice(0, 10) : "",
       references: row.references?.length ? row.references : [""], change_summary: "",
     });
+    scrollToEditor();
   };
 
   if (!profile) {
     const notDesignated = /not designated/i.test(notice);
-    return <main className="p34-contributor-admin"><header><span>LBHT SCOUTING</span><h1>Contributor Workspace</h1><Link className="lbht-scouting-back" to="/">← Back to the simulator</Link></header><p role="status">{notice}</p>
+    return <main className="p34-contributor-admin lbht-studio"><header><span>LBHT SCOUTING</span><h1>Contributor Studio</h1><Link className="lbht-scouting-back" to="/">← Back to the simulator</Link></header><p role="status">{notice}</p>
       {notDesignated && accountId ? <section className="lbht-scouting-account"><h2>Become a scouting contributor</h2><p>Send this LBHT account ID to an LBHT administrator. Once they link it to your analyst profile, reload this page.</p><p><code>{accountId}</code> <button type="button" onClick={() => { navigator.clipboard?.writeText(accountId).then(() => setCopied(true)).catch(() => setCopied(false)); }}>{copied ? "Copied" : "Copy ID"}</button></p><p className="lbht-scouting-muted">Your account ID is not a password and gives no access by itself.</p></section> : null}
     </main>;
   }
 
-  return (
-    <main className="p34-contributor-admin">
-      <header>
-        <span>LBHT SCOUTING · {profile.organization?.display_name}</span>
-        <h1>Contributor Workspace</h1>
-        <p>Signed in as {profile.contributor?.display_name}. Reports are reviewed by LBHT editors before they appear in Prospect Intelligence.</p>
-        <Link className="lbht-scouting-back" to="/">← Back to the simulator</Link>
-      </header>
-      {notice ? <p role="status">{notice}</p> : null}
+  const activeFilter = STUDIO_FILTERS.find(([id]) => id === filter) || STUDIO_FILTERS[0];
+  const visible = reports.filter(activeFilter[2]);
+  const counts = Object.fromEntries(STUDIO_FILTERS.map(([id, , test]) => [id, reports.filter(test).length]));
+  const returnedCount = counts.returned;
 
-      <section>
-        <h2>Your reports</h2>
-        {reports.length ? (
-          <ul>
-            {reports.map((row) => (
-              <li key={row.id}>
-                <strong>{row.title}</strong> — {prospectName(row.application_prospect_ref)} · {STATUS_LABELS[row.status] || row.status} · revision {row.revision_number}
-                {EDITABLE.has(row.status) ? <> <button type="button" onClick={() => edit(row)}>Edit</button> <button type="button" onClick={() => transition(row.id, "submit")}>Submit for review</button></> : null}
-                {row.status === "SUBMITTED" ? <> <button type="button" onClick={() => transition(row.id, "retract")}>Retract</button></> : null}
-                {row.status === "REJECTED" && row.review_note ? <p className="lbht-scouting-review-note"><b>Editor's note:</b> {row.review_note}</p> : null}
-              </li>
-            ))}
-          </ul>
-        ) : <p>You have not started any reports yet.</p>}
+  return (
+    <main className="p34-contributor-admin lbht-studio">
+      <header className="lbht-studio-header" data-tour="studio-header">
+        <span>LBHT SCOUTING · {profile.organization?.display_name}</span>
+        <h1>Contributor Studio</h1>
+        <p>Signed in as {profile.contributor?.display_name}. Reports are reviewed by LBHT editors before they appear in Prospect Intelligence. Your grades are shown as your own and never become LBHT evaluations.</p>
+        <div className="lbht-studio-header__actions">
+          <Link className="lbht-scouting-back" to="/">← Back to the simulator</Link>
+          <button type="button" className="lbht-studio-help" data-tour="studio-help" onClick={() => { setPromptDismissed(true); setTourOpen(true); }} disabled={!tutorial.available}>Tutorial</button>
+          <button type="button" className="lbht-studio-new" onClick={() => { reset(); scrollToEditor(); }}>New report</button>
+        </div>
+      </header>
+      {notice ? <p role="status" className="lbht-scouting-notice">{notice}</p> : null}
+      {returnedCount ? <p className="lbht-studio-alert">{returnedCount === 1 ? "1 report was" : `${returnedCount} reports were`} returned for changes. <button type="button" onClick={() => setFilter("returned")}>Show returned</button></p> : null}
+
+      <section className="lbht-studio-reports" data-tour="studio-reports" aria-labelledby="studio-reports-heading">
+        <h2 id="studio-reports-heading">Your reports</h2>
+        <div className="lbht-scouting-tabs" role="tablist" aria-label="Filter reports by status">
+          {STUDIO_FILTERS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={filter === id} className={filter === id ? "is-active" : ""} onClick={() => setFilter(id)}>{label} <b>{counts[id]}</b></button>)}
+        </div>
+        {reports.length === 0 ? <p className="lbht-scouting-muted">You have not started any reports yet. Choose a prospect below to begin.</p> : null}
+        {reports.length > 0 && visible.length === 0 ? <p className="lbht-scouting-muted">No reports in this view.</p> : null}
+        <div className="lbht-studio-cards">
+          {visible.map((row) => {
+            const status = STUDIO_STATUS[row.status] || { label: row.status, tone: "draft", help: "" };
+            const prospect = prospectRow(row.application_prospect_ref);
+            return (
+              <article key={row.id} className={`lbht-studio-card is-${status.tone}`}>
+                <div className="lbht-studio-card__body">
+                  <b className={`lbht-studio-status is-${status.tone}`}>{status.label}</b>
+                  <h3>{row.title}</h3>
+                  <p>{prospectName(row.application_prospect_ref)}{prospect ? ` · ${prospect.identity?.officialPosition || ""} · ${prospect.identity?.program?.displayName || ""}` : ""}</p>
+                  <p className="lbht-scouting-muted">Revision {row.revision_number}{row.updated_at ? ` · Updated ${formatDate(row.updated_at)}` : ""}</p>
+                  <p className="lbht-studio-card__help">{status.help}</p>
+                  {row.status === "REJECTED" && row.review_note ? <p className="lbht-scouting-review-note"><b>Editor's note:</b> {row.review_note}</p> : null}
+                </div>
+                <div className="lbht-scouting-actions">
+                  {EDITABLE.has(row.status) ? <button type="button" className="is-primary" onClick={() => edit(row)}>{row.status === "REJECTED" ? "Revise" : "Edit"}</button> : null}
+                  {EDITABLE.has(row.status) ? <button type="button" onClick={() => transition(row.id, "submit")}>{row.status === "REJECTED" ? "Resubmit" : "Submit for review"}</button> : null}
+                  {row.status === "SUBMITTED" ? <button type="button" onClick={() => transition(row.id, "retract")}>Retract to edit</button> : null}
+                  {row.status === "PUBLISHED" ? <button type="button" onClick={() => transition(row.id, "withdraw")}>Withdraw</button> : null}
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </section>
 
-      <form onSubmit={save}>
-        <h2>{editing ? "Edit report" : "New scouting report"}</h2>
-        <label>Prospect
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name, position or school" />
-        </label>
-        {matches.length && !report.application_prospect_ref ? (
-          <ul>{matches.map((row) => <li key={row.applicationProspectRef}><button type="button" onClick={() => { setReport((current) => ({ ...current, application_prospect_ref: row.applicationProspectRef })); setSearch(row.identity?.displayName || ""); }}>{row.identity?.displayName} · {row.identity?.officialPosition} · {row.identity?.program?.displayName}</button></li>)}</ul>
-        ) : null}
-        {report.application_prospect_ref ? <p>Selected: {prospectName(report.application_prospect_ref)} <button type="button" onClick={() => { setReport((current) => ({ ...current, application_prospect_ref: "" })); setSearch(""); }}>Change</button></p> : null}
-        <label>Report title<input required maxLength={220} value={report.title} onChange={(event) => setReport({ ...report, title: event.target.value })} /></label>
-        {SECTIONS.map(([key, label]) => (
-          <label key={key}>{label}<textarea rows={key === "overview" ? 4 : 3} value={report.sections[key] || ""} onChange={(event) => setSection(key, event.target.value)} /></label>
-        ))}
-        <fieldset>
-          <legend>Your grade (optional, shown as your own grade, separate from LBHT evaluations)</legend>
-          <label>Grade<input maxLength={40} value={report.grade_value} onChange={(event) => setReport({ ...report, grade_value: event.target.value })} /></label>
-          <label>Grading scale<input maxLength={120} placeholder="e.g. 1-10, or Round 1-7" value={report.grade_scale} onChange={(event) => setReport({ ...report, grade_scale: event.target.value })} /></label>
-        </fieldset>
-        <label>Games or film reviewed<textarea rows={2} value={report.film_context} onChange={(event) => setReport({ ...report, film_context: event.target.value })} /></label>
-        <label>Observation date<input type="date" value={report.observation_date} onChange={(event) => setReport({ ...report, observation_date: event.target.value })} /></label>
-        <label>Supporting video (YouTube)<input type="url" value={report.video_url} onChange={(event) => setReport({ ...report, video_url: event.target.value })} /></label>
-        <fieldset>
-          <legend>Supporting source links</legend>
-          {report.references.map((value, index) => (
-            <input key={index} type="url" value={value} placeholder="https://" onChange={(event) => setReport({ ...report, references: report.references.map((item, position) => position === index ? event.target.value : item) })} />
-          ))}
-          <button type="button" onClick={() => setReport({ ...report, references: [...report.references, ""] })}>Add link</button>
-        </fieldset>
-        <label><input type="checkbox" checked={report.publication_permission} onChange={(event) => setReport({ ...report, publication_permission: event.target.checked })} /> I give LBHT permission to publish this report with my name and organization.</label>
-        <label>What changed<input maxLength={500} value={report.change_summary} onChange={(event) => setReport({ ...report, change_summary: event.target.value })} /></label>
-        <button type="submit" disabled={!report.application_prospect_ref || !report.title}>{editing ? "Save changes" : "Save draft"}</button>
-        {editing ? <button type="button" onClick={reset}>Cancel</button> : null}
+      <form id="lbht-studio-editor" className="lbht-studio-editor" onSubmit={(event) => { event.preventDefault(); save(false); }}>
+        <div className="lbht-studio-editor__title">
+          <span>{editing ? (editingStatus === "REJECTED" ? "REVISION" : "EDITING") : "NEW REPORT"}</span>
+          <h2>{editing ? `Edit: ${report.title || "report"}` : "New scouting report"}</h2>
+          {editing ? <button type="button" onClick={reset}>Cancel editing</button> : null}
+        </div>
+
+        <div className="lbht-studio-layout">
+          <div className="lbht-studio-main">
+            <fieldset className="lbht-studio-step" data-tour="studio-prospect">
+              <legend><b>1</b> Prospect <span className="lbht-studio-badge is-required">Required</span></legend>
+              {selected || report.application_prospect_ref ? (
+                <div className="lbht-studio-selected">
+                  <div><strong>{prospectName(report.application_prospect_ref)}</strong><small>{selected ? `${selected.identity?.officialPosition || ""} · ${selected.identity?.program?.displayName || ""}` : ""}</small></div>
+                  {editing ? null : <button type="button" onClick={() => { setField("application_prospect_ref", ""); setSearch(""); }}>Change</button>}
+                </div>
+              ) : (
+                <>
+                  <label htmlFor="studio-prospect-search">Search the LBHT prospect inventory</label>
+                  <input id="studio-prospect-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name, position or school (at least 2 letters)" autoComplete="off" />
+                  {matches.length ? <div className="p34-prospect-results" role="listbox" aria-label="Matching prospects">{matches.map((row) => <button type="button" role="option" aria-selected="false" key={row.applicationProspectRef} onClick={() => { setField("application_prospect_ref", row.applicationProspectRef); setSearch(""); }}>{row.identity?.displayName}<small>{row.identity?.officialPosition} · {row.identity?.program?.displayName}</small></button>)}</div> : null}
+                  {search.trim().length >= 2 && !matches.length ? <p className="lbht-scouting-muted">No prospects match. Only prospects in the LBHT inventory can be selected.</p> : null}
+                </>
+              )}
+            </fieldset>
+
+            <fieldset className="lbht-studio-step">
+              <legend><b>2</b> Report title <span className="lbht-studio-badge is-required">Required</span></legend>
+              <label htmlFor="studio-title" className="lbht-studio-visually-hidden">Report title</label>
+              <input id="studio-title" required maxLength={220} value={report.title} onChange={(event) => setField("title", event.target.value)} placeholder="For example: Darian Mensah — 2026 season film review" />
+            </fieldset>
+
+            <fieldset className="lbht-studio-step" data-tour="studio-sections">
+              <legend><b>3</b> Evaluation</legend>
+              {REPORT_SECTIONS.map((section) => <SectionField key={section.key} section={section} value={report.sections[section.key] || ""} onChange={setSection} guide={guide} />)}
+            </fieldset>
+
+            <fieldset className="lbht-studio-step">
+              <legend><b>4</b> Grade and sources <span className="lbht-studio-badge">Optional</span></legend>
+              <p className="lbht-studio-hint">Your grade is shown as your own, beside its scale, and is never converted into an LBHT grade.</p>
+              <div className="lbht-studio-grid">
+                <label>Your grade<input maxLength={40} value={report.grade_value} onChange={(event) => setField("grade_value", event.target.value)} placeholder="e.g. 7.5 or Round 2" /></label>
+                <label>Grading scale {report.grade_value ? <span className="lbht-studio-badge is-required">Required with a grade</span> : null}<input maxLength={120} placeholder="e.g. 1-10, or Round 1-7" value={report.grade_scale} onChange={(event) => setField("grade_scale", event.target.value)} /></label>
+                <label>Observation date<input type="date" value={report.observation_date} onChange={(event) => setField("observation_date", event.target.value)} /></label>
+                <label>Supporting video (YouTube)<input type="url" value={report.video_url} onChange={(event) => setField("video_url", event.target.value)} placeholder="https://www.youtube.com/…" /></label>
+              </div>
+              <label>Games or film reviewed<textarea rows={2} value={report.film_context} onChange={(event) => setField("film_context", event.target.value)} placeholder="e.g. 2026 vs. Ohio State, Penn State and Michigan (all-22)" /></label>
+              <div className="lbht-studio-links">
+                <span>Supporting source links</span>
+                {report.references.map((value, index) => (
+                  <div key={index} className="lbht-studio-link-row">
+                    <input type="url" aria-label={`Source link ${index + 1}`} value={value} placeholder="https://" onChange={(event) => setField("references", report.references.map((item, position) => position === index ? event.target.value : item))} />
+                    {report.references.length > 1 ? <button type="button" aria-label={`Remove source link ${index + 1}`} onClick={() => setField("references", report.references.filter((_, position) => position !== index))}>Remove</button> : null}
+                  </div>
+                ))}
+                {report.references.length < 10 ? <button type="button" onClick={() => setField("references", [...report.references, ""])}>Add link</button> : null}
+              </div>
+            </fieldset>
+
+            <fieldset className="lbht-studio-step">
+              <legend><b>5</b> Publication</legend>
+              <label className="lbht-studio-check"><input type="checkbox" checked={report.publication_permission} onChange={(event) => setField("publication_permission", event.target.checked)} /> <span>I give LBHT permission to publish this report with my name and organization. <span className="lbht-studio-badge is-required">Required to submit</span></span></label>
+              <label>What changed {editing ? <span className="lbht-studio-badge">Optional</span> : null}<input maxLength={500} value={report.change_summary} onChange={(event) => setField("change_summary", event.target.value)} placeholder={editingStatus === "REJECTED" ? "Summarize how you addressed the editor's note" : "Short note for your revision history"} /></label>
+            </fieldset>
+          </div>
+
+          <aside className="lbht-studio-aside" data-tour="studio-checklist" aria-label="Report checklist">
+            <h3>Checklist</h3>
+            <ul className="lbht-studio-checklist">
+              {completeness.items.map((item) => <li key={item.id} className={item.done ? "is-done" : ""}><span aria-hidden="true">{item.done ? "✓" : "○"}</span>{item.label}{item.required ? "" : " (optional)"}<span className="lbht-studio-visually-hidden">{item.done ? " complete" : " not complete"}</span></li>)}
+            </ul>
+            <button type="submit" disabled={busy || !completeness.canSaveDraft}>{editing ? "Save changes" : "Save draft"}</button>
+            <button type="button" className="is-primary" disabled={busy || !completeness.ready} onClick={() => save(true)}>{editingStatus === "REJECTED" ? "Save and resubmit" : "Save and submit for review"}</button>
+            {!completeness.ready ? <p className="lbht-scouting-muted">Complete every required item to submit. Drafts can be saved once a prospect and title are set.</p> : <p className="lbht-scouting-muted">Ready for editorial review.</p>}
+          </aside>
+        </div>
       </form>
+
+      <LBHTTourPrompt open={tutorial.shouldPrompt && !promptDismissed && !tourOpen} title="Welcome to the Contributor Studio" body="Take a short tour of how to write, submit and track your scouting reports." onStart={() => { setPromptDismissed(true); setTourOpen(true); }} onSkip={() => endTour("skipped")} />
+      <LBHTGuidedTour open={tourOpen && tutorial.available} label="Contributor Studio tour" steps={STUDIO_TOUR_STEPS} onFinish={() => endTour("completed")} onClose={() => endTour("skipped")} onSkip={() => endTour("skipped")} />
     </main>
   );
 }

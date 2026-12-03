@@ -22,7 +22,7 @@ but NOT applied; activation is owned by BETA-07A).
 
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID
 
@@ -31,11 +31,23 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from . import models
+from .application_inventory_2027 import runtime_inventory_rows
 from .promotion_authorization import current_lbht_member, require_content_administrator
 
 router = APIRouter()
 
 CONTRIBUTOR_EDITABLE = {"DRAFT", "REJECTED"}
+# BETA-10: a report must contain these sections before it can be sent for review.
+CONTRIBUTOR_REQUIRED_SECTIONS = ("overview", "strengths", "development_areas")
+_AUTHORIZED_PROSPECT_REFS = None
+
+
+def _authorized_prospect_refs():
+    """BETA-10: contributors may report only on prospects in the governed LBHT inventory."""
+    global _AUTHORIZED_PROSPECT_REFS
+    if _AUTHORIZED_PROSPECT_REFS is None:
+        _AUTHORIZED_PROSPECT_REFS = frozenset(row["application_prospect_ref"] for row in runtime_inventory_rows())
+    return _AUTHORIZED_PROSPECT_REFS
 
 
 class ContributorDesignationWrite(BaseModel):
@@ -101,6 +113,8 @@ def _owned_report(db, report_id, contributor):
 
 def _validated(payload, contributor):
     main = _helpers()
+    if str(payload.application_prospect_ref or "").strip() not in _authorized_prospect_refs():
+        raise HTTPException(status_code=422, detail="Choose a prospect from the LBHT prospect inventory")
     full = main.schemas.ContributorScoutingReportWrite(
         **payload.model_dump(exclude={"change_summary"}),
         organization_id=contributor.organization_id,
@@ -282,6 +296,12 @@ def contributor_report_revisions(report_id: int, db: Session = Depends(get_db), 
     return [{"revision_number": rev.revision_number, "change_summary": rev.change_summary, "created_at": rev.created_at, "snapshot": json.loads(rev.snapshot_json or "{}")} for rev in revisions]
 
 
+@router.get("/contributor/scouting/prospects")
+def contributor_authorized_prospects(context=Depends(require_designated_contributor)):
+    """BETA-10: the prospects a contributor may report on (the governed LBHT inventory)."""
+    return sorted(_authorized_prospect_refs())
+
+
 @router.post("/contributor/scouting/reports/{report_id}/{action}")
 def contributor_transition_report(report_id: int, action: str, db: Session = Depends(get_db), context=Depends(require_designated_contributor)):
     main = _helpers()
@@ -290,11 +310,26 @@ def contributor_transition_report(report_id: int, action: str, db: Session = Dep
     if action == "submit":
         if row.status not in CONTRIBUTOR_EDITABLE:
             raise HTTPException(status_code=409, detail="Only draft or returned reports can be submitted")
+        sections = json.loads(row.sections_json or "{}")
+        missing = [key for key in CONTRIBUTOR_REQUIRED_SECTIONS if not str(sections.get(key) or "").strip()]
+        if missing:
+            raise HTTPException(status_code=422, detail="Complete the required sections before submitting: " + ", ".join(key.replace("_", " ") for key in missing))
         row.status = "SUBMITTED"
     elif action == "retract":
         if row.status != "SUBMITTED":
             raise HTTPException(status_code=409, detail="Only reports awaiting review can be retracted")
         row.status = "DRAFT"
+    elif action == "withdraw":
+        # BETA-10: an author may take their own published report out of public view.
+        # Linked evidence becomes unavailable exactly as with an editorial withdrawal.
+        if row.status != "PUBLISHED":
+            raise HTTPException(status_code=409, detail="Only published reports can be withdrawn")
+        row.status = "UNPUBLISHED"
+        for evidence in db.query(models.ContributorEvidenceSubmission).filter(models.ContributorEvidenceSubmission.report_id == row.id).all():
+            evidence.evidence_state = "UNAVAILABLE_REPORT_WITHDRAWN"
+            evidence.evaluation_authorized = False
+            evidence.withdrawn_at = datetime.now(timezone.utc)
+            evidence.updated_by = identity.user_id
     else:
         # publish/unpublish/archive/feature are editorial actions, never available here
         raise HTTPException(status_code=403, detail="Action is not available to contributors")

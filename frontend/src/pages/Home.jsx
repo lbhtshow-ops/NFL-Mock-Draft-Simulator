@@ -1,6 +1,7 @@
 import { lbhtApi, lbhtMemberAuth } from "../auth/lbhtApi";
 import P28LandingPage from "../components/p28/P28LandingPage.jsx";
 import "../styles/p28-active.css";
+import { defaultTradeOfferPreference } from "../engines/tradeIntelligence/MDSTradeMarketPacing.js";
 /* 
     * Home page component. Handles mock draft creation and team selection.
 */
@@ -24,7 +25,10 @@ function Home({ apiURL }) {
     const [numRounds, setNumRounds] = useState(1);
     const [year, setYear] = useState(2027);
     const [autoPickDelay, setAutoPickDelay] = useState(1400);
-    const [draftMode, setDraftMode] = useState("standard");
+    const [draftMode, setDraftModeState] = useState("standard");
+    // BETA-10: incoming trade-offer preference; choosing a mode applies that mode's default.
+    const [tradeOffers, setTradeOffers] = useState(defaultTradeOfferPreference("standard"));
+    const setDraftMode = (mode) => { setDraftModeState(mode); setTradeOffers(defaultTradeOfferPreference(mode)); };
     const [, setYearDropdownInteracted] = useState(false);
 
     // Initialize state variables for team selection
@@ -240,7 +244,7 @@ const handleResetSettings = () => {
             const createdDraft = result.data;
 
             // Navigate to the created draft page with the created draft data
-            navigate(`/draft/${createdDraft.id}`, { state: { createdDraft, autoPickDelay, draftMode } });
+            navigate(`/draft/${createdDraft.id}`, { state: { createdDraft, autoPickDelay, draftMode, tradeOffers } });
         } catch (err) {
             const detail = err?.response?.data?.detail;
             if (err?.response?.status === 503) {
@@ -286,6 +290,8 @@ const handleResetSettings = () => {
       setDraftMode={setDraftMode}
       autoPickDelay={autoPickDelay}
       setAutoPickDelay={setAutoPickDelay}
+      tradeOffers={tradeOffers}
+      setTradeOffers={setTradeOffers}
       loading={loading}
       dots={dots}
       error={error}
