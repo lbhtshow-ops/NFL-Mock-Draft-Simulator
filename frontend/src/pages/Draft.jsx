@@ -11,7 +11,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useParams, useNavigate, Link } from "react-router-dom";
 import { resolveDraftSettings, resolveTradeOfferPreference, writeDraftSettings } from "../utils/draftSessionSettings.js";
-import { autonomousTradeWindowOpen, filterSuppressedOffers, incomingOfferExpiryPick, incomingOfferFamily, selectOfferAnnouncement } from "../engines/tradeIntelligence/MDSTradeMarketPacing.js";
+import { autonomousTradeWindowOpen, filterSuppressedOffers, incomingOfferExpiryPick, incomingOfferFamily, incomingOfferNegotiationScore, incomingOfferPackageScore, selectOfferAnnouncement } from "../engines/tradeIntelligence/MDSTradeMarketPacing.js";
 import Select from "react-select";
 import axios from "axios";
 import { lbhtApi } from "../auth/lbhtApi.js";
@@ -1997,7 +1997,6 @@ const picksDataFromIds = (pickIds) =>
 
           const profile = evaluation.teamContextAssessment?.cpu;
           const prior = profile?.historicalPrior;
-          const direction = evaluation.cpuMovesUp ? 1 : -1;
           const leadershipPackage = resolveMDSLeadershipPackageAdjustment({
             team: partner,
             moveDirection: evaluation.cpuMovesUp ? "UP" : evaluation.userMovesUp ? "DOWN" : "NEUTRAL",
@@ -2005,20 +2004,25 @@ const picksDataFromIds = (pickIds) =>
             futureOut: cpuPackage.filter(asset => asset.isFuturePick).length,
           });
 
-          const score =
-            evaluation.percentDifference +
-            (yourPackage.length + cpuPackage.length - 2) * 0.5 -
-            direction * Number(prior?.direction || 0) * 2 -
-            Number(
-              evaluation.prospectOpportunityAssessment?.influencePercent || 0
-            ) * 0.3 + leadershipPackage.scoreAdjustment;
-
           const yourIds = yourPackage.map(pick => pick.id);
           const partnerIds = cpuPackage.map(pick => pick.id);
 
           const anchorAsset = yourPackage
             .filter(pick => Number.isFinite(position(pick)))
             .sort((a, b) => position(a) - position(b))[0];
+
+          // BETA-11: the club proposes the package nearest its own negotiating target,
+          // not the most even one (MDSTradeMarketPacing.incomingOfferNegotiationScore).
+          const scoreInput = {
+            evaluation,
+            partnerKey: partner.id,
+            anchorKey: anchorAsset?.id ?? yourIds.slice().sort().join("|"),
+            assetCount: yourPackage.length + cpuPackage.length,
+            priorDirection: prior?.direction,
+            leadershipScoreAdjustment: leadershipPackage.scoreAdjustment,
+          };
+          const packageScore = incomingOfferPackageScore(scoreInput);
+          const score = incomingOfferNegotiationScore(scoreInput);
 
           const offer = {
             id: `incoming-${partner.id}-${yourIds.slice().sort().join("|")}-${partnerIds.slice().sort().join("|")}`,
@@ -2031,10 +2035,11 @@ const picksDataFromIds = (pickIds) =>
             partnerAssetIds: partnerIds,
             evaluation,
             negotiationScore: score,
+            packageScore,
             summary: `${cpuPackage.map(assetLabel).join(" + ")} for ${yourPackage.map(assetLabel).join(" + ")}`
           };
 
-          if (!best || score < best.negotiationScore) {
+          if (!best || packageScore < best.packageScore) {
             best = offer;
           }
         };

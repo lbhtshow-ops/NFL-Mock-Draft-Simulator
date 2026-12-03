@@ -28,7 +28,7 @@ import {
 
 import { resolveNflFranchiseCode } from "../../utils/nflTeamAbbreviations.js";
 
-export const MDS_TRADE_INTELLIGENCE_VERSION = "MDS-TRADE-INTELLIGENCE-V1.11-BETA10";
+export const MDS_TRADE_INTELLIGENCE_VERSION = "MDS-TRADE-INTELLIGENCE-V1.12-BETA11";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const round1 = (value) => Math.round(value * 10) / 10;
@@ -1332,6 +1332,17 @@ export function evaluateMDSTrade(
         (cpuContext.historicalPrior?.direction || 0) * (1 - tenureWeight) + (tenurePrior?.direction || 0) * tenureWeight < -0.15
       )
     );
+  // BETA-11 (reporting only; no decision change): the value-edge range a CPU-initiated proposal
+  // in this direction must fall within, so the offer builder can aim inside it.
+  const tradeDownInclined =
+    cpuContext.tradeDownWillingness > 5 ||
+    (cpuContext.historicalPrior?.direction || 0) * (1 - tenureWeight) + (tenurePrior?.direction || 0) * tenureWeight < -0.15;
+  const cpuInitiationEdgeRange = cpuMovesUp
+    ? { min: cpuPolicy.requiredEdgePercent, max: 0 }
+    : userMovesUp
+      ? { min: Math.max(0, cpuPolicy.requiredEdgePercent, tradeDownInclined ? 0 : 5), max: null }
+      : { min: cpuPolicy.requiredEdgePercent, max: null };
+
   const strategicCapital = assessMDSStrategicCapital({
     incoming: userPicks,
     outgoing: cpuPicks,
@@ -1440,6 +1451,7 @@ export function evaluateMDSTrade(
       moveDirection: userMovesUp ? "USER_MOVES_UP" : cpuMovesUp ? "CPU_MOVES_UP" : "LATERAL_OR_FUTURE",
       moveDistance: cpuPolicy.moveDistance,
       requiredCpuEdgePercent: cpuPolicy.requiredEdgePercent,
+      cpuInitiationEdgeRange,
       meetsCpuPolicy,
     },
     cumulativeCapitalAssessment: cumulativeCapital,

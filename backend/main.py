@@ -280,6 +280,16 @@ def edit_scouting_report(report_id: int, payload: schemas.ContributorScoutingRep
     row.revision_number += 1; row.updated_by = identity.user_id
     db.add(models.ContributorScoutingReportRevision(report_id=row.id, revision_number=row.revision_number, snapshot_json=json.dumps(data, default=str), change_summary=_safe_text(payload.change_summary, "Change summary", 500), actor_user_id=identity.user_id)); _audit(db, "REPORT", row.id, "REVISE", identity.user_id, {"revision": row.revision_number}); db.commit(); db.refresh(row); return _report_dict(row, db)
 
+# BETA-11: registered before the generic /{action} route, which otherwise captured "evidence"
+# as an action and answered 422 "Unsupported report action" (evidence could not be submitted).
+@app.post("/admin/scouting/reports/{report_id}/evidence")
+def submit_contributor_evidence(report_id: int, payload: schemas.ContributorEvidenceWrite, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
+    row = db.query(models.ContributorScoutingReport).filter(models.ContributorScoutingReport.id == report_id).first()
+    if not row: raise HTTPException(status_code=404, detail="Scouting report not found")
+    observation = {key: _safe_text(value, f"Observation {key}", 10000) if isinstance(value, str) else value for key, value in payload.observation.items()}
+    evidence = models.ContributorEvidenceSubmission(report_id=row.id, application_prospect_ref=row.application_prospect_ref, contributor_id=row.contributor_id, publisher_independence_key=f"organization:{row.organization_id}", trait_context=_safe_text(payload.trait_context, "Trait", 160) or None, position_context=_safe_text(payload.position_context, "Position", 32) or None, observation_json=json.dumps(observation), evidence_state="SUBMITTED_EDITORIAL_ONLY", evaluation_authorized=False, created_by=identity.user_id, updated_by=identity.user_id)
+    db.add(evidence); db.flush(); _audit(db, "EVIDENCE", evidence.id, "SUBMIT_EDITORIAL_ONLY", identity.user_id, {"report_id": row.id}); db.commit(); db.refresh(evidence); return evidence
+
 @app.post("/admin/scouting/reports/{report_id}/{action}")
 def transition_scouting_report(report_id: int, action: str, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
     statuses = {"publish": "PUBLISHED", "unpublish": "UNPUBLISHED", "archive": "ARCHIVED"}
@@ -295,14 +305,6 @@ def transition_scouting_report(report_id: int, action: str, db: Session = Depend
     if action in {"unpublish", "archive"}:
         for evidence in db.query(models.ContributorEvidenceSubmission).filter(models.ContributorEvidenceSubmission.report_id == row.id).all(): evidence.evidence_state = "UNAVAILABLE_REPORT_WITHDRAWN"; evidence.evaluation_authorized = False; evidence.withdrawn_at = datetime.now(timezone.utc); evidence.updated_by = identity.user_id
     _audit(db, "REPORT", row.id, action.upper(), identity.user_id); db.commit(); db.refresh(row); return _report_dict(row, db)
-
-@app.post("/admin/scouting/reports/{report_id}/evidence")
-def submit_contributor_evidence(report_id: int, payload: schemas.ContributorEvidenceWrite, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
-    row = db.query(models.ContributorScoutingReport).filter(models.ContributorScoutingReport.id == report_id).first()
-    if not row: raise HTTPException(status_code=404, detail="Scouting report not found")
-    observation = {key: _safe_text(value, f"Observation {key}", 10000) if isinstance(value, str) else value for key, value in payload.observation.items()}
-    evidence = models.ContributorEvidenceSubmission(report_id=row.id, application_prospect_ref=row.application_prospect_ref, contributor_id=row.contributor_id, publisher_independence_key=f"organization:{row.organization_id}", trait_context=_safe_text(payload.trait_context, "Trait", 160) or None, position_context=_safe_text(payload.position_context, "Position", 32) or None, observation_json=json.dumps(observation), evidence_state="SUBMITTED_EDITORIAL_ONLY", evaluation_authorized=False, created_by=identity.user_id, updated_by=identity.user_id)
-    db.add(evidence); db.flush(); _audit(db, "EVIDENCE", evidence.id, "SUBMIT_EDITORIAL_ONLY", identity.user_id, {"report_id": row.id}); db.commit(); db.refresh(evidence); return evidence
 
 @app.post("/admin/scouting/evidence/{evidence_id}/{action}")
 def transition_contributor_evidence(evidence_id: int, action: str, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):

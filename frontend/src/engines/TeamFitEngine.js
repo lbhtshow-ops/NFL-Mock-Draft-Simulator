@@ -23,12 +23,56 @@ function getTeamAbbreviation(team) {
 // Roster need comes from two overlapping sources (depth/derived need and current
 // team context). Count it once: a QB-specific current-context multiplier is the most
 // specific signal and is used alone; otherwise the stronger single signal is used.
-function combineNeedSignals({ position, needMultiplier, currentNeedMultiplier, currentTeamContext }) {
+// BETA-11: quarterback draft need from current-starter continuity.
+// The P28 context multipliers (0.88-0.94) barely offset the 1.35 QB positional value, so every
+// club with an established starter valued a QB like an EDGE (7 first-round QBs per simulated
+// draft; 2011-2025 average about 3.4, maximum 6). A first-round QB premium is only realised by
+// a club that will start him, so continuity now suppresses it more, most strongly right after a
+// club invested in a young starter. Succession is evidence too: veterans in year 12+ are treated
+// as a succession need. The club's own QB need rating (team.qb, 1-10) still moves the value, so
+// a club that rates QB as a need can still reach. No quotas: this only changes the need input.
+const QB_CONTINUITY_DRAFT_NEED = {
+  NO_CURRENT_STARTER_IDENTIFIED: 1.12,
+  RECENT_DEVELOPMENTAL_STARTER_INVESTMENT: 0.7,
+  CURRENT_MULTIYEAR_STARTER_INVESTMENT: 0.74,
+  CURRENT_VETERAN_STARTER_PRESENT: 0.8,
+};
+const QB_SUCCESSION_EXPERIENCE_YEARS = 12;
+
+export function resolveQuarterbackDraftNeed(quarterback, team) {
+  const base = QB_CONTINUITY_DRAFT_NEED[quarterback?.continuityState];
+  if (!Number.isFinite(base)) return null;
+  const starter = (quarterback.activeQuarterbacks || []).find((row) => row.starter);
+  const succession = quarterback.continuityState === "CURRENT_VETERAN_STARTER_PRESENT"
+    && Number(starter?.yearsExperience) >= QB_SUCCESSION_EXPERIENCE_YEARS;
+  const continuity = succession ? 0.96 : base;
+  const rating = Number(team?.qb);
+  const ratingAdjustment = Number.isFinite(rating) ? Math.max(-0.08, Math.min(0.12, (rating - 5) * 0.03)) : 0;
+  return {
+    multiplier: Math.round(Math.max(0.6, Math.min(1.2, continuity + ratingAdjustment)) * 1000) / 1000,
+    basis: succession ? "VETERAN_STARTER_SUCCESSION" : quarterback.continuityState,
+    teamQbNeedRating: Number.isFinite(rating) ? rating : null,
+  };
+}
+
+// BETA-11: clubs carry one kicker, one punter and one long snapper. A depth count of one is a
+// filled position, not a need (the P28 depth heuristic scores it 6, i.e. a 1.08 multiplier for
+// every club).
+const SINGLE_SLOT_POSITIONS = new Set(["K", "P", "LS"]);
+
+function combineNeedSignals({ position, needMultiplier, currentNeedMultiplier, currentTeamContext, team }) {
   const need = Number.isFinite(needMultiplier) ? needMultiplier : 1;
   const current = Number.isFinite(currentNeedMultiplier) ? currentNeedMultiplier : 1;
   const qbContext = String(position).toUpperCase() === "QB"
     && Number.isFinite(currentTeamContext?.quarterback?.draftNeedMultiplier);
-  if (qbContext) return { combinedNeedMultiplier: current, combinedNeedSource: "currentQuarterbackContext" };
+  if (qbContext) {
+    const draftNeed = resolveQuarterbackDraftNeed(currentTeamContext.quarterback, team);
+    if (draftNeed) return { combinedNeedMultiplier: draftNeed.multiplier, combinedNeedSource: `quarterbackDraftNeed:${draftNeed.basis}` };
+    return { combinedNeedMultiplier: current, combinedNeedSource: "currentQuarterbackContext" };
+  }
+  if (SINGLE_SLOT_POSITIONS.has(String(position).toUpperCase())) {
+    return { combinedNeedMultiplier: Math.min(1, Math.max(need, current)), combinedNeedSource: "singleSlotPosition" };
+  }
   return current >= need
     ? { combinedNeedMultiplier: current, combinedNeedSource: "currentTeamContext" }
     : { combinedNeedMultiplier: need, combinedNeedSource: "rosterNeed" };
@@ -160,6 +204,7 @@ export function getTeamFitMultiplier({
     needMultiplier,
     currentNeedMultiplier,
     currentTeamContext,
+    team,
   });
 
   return {

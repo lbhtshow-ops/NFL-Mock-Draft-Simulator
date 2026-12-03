@@ -12,8 +12,13 @@ const [simPath, playersPath, outPath] = process.argv.slice(2);
 const sim = JSON.parse(readFileSync(simPath, "utf8"));
 const players = JSON.parse(readFileSync(playersPath, "utf8"));
 registerMarketInventory(players);
-const byName = new Map(players.map((p) => [p.name, p]));
-const rows = sim.selections.map((s) => ({ ...s, marketOrdinal: getMarketOrdinal(byName.get(s.player)) }));
+// BETA-11: join by id when the simulation recorded one, otherwise by name AND position.
+// A name-only join matched OT Carter Smith (ordinal 33) to the non-draftable QB duplicate
+// (source-315, ordinal 415), which produced the false "Carter Smith at pick 21" finding.
+const byId = new Map(players.map((p) => [p.id, p]));
+const byNamePosition = new Map(players.map((p) => [`${p.name}|${p.position}`, p]));
+const resolvePlayer = (s) => byId.get(s.playerId ?? s.player_id) || byNamePosition.get(`${s.player}|${s.position}`) || null;
+const rows = sim.selections.map((s) => { const player = resolvePlayer(s); return { ...s, marketOrdinal: player ? getMarketOrdinal(player) : null, joined: Boolean(player) }; });
 const median = (l) => { const a = [...l].sort((x, y) => x - y); return a.length ? a[Math.floor((a.length - 1) / 2)] : null; };
 const round = (r) => rows.filter((x) => x.round === r);
 const reach = (x) => x.marketOrdinal - x.pick; // positive: taken earlier than the market ordinal

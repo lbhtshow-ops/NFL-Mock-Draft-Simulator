@@ -21,19 +21,25 @@ const EDITABLE = new Set(["DRAFT", "REJECTED"]);
 const errorText = (error) => error?.response?.data?.detail || error?.message || "Request failed";
 const formatDate = (value) => { const date = value ? new Date(value) : null; return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : ""; };
 
+// BETA-11: the tour covers the whole contributor workflow (owner amendment, nine topics). It only
+// points at the page: it never saves, submits, publishes or changes a report.
 const STUDIO_TOUR_STEPS = [
-  { id: "welcome", target: "studio-header", title: "Welcome to the Contributor Studio", body: ["Write scouting reports on LBHT prospects. Every report is reviewed by an LBHT editor before it appears in Prospect Intelligence with your name and organization."] },
-  { id: "reports", target: "studio-reports", title: "Your reports", body: ["Every report you start is listed here with its status. Use the filters to find drafts, reports returned for changes, and published work.", "Returned reports show the editor's note so you know what to revise."] },
-  { id: "prospect", target: "studio-prospect", title: "Choose a prospect", body: ["Search by name, position or school. Only prospects in the LBHT inventory can be selected, and the position decides which trait prompts you see."] },
-  { id: "sections", target: "studio-sections", title: "Write the report", body: ["Sections marked Required must be completed before you submit. Optional sections strengthen the report.", "Open “See an example” for a short sample of what each section should cover."] },
-  { id: "checklist", target: "studio-checklist", title: "Check and submit", body: ["The checklist shows what is still needed. Save a draft at any time; submit when every required item is complete.", "After submission you can retract a report to edit it, and you can withdraw your own published report from public view."] },
+  { id: "welcome", target: "studio-nav", title: "Welcome to the Contributor Studio", body: ["This is where you write scouting reports on LBHT prospects. An LBHT editor reviews every report before it appears in Prospect Intelligence.", "Use Back to the simulator to return to the draft, New report to start a fresh report, and Tutorial to reopen this guide at any time."] },
+  { id: "prospect", target: "studio-prospect", title: "1. Find your prospect", body: ["Type at least two letters of a name, position or school, for example “Mensah”, “EDGE” or “Ohio State”, then choose the player from the list.", "Only prospects in the LBHT inventory can be selected. His position decides which trait prompts you get later."] },
+  { id: "required", target: "studio-title", title: "2. Required and optional fields", body: ["Each step is marked Required or Optional. Required: the prospect, a title, Summary, Strengths, and Weaknesses and development areas.", "A good title says what you watched, for example “Darian Mensah — 2026 season film review”. Optional sections such as Football IQ, NFL projection and Scheme fit make the report stronger."] },
+  { id: "core", target: "studio-field-strengths", title: "3. Summary, strengths and development areas", body: ["Summary: your overall view in a few sentences, for example “Three-down left tackle with a sturdy anchor; needs to tighten his punch timing against speed.”", "Strengths and development areas should be specific and tied to film: “Wins with a late hand swipe on third down”, not “good pass rusher”. Open See an example under any section for a sample."] },
+  { id: "position", target: "studio-field-position_traits", title: "4. Position-specific evaluation", body: ["Once a prospect is selected, this section lists the traits that decide success at his position. An offensive tackle gets pass sets, anchor and recovery; an EDGE gets get-off, bend and run defense.", "Address the prompts that your film actually shows. It is fine to say a trait could not be evaluated."] },
+  { id: "save", target: "studio-save", title: "5. Save unfinished work", body: ["Save draft keeps your work without sending it to anyone. You can save as soon as a prospect and a title are set, and come back later from Your reports.", "Drafts stay private to you until you submit them."] },
+  { id: "submit", target: "studio-submit", title: "6. Submit for review", body: ["When every required item on the checklist is complete and you have given publication permission in step 5, Save and submit sends the report to an LBHT editor.", "While it is awaiting review you can Retract to edit it. Nothing is published until an editor approves it."] },
+  { id: "feedback", target: "studio-reports", title: "7. Editorial feedback and resubmission", body: ["If an editor returns your report, it appears under Returned with the editor's note, for example “Add the 2026 Michigan game to your film list.”", "Choose Revise, make the changes, describe them in What changed, then Resubmit. Each revision is kept in your history."] },
+  { id: "publication", target: "studio-filters", title: "8. Publication, attribution and withdrawal", body: ["Published reports appear in the prospect's Prospect Intelligence page with your name and organization. Your grade is always shown as your own and never becomes an LBHT grade.", "You can Withdraw your own published report at any time; it leaves public view and its linked evidence becomes unavailable. Use the filters to see each status."] },
   { id: "help", target: "studio-help", title: "Reopen this tour", body: ["Use the Tutorial button whenever you want to see this guide again."] },
 ];
 
 function SectionField({ section, value, onChange, guide }) {
   const id = `studio-section-${section.key}`;
   return (
-    <div className="lbht-studio-field">
+    <div className="lbht-studio-field" data-tour={`studio-field-${section.key}`}>
       <div className="lbht-studio-field__head">
         <label htmlFor={id}>{section.label}</label>
         <span className={section.required ? "lbht-studio-badge is-required" : "lbht-studio-badge"}>{section.required ? "Required" : "Optional"}</span>
@@ -180,7 +186,7 @@ export default function ContributorScoutingWorkspace() {
         <span>LBHT SCOUTING · {profile.organization?.display_name}</span>
         <h1>Contributor Studio</h1>
         <p>Signed in as {profile.contributor?.display_name}. Reports are reviewed by LBHT editors before they appear in Prospect Intelligence. Your grades are shown as your own and never become LBHT evaluations.</p>
-        <div className="lbht-studio-header__actions">
+        <div className="lbht-studio-header__actions" data-tour="studio-nav">
           <Link className="lbht-scouting-back" to="/">← Back to the simulator</Link>
           <button type="button" className="lbht-studio-help" data-tour="studio-help" onClick={() => { setPromptDismissed(true); setTourOpen(true); }} disabled={!tutorial.available}>Tutorial</button>
           <button type="button" className="lbht-studio-new" onClick={() => { reset(); scrollToEditor(); }}>New report</button>
@@ -191,7 +197,7 @@ export default function ContributorScoutingWorkspace() {
 
       <section className="lbht-studio-reports" data-tour="studio-reports" aria-labelledby="studio-reports-heading">
         <h2 id="studio-reports-heading">Your reports</h2>
-        <div className="lbht-scouting-tabs" role="tablist" aria-label="Filter reports by status">
+        <div className="lbht-scouting-tabs" role="tablist" aria-label="Filter reports by status" data-tour="studio-filters">
           {STUDIO_FILTERS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={filter === id} className={filter === id ? "is-active" : ""} onClick={() => setFilter(id)}>{label} <b>{counts[id]}</b></button>)}
         </div>
         {reports.length === 0 ? <p className="lbht-scouting-muted">You have not started any reports yet. Choose a prospect below to begin.</p> : null}
@@ -248,7 +254,7 @@ export default function ContributorScoutingWorkspace() {
               )}
             </fieldset>
 
-            <fieldset className="lbht-studio-step">
+            <fieldset className="lbht-studio-step" data-tour="studio-title">
               <legend><b>2</b> Report title <span className="lbht-studio-badge is-required">Required</span></legend>
               <label htmlFor="studio-title" className="lbht-studio-visually-hidden">Report title</label>
               <input id="studio-title" required maxLength={220} value={report.title} onChange={(event) => setField("title", event.target.value)} placeholder="For example: Darian Mensah — 2026 season film review" />
@@ -293,14 +299,14 @@ export default function ContributorScoutingWorkspace() {
             <ul className="lbht-studio-checklist">
               {completeness.items.map((item) => <li key={item.id} className={item.done ? "is-done" : ""}><span aria-hidden="true">{item.done ? "✓" : "○"}</span>{item.label}{item.required ? "" : " (optional)"}<span className="lbht-studio-visually-hidden">{item.done ? " complete" : " not complete"}</span></li>)}
             </ul>
-            <button type="submit" disabled={busy || !completeness.canSaveDraft}>{editing ? "Save changes" : "Save draft"}</button>
-            <button type="button" className="is-primary" disabled={busy || !completeness.ready} onClick={() => save(true)}>{editingStatus === "REJECTED" ? "Save and resubmit" : "Save and submit for review"}</button>
+            <button type="submit" data-tour="studio-save" disabled={busy || !completeness.canSaveDraft}>{editing ? "Save changes" : "Save draft"}</button>
+            <button type="button" className="is-primary" data-tour="studio-submit" disabled={busy || !completeness.ready} onClick={() => save(true)}>{editingStatus === "REJECTED" ? "Save and resubmit" : "Save and submit for review"}</button>
             {!completeness.ready ? <p className="lbht-scouting-muted">Complete every required item to submit. Drafts can be saved once a prospect and title are set.</p> : <p className="lbht-scouting-muted">Ready for editorial review.</p>}
           </aside>
         </div>
       </form>
 
-      <LBHTTourPrompt open={tutorial.shouldPrompt && !promptDismissed && !tourOpen} title="Welcome to the Contributor Studio" body="Take a short tour of how to write, submit and track your scouting reports." onStart={() => { setPromptDismissed(true); setTourOpen(true); }} onSkip={() => endTour("skipped")} />
+      <LBHTTourPrompt open={tutorial.shouldPrompt && !promptDismissed && !tourOpen} title="Welcome to the Contributor Studio" body="Take a short tour: finding a prospect, writing each section, saving, submitting, editor feedback and publication." onStart={() => { setPromptDismissed(true); setTourOpen(true); }} onSkip={() => endTour("skipped")} />
       <LBHTGuidedTour open={tourOpen && tutorial.available} label="Contributor Studio tour" steps={STUDIO_TOUR_STEPS} onFinish={() => endTour("completed")} onClose={() => endTour("skipped")} onSkip={() => endTour("skipped")} />
     </main>
   );

@@ -46,7 +46,12 @@ def _authorized_prospect_refs():
     """BETA-10: contributors may report only on prospects in the governed LBHT inventory."""
     global _AUTHORIZED_PROSPECT_REFS
     if _AUTHORIZED_PROSPECT_REFS is None:
-        _AUTHORIZED_PROSPECT_REFS = frozenset(row["application_prospect_ref"] for row in runtime_inventory_rows())
+        # BETA-11: duplicate base-source rows are not offered (reports go on the primary row).
+        from .prospect_draftability import DUPLICATE_IDENTITY_APPLICATION_REFS
+        _AUTHORIZED_PROSPECT_REFS = frozenset(
+            row["application_prospect_ref"] for row in runtime_inventory_rows()
+            if row["application_prospect_ref"] not in DUPLICATE_IDENTITY_APPLICATION_REFS
+        )
     return _AUTHORIZED_PROSPECT_REFS
 
 

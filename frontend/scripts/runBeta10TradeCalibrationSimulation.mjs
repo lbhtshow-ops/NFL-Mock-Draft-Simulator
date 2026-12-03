@@ -31,6 +31,8 @@ if (!reportPath) { console.error("usage: <report.json> [--engine file] [--seed n
 const enginePath = path.resolve(option("--engine", path.join(root, "src", "engines", "tradeIntelligence", "MDSTradeIntelligenceEngine.js")));
 const seed = Number(option("--seed", "20261203"));
 const engine = await import(pathToFileURL(enginePath).href);
+// --offer-scoring even reproduces the BETA-10 "most even package" selection for comparison.
+const offerScoring = option("--offer-scoring", "target") === "target" ? await import(pathToFileURL(path.join(root, "src", "engines", "tradeIntelligence", "MDSTradeMarketPacing.js")).href) : {};
 const pacing = option("--pacing", "on") === "on" ? await import(pathToFileURL(path.join(root, "src", "engines", "tradeIntelligence", "MDSTradeMarketPacing.js")).href) : null;
 const { evaluateMDSTrade, getMDSTradePickValue, resolveMDSLeadershipPackageAdjustment } = engine;
 
@@ -130,12 +132,15 @@ const buildIncomingTradeOffers = (state, tradeTeam, userControlledTeams) => {
       const evaluation = evaluate(state, yourPackage, cpuPackage, tradeTeam, partner, "CPU");
       if (!evaluation.acceptedByCpu) return;
       const prior = evaluation.teamContextAssessment?.cpu?.historicalPrior;
-      const direction = evaluation.cpuMovesUp ? 1 : -1;
       const leadershipPackage = resolveMDSLeadershipPackageAdjustment({ team: partner, moveDirection: evaluation.cpuMovesUp ? "UP" : evaluation.userMovesUp ? "DOWN" : "NEUTRAL", futureIn: yourPackage.filter((a) => a.isFuturePick).length, futureOut: cpuPackage.filter((a) => a.isFuturePick).length });
-      const score = evaluation.percentDifference + (yourPackage.length + cpuPackage.length - 2) * 0.5 - direction * Number(prior?.direction || 0) * 2 - Number(evaluation.prospectOpportunityAssessment?.influencePercent || 0) * 0.3 + leadershipPackage.scoreAdjustment;
       const anchor = yourPackage.filter((a) => Number.isFinite(position(a))).sort((a, b) => position(a) - position(b))[0];
-      const offer = { id: `incoming-${partner.id}-${yourPackage.map((a) => a.id).sort().join("|")}-${cpuPackage.map((a) => a.id).sort().join("|")}`, fromTeam: partner, anchorAssetId: anchor?.id ?? null, partner: partner.name, evaluation, negotiationScore: score, yourPackage, cpuPackage };
-      if (!best || score < best.negotiationScore) best = offer;
+      // BETA-11 mirror of Draft.jsx: score against the club's own negotiating target.
+      const scoreInput = { evaluation, partnerKey: partner.id, anchorKey: anchor?.id ?? yourPackage.map((a) => a.id).sort().join("|"), assetCount: yourPackage.length + cpuPackage.length, priorDirection: prior?.direction, leadershipScoreAdjustment: leadershipPackage.scoreAdjustment };
+      const legacy = evaluation.percentDifference + (yourPackage.length + cpuPackage.length - 2) * 0.5 - (evaluation.cpuMovesUp ? 1 : -1) * Number(prior?.direction || 0) * 2 - Number(evaluation.prospectOpportunityAssessment?.influencePercent || 0) * 0.3 + leadershipPackage.scoreAdjustment;
+      const score = offerScoring.incomingOfferNegotiationScore ? offerScoring.incomingOfferNegotiationScore(scoreInput) : legacy;
+      const packageScore = offerScoring.incomingOfferPackageScore ? offerScoring.incomingOfferPackageScore(scoreInput) : legacy;
+      const offer = { id: `incoming-${partner.id}-${yourPackage.map((a) => a.id).sort().join("|")}-${cpuPackage.map((a) => a.id).sort().join("|")}`, fromTeam: partner, anchorAssetId: anchor?.id ?? null, partner: partner.name, evaluation, negotiationScore: score, packageScore, yourPackage, cpuPackage };
+      if (!best || packageScore < best.packageScore) best = offer;
     };
     for (const yours of yourAnchors) {
       const nearby = partnerAnchors.filter((p) => position(p) !== position(yours) && Math.abs(position(p) - position(yours)) <= 32).slice(0, 3);

@@ -34,6 +34,64 @@ export function autonomousTradeWindowOpen({ sessionKey, pickId, round }) {
   return stableUnitInterval(`${sessionKey}:${pickId}:cpu-trade-window`) < rate;
 }
 
+// ---- incoming offer negotiation stance (BETA-11) -----------------------------------------------
+// BETA-10 chose each club's package by the smallest value difference, so every proposal was the
+// most even one available: 933 of 935 simulated offers were Fair and none favoured the CPU. A club
+// proposes what it wants, within what it would accept:
+// its negotiating stance is spread across the interquartile range of the value edge in completed
+// NFL draft trades (2011-2025, 384 trades on this chart: the club moving down received between
+// -6.3% and +5.5%, median about 0), never below the edge the club itself requires (its policy
+// threshold: historical median for the pick range, willingness, aggression, protection).
+// - Moving down, the requirement often binds, so proposals are Fair or favour the CPU.
+// - Moving up, the requirement is the most it would overpay, so proposals span all bands.
+// Prospect urgency is not added to the opening: in simulation it was nearly constant (4-5 points
+// for most offers) and only shifted every proposal toward the user. It still ranks urgent clubs
+// first among the proposals shown (incomingOfferNegotiationScore).
+// The stance is stable per club and pick, so a replayed draft makes the same proposals.
+// Acceptance (acceptedByCpu) and the bilateral market safeguard are unchanged.
+export const HISTORICAL_TRADE_EDGE_INTERQUARTILE = Object.freeze({ p25: -6.3, p75: 5.5 });
+export function incomingOfferTargetEdge({ evaluation, partnerKey, anchorKey }) {
+  // The club's real floor is the stricter of its policy threshold and its strategic-capital
+  // requirement; a target below that floor cannot be met by any acceptable package.
+  // A CPU-initiated proposal must also fall in the engine's initiation range: a trade-up gives
+  // at least equal value (edge <= 0); a trade-down by a club not inclined to move down asks >= 5%.
+  const range = evaluation?.leverageAssessment?.cpuInitiationEdgeRange || {};
+  const floors = [evaluation?.leverageAssessment?.requiredCpuEdgePercent, evaluation?.strategicCapitalAssessment?.adjustedRequiredEdge, range.min]
+    .filter((value) => value !== null && value !== undefined).map(Number).filter(Number.isFinite);
+  const floor = floors.length ? Math.max(...floors) : 0;
+  const ceiling = range.max === null || range.max === undefined || !Number.isFinite(Number(range.max)) ? Infinity : Number(range.max);
+  const stance = stableUnitInterval(`${partnerKey}:${anchorKey}:offer-stance`);
+  const { p25, p75 } = HISTORICAL_TRADE_EDGE_INTERQUARTILE;
+  const opening = p25 + (p75 - p25) * stance;
+  return Math.min(Math.max(floor, opening), Math.max(floor, ceiling));
+}
+
+// Which package (and direction) a club proposes: nearest its own target, adjusted for package size,
+// its historical trade direction and leadership tendencies. Prospect urgency is deliberately not
+// part of this choice: it exists only for trade-ups, was 4-5 points for nearly every club, and so
+// made almost every club propose a trade-up. A CPU trade-up must give at least equal value (engine
+// safeguard), so CPU-favourable proposals come from clubs offering to move down.
+export function incomingOfferPackageScore({ evaluation, partnerKey, anchorKey, assetCount = 2, priorDirection = 0, leadershipScoreAdjustment = 0 }) {
+  const edge = Number(evaluation?.marketAssessment?.cpuEdgePercent);
+  const target = incomingOfferTargetEdge({ evaluation, partnerKey, anchorKey });
+  const direction = evaluation?.cpuMovesUp ? 1 : -1;
+  const gap = Number.isFinite(edge) ? Math.abs(edge - target) : 100;
+  return gap
+    + (assetCount - 2) * 0.5
+    - direction * Number(priorDirection || 0) * 2
+    + Number(leadershipScoreAdjustment || 0);
+}
+
+// Order of the clubs' proposals: the package score, where only a miss of more than 2.5 points
+// from the club's own target counts in full. Prospect urgency is not used for ordering either:
+// it is reported only for trade-ups, so it ranked every trade-up ahead of every trade-down.
+export function incomingOfferNegotiationScore(input) {
+  const packageScore = incomingOfferPackageScore(input);
+  const edge = Number(input?.evaluation?.marketAssessment?.cpuEdgePercent);
+  const gap = Number.isFinite(edge) ? Math.abs(edge - incomingOfferTargetEdge(input)) : 100;
+  return packageScore - gap + Math.min(gap, 2.5) + gap * 0.05;
+}
+
 // ---- incoming offers to the user's front office -----------------------------------------------
 
 export const TRADE_OFFER_PREFERENCES = Object.freeze(["show", "silent", "disabled"]);
@@ -72,10 +130,19 @@ export function incomingOfferExpiryPick(assets = []) {
   return numbers.length ? Math.min(...numbers) : null;
 }
 
+// BETA-11: the cooldown applies to the club, not only the club-and-pick family. Since clubs can
+// now propose in either direction, a declined club could otherwise come straight back with a
+// proposal for the user's other pick.
+const offerClub = (family) => String(family).split(":")[0];
 export function filterSuppressedOffers(offers, rejectedFamilies, currentPickNumber) {
   if (!rejectedFamilies?.size) return offers;
+  const lastRejectionByClub = new Map();
+  for (const [family, pick] of rejectedFamilies) {
+    const club = offerClub(family);
+    if (!lastRejectionByClub.has(club) || pick > lastRejectionByClub.get(club)) lastRejectionByClub.set(club, pick);
+  }
   return offers.filter((offer) => {
-    const rejectedAt = rejectedFamilies.get(incomingOfferFamily(offer));
+    const rejectedAt = lastRejectionByClub.get(offerClub(incomingOfferFamily(offer)));
     return rejectedAt === undefined || !Number.isFinite(currentPickNumber) || currentPickNumber - rejectedAt >= OFFER_REJECTION_COOLDOWN_PICKS;
   });
 }

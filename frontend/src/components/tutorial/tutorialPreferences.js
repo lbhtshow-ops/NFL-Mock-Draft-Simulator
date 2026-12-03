@@ -14,8 +14,9 @@ export const TUTORIAL_IDS = Object.freeze({
   DRAFT_RESULTS: "draft-results.v1",
   TRADE_OFFER_TIP: "trade-offer-tip.v1",
   // BETA-10: scouting workspaces (signed-in role holders only).
-  CONTRIBUTOR_STUDIO: "contributor-studio.v1",
-  SCOUTING_ADMIN: "scouting-admin.v1",
+  // BETA-11: v2 tours cover the full workflow, so members who saw v1 are offered them once.
+  CONTRIBUTOR_STUDIO: "contributor-studio.v2",
+  SCOUTING_ADMIN: "scouting-admin.v2",
 });
 
 export const TUTORIAL_STATUSES = Object.freeze(["completed", "skipped"]);

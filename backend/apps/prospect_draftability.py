@@ -21,6 +21,20 @@ PENDING_APPLICATION_REFS = frozenset({
     "app-prospect:2027:t-j-moore",
 })
 
+# BETA-11 Package E: base-source rows that duplicate a player already in the inventory. The rows
+# and their provenance are kept (saved drafts that hold them still resolve); they cannot be
+# selected again. Not an eligibility finding: each player stays draftable under his primary row.
+DUPLICATE_IDENTITY_APPLICATION_REFS = {
+    # "Jamari Johnson, CB, Oregon" (source ordinal 335). Oregon's 2026 roster lists Jamari Johnson
+    # only as a tight end (goducks.com roster 18309; primary row app-prospect:2027:jamari-johnson);
+    # the "CB Oregon" listing came from an NFL Draft Buzz profile of a Cincinnati cornerback.
+    "app-prospect:2027:jamari-johnson:source-335": "app-prospect:2027:jamari-johnson",
+    # "Anthony Smith, DL, Minnesota" (source ordinal 336) is Minnesota's Anthony Smith, listed as
+    # EDGE by NFL Draft Buzz, DraftTek, PFN and A to Z Sports and on the official roster as DL 6-6
+    # 280 (primary row app-prospect:2027:anthony-smith).
+    "app-prospect:2027:anthony-smith:source-336": "app-prospect:2027:anthony-smith",
+}
+
 NOT_AUTHORIZED_DETAIL = "Prospect is not authorized for the 2027 runtime pool"
 
 
@@ -41,6 +55,8 @@ class DraftabilityIndex:
             return False, "NO_APPLICATION_REFERENCE"
         if ref in PENDING_APPLICATION_REFS:
             return False, "PENDING_IDENTITY_AUTHORIZATION"
+        if ref in DUPLICATE_IDENTITY_APPLICATION_REFS:
+            return False, "DUPLICATE_IDENTITY"
         if ref not in self.refs:
             return False, "NOT_IN_RUNTIME_INVENTORY"
         identity = {
