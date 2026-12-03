@@ -2418,6 +2418,39 @@ const picksDataFromIds = (pickIds) =>
     };
     submitTradeNowRef.current = submitTradeNow;
 
+    // BETA-09B3E: the backend refuses an in-place restart (409, before any write) when durable
+    // ownership baselines are off, or when the session was created without one. The starting
+    // ownership of such a session cannot be rebuilt honestly (its projected order is not stored),
+    // so Restart starts a fresh draft with the same teams and settings instead. The current
+    // draft is kept unchanged in the saved drafts.
+    const IN_PLACE_RESTART_UNAVAILABLE = [/durable ownership baselines are not active/i, /pre-simulation ownership baseline is unavailable/i];
+    const isInPlaceRestartUnavailable = (error) =>
+      error?.response?.status === 409 &&
+      IN_PLACE_RESTART_UNAVAILABLE.some(pattern => pattern.test(String(error?.response?.data?.detail || "")));
+
+    const startReplacementDraft = async () => {
+      if (!draft?.year || !draft?.num_rounds || !Array.isArray(userControlledTeams) || userControlledTeams.length === 0) {
+        throw new Error("The draft settings needed to start a fresh draft are not loaded yet.");
+      }
+      setTradeNotice({
+        kind: "warning",
+        title: "Starting a fresh draft",
+        message: "This draft cannot be reset in place, so a new draft with the same teams and settings is being created. This draft stays in your saved drafts."
+      });
+      const created = await lbhtApi.post(`/mock_drafts/bootstrap`, {
+        name: draft.name || "Mock Draft",
+        num_rounds: draft.num_rounds,
+        year: draft.year,
+        user_team_ids: userControlledTeams,
+        draft_mode: draftMode,
+        runtime_contract_version: "2.1"
+      });
+      const replacementId = created?.data?.id;
+      if (!replacementId) throw new Error("The fresh draft was not created.");
+      writeDraftSettings(replacementId, { draftMode, autoPickDelay });
+      window.location.assign(`/draft/${replacementId}`);
+    };
+
         // BETA-04: Restart only after backend updates are confirmed.
     const confirmRestartDraft = async () => {
       if (
@@ -2443,10 +2476,17 @@ const picksDataFromIds = (pickIds) =>
 
       try {
         const transactionUid = window.crypto?.randomUUID?.() || `restart-${draftId}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-        const restartResponse = await lbhtApi.post(`/mock_drafts/${draftId}/restart`, {
-          transaction_uid: transactionUid,
-          initiator_type: "USER_INITIATED",
-        });
+        let restartResponse;
+        try {
+          restartResponse = await lbhtApi.post(`/mock_drafts/${draftId}/restart`, {
+            transaction_uid: transactionUid,
+            initiator_type: "USER_INITIATED",
+          });
+        } catch (restartError) {
+          if (!isInPlaceRestartUnavailable(restartError)) throw restartError;
+          await startReplacementDraft();
+          return;
+        }
         if (restartResponse.data?.status !== "RESTART_COMMITTED") {
           throw new Error("Backend did not confirm the atomic restart.");
         }
@@ -2920,7 +2960,7 @@ const picksDataFromIds = (pickIds) =>
             <section role="dialog" aria-modal="true" aria-labelledby="mds-restart-title">
               <span>RESTART DRAFT</span>
               <h2 id="mds-restart-title">Restart this draft?</h2>
-              <p>Every selection in this draft will be cleared. This cannot be undone.</p>
+              <p>Every selection in this draft will be cleared. This cannot be undone. If this draft cannot be reset in place, a fresh draft with the same teams and settings starts instead, and this one stays in your saved drafts.</p>
               <div>
                 <button type="button" onClick={() => setShowConfirmRestartModal(false)}>Cancel</button>
                 <button type="button" className="p28-button--gold" onClick={() => { setShowConfirmRestartModal(false); confirmRestartDraft(); }}>Restart draft</button>
