@@ -45,7 +45,8 @@ for (const [mode, autonomous, expected] of table) {
 
 // Audio remains bound to the user's mute and volume preferences; Auto never plays audio.
 check(/draftMode === "auto" \|\|[^\n]*\n\s*p32AudioSettingsRef\.current\.muted/.test(source), "audio queue refuses Auto mode and muted state");
-check(/audio\.volume = soundsMuted \? 0 : soundVolume/.test(source), "volume preference applied to trade sounds");
+// BETA-09B3C: the level is applied through the shared audio output (gain node, or element volume).
+check(/draftAudioOutputRef\.current\.setLevel\(soundsMuted, soundVolume\)/.test(source), "volume preference applied to trade sounds");
 // Announcements are transient state: nothing restores them on load.
 check(!/sessionStorage[^\n]*broadcastAnnouncement|localStorage[^\n]*broadcastAnnouncement/.test(source), "announcements are never persisted, so a refresh cannot replay them");
 check(/lbht:announced-trade-offers:/.test(source), "incoming-offer popups keep their one-per-offer replay guard");

@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-12-02",
+  "scope": "2027 NFL Draft offensive line depth (OT, OG, C)",
+  "totals": {
+    "candidateRecords": 133,
+    "inCurrentInventory": 47,
+    "new": 86
+  },
+  "currentInventory": {
+    "records": 47,
+    "byAssignedPosition": {"OT": 22, "OG": 13, "C": 12},
+    "eligibleByClassVerifiedOnOfficialRoster": 16,
+    "unverified": 31,
+    "positionConflictsWithPool": [
+      "Brandon Baker: pool OT, but NDB, Ourlads and AtoZ all rank him at guard",
+      "Austin Siereveld: pool IOL, but NDB, PFF, Ourlads, Yardbarker and Game Haus list him at OT (AtoZ lists him at IOL)",
+      "Anthonie Knapp: pool OT; NDB OG2 and AtoZ IOL4 (moved to LG), Ourlads OT14",
+      "Samson Okunlola: pool OG; NDB OT14, Ourlads OG6",
+      "Greg Johnson: pool OG; NDB C1, Ourlads OG1",
+      "Jake Guarnera: pool OG; NDB C14"
+    ],
+    "schoolConflicts": ["Bradyn Joiner: pool Purdue, NDB Florida State"],
+    "classConflicts": [
+      "Charles Jagusah: Ourlads SO* vs Notre Dame roster Senior",
+      "Evan Tengesdahl: Ourlads RS JR* vs Cincinnati roster Senior; may have eligibility left"
+    ]
+  },
+  "newCandidates": {
+    "byPosition": {
+      "OT": {"total": 41, "eligibleByClass": 35, "unverified": 4, "notEligible": 2},
+      "OG": {"total": 35, "eligibleByClass": 24, "unverified": 11, "notEligible": 0},
+      "C":  {"total": 10, "eligibleByClass": 10, "unverified": 0, "notEligible": 0}
+    },
+    "eligibleTotal": 69,
+    "unverifiedTotal": 15,
+    "notEligibleTotal": 2,
+    "eligibleAndNotPotentialUDFA": {
+      "OT": ["Melvin Siani", "Jesse Perry", "Ian Moore", "Desmeal Leigh", "Ryan Baer", "Champ Westbrooks", "Evan Link", "McKale Boley", "Guerby Lambert", "Howard Sampson", "Joe Cotton", "Anthony Donkoh", "Ben Murawski", "Ben Taylor-Whitfield", "Wilkin Formby", "Conner Moore"],
+      "OG": ["Shadre Hurst", "Wendell Moe Jr.", "Nick Del Grande"],
+      "C": ["Anthony Boswell", "Coleton Price", "Ashton Beers", "Ashton Craig", "Carson Hinzman"]
+    },
+    "notEligible": [
+      "Filiva'a Lokotui (Arizona State): official roster Freshman",
+      "Malcolm Johnson (Navy): official roster Sophomore, started as a freshman in 2025; also a service academy player"
+    ],
+    "likelyNotEligible": ["Marques Easley (Purdue): official roster Sophomore, no redshirt designation; kept UNVERIFIED"],
+    "unverified": ["Quinten Christensen", "Oyintare Porbeni", "Spencer Doan", "Freddie Pelling", "Alani Noa", "Patrick Kutas", "Evan Bushong", "Eryx Daugherty", "Daniel Calhoun", "Marques Easley", "Griffin Empey", "Zach Rice", "Jacob Maikkula", "Braydon Nelson", "Aidan Banfield"],
+    "eligibilityEvidenceMethod": "35 new players were read directly from official roster pages (FETCHED). 34 come from a search-engine index of the official school page (SEARCH_INDEX), because many Sidearm roster pages are JS-rendered and returned only the page title to the fetcher. Each record says which method was used."
+  },
+  "projectedPoolIfAllEligibleAdded": {
+    "note": "Pool OT 22 (incl. Siereveld) + 35 new eligible OT = 57; pool IOL 25 + 34 new eligible IOL = 59. This is above the 35-45 / 45-55 planning targets, but many new names are potentialUDFA or likely returning underclassmen. A sensible core addition is the eligible non-UDFA list above (16 OT, 8 IOL), plus selected seniors/graduates who are potentialUDFA, as deep depth.",
+    "otAfterCoreAdds": 38,
+    "iolAfterCoreAdds": 33
+  },
+  "sourcesAttempted": [
+    {"sourceId": "ndb-ot", "publisher": "NFL Draft Buzz", "status": "OK", "date": "2026-11-02..2026-11-18", "count": 55},
+    {"sourceId": "ndb-og", "publisher": "NFL Draft Buzz", "status": "OK", "date": "2026-11-02..2026-11-18", "count": 38},
+    {"sourceId": "ndb-c", "publisher": "NFL Draft Buzz", "status": "OK", "date": "2026-11-02..2026-11-03", "count": 22},
+    {"sourceId": "ourlads-ot", "publisher": "Ourlads", "status": "OK", "date": "2026-10-08", "count": 24},
+    {"sourceId": "ourlads-og", "publisher": "Ourlads", "status": "OK", "date": "2026-10-08", "count": 20},
+    {"sourceId": "ourlads-c", "publisher": "Ourlads", "status": "OK", "date": "2026-10-08", "count": 10},
+    {"sourceId": "pff-ot", "publisher": "PFF", "status": "OK (free top 5; Big Board behind PFF+ not accessed)", "date": "2026-04-28", "count": 5},
+    {"sourceId": "pff-iol", "publisher": "PFF", "status": "OK (free top 5; Big Board behind PFF+ not accessed)", "date": "2026-04-28", "count": 5},
+    {"sourceId": "atoz-ot", "publisher": "A to Z Sports", "status": "OK", "date": "2026-07-27", "count": 22},
+    {"sourceId": "atoz-iol", "publisher": "A to Z Sports", "status": "OK", "date": "2026-07-31", "count": 25},
+    {"sourceId": "clutch-ol", "publisher": "ClutchPoints", "status": "OK", "date": "2026-08-29", "count": 10},
+    {"sourceId": "yb-ot", "publisher": "Yardbarker", "status": "OK", "date": "2026-05-10", "count": 10},
+    {"sourceId": "gamehaus-ot", "publisher": "The Game Haus", "status": "OK (unranked watchlist)", "date": "2026-05-08", "count": 9},
+    {"sourceId": "si-fcs-ot", "publisher": "Sports Illustrated FCS", "status": "OK (unranked)", "date": "2026-07-12", "count": 7},
+    {"publisher": "EssentiallySports (top 5 IOL / top 5 OT)", "status": "FAILED: HTTP 410 Gone"},
+    {"publisher": "ESPN / Mel Kiper positional rankings", "status": "NOT ACCESSED: seen only via SportsGrid search result; ESPN+ likely paywalled"},
+    {"publisher": "Pro Football Network, The Draft Network, DraftTek, CBS Sports, Bleacher Report, The 33rd Team", "status": "NOT ATTEMPTED: web-search budget (200/turn) ran out before these boards could be located"},
+    {"publisher": "WalterFootball", "status": "EXCLUDED (prohibited source); appeared in search results, not opened"},
+    {"publisher": "Rimington Trophy watch list", "status": "PARTIAL: names seen only in search snippets (Moore, Nabou, Hershey); full list not fetched"},
+    {"publisher": "Senior Bowl / East-West Shrine invites", "status": "PARTIAL: no 2027 invite list found; individual mentions from school releases (Leigh Shrine invite; PJ Williams and Taylor-Whitfield on the Senior Bowl Top 300; Rahtrel Perry on the Shrine Bowl 1000 list)"}
+  ],
+  "openQuestions": [
+    "Declarations: no underclass declaration or return sweep was possible after the search budget ran out. Every record is NO_ANNOUNCEMENT_FOUND, which means none were seen, not that none exist. Re-run in mid/late December and January for underclassmen (Seaton, Lauck, Siereveld, Baker, Knapp, Okunlola, Paige, Perry, I. Moore, Westbrooks, Lambert, Donkoh, Boswell, Noa and others).",
+    "NFL Draft Buzz data quality: school logos often disagree with profile-URL slugs, and NDB lists two clearly ineligible players (Lokotui, Malcolm Johnson). Treat NDB-only candidates with caution.",
+    "TCU's bio reportedly cites a new NCAA age-based five-season eligibility model effective June 2026. If real, 'Senior' or 'Junior' labels may not map cleanly to remaining eligibility. Draft eligibility (3 years past HS) is unaffected, but the chance of a player returning to school is.",
+    "Official class not verified for 31 current-pool OL (mostly JS-rendered roster sites: Texas, Florida, Georgia, USC, Indiana, Minnesota, Oregon, Wisconsin, Michigan, Ohio State). Ourlads/NDB class labels are recorded as secondary evidence.",
+    "Bradyn Joiner's 2026 school (Purdue vs Florida State) needs confirmation.",
+    "Zach Rice's and Eryx Daugherty's 2026 schools are unconfirmed (NDB internal conflicts).",
+    "No source after mid-November 2026 was found. Late-season boards from PFN, TDN, CBS and PFF would improve rank evidence."
+  ]
+}

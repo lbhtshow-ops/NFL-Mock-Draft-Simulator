@@ -29,6 +29,8 @@ import { sortSessionPicks } from "../utils/draftRestart.js";
 import { registerMarketInventory } from "../data/footballIntelligence/market/MarketOrdering.js";
 import { getDraftClockSeconds, hasDraftCountdown, resolveBroadcastClockTransition, resolveBroadcastCpuDeliberation } from "../engines/draftRuntime/BroadcastDraftRuntimePolicy.js";
 import { createDraftAudioEventLedger, draftAudioEventId } from "../engines/draftRuntime/DraftAudioEventLedger.js";
+import { createDraftAudioOutput } from "../engines/draftRuntime/DraftAudioOutput.js";
+import { buildPositionFilterOptions, prospectMatchesPositionFilter } from "../engines/draftRuntime/ProspectPositionGroups.js";
 
 // BETA-08: the backend refuses to overwrite a pick that was already made (for example
 // by the same draft open in another tab). This copy of the draft is then stale and is
@@ -173,6 +175,8 @@ function Draft({ apiURL, resolveGovernedRecommendation = null }) {
     const [showConfirmRestartModal, setShowConfirmRestartModal] = useState(false);
     const [soundsMuted, setSoundsMuted] = useState(() => window.localStorage.getItem("lbht-draft-audio-muted") === "true");
     const [soundVolume, setSoundVolume] = useState(() => Number(window.localStorage.getItem("lbht-draft-audio-volume") || 0.7));
+    const draftAudioOutputRef = useRef(null);
+    if (!draftAudioOutputRef.current) draftAudioOutputRef.current = createDraftAudioOutput();
     const [lastCpuDecision, setLastCpuDecision] = useState(null);
     const [decisionTraces, setDecisionTraces] = useState(() => {
       try { return JSON.parse(window.sessionStorage.getItem(`p28-decision-traces:${draftId}`) || "[]"); }
@@ -264,7 +268,8 @@ function Draft({ apiURL, resolveGovernedRecommendation = null }) {
     useEffect(() => {
       window.localStorage.setItem("lbht-draft-audio-muted", String(soundsMuted));
       window.localStorage.setItem("lbht-draft-audio-volume", String(soundVolume));
-      [onTheClockSoundRef.current, draftPickSoundRef.current, tradeSoundRef.current, tradeOfferSoundRef.current].filter(Boolean).forEach(audio => { audio.volume = soundsMuted ? 0 : soundVolume; });
+      // BETA-09B3C: the output level (gain, or element volume where Web Audio is unavailable).
+      draftAudioOutputRef.current.setLevel(soundsMuted, soundVolume);
     }, [soundsMuted, soundVolume]);
 
     useEffect(() => {
@@ -308,25 +313,16 @@ function Draft({ apiURL, resolveGovernedRecommendation = null }) {
     };
 
     const [positionFilter, setPositionFilter] = useState({value: "ALL", label: "ALL"});
-    const positionOptions = [
-        {value: "ALL", label: "ALL"}, 
-        {value: "QB", label: "QB"},
-        {value: "RB", label: "RB"},
-        {value: "WR", label: "WR"},
-        {value: "TE", label: "TE"},
-        {value: "OT", label: "OT"},
-        {value: "IOL", label: "IOL"},
-        {value: "DE", label: "DE"},
-        {value: "DT", label: "DT"},
-        {value: "LB", label: "LB"},
-        {value: "CB", label: "CB"},
-        {value: "S", label: "S"},
-    ];
+    // BETA-09B3C/E: position groups (OT, IOL = guards + centers, OG, C, EDGE, DE, DT, LB; secondary positions).
+    const positionOptions = useMemo(() => {
+      const options = buildPositionFilterOptions(players);
+      return options.some((option) => option.value === positionFilter.value) ? options : [...options, positionFilter];
+    }, [players, positionFilter]);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedPlayerPreview, setSelectedPlayerPreview] = useState(null);
     const [isSearchHovered, setIsSearchHovered] = useState(false);
     const [isSearchFocused, setIsSearchFocused] = useState(false);
-    const filteredPlayers = [...players].filter(player => (positionFilter.value === "ALL" || player.position === positionFilter.value) && player.name.toLowerCase().includes(searchQuery.toLowerCase())).sort((a, b) => a.rank - b.rank);
+    const filteredPlayers = [...players].filter(player => prospectMatchesPositionFilter(player, positionFilter.value) && player.name.toLowerCase().includes(searchQuery.toLowerCase())).sort((a, b) => a.rank - b.rank);
 const getProspectDecisionDisplay = (player) => {
   const evaluation = player?.canonicalIntelligence?.evaluation || player?.evaluation || {};
   const grade = [evaluation?.grade, evaluation?.overallGrade, player?.overallGrade]
@@ -672,6 +668,10 @@ const tradeTeamPicks = getTradeAssets(tradeTeam);
 
         if (!isValid()) return;
 
+        // BETA-09B3C: resume the output if the browser suspended it, then play.
+        await draftAudioOutputRef.current.prepare();
+        if (!isValid()) return;
+
         await new Promise(resolve => {
           let finished = false;
           let watchdog;
@@ -713,13 +713,8 @@ const tradeTeamPicks = getTradeAssets(tradeTeam);
           watchdog = window.setTimeout(cancel, 30000);
 
           try {
-            const volume = Number(
-              p32AudioSettingsRef.current.volume
-            );
-
-            audio.volume = Number.isFinite(volume)
-              ? Math.min(1, Math.max(0, volume))
-              : 0.7;
+            // Level at play time, from the current setting (gain where routed).
+            draftAudioOutputRef.current.setLevel(false, p32AudioSettingsRef.current.volume);
 
             audio.currentTime = 0;
 
@@ -952,7 +947,8 @@ setPlayers(draftablePlayers);
         tradeSoundRef.current.preload = "auto";
         tradeOfferSoundRef.current = new Audio("/sounds/lbht-trade-offer.wav");
         tradeOfferSoundRef.current.preload = "auto";
-        [draftPickSoundRef.current, onTheClockSoundRef.current, tradeSoundRef.current, tradeOfferSoundRef.current].forEach(audio => { audio.volume = soundsMuted ? 0 : soundVolume; });
+        [draftPickSoundRef.current, onTheClockSoundRef.current, tradeSoundRef.current, tradeOfferSoundRef.current].forEach(audio => draftAudioOutputRef.current.register(audio));
+        draftAudioOutputRef.current.setLevel(soundsMuted, soundVolume);
         return () => {
           p32CancelAudio();
 
@@ -962,6 +958,7 @@ setPlayers(draftablePlayers);
             tradeSoundRef.current,
             tradeOfferSoundRef.current
           ].filter(Boolean).forEach(audio => {
+            draftAudioOutputRef.current.unregister(audio);
             audio.removeAttribute("src");
             audio.load();
           });
@@ -1067,6 +1064,8 @@ setPlayers(draftablePlayers);
         // If user has not interacted yet, add event listeners to enable sounds
         const handleUserInteraction = () => {
             userInteractedRef.current = true;
+            // BETA-09B3C: the audio output can only start inside a user gesture.
+            draftAudioOutputRef.current.unlock();
             if (
               !p32InitialUserPickAnnouncedRef.current &&
               currentPick?.id &&

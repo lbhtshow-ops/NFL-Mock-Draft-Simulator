@@ -2,13 +2,11 @@
 
 /* P35 desktop workspace: one scroll owner per primary pane. */
 @media (min-width:761px){
-  html:has(.p28-app-shell.is-draft),body:has(.p28-app-shell.is-draft),#root:has(.p28-app-shell.is-draft){height:100%;overflow:hidden;background:#050b13}
-  .p28-app-shell.is-draft{height:100dvh;min-height:0;overflow:hidden;background:#050b13}
-  .p28-app-shell.is-draft>.p28-app-shell__content{height:calc(100dvh - var(--lbht-site-header-height,74px));min-height:0;overflow:hidden;background:#050b13}
-  .p28-doc{height:100%;min-height:0;max-height:100%;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;padding-top:8px;padding-bottom:8px;background:#050b13}
-  .p28-doc .p28-doc-nav,.p28-doc .p28-news-wire,.p28-doc .p28-command-deck,.p28-doc>section[aria-label="Complete draft timeline"]{flex:0 0 auto}
-  .p28-doc .p28-operations-grid{height:auto;min-height:0;max-height:none;flex:1 1 0}
-  .p28-doc .p28-board-pane,.p28-doc .p28-workspace-pane{height:100%;min-height:0;overflow:hidden}
+  /* BETA-09B3E: the viewport-containment declarations that stood here (html/body/#root
+     overflow:hidden, fixed-height shell, content, doc, grid and panes) were superseded by the
+     approved P35-R4 desktop layer in p28-active.css (document scroll). In production builds
+     this file loads after p28-active.css, so the stale containment won and locked page
+     scrolling. They are removed so the approved layout applies in every load order. */
   .p28-doc .p28-workspace-pane>nav{grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;top:0;z-index:40}
   .p28-doc .p28-workspace-pane>nav button{min-width:0;min-height:42px;padding:8px 6px;white-space:nowrap;font-size:.7rem}
   .p28-doc .p28-board-list,.p28-doc .p28-workspace-content{overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#486982 #08121c}

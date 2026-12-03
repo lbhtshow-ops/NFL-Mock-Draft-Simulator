@@ -77,7 +77,8 @@ check("E: silent baseline on load/refresh kept", draft.includes("if (knownIds ==
 // BETA-08: the Standard/Express pause hold is taken between the sound and the popup (same tick).
 check("E: sound and popup raised together", /p32QueueAudio\([\s\S]{0,200}TRADE_OFFER[\s\S]{0,120}\);\s*(\/\/[^\n]*\n\s*if \(draftMode === "standard" \|\| draftMode === "express"\) acquirePauseHold\("offer"\);\s*)?setTradeOfferNotice\(\{ offer: fresh\[0\]/.test(draft.replace(/\r/g, "")));
 check("E: popup never outlives its offer", draft.includes("if (!incomingTradeOffers.some((offer) => offer.id === offerId) || dismissedIncomingOfferIds.has(offerId)) setTradeOfferNotice(null);"));
-check("E: completed user trades announce in all modes; CPU-to-CPU Broadcast only", draft.includes('if (draftMode === "broadcast" || !autonomous) setBroadcastAnnouncement({ type: "TRADE_COMPLETED"'));
+// BETA-09B3 expressed the same gate as a named constant (announceTrade); both forms are accepted.
+check("E: completed user trades announce in all modes; CPU-to-CPU Broadcast only", draft.includes('if (draftMode === "broadcast" || !autonomous) setBroadcastAnnouncement({ type: "TRADE_COMPLETED"') || (draft.includes('const announceTrade = draftMode === "broadcast" || !autonomous;') && draft.includes('if (announceTrade) setBroadcastAnnouncement({ type: "TRADE_COMPLETED"')));
 check("E: trade engine unchanged", sha("src/engines/tradeIntelligence/MDSTradeIntelligenceEngine.js") === "e869b6b492190de200d8299204aacff09be9aab434891bed9f30b1905c9b4284");
 check("E: CPU selection policy unchanged", sha("src/engines/cpuSelection/CanonicalNFLCPUSelectionPolicyService.js") === "0418d4e0dc0f89c1ee3ee21d3ff1ff34dbbe00bfef32f35261797d5f5839421f");
 

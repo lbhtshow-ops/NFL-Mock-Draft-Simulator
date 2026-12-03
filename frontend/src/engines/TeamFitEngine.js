@@ -34,6 +34,16 @@ function combineNeedSignals({ position, needMultiplier, currentNeedMultiplier, c
     : { combinedNeedMultiplier: need, combinedNeedSource: "rosterNeed" };
 }
 
+// BETA-09B3E (owner-authorized): team needs, preferences and priorities are keyed by IOL
+// and OT. Guards, centers and generic OL labels count toward IOL; LT/RT/T toward OT.
+// Before this, OG/C/OL prospects matched no interior-line need.
+const NEED_POSITION_ALIASES = { OL: "IOL", OG: "IOL", G: "IOL", LG: "IOL", RG: "IOL", C: "IOL", OC: "IOL", T: "OT", LT: "OT", RT: "OT" };
+
+export function needPositionFor(position) {
+  const key = String(position || "").trim().toUpperCase();
+  return NEED_POSITION_ALIASES[key] || position;
+}
+
 function getPickRound(pick) {
   return pick?.round || pick?.draft_pick?.round || 1;
 }
@@ -85,6 +95,7 @@ export function getTeamFitMultiplier({
 }) {
   const teamAbbreviation = getTeamAbbreviation(team);
   const position = evaluatedPlayer?.position || "UNKNOWN";
+  const needPosition = needPositionFor(position);
 
   const positionValue = getPositionValue(position);
 
@@ -92,19 +103,19 @@ export function getTeamFitMultiplier({
     needMultiplier,
     derivedNeedScore,
     needSource,
-  } = getBestNeedMultiplier(position, teamAbbreviation);
+  } = getBestNeedMultiplier(needPosition, teamAbbreviation);
 
   const currentNeedMultiplier = getCurrentNeedMultiplier(
-    position,
+    needPosition,
     team
   );
-  const currentTeamContext = getCurrentTeamPositionContext(position, team);
+  const currentTeamContext = getCurrentTeamPositionContext(needPosition, team);
 
   const tierMultiplier = getTierMultiplier(evaluatedPlayer);
 
   const positionPreference = getPositionPreference(
     teamAbbreviation,
-    position
+    needPosition
   );
 
   const positionPreferenceMultiplier =
@@ -118,7 +129,7 @@ export function getTeamFitMultiplier({
   let duplicatePositionMultiplier = 1;
 
   const normalizedPosition = String(position).trim().toUpperCase();
-  const positionAliases = { DE: "EDGE", DL: "DT", OL: "IOL" };
+  const positionAliases = { DE: "EDGE", DL: "DT", ...NEED_POSITION_ALIASES };
   const draftedPosition = positionAliases[normalizedPosition] || normalizedPosition;
   const drafted = positionsDrafted instanceof Set
     ? [...positionsDrafted].some((value) => {
@@ -145,7 +156,7 @@ export function getTeamFitMultiplier({
 
   const roundMultiplier = getPickRound(pick) >= 4 ? 0.96 : 1;
   const { combinedNeedMultiplier, combinedNeedSource } = combineNeedSignals({
-    position,
+    position: needPosition,
     needMultiplier,
     currentNeedMultiplier,
     currentTeamContext,

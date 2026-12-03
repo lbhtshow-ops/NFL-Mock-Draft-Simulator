@@ -11,7 +11,9 @@ const CONTRACT_VERSION = "SIE-DRAFT-DECISION-1.0.0";
 function normalizePosition(position) {
   if (position === "DE") return "EDGE";
   if (position === "DL") return "DT";
-  if (position === "OL") return "IOL";
+  // BETA-09B3E: guards, centers and generic OL share the IOL need key; LT/RT/T map to OT.
+  if (["OL", "OG", "G", "LG", "RG", "C", "OC"].includes(position)) return "IOL";
+  if (["T", "LT", "RT"].includes(position)) return "OT";
   return position || null;
 }
 

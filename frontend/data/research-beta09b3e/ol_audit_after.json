@@ -1,0 +1,4803 @@
+{
+  "contract": "Beta09B3EOffensiveLineAudit",
+  "generatedAt": "2026-12-03T05:05:53.352Z",
+  "playersSource": "production_players_2027_snapshot_20261203.json",
+  "counts": {
+    "apiOlRows": 81,
+    "apiOlLabels": {
+      "IOL": 2,
+      "OT": 44,
+      "C": 15,
+      "OG": 20
+    },
+    "draftableOlLabels": {
+      "C": 16,
+      "OT": 43,
+      "OG": 21
+    },
+    "bigBoardV9ExactMatch": {
+      "OT": 43,
+      "IOL": 0
+    },
+    "bigBoardCurrent": {
+      "OT": 45,
+      "IOL": 43,
+      "OG": 26,
+      "C": 18
+    },
+    "verdicts": {
+      "PROPOSED_PRIMARY_CORRECTION": 3,
+      "CONSISTENT": 66,
+      "SECONDARY_POSITION": 12
+    },
+    "missingEligibleInterior": 22,
+    "missingEligibleTackles": 13
+  },
+  "guardsOrCentersRecordedAsTackles": [
+    {
+      "name": "Brandon Baker",
+      "applicationProspectRef": "app-prospect:2027:brandon-baker",
+      "id": 4,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 2,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 6,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 4,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 7,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "OG: NDB OG6, Ourlads OG4; AtoZ IOL7 (tackle moving to RG). Current pool lists OT.",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "PROPOSED_PRIMARY_CORRECTION",
+      "proposedPrimary": "OG",
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:brandon-baker",
+        "displayName": "Brandon Baker",
+        "position": "OG",
+        "secondaryPositions": [],
+        "basis": "MAJORITY_GUARD_EVIDENCE",
+        "evidence": [
+          {
+            "sourceId": "ndb-og",
+            "listed": "OG 6",
+            "source": "NFL Draft Buzz 2027 OG rankings (updated 2026-11-03)"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "listed": "OG 4",
+            "source": "Ourlads 2027 OG preview (2026-10-08)"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "listed": "IOL 7 (tackle moving to RG)",
+            "source": "A to Z Sports 2027 IOL rankings (2026-07-31)"
+          },
+          {
+            "source": "Texas Athletics official bio",
+            "listed": "2026 right-guard starts"
+          }
+        ]
+      }
+    }
+  ],
+  "tacklesRecordedAsInterior": [
+    {
+      "name": "Austin Siereveld",
+      "applicationProspectRef": "app-prospect:2027:austin-siereveld",
+      "id": 39,
+      "layers": {
+        "api": "IOL",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": false
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "IOL",
+        "currentFilters": [
+          "IOL"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 5,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 6,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "pff-ot",
+            "scope": "OT",
+            "rank": 5,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 7,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 6,
+            "publishedAt": "2026-07-31"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 5,
+            "publishedAt": "2026-05-10"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT6, PFF OT5, Ourlads OT7, Yardbarker OT5, Game Haus; AtoZ IOL 6 (tackle moving to guard). Current pool lists IOL.",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "PROPOSED_PRIMARY_CORRECTION",
+      "proposedPrimary": "OT",
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:austin-siereveld",
+        "displayName": "Austin Siereveld",
+        "position": "OT",
+        "secondaryPositions": [
+          "IOL"
+        ],
+        "basis": "MAJORITY_TACKLE_EVIDENCE",
+        "evidence": [
+          {
+            "sourceId": "ndb-ot",
+            "listed": "OT 6",
+            "source": "NFL Draft Buzz 2027 OT rankings (updated 2026-11-18)"
+          },
+          {
+            "sourceId": "pff-ot",
+            "listed": "OT 5",
+            "source": "PFF early 2027 OT rankings (2026-04-28)"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "listed": "OT 7",
+            "source": "Ourlads 2027 OT preview (2026-10-08)"
+          },
+          {
+            "sourceId": "yb-ot",
+            "listed": "OT 5",
+            "source": "Yardbarker 2027 OT top 10 (2026-05-10)"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "listed": "OT",
+            "source": "The Game Haus 2027 OT watchlist (2026-05-08)"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "listed": "IOL 6 (tackle moving to guard)",
+            "source": "A to Z Sports 2027 IOL rankings (2026-07-31)"
+          }
+        ]
+      }
+    }
+  ],
+  "layerMismatches": [],
+  "rows": [
+    {
+      "name": "Iapani Laloulu",
+      "applicationProspectRef": "app-prospect:2027:iapani-laloulu",
+      "id": 108,
+      "layers": {
+        "api": "IOL",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "IOL",
+        "currentFilters": [
+          "IOL"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 2,
+          "IOL": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 2,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "pff-iol",
+            "scope": "IOL",
+            "rank": 2,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 1,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 13,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "C in all sources",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "PROPOSED_PRIMARY_CORRECTION",
+      "proposedPrimary": "C",
+      "proposedSecondaryPositions": [
+        "C"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:iapani-laloulu",
+        "displayName": "Iapani Laloulu",
+        "position": "C",
+        "secondaryPositions": [],
+        "basis": "GENERIC_IOL_RESOLVED_UNANIMOUS",
+        "evidence": [
+          {
+            "sourceId": "ndb-c",
+            "listed": "C 2",
+            "source": "NFL Draft Buzz 2027 C rankings (updated 2026-11-03)"
+          },
+          {
+            "sourceId": "ourlads-c",
+            "listed": "C 1",
+            "source": "Ourlads 2027 C preview (2026-10-08)"
+          },
+          {
+            "sourceId": "pff-iol",
+            "listed": "IOL 2",
+            "source": "PFF early 2027 IOL rankings (2026-04-28)"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "listed": "IOL 13",
+            "source": "A to Z Sports 2027 IOL rankings (2026-07-31)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Zereoue Williams",
+      "applicationProspectRef": "app-prospect:2027:zereoue-williams",
+      "id": 343,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 10,
+            "publishedAt": "2026-11-18"
+          }
+        ],
+        "positionEvidence": "NDB OT10 only",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Austin Siereveld",
+      "applicationProspectRef": "app-prospect:2027:austin-siereveld",
+      "id": 39,
+      "layers": {
+        "api": "IOL",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": false
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "IOL",
+        "currentFilters": [
+          "IOL"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 5,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 6,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "pff-ot",
+            "scope": "OT",
+            "rank": 5,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 7,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 6,
+            "publishedAt": "2026-07-31"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 5,
+            "publishedAt": "2026-05-10"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT6, PFF OT5, Ourlads OT7, Yardbarker OT5, Game Haus; AtoZ IOL 6 (tackle moving to guard). Current pool lists IOL.",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "PROPOSED_PRIMARY_CORRECTION",
+      "proposedPrimary": "OT",
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:austin-siereveld",
+        "displayName": "Austin Siereveld",
+        "position": "OT",
+        "secondaryPositions": [
+          "IOL"
+        ],
+        "basis": "MAJORITY_TACKLE_EVIDENCE",
+        "evidence": [
+          {
+            "sourceId": "ndb-ot",
+            "listed": "OT 6",
+            "source": "NFL Draft Buzz 2027 OT rankings (updated 2026-11-18)"
+          },
+          {
+            "sourceId": "pff-ot",
+            "listed": "OT 5",
+            "source": "PFF early 2027 OT rankings (2026-04-28)"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "listed": "OT 7",
+            "source": "Ourlads 2027 OT preview (2026-10-08)"
+          },
+          {
+            "sourceId": "yb-ot",
+            "listed": "OT 5",
+            "source": "Yardbarker 2027 OT top 10 (2026-05-10)"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "listed": "OT",
+            "source": "The Game Haus 2027 OT watchlist (2026-05-08)"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "listed": "IOL 6 (tackle moving to guard)",
+            "source": "A to Z Sports 2027 IOL rankings (2026-07-31)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PJ Williams",
+      "applicationProspectRef": "app-prospect:2027:pj-williams",
+      "id": 35,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 9,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 10,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 6,
+            "publishedAt": "2026-07-27"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 9,
+            "publishedAt": "2026-08-29"
+          }
+        ],
+        "positionEvidence": "OT in all sources",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:pj-williams",
+        "displayName": "PJ Williams",
+        "position": "OT",
+        "secondaryPositions": [],
+        "basis": "SCHOOL_OL_RESOLVED_UNANIMOUS",
+        "evidence": [
+          {
+            "sourceId": "ndb-ot",
+            "listed": "OT 9",
+            "source": "NFL Draft Buzz 2027 OT rankings (updated 2026-11-18)"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "listed": "OT 10",
+            "source": "Ourlads 2027 OT preview (2026-10-08)"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "listed": "OT 6",
+            "source": "A to Z Sports 2027 OT rankings (2026-07-27)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Jordan Seaton",
+      "applicationProspectRef": "app-prospect:2027:jordan-seaton",
+      "id": 3,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 6,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 2,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "pff-ot",
+            "scope": "OT",
+            "rank": 4,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 2,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 3,
+            "publishedAt": "2026-07-27"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 2,
+            "publishedAt": "2026-08-29"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 6,
+            "publishedAt": "2026-05-10"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT in all sources; LSU roster lists Offensive Tackle",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Melvin Siani",
+      "applicationProspectRef": "app-prospect:2027:melvin-siani",
+      "id": 349,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 12,
+            "publishedAt": "2026-11-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 5,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT12, AtoZ OT5; Texas game notes show RT and LT starts",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:melvin-siani",
+        "displayName": "Melvin Siani",
+        "position": "OT",
+        "secondaryPositions": [],
+        "basis": "SCHOOL_OL_RESOLVED_UNANIMOUS",
+        "evidence": [
+          {
+            "sourceId": "ndb-ot",
+            "listed": "OT 12",
+            "source": "NFL Draft Buzz 2027 OT rankings (updated 2026-11-18)"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "listed": "OT 5",
+            "source": "A to Z Sports 2027 OT rankings (2026-07-27)"
+          },
+          {
+            "source": "Texas Athletics game notes",
+            "listed": "RT and LT starts"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Brandon Baker",
+      "applicationProspectRef": "app-prospect:2027:brandon-baker",
+      "id": 4,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 2,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 6,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 4,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 7,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "OG: NDB OG6, Ourlads OG4; AtoZ IOL7 (tackle moving to RG). Current pool lists OT.",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "PROPOSED_PRIMARY_CORRECTION",
+      "proposedPrimary": "OG",
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:brandon-baker",
+        "displayName": "Brandon Baker",
+        "position": "OG",
+        "secondaryPositions": [],
+        "basis": "MAJORITY_GUARD_EVIDENCE",
+        "evidence": [
+          {
+            "sourceId": "ndb-og",
+            "listed": "OG 6",
+            "source": "NFL Draft Buzz 2027 OG rankings (updated 2026-11-03)"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "listed": "OG 4",
+            "source": "Ourlads 2027 OG preview (2026-10-08)"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "listed": "IOL 7 (tackle moving to RG)",
+            "source": "A to Z Sports 2027 IOL rankings (2026-07-31)"
+          },
+          {
+            "source": "Texas Athletics official bio",
+            "listed": "2026 right-guard starts"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Anthony Boswell",
+      "applicationProspectRef": "app-prospect:2027:anthony-boswell",
+      "id": 351,
+      "layers": {
+        "api": "C",
+        "expansionPackage": "C",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 3,
+            "publishedAt": "2026-11-03"
+          }
+        ],
+        "positionEvidence": "NDB C3; Houston notes: C",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Jesse Perry",
+      "applicationProspectRef": "app-prospect:2027:jesse-perry",
+      "id": 353,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 15,
+            "publishedAt": "2026-11-18"
+          }
+        ],
+        "positionEvidence": "NDB OT15; Tennessee bio: 18 starts RT, 5 RG",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Evan Link",
+      "applicationProspectRef": "app-prospect:2027:evan-link",
+      "id": 354,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 28,
+            "publishedAt": "2026-11-18"
+          }
+        ],
+        "positionEvidence": "NDB OT28; Michigan notes list LG/T, 27 of 28 starts at tackle",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "McKale Boley",
+      "applicationProspectRef": "app-prospect:2027:mckale-boley",
+      "id": 362,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT",
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2,
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 30,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 7,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 12,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT30, AtoZ OT12; OG: Ourlads OG7",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "OG"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:mckale-boley",
+        "displayName": "McKale Boley",
+        "position": null,
+        "secondaryPositions": [
+          "OG"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "ourlads-og",
+            "listed": "OG 7",
+            "source": "Ourlads 2027 OG preview (2026-10-08)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Howard Sampson",
+      "applicationProspectRef": "app-prospect:2027:howard-sampson",
+      "id": 364,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 34,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 18,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 20,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT34, Ourlads OT18, AtoZ OT20; LT",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Shadre Hurst",
+      "applicationProspectRef": "app-prospect:2027:shadre-hurst",
+      "id": 365,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": "OG",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 2,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 5,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 10,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 12,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "OG: NDB OG5, Ourlads OG10, AtoZ G; Houston LG",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Ryan Baer",
+      "applicationProspectRef": "app-prospect:2027:ryan-baer",
+      "id": 367,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 23,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 16,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 19,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT23, Ourlads OT16, AtoZ OT19; Pitt notes RT",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Carter Smith",
+      "applicationProspectRef": "app-prospect:2027:carter-smith",
+      "id": 22,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT",
+          "IOL"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 5,
+          "IOL": 1,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 4,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "pff-ot",
+            "scope": "OT",
+            "rank": 1,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 4,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 3,
+            "publishedAt": "2026-07-31"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 6,
+            "publishedAt": "2026-08-29"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 1,
+            "publishedAt": "2026-05-10"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT: NDB, PFF, Ourlads, ClutchPoints, Yardbarker; AtoZ ranks him on its IOL list (projects inside, esp. center)",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "IOL"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:carter-smith",
+        "displayName": "Carter Smith",
+        "position": null,
+        "secondaryPositions": [
+          "IOL"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "atoz-iol",
+            "listed": "IOL 3 (projects inside, especially center)",
+            "source": "A to Z Sports 2027 IOL rankings (2026-07-31)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Carson Hinzman",
+      "applicationProspectRef": "app-prospect:2027:carson-hinzman",
+      "id": 370,
+      "layers": {
+        "api": "C",
+        "expansionPackage": "C",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 2,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 13,
+            "publishedAt": "2026-11-02"
+          },
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 9,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 21,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "C: NDB C13, Ourlads C9; IOL AtoZ 21",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Coleton Price",
+      "applicationProspectRef": "app-prospect:2027:coleton-price",
+      "id": 371,
+      "layers": {
+        "api": "C",
+        "expansionPackage": "C",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 8,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 10,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "C: NDB C8, Ourlads C10",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Cayden Green",
+      "applicationProspectRef": "app-prospect:2027:cayden-green",
+      "id": 26,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT",
+          "IOL"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 5,
+          "IOL": 1,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 1,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "pff-ot",
+            "scope": "OT",
+            "rank": 3,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 5,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 9,
+            "publishedAt": "2026-07-31"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 3,
+            "publishedAt": "2026-08-29"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 3,
+            "publishedAt": "2026-05-10"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT: NDB, PFF, Ourlads, ClutchPoints, Yardbarker; AtoZ ranks him IOL 9 (guard/tackle experience)",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "IOL"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:cayden-green",
+        "displayName": "Cayden Green",
+        "position": null,
+        "secondaryPositions": [
+          "IOL"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "atoz-iol",
+            "listed": "IOL 9 (guard and tackle experience)",
+            "source": "A to Z Sports 2027 IOL rankings (2026-07-31)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Anthony Donkoh",
+      "applicationProspectRef": "app-prospect:2027:anthony-donkoh",
+      "id": 372,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT",
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1,
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 36,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 9,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT36; OG: Ourlads OG9",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "OG"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:anthony-donkoh",
+        "displayName": "Anthony Donkoh",
+        "position": null,
+        "secondaryPositions": [
+          "OG"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "ourlads-og",
+            "listed": "OG 9",
+            "source": "Ourlads 2027 OG preview (2026-10-08)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ben Murawski",
+      "applicationProspectRef": "app-prospect:2027:ben-murawski",
+      "id": 374,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 37,
+            "publishedAt": "2026-11-02"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 12,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT37, Ourlads OT12; LT at UConn 2025",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Ian Moore",
+      "applicationProspectRef": "app-prospect:2027:ian-moore",
+      "id": 375,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 19,
+            "publishedAt": "2026-11-18"
+          }
+        ],
+        "positionEvidence": "NDB OT19",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Wilkin Formby",
+      "applicationProspectRef": "app-prospect:2027:wilkin-formby",
+      "id": 381,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT",
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1,
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 8,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 15,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OT: Ourlads OT15; OG: NDB OG8",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "OG"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:wilkin-formby",
+        "displayName": "Wilkin Formby",
+        "position": null,
+        "secondaryPositions": [
+          "OG"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "ndb-og",
+            "listed": "OG 8",
+            "source": "NFL Draft Buzz 2027 OG rankings (updated 2026-11-03)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trevor Goosby",
+      "applicationProspectRef": "app-prospect:2027:trevor-goosby",
+      "id": 38,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 6,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 3,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "pff-ot",
+            "scope": "OT",
+            "rank": 2,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 1,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 2,
+            "publishedAt": "2026-07-27"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 1,
+            "publishedAt": "2026-08-29"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 2,
+            "publishedAt": "2026-05-10"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT in every source (NDB OT3, PFF OT2, Ourlads OT1, AtoZ OT2, ClutchPoints OL1, Yardbarker OT2)",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Paki Finau",
+      "applicationProspectRef": "app-prospect:2027:paki-finau",
+      "id": 383,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 33,
+            "publishedAt": "2026-11-18"
+          }
+        ],
+        "positionEvidence": "NDB OT33",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Makilan Thomas",
+      "applicationProspectRef": "app-prospect:2027:makilan-thomas",
+      "id": 384,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": "OG",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 9,
+            "publishedAt": "2026-11-03"
+          }
+        ],
+        "positionEvidence": "NDB OG9",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Desmeal Leigh",
+      "applicationProspectRef": "app-prospect:2027:desmeal-leigh",
+      "id": 390,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 20,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 9,
+            "publishedAt": "2026-07-27"
+          },
+          {
+            "sourceId": "si-fcs-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-07-12"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT20, AtoZ OT9, SI FCS list; YSU notes: LT",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Drew Evans",
+      "applicationProspectRef": "app-prospect:2027:drew-evans",
+      "id": 395,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": "OG",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 17,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 22,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "OG: Ourlads OG17; AtoZ IOL22 (G, some C)",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Phillip Daniels",
+      "applicationProspectRef": "app-prospect:2027:phillip-daniels",
+      "id": 396,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 42,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB OT42",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Ashton Beers",
+      "applicationProspectRef": "app-prospect:2027:ashton-beers",
+      "id": 398,
+      "layers": {
+        "api": "C",
+        "expansionPackage": "C",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 6,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 8,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "C: Ourlads C6; IOL AtoZ 8; Minnesota starting C",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Ashton Craig",
+      "applicationProspectRef": "app-prospect:2027:ashton-craig",
+      "id": 399,
+      "layers": {
+        "api": "C",
+        "expansionPackage": "C",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 7,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 20,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "C: Ourlads C7, AtoZ IOL20",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Trevor Lauck",
+      "applicationProspectRef": "app-prospect:2027:trevor-lauck",
+      "id": 60,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 5,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 5,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 3,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 1,
+            "publishedAt": "2026-07-27"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 5,
+            "publishedAt": "2026-08-29"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 7,
+            "publishedAt": "2026-05-10"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT in all sources",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Lance Heard",
+      "applicationProspectRef": "app-prospect:2027:lance-heard",
+      "id": 72,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 7,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 9,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 14,
+            "publishedAt": "2026-07-27"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 10,
+            "publishedAt": "2026-08-29"
+          }
+        ],
+        "positionEvidence": "OT in all sources",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Samson Okunlola",
+      "applicationProspectRef": "app-prospect:2027:samson-okunlola",
+      "id": 73,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "OT",
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1,
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 14,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 6,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OG: Ourlads OG6 (pool OG); OT: NDB OT14",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "OT"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:samson-okunlola",
+        "displayName": "Samson Okunlola",
+        "position": null,
+        "secondaryPositions": [
+          "OT"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "ndb-ot",
+            "listed": "OT 14",
+            "source": "NFL Draft Buzz 2027 OT rankings (updated 2026-11-18)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Andrew Sprague",
+      "applicationProspectRef": "app-prospect:2027:andrew-sprague",
+      "id": 77,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 18,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 11,
+            "publishedAt": "2026-07-27"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 4,
+            "publishedAt": "2026-05-10"
+          }
+        ],
+        "positionEvidence": "OT: NDB, AtoZ, Yardbarker",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Jacarrius Peak",
+      "applicationProspectRef": "app-prospect:2027:jacarrius-peak",
+      "id": 81,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 4
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 8,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 6,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 10,
+            "publishedAt": "2026-07-27"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT in all sources",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Cash Cleveland",
+      "applicationProspectRef": "app-prospect:2027:cash-cleveland",
+      "id": 424,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": "OG",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 32,
+            "publishedAt": "2026-11-02"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 23,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "NDB OG32; AtoZ IOL23; TTU: backup C and both G spots",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Joe Brunner",
+      "applicationProspectRef": "app-prospect:2027:joe-brunner",
+      "id": 425,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": "OG",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "OT",
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1,
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 10,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 24,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OG: NDB OG10; OT: Ourlads OT24; Indiana bio: RG / LG starts",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "OT"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:joe-brunner",
+        "displayName": "Joe Brunner",
+        "position": null,
+        "secondaryPositions": [
+          "OT"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "ourlads-ot",
+            "listed": "OT 24",
+            "source": "Ourlads 2027 OT preview (2026-10-08)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nick Del Grande",
+      "applicationProspectRef": "app-prospect:2027:nick-del-grande",
+      "id": 426,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": "OG",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 13,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OG: Ourlads OG13; Duke projected starting LT in 2026",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Wendell Moe Jr.",
+      "applicationProspectRef": "app-prospect:2027:wendell-moe-jr",
+      "id": 427,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": "OG",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 19,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 10,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "OG: Ourlads OG19; IOL AtoZ 10",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Andrew Gentry",
+      "applicationProspectRef": "app-prospect:2027:andrew-gentry",
+      "id": 428,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 55,
+            "publishedAt": "2026-11-02"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 21,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT55, AtoZ OT21",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Luke Montgomery",
+      "applicationProspectRef": "app-prospect:2027:luke-montgomery",
+      "id": 86,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 2,
+          "IOL": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 4,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "pff-iol",
+            "scope": "IOL",
+            "rank": 5,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 3,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 14,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "OG: NDB OG4, Ourlads OG3; IOL: PFF, AtoZ",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Ben Taylor-Whitfield",
+      "applicationProspectRef": "app-prospect:2027:ben-taylor-whitfield",
+      "id": 429,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 53,
+            "publishedAt": "2026-11-02"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 13,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT53, AtoZ OT13",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Champ Westbrooks",
+      "applicationProspectRef": "app-prospect:2027:champ-westbrooks",
+      "id": 430,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 24,
+            "publishedAt": "2026-11-18"
+          }
+        ],
+        "positionEvidence": "NDB OT24",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Conner Moore",
+      "applicationProspectRef": "app-prospect:2027:conner-moore",
+      "id": 431,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 15,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "AtoZ OT15; MSU: both tackle spots, mostly RT",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Elijah Pritchett",
+      "applicationProspectRef": "app-prospect:2027:elijah-pritchett",
+      "id": 432,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 27,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 21,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 22,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT27, Ourlads OT21, AtoZ OT22",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Guerby Lambert",
+      "applicationProspectRef": "app-prospect:2027:guerby-lambert",
+      "id": 433,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 32,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 17,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT32, AtoZ OT17",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Joe Cotton",
+      "applicationProspectRef": "app-prospect:2027:joe-cotton",
+      "id": 434,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 35,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 20,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 16,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT35, Ourlads OT20, AtoZ OT16",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Joseph Borjon",
+      "applicationProspectRef": "app-prospect:2027:joseph-borjon",
+      "id": 435,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 46,
+            "publishedAt": "2026-11-02"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 23,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OT: NDB OT46, Ourlads OT23; SDSU LT",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Joshua Sales Jr.",
+      "applicationProspectRef": "app-prospect:2027:joshua-sales-jr",
+      "id": 436,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": "OT",
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 52,
+            "publishedAt": "2026-11-02"
+          },
+          {
+            "sourceId": "si-fcs-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-07-12"
+          }
+        ],
+        "positionEvidence": "NDB OT52, SI FCS list",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Kade Pieper",
+      "applicationProspectRef": "app-prospect:2027:kade-pieper",
+      "id": 95,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 2,
+          "IOL": 2,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 1,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "pff-iol",
+            "scope": "IOL",
+            "rank": 1,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 2,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 1,
+            "publishedAt": "2026-07-31"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 7,
+            "publishedAt": "2026-08-29"
+          }
+        ],
+        "positionEvidence": "OG: NDB OG1, Ourlads OG2; G/C: PFF IOL1 (expected to start at C in 2026); C: AtoZ IOL1, ClutchPoints C",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Evan Tengesdahl",
+      "applicationProspectRef": "app-prospect:2027:evan-tengesdahl",
+      "id": 96,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 2,
+          "IOL": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 3,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "pff-iol",
+            "scope": "IOL",
+            "rank": 3,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 5,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 5,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "OG: NDB OG3, Ourlads OG5, AtoZ G; IOL: PFF",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Greg Johnson",
+      "applicationProspectRef": "app-prospect:2027:greg-johnson",
+      "id": 111,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1,
+          "OG": 1,
+          "IOL": 1,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 1,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 1,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 2,
+            "publishedAt": "2026-07-31"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 8,
+            "publishedAt": "2026-08-29"
+          }
+        ],
+        "positionEvidence": "OG: Ourlads OG1, ClutchPoints OG; C: NDB C1; AtoZ IOL2 (C/G)",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "C"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:greg-johnson",
+        "displayName": "Greg Johnson",
+        "position": null,
+        "secondaryPositions": [
+          "C"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "ndb-c",
+            "listed": "C 1",
+            "source": "NFL Draft Buzz 2027 C rankings (updated 2026-11-03)"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "listed": "IOL 2 (C/G)",
+            "source": "A to Z Sports 2027 IOL rankings (2026-07-31)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Anthonie Knapp",
+      "applicationProspectRef": "app-prospect:2027:anthonie-knapp",
+      "id": 114,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT",
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1,
+          "OT": 2,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 2,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 14,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 4,
+            "publishedAt": "2026-07-31"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT: Ourlads OT14, Game Haus; OG: NDB OG2; AtoZ IOL4 (moving to LG). Current pool OT.",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "OG",
+        "IOL"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:anthonie-knapp",
+        "displayName": "Anthonie Knapp",
+        "position": "OT",
+        "secondaryPositions": [
+          "OG"
+        ],
+        "basis": "SCHOOL_OL_RESOLVED_RECORDED_TACKLE_KEPT_ON_SPLIT",
+        "evidence": [
+          {
+            "sourceId": "ourlads-ot",
+            "listed": "OT 14",
+            "source": "Ourlads 2027 OT preview (2026-10-08)"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "listed": "OT",
+            "source": "The Game Haus 2027 OT watchlist (2026-05-08)"
+          },
+          {
+            "sourceId": "ndb-og",
+            "listed": "OG 2",
+            "source": "NFL Draft Buzz 2027 OG rankings (updated 2026-11-03)"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "listed": "IOL 4 (moving to LG)",
+            "source": "A to Z Sports 2027 IOL rankings (2026-07-31)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Justin Evans",
+      "applicationProspectRef": "app-prospect:2027:justin-evans",
+      "id": 127,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "OG",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 2,
+          "IOL": 2,
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 4,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "pff-iol",
+            "scope": "IOL",
+            "rank": 4,
+            "publishedAt": "2026-04-28"
+          },
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 3,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 15,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 15,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "C: NDB C4, Ourlads C3; OG: Ourlads OG15; PFF G/C (moved guard to center)",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "OG"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:justin-evans",
+        "displayName": "Justin Evans",
+        "position": null,
+        "secondaryPositions": [
+          "OG"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "ourlads-og",
+            "listed": "OG 15",
+            "source": "Ourlads 2027 OG preview (2026-10-08)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Blake Frazier",
+      "applicationProspectRef": "app-prospect:2027:blake-frazier",
+      "id": 146,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 22,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 8,
+            "publishedAt": "2026-05-10"
+          }
+        ],
+        "positionEvidence": "OT: NDB, Yardbarker",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Drew Bobo",
+      "applicationProspectRef": "app-prospect:2027:drew-bobo",
+      "id": 152,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 2,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 6,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 5,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 17,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "C: NDB C6, Ourlads C5; IOL AtoZ",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Braelin Moore",
+      "applicationProspectRef": "app-prospect:2027:braelin-moore",
+      "id": 154,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 2,
+          "IOL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 5,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 2,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-iol",
+            "scope": "IOL",
+            "rank": 11,
+            "publishedAt": "2026-07-31"
+          }
+        ],
+        "positionEvidence": "C in all sources",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Elijah Paige",
+      "applicationProspectRef": "app-prospect:2027:elijah-paige",
+      "id": 157,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 11,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 17,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 4,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT in all sources",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Drew Azzopardi",
+      "applicationProspectRef": "app-prospect:2027:drew-azzopardi",
+      "id": 165,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 17,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 11,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 7,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT in all sources",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Coen Echols",
+      "applicationProspectRef": "app-prospect:2027:coen-echols",
+      "id": 167,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1,
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 11,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 16,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OG: Ourlads OG16 (pool OG); C: NDB C11",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "C"
+      ],
+      "appliedDesignation": {
+        "applicationProspectRef": "app-prospect:2027:coen-echols",
+        "displayName": "Coen Echols",
+        "position": null,
+        "secondaryPositions": [
+          "C"
+        ],
+        "basis": "SECONDARY_FROM_CURRENT_SOURCE",
+        "evidence": [
+          {
+            "sourceId": "ndb-c",
+            "listed": "C 11",
+            "source": "NFL Draft Buzz 2027 C rankings (updated 2026-11-03)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Jacob Ponton",
+      "applicationProspectRef": "app-prospect:2027:jacob-ponton",
+      "id": 173,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 21,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 10,
+            "publishedAt": "2026-05-10"
+          }
+        ],
+        "positionEvidence": "OT: NDB, Yardbarker",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Earnest Greene III",
+      "applicationProspectRef": "app-prospect:2027:earnest-greene-iii",
+      "id": 175,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 16,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 19,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OT: NDB, Ourlads",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Jake Guarnera",
+      "applicationProspectRef": "app-prospect:2027:jake-guarnera",
+      "id": 184,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 14,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB C14 (profile URL says OG); pool OG",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "SECONDARY_POSITION",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [
+        "C"
+      ],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Malachi Breland",
+      "applicationProspectRef": "app-prospect:2027:malachi-breland",
+      "id": 188,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 7,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 11,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OG: NDB OG7, Ourlads OG11",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Niki Prongos",
+      "applicationProspectRef": "app-prospect:2027:niki-prongos",
+      "id": 196,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 5,
+          "OL": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 13,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 8,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 8,
+            "publishedAt": "2026-07-27"
+          },
+          {
+            "sourceId": "clutch-ol",
+            "scope": "OL",
+            "rank": 4,
+            "publishedAt": "2026-08-29"
+          },
+          {
+            "sourceId": "yb-ot",
+            "scope": "OT",
+            "rank": 9,
+            "publishedAt": "2026-05-10"
+          },
+          {
+            "sourceId": "gamehaus-ot",
+            "scope": "OT",
+            "rank": null,
+            "publishedAt": "2026-05-08"
+          }
+        ],
+        "positionEvidence": "OT in all sources",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Emerson Mandell",
+      "applicationProspectRef": "app-prospect:2027:emerson-mandell",
+      "id": 213,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 38,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB OT38 only",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Sheridan Wilson",
+      "applicationProspectRef": "app-prospect:2027:sheridan-wilson",
+      "id": 214,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 10,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 8,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "C: NDB C10, Ourlads C8",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Mark Nabou Jr.",
+      "applicationProspectRef": "app-prospect:2027:mark-nabou-jr",
+      "id": 219,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 7,
+            "publishedAt": "2026-11-03"
+          },
+          {
+            "sourceId": "ourlads-c",
+            "scope": "C",
+            "rank": 4,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "C: NDB C7, Ourlads C4",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Landen Hatchett",
+      "applicationProspectRef": "app-prospect:2027:landen-hatchett",
+      "id": 225,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 22,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB C22",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Xavier Chaplin",
+      "applicationProspectRef": "app-prospect:2027:xavier-chaplin",
+      "id": 233,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 3
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 26,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-ot",
+            "scope": "OT",
+            "rank": 13,
+            "publishedAt": "2026-10-08"
+          },
+          {
+            "sourceId": "atoz-ot",
+            "scope": "OT",
+            "rank": 18,
+            "publishedAt": "2026-07-27"
+          }
+        ],
+        "positionEvidence": "OT in all sources",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Addison Nichols",
+      "applicationProspectRef": "app-prospect:2027:addison-nichols",
+      "id": 235,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 2
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 22,
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 18,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "OG: NDB OG22, Ourlads OG18",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Charles Jagusah",
+      "applicationProspectRef": "app-prospect:2027:charles-jagusah",
+      "id": 237,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ourlads-og",
+            "scope": "OG",
+            "rank": 12,
+            "publishedAt": "2026-10-08"
+          }
+        ],
+        "positionEvidence": "Ourlads OG12",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Sullivan Absher",
+      "applicationProspectRef": "app-prospect:2027:sullivan-absher",
+      "id": 241,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 19,
+            "publishedAt": "2026-11-18"
+          }
+        ],
+        "positionEvidence": "NDB OG19",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Bradyn Joiner",
+      "applicationProspectRef": "app-prospect:2027:bradyn-joiner",
+      "id": 244,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 9,
+            "publishedAt": "2026-11-03"
+          }
+        ],
+        "positionEvidence": "NDB C9 only",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Monroe Mills",
+      "applicationProspectRef": "app-prospect:2027:monroe-mills",
+      "id": 256,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 43,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB OT43 only",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Kyle Altuner",
+      "applicationProspectRef": "app-prospect:2027:kyle-altuner",
+      "id": 259,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 15,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB C15",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Joe Otting",
+      "applicationProspectRef": "app-prospect:2027:joe-otting",
+      "id": 269,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 21,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB C21",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Tree Babalade",
+      "applicationProspectRef": "app-prospect:2027:tree-babalade",
+      "id": 274,
+      "layers": {
+        "api": "OT",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OT",
+        "currentFilters": [
+          "OT"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OT": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-ot",
+            "scope": "OT",
+            "rank": 54,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB OT54 only",
+        "eligibility2027": "ELIGIBLE_BY_CLASS"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Michael Hershey",
+      "applicationProspectRef": "app-prospect:2027:michael-hershey",
+      "id": 281,
+      "layers": {
+        "api": "C",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "C",
+        "currentFilters": [
+          "IOL",
+          "C"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "C": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-c",
+            "scope": "C",
+            "rank": 20,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB C20",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Laurence Seymore",
+      "applicationProspectRef": "app-prospect:2027:laurence-seymore",
+      "id": 304,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 37,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB OG37",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    },
+    {
+      "name": "Alex Birchmeier",
+      "applicationProspectRef": "app-prospect:2027:alex-birchmeier",
+      "id": 307,
+      "layers": {
+        "api": "OG",
+        "expansionPackage": null,
+        "fieCatalog": null,
+        "draftable": true
+      },
+      "bigBoard": {
+        "v9ExactMatchFilter": "OG",
+        "currentFilters": [
+          "IOL",
+          "OG"
+        ]
+      },
+      "evidence": {
+        "tally": {
+          "OG": 1
+        },
+        "sources": [
+          {
+            "sourceId": "ndb-og",
+            "scope": "OG",
+            "rank": 36,
+            "publishedAt": "2026-11-02"
+          }
+        ],
+        "positionEvidence": "NDB OG36",
+        "eligibility2027": "UNVERIFIED"
+      },
+      "verdict": "CONSISTENT",
+      "proposedPrimary": null,
+      "proposedSecondaryPositions": [],
+      "appliedDesignation": null
+    }
+  ],
+  "missingInterior": [
+    {
+      "name": "Cael Winter",
+      "position": "C",
+      "school": "Iowa",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://hawkeyesports.com/sports/football/roster/",
+        "publisher": "Iowa Athletics (official)",
+        "supports": "2026-27 roster lists Cael Winter, OL, class '4th' (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-c",
+          "rank": 12,
+          "rankScope": "C",
+          "publishedAt": "2026-11-03"
+        }
+      ],
+      "notes": "4th year may still have a year of eligibility. NDB avg overall 264."
+    },
+    {
+      "name": "Harrison Moore",
+      "position": "C",
+      "school": "Florida",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://floridagators.com/sports/football/roster/harrison-moore/18361",
+        "publisher": "Florida Athletics (official)",
+        "supports": "Roster page and 2026 media guide indexed as junior; joined as walk-on summer 2024 and redshirted (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-c",
+          "rank": 16,
+          "rankScope": "C",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "NDB profile URL references Georgia Tech (conflict). Former walk-on; likely returns. NDB avg overall 605.5."
+    },
+    {
+      "name": "Austin Kawecki",
+      "position": "C",
+      "school": "Wisconsin",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://uwbadgers.com/sports/football/roster",
+        "publisher": "Wisconsin Athletics (official)",
+        "supports": "2026 roster indexed as 5th-year OL, No. 51, transfer from Oklahoma State (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-c",
+          "rank": 17,
+          "rankScope": "C",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Hand injury in 2026. NDB avg overall 538."
+    },
+    {
+      "name": "Harris Sewell",
+      "position": "C",
+      "school": "Clemson",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://clemsontigers.com/sports/football/roster/",
+        "publisher": "Clemson Athletics (official)",
+        "supports": "2026-27 roster lists Harris Sewell (#55), OL, Sr. (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-c",
+          "rank": 18,
+          "rankScope": "C",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "May have a redshirt year remaining. NDB avg overall 676."
+    },
+    {
+      "name": "Jason Zandamela",
+      "position": "C",
+      "school": "Florida",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://floridagators.com/sports/football/roster/jason--zandamela/18311",
+        "publisher": "Florida Athletics (official)",
+        "supports": "Roster page indexed as Junior; 2026 media guide 'OL / R-SO / 3rd season at UF' - eligible under either label (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-c",
+          "rank": 19,
+          "rankScope": "C",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Likely returns. NDB avg overall 626.5."
+    },
+    {
+      "name": "Michael Bennett III",
+      "position": "OG",
+      "school": "Oregon",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://goducks.com/sports/football/roster/michael-bennett-iii/18374",
+        "publisher": "Oregon Athletics (official)",
+        "supports": "Bio and official numerical roster PDF indexed as 5th/TR, No. 75, 6-5 320; 2025 All-Ivy first team at Yale (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ourlads-og",
+          "rank": 20,
+          "rankScope": "OG",
+          "publishedAt": "2026-10-08"
+        }
+      ],
+      "notes": "Single deep-list source."
+    },
+    {
+      "name": "Leighton Jones",
+      "position": "OG",
+      "school": "Iowa",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://hawkeyesports.com/sports/football/roster/",
+        "publisher": "Iowa Athletics (official)",
+        "supports": "2026-27 roster lists Leighton Jones, OL, class '4th' (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 11,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-03"
+        }
+      ],
+      "notes": "4th year may have a season left. NDB avg overall 302.5."
+    },
+    {
+      "name": "Ethan Fields",
+      "position": "OG",
+      "school": "Alabama",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://rolltide.com/sports/football/roster/ethan-fields/17505",
+        "publisher": "Alabama Athletics (official)",
+        "supports": "2026 roster indexed as senior OL, No. 75, 6-3 313, previous school Ole Miss (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 12,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-03"
+        }
+      ],
+      "notes": "NDB avg overall 362."
+    },
+    {
+      "name": "TJ Shanahan Jr.",
+      "position": "OG",
+      "school": "Florida",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://floridagators.com/sports/football/roster/tj-shanahan-jr-/18348",
+        "publisher": "Florida Athletics (official)",
+        "supports": "Roster page indexed as senior OL, 6-4 309, Orlando; prior Texas A&M and Penn State (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 14,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "notes": "NDB avg overall 318."
+    },
+    {
+      "name": "Noah Josey",
+      "position": "OG",
+      "school": "Virginia",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://virginiasports.com/sports/football/roster/",
+        "publisher": "Virginia Athletics (official)",
+        "supports": "2026-27 roster lists Noah Josey, OL, 6th Year (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 15,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "notes": "NDB avg overall 416."
+    },
+    {
+      "name": "Knijeah Harris",
+      "position": "OG",
+      "school": "Florida",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://floridagators.com/sports/football/roster/knijeah-harris/18267",
+        "publisher": "Florida Athletics (official)",
+        "supports": "Roster page indexed as senior OL in fourth season, No. 77, Pahokee FL (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 16,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "notes": "Limited 2026 snaps reported. NDB avg overall 335.3."
+    },
+    {
+      "name": "Ezomo Oratokhai",
+      "position": "OG",
+      "school": "Northwestern",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://nusports.com/sports/football/roster",
+        "publisher": "Northwestern Athletics (official)",
+        "supports": "2026 roster lists Ezomo Oratokhai (#62), OL, Redshirt Sophomore (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 17,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "notes": "RS sophomore: eligible but very likely returns. NDB avg overall 406.5."
+    },
+    {
+      "name": "Jordan Church",
+      "position": "OG",
+      "school": "Texas Tech",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://texastech.com/sports/football/roster/jordan-church/14356",
+        "publisher": "Texas Tech Athletics (official)",
+        "supports": "Bio indexed as 'Academic Year Sr.', OL, No. 54, 6-4 320; media guide 4th-year (SEARCH_INDEX; an older roster page showed Jr.)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 20,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "notes": "NDB avg overall 675.5."
+    },
+    {
+      "name": "Eugene Brooks",
+      "position": "OG",
+      "school": "UCLA",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://uclabruins.com/sports/football/roster",
+        "publisher": "UCLA Athletics (official)",
+        "supports": "2026 roster lists Eugene Brooks, Offensive Line, Jr., Sierra Canyon School / Oklahoma (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 26,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Underclassman; likely returns. NDB avg overall 534."
+    },
+    {
+      "name": "Gabe VanSickle",
+      "position": "OG",
+      "school": "Ohio State",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://ohiostatebuckeyes.com/sports/football/roster/gabe-vansickle/13342",
+        "publisher": "Ohio State Athletics (official)",
+        "supports": "2026 main roster indexed as junior; player page Redshirt Sophomore - eligible under either (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 27,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Very likely returns. NDB avg overall 659."
+    },
+    {
+      "name": "Casey Poe",
+      "position": "OG",
+      "school": "Alabama",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://rolltide.com/sports/football/roster/casey-poe/17471",
+        "publisher": "Alabama Athletics (official)",
+        "supports": "2026 roster indexed as junior OL, No. 50, 6-4 328 (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 28,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Mainly special teams in 2026; very likely returns. NDB avg overall 578."
+    },
+    {
+      "name": "Blake Ivy",
+      "position": "OG",
+      "school": "Texas A&M",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://12thman.com/sports/football/roster",
+        "publisher": "Texas A&M Athletics (official)",
+        "supports": "2026 roster lists Blake Ivy, OL, Jr. (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 29,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Likely returns. NDB avg overall 585."
+    },
+    {
+      "name": "Rustin Young",
+      "position": "OG",
+      "school": "Michigan State",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://msuspartans.com/sports/football/roster/rustin-young/17362",
+        "publisher": "Michigan State Athletics (official)",
+        "supports": "Bio indexed as redshirt sophomore OL, No. 73, 6-4 308 (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 30,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Position split OG/OT; very likely returns. NDB avg overall 576.5."
+    },
+    {
+      "name": "William Satterwhite II",
+      "position": "OG",
+      "school": "LSU",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://lsusports.net/sports/football/roster/",
+        "publisher": "LSU Athletics (official)",
+        "supports": "2026 roster lists William Satterwhite II, Offensive Line, Redshirt Sophomore (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 31,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Tennessee prior school per NDB summary. Very likely returns. NDB avg overall 544.5."
+    },
+    {
+      "name": "Max Anderson",
+      "position": "OG",
+      "school": "Kentucky",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://ukathletics.com/sports/football/roster",
+        "publisher": "Kentucky Athletics (official)",
+        "supports": "2026 roster lists Max Anderson, Offensive Lineman, Junior (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 33,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Tennessee prior school per NDB summary. Likely returns. NDB avg overall 575.5."
+    },
+    {
+      "name": "Tegra Tshabola",
+      "position": "OG",
+      "school": "Kentucky",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://ukathletics.com/sports/football/roster",
+        "publisher": "Kentucky Athletics (official)",
+        "supports": "2026 roster lists Tegra Tshabola, Offensive Lineman, Fifth Year (FETCHED)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 34,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "NDB avg overall 789."
+    },
+    {
+      "name": "Roderick Kearney",
+      "position": "OG",
+      "school": "Florida",
+      "eligibility2027": "ELIGIBLE_BY_CLASS",
+      "eligibilityEvidence": {
+        "url": "https://floridagators.com/sports/football/roster/roderick-kearney/18281",
+        "publisher": "Florida Athletics (official)",
+        "supports": "Roster page indexed as senior in fourth season; media guide redshirt junior - eligible either way (SEARCH_INDEX)"
+      },
+      "potentialUDFA": true,
+      "sourceRanks": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 35,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "notes": "Has a year of eligibility left; may return. NDB avg overall 709."
+    }
+  ]
+}

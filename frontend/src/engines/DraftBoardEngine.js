@@ -1,7 +1,7 @@
 import { getTeamAIProfile } from "./TeamProfiles";
 import { evaluatePlayer } from "./PlayerEvaluationEngine";
 import { buildProspectIntelligence } from "./ProspectIntelligenceEngine";
-import { getTeamFitMultiplier } from "./TeamFitEngine";
+import { getTeamFitMultiplier, needPositionFor } from "./TeamFitEngine";
 import { explainDraftDecision } from "./ExplainabilityEngine";
 import { resolveCompositeMarketProfile } from "../data/footballIntelligence/market/CompositeBigBoard";
 import { getMarketOrdinal } from "../data/footballIntelligence/market/MarketOrdering.js";
@@ -161,7 +161,7 @@ export const scorePlayerForTeam = ({ player, team, pick, positionsDrafted, teamA
     positionsDrafted,
   });
 
-  const positionPriority = teamAIProfile?.positionalPriorities?.[evaluatedPlayer.position] || 5;
+  const positionPriority = teamAIProfile?.positionalPriorities?.[needPositionFor(evaluatedPlayer.position)] || 5;
   const teamPriorityMultiplier = 1 + (positionPriority - 5) * 0.08;
   const intelligenceScore = getIntelligenceScore(prospectIntelligence);
   const marketProfile = resolveCompositeMarketProfile(player);

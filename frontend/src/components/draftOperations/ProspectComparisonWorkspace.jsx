@@ -2,6 +2,7 @@ import { useMemo,useState } from "react";
 import { resolveSportsProspectIntelligence, resolveSportsTeamIntelligence } from "../../data/sportsIntelligence/SportsIntelligenceEngine.js";
 import { resolveUnifiedProspectIntelligence } from "../../data/sportsIntelligence/prospect/UnifiedProspectIntelligenceContract.js";
 import { resolveCompositeMarketProfile } from "../../data/footballIntelligence/market/CompositeBigBoard.js";
+import { prospectPositionGroup } from "../../engines/draftRuntime/ProspectPositionGroups.js";
 
 const TABS=["Overview","Scouting","Production","Athletic","Team Fit","Draft Value"];
 const shown=value=>value===null||value===undefined||value===""?"—":String(value);
@@ -28,7 +29,8 @@ export default function ProspectComparisonWorkspace({prospects,candidates=[],tea
   const models=useMemo(()=>prospects.map(player=>{const sports=resolveSportsProspectIntelligence(player);const presentation=teamIntelligence?resolveUnifiedProspectIntelligence(player,{sports,teamContext:{...teamIntelligence,name:teamContext?.name||teamIntelligence?.name}}):sports?.presentation;const market=resolveCompositeMarketProfile(player);return {player,presentation,market};}),[prospects,teamIntelligence,teamContext]);
   const rankFor=model=>{const rank=rankOf?rankOf(model.player):(model.player.marketRank||model.player.rank);return rank&&rank!=="—"?`#${rank}`:null;};
   if(!models.length)return <div className="p34-compare-empty"><h2>Prospect Comparison</h2><p>Add prospects from the Big Board to compare draft context and qualified football evidence.</p></div>;
-  const samePosition=models.every(model=>model.player.position===models[0].player.position);
+  // BETA-09B3C: same position group (a guard and a center, or an EDGE and a DE, compare production).
+  const samePosition=models.every(model=>prospectPositionGroup(model.player.position)===prospectPositionGroup(models[0].player.position));
   const rows=[];
   if(tab==="Overview")rows.push(["Position",model=>model.player.position],["School",model=>model.player.school||model.player.college],["Height",model=>measurement(model.presentation,"heightInches")?`${Math.floor(measurement(model.presentation,"heightInches")/12)}′ ${measurement(model.presentation,"heightInches")%12}″`:null],["Weight",model=>measurement(model.presentation,"weightPounds")?`${measurement(model.presentation,"weightPounds")} lb`:null]);
   if(tab==="Scouting")rows.push(["Top strengths",model=>words(model.presentation?.scouting?.strengths)],["Main concerns",model=>words(model.presentation?.scouting?.concerns)],["Football IQ",model=>model.presentation?.footballIQ?.summary||words((model.presentation?.footballIQ?.observations||[]).map(item=>item?.assessment))],["Projected role",projectedRole],["LBHT outlook",lbhtOutlook]);

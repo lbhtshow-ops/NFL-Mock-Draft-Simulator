@@ -4,6 +4,7 @@ import { PROSPECT_VERIFICATION_STATUS } from "../verification/VerificationStatus
 import { verifyApplicationProspect } from "../verification/ProspectVerificationEngine.js";
 import { resolveApplicationProspectResolution } from "./ApplicationProspectCatalog.js";
 import { APPLICATION_PROSPECT_RESOLUTION_STATUS } from "./UnifiedApplicationProspectResolver.js";
+import { applyProspectPositionDesignation } from "./ProspectPositionDesignations.js";
 
 export const DRAFTABLE_PROSPECT_POOL_CONTRACT = "DraftableProspectPool";
 export const DRAFTABLE_PROSPECT_POOL_VERSION = "MDS-5B.7A-1.0.0";
@@ -34,10 +35,16 @@ function applyIdentityToRuntimePlayer(player, applicationProspectRef, effectiveI
     player: displayName,
     displayName,
     position,
+    // BETA-09B3E: the official school label stays available as provenance.
+    ...(effectiveIdentity.position && effectiveIdentity.position !== player.position ? { schoolPosition: effectiveIdentity.position } : {}),
     school: program,
     college: program,
   };
 }
+
+// BETA-09B3E: governed OT/OG/C designations and secondary positions (owner-approved). Applied after
+// identity verification so a generic school label (OL) resolves to the evidence-backed designation.
+const withPositionDesignation = (player) => applyProspectPositionDesignation(player);
 
 export function resolveDraftableProspectPolicy(player, { draftYear = 2027 } = {}) {
   if (!player) {
@@ -94,7 +101,7 @@ export function resolveDraftableProspectPolicy(player, { draftYear = 2027 } = {}
   const applicationProspectRef = entry.applicationProspectRef;
   const eligibility = getProspectDraftEligibility(applicationProspectRef);
   const effectiveIdentity = verifiedIdentityFor(entry);
-  const effectivePlayer = applyIdentityToRuntimePlayer(player, applicationProspectRef, effectiveIdentity);
+  const effectivePlayer = withPositionDesignation(applyIdentityToRuntimePlayer(player, applicationProspectRef, effectiveIdentity));
   const knownIneligible = eligibility.status === PROSPECT_DRAFT_ELIGIBILITY_STATUS.NOT_ELIGIBLE;
 
   return Object.freeze({

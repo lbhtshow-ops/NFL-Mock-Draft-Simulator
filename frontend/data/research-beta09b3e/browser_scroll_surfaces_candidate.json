@@ -1,0 +1,21 @@
+{
+  "contract": "Beta09B3EScrollSurfaceAcceptance",
+  "capturedAt": "2026-12-03",
+  "build": "Candidate (release 6932637 + BETA-09B3E corrections), production-equivalent CSS chunk order, served by vite preview; production 2027 snapshot via local proxy",
+  "method": "Computed html/body overflow; document scrolled to its full range and checked that the lowest pane/content is inside the viewport; each visible overflow:auto/scroll container moved by 150px and checked.",
+  "desktop_1440x900": [
+    { "surface": "Home / Draft configuration", "html": "visible", "body": "visible", "docRange": 2486, "reachedBottom": true, "lowestContentVisible": true, "innerScrollers": [] },
+    { "surface": "Big Board + Prospect Intelligence", "html": "visible", "body": "visible", "docRange": 485, "reachedBottom": true, "lowestPaneVisible": true, "innerScrollers": [{ "el": "p28-board-list", "scrolled": true }, { "el": "p28-workspace-content", "scrolled": true }] },
+    { "surface": "Team War Room", "html": "visible", "body": "visible", "docRange": 485, "reachedBottom": true, "lowestPaneVisible": true, "innerScrollers": [{ "el": "p28-board-list", "scrolled": true }, { "el": "p28-workspace-content", "scrolled": true }] },
+    { "surface": "Trade Center", "html": "visible", "body": "visible", "docRange": 485, "reachedBottom": true, "lowestPaneVisible": true, "innerScrollers": [{ "el": "p28-board-list", "scrolled": true }] }
+  ],
+  "mobile_375x812": [
+    { "surface": "Home / Draft configuration", "html": "visible", "body": "visible", "docRange": 4170, "reachedBottom": true, "contentReachable": true },
+    { "surface": "Big Board", "html": "visible", "body": "visible", "docRange": 2600, "reachedBottom": true, "contentReachable": true },
+    { "surface": "Prospect Intelligence", "html": "visible", "body": "visible", "docRange": 53, "reachedBottom": true, "contentReachable": true },
+    { "surface": "Team War Room", "html": "visible", "body": "visible", "docRange": 999, "reachedBottom": true, "contentReachable": true },
+    { "surface": "Trade Center", "html": "visible", "body": "visible", "docRange": 116, "reachedBottom": true, "contentReachable": true }
+  ],
+  "unfixedV12Comparison": "Draft room on the unfixed build: html hidden, body hidden, document cannot scroll, lower Big Board/workspace unreachable (see browser_acceptance_negative_control_v12_unfixed.json).",
+  "result": "PASS"
+}
