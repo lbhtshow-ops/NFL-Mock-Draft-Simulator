@@ -30,9 +30,13 @@ QUALIFIED_POPULATION_PATH = (
     Path(__file__).resolve().parents[2]
     / "frontend" / "data" / "p31g-qualified-application-population.json"
 )
+BETA09B3C_EXPANSION_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "frontend" / "data" / "beta09b3c-qualified-application-expansion.json"
+)
 
 
-def _qualified_application_population() -> List[Dict[str, object]]:
+def _qualified_application_population(*, include_prepared_expansion: bool = True) -> List[Dict[str, object]]:
     """Load the governed application-level qualification manifest shared with the UI."""
     payload = json.loads(QUALIFIED_POPULATION_PATH.read_text(encoding="utf-8"))
     if payload.get("canonicalIdentityAuthority") is not False:
@@ -40,7 +44,17 @@ def _qualified_application_population() -> List[Dict[str, object]]:
     rows = payload.get("rows")
     if payload.get("draftYear") != RUNTIME_INVENTORY_DRAFT_YEAR or not isinstance(rows, list):
         raise ValueError("Qualified population contract is invalid")
-    return rows
+    if not include_prepared_expansion:
+        return rows
+    expansion = json.loads(BETA09B3C_EXPANSION_PATH.read_text(encoding="utf-8"))
+    expansion_rows = expansion.get("rows")
+    if (
+        expansion.get("canonicalIdentityAuthority") is not False
+        or expansion.get("draftYear") != RUNTIME_INVENTORY_DRAFT_YEAR
+        or not isinstance(expansion_rows, list)
+    ):
+        raise ValueError("BETA-09B3C expansion contract is invalid")
+    return [*rows, *expansion_rows]
 
 BASE_INVENTORY_IDENTITY_COLLISION_EXCLUSIONS = ()
 BASE_INVENTORY_IDENTITY_DISAMBIGUATIONS = (
@@ -393,12 +407,18 @@ def _ref(name: str, discriminator: str | None = None) -> str:
     return create_application_prospect_ref(year=RUNTIME_INVENTORY_DRAFT_YEAR, name=name, discriminator=discriminator)
 
 
-def runtime_inventory_rows() -> List[Dict[str, object]]:
-    """Return the de-duplicated 2027 runtime catalog rows."""
+def runtime_inventory_rows(*, include_prepared_expansion: bool = True) -> List[Dict[str, object]]:
+    """Return de-duplicated 2027 rows.
+
+    The BETA-09B3C package is prepared application data, not a claim that the
+    unchanged local database has already been materialized. Read-only database
+    preflight passes ``include_prepared_expansion=False`` to validate the
+    installed authorization contract without weakening any integrity check.
+    """
     merged: List[Tuple[str, str, str, str, int | None, str]] = []
     seen = set()
 
-    for qualified in _qualified_application_population():
+    for qualified in _qualified_application_population(include_prepared_expansion=include_prepared_expansion):
         application_ref = _ref(qualified["displayName"])
         if application_ref != qualified.get("applicationProspectRef") or application_ref in seen:
             continue

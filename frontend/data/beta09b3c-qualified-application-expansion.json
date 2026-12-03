@@ -1,0 +1,4245 @@
+{
+  "contract": "Beta09B3CQualifiedApplicationProspectExpansion",
+  "contractVersion": "1.0.0",
+  "generatedAt": "2026-12-02",
+  "draftYear": 2027,
+  "qualificationDecisionRef": "LBHT_MDS_BETA09B3C_EVIDENCE_QUALIFICATION_20261202",
+  "canonicalIdentityAuthority": false,
+  "rankAuthority": "CONTEMPORARY_MARKET_EVIDENCE_NOT_LBHT_COMPOSITE_RANK",
+  "eligibilityAuthority": "OFFICIAL_CLASS_EVIDENCE_NOT_DECLARATION_CONFIRMATION",
+  "selectionPolicy": {
+    "required": [
+      "not already in runtime inventory",
+      "ELIGIBLE_BY_CLASS",
+      "complete cited eligibility evidence"
+    ],
+    "qualifyingEvidence": [
+      "two or more positional sources",
+      "not classified potential UDFA",
+      "consensus rank 350 or better",
+      "verified K/P specialist source"
+    ],
+    "excluded": [
+      "unverified eligibility",
+      "known not eligible",
+      "identity conflicts",
+      "unsupported quota additions"
+    ]
+  },
+  "counts": {
+    "reviewedEligible": 145,
+    "qualified": 96,
+    "byPosition": {
+      "C": 5,
+      "CB": 1,
+      "DE": 1,
+      "DT": 13,
+      "EDGE": 20,
+      "K": 7,
+      "LB": 4,
+      "NT": 4,
+      "OG": 7,
+      "OT": 22,
+      "P": 4,
+      "S": 4,
+      "TE": 4
+    }
+  },
+  "rows": [
+    {
+      "displayName": "Kingston Lopa",
+      "position": "S",
+      "program": "California",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:kingston-lopa",
+      "candidateRef": "beta09b3c-candidate:2027:kingston-lopa",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://goducks.com/sports/football/roster/kingston-lopa/16445",
+        "publisher": "Oregon Athletics (official)",
+        "supports": "Listed in Oregon's 2024 signing class -> HS 2024, meeting the 3-year rule for 2027 despite redshirt-sophomore status"
+      },
+      "positionEvidence": "Safety per Cal/Oregon coverage",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-s",
+          "rank": 8,
+          "rankScope": "S",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 42,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 28,
+          "worst": 58,
+          "spread": 30
+        },
+        "projectedRange": {
+          "earliestPick": 25,
+          "latestPick": 61,
+          "mocks": 4
+        },
+        "listingCount": 5
+      },
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Sebastian Cheeks",
+      "position": "EDGE",
+      "program": "Wisconsin",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:sebastian-cheeks",
+      "candidateRef": "beta09b3c-candidate:2027:sebastian-cheeks",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://uwbadgers.com/sports/football/roster/sebastian-cheeks/14094",
+        "publisher": "University of Wisconsin Athletics",
+        "supports": "2026: Class Fifth Year, Position OLB, 6-3 243, Skokie, Ill. / Evanston Township"
+      },
+      "positionEvidence": "NDB LB/ED, DraftTek EDGE; official roster OLB.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 27,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 72,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 68,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 48,
+          "worst": 72,
+          "spread": 24
+        },
+        "projectedRange": {
+          "earliestPick": 43,
+          "latestPick": 43,
+          "mocks": 1
+        },
+        "listingCount": 3
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Melvin Siani",
+      "position": "OT",
+      "program": "Texas",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:melvin-siani",
+      "candidateRef": "beta09b3c-candidate:2027:melvin-siani",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://texaslonghorns.com/sports/football/roster/melvin-siani/17013",
+        "publisher": "Texas Athletics (official)",
+        "supports": "Bio indexed as senior OL, No. 71, 6-6 317, Hamilton ON; transferred from Wake Forest (spring 2026) after two seasons at Temple (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OT: NDB OT12, AtoZ OT5; Texas game notes show RT and LT starts",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 12,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 5,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": {
+        "rank": 70,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 66,
+          "worst": 73,
+          "spread": 7
+        },
+        "projectedRange": {
+          "earliestPick": 37,
+          "latestPick": 71,
+          "mocks": 4
+        },
+        "listingCount": 4
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Devan Thompkins",
+      "position": "DT",
+      "program": "Alabama",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:devan-thompkins",
+      "candidateRef": "beta09b3c-candidate:2027:devan-thompkins",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://rolltide.com/sports/football/roster",
+        "publisher": "Alabama Athletics",
+        "supports": "Devan Thompkins, DL, 6-5 300, 5th year, previous school USC"
+      },
+      "positionEvidence": "DraftTek DL3T (#36 overall); NDB DE/ED (EDGE #14); official Alabama roster DL 6-5 300. Interior supported by DraftTek and weight; NDB treats him as edge.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 14,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 15,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 36,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 80,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 36,
+          "worst": 36,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Anthony Boswell",
+      "position": "C",
+      "program": "Houston",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:anthony-boswell",
+      "candidateRef": "beta09b3c-candidate:2027:anthony-boswell",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://uhcougars.com/sports/football/roster?sort=name",
+        "publisher": "Houston Athletics (official)",
+        "supports": "2026 roster indexed as junior OL, 6-2 301, Indianapolis; prior Toledo, Purdue (SEARCH_INDEX)"
+      },
+      "positionEvidence": "NDB C3; Houston notes: C",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-c",
+          "rank": 3,
+          "rankScope": "C",
+          "publishedAt": "2026-11-03"
+        }
+      ],
+      "consensus": {
+        "rank": 82,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 28,
+          "worst": 28,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 164,
+          "latestPick": 164,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Jalen Mayo",
+      "position": "CB",
+      "program": "Houston",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:jalen-mayo",
+      "candidateRef": "beta09b3c-candidate:2027:jalen-mayo",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://uhcougars.com/sports/football/roster/jalen-mayo/10009",
+        "publisher": "Houston Athletics (official roster)",
+        "supports": "2026 roster lists senior; fifth year in college football"
+      },
+      "positionEvidence": "Houston roster lists cornerback",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-cb",
+          "rank": 10,
+          "rankScope": "CB",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 94,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 56,
+          "worst": 105,
+          "spread": 49
+        },
+        "projectedRange": {
+          "earliestPick": 91,
+          "latestPick": 149,
+          "mocks": 2
+        },
+        "listingCount": 3
+      },
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Jesse Perry",
+      "position": "OT",
+      "program": "Tennessee",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:jesse-perry",
+      "candidateRef": "beta09b3c-candidate:2027:jesse-perry",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://utsports.com/sports/football/roster/jesse-perry/23032",
+        "publisher": "Tennessee Athletics (official)",
+        "supports": "Bio indexed as junior OL, No. 72, 6-6 320, 28 games / 23 starts (SEARCH_INDEX)"
+      },
+      "positionEvidence": "NDB OT15; Tennessee bio: 18 starts RT, 5 RG",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 15,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "consensus": {
+        "rank": 108,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 52,
+          "worst": 92,
+          "spread": 40
+        },
+        "projectedRange": {
+          "earliestPick": 162,
+          "latestPick": 162,
+          "mocks": 1
+        },
+        "listingCount": 2
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Evan Link",
+      "position": "OT",
+      "program": "Michigan",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:evan-link",
+      "candidateRef": "beta09b3c-candidate:2027:evan-link",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://mgoblue.com/sports/football/roster/evan-link/27909",
+        "publisher": "Michigan Athletics (official)",
+        "supports": "2026 roster indexed as senior OL, No. 71, 6-6 313 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "NDB OT28; Michigan notes list LG/T, 27 of 28 starts at tackle",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 28,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "consensus": {
+        "rank": 131,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 33,
+          "worst": 186,
+          "spread": 153
+        },
+        "projectedRange": null,
+        "listingCount": 2
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Marquise Lightfoot",
+      "position": "EDGE",
+      "program": "Miami",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:marquise-lightfoot",
+      "candidateRef": "beta09b3c-candidate:2027:marquise-lightfoot",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://miamihurricanes.com/sports/football/roster",
+        "publisher": "University of Miami Athletics",
+        "supports": "2026-27 roster: Marquise Lightfoot, Defensive Line, Junior"
+      },
+      "positionEvidence": "NDB DL/ED, DraftTek EDGE; official roster Defensive Line.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 35,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 43,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 135,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 134,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 91,
+          "worst": 135,
+          "spread": 44
+        },
+        "projectedRange": null,
+        "listingCount": 2
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Dom Nichols",
+      "position": "EDGE",
+      "program": "Michigan",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:dom-nichols",
+      "candidateRef": "beta09b3c-candidate:2027:dom-nichols",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://mgoblue.com/sports/football/roster",
+        "publisher": "University of Michigan Athletics",
+        "supports": "Dom Nichols DE 6-5 245 Jr. Frederick, Md. / Oakdale"
+      },
+      "positionEvidence": "NDB DE/ED, DraftTek EDGE; official roster DE.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 19,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 19,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 212,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 141,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 31,
+          "worst": 212,
+          "spread": 181
+        },
+        "projectedRange": null,
+        "listingCount": 2
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Jide Abasiri",
+      "position": "DT",
+      "program": "USC",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:jide-abasiri",
+      "candidateRef": "beta09b3c-candidate:2027:jide-abasiri",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://usctrojans.com/sports/football/roster/jide-abasiri/18686",
+        "publisher": "USC Athletics",
+        "supports": "Defensive Tackle, 6-5 280, Class: Junior; joined USC in 2024 recruiting class (third season)"
+      },
+      "positionEvidence": "NDB DT; DraftTek DL5T; official USC roster Defensive Tackle 6-5 280; some SI coverage calls him a defensive end.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dt_2027",
+          "rank": 9,
+          "rankScope": "DT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 33,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 100,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 149,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 100,
+          "worst": 100,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Jordan Hall",
+      "position": "NT",
+      "program": "Georgia",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:jordan-hall",
+      "candidateRef": "beta09b3c-candidate:2027:jordan-hall",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://georgiadogs.com/sports/football/roster?print=true",
+        "publisher": "University of Georgia Athletics",
+        "supports": "Jordan Hall, DL, #44, 6-4 320, Sr., Jacksonville, Fla. / Westside"
+      },
+      "positionEvidence": "DraftTek DL1T (#97 overall); NDB 'DL'; official roster DL 6-4 320.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 81,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 97,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 151,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 64,
+          "worst": 64,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 42,
+          "latestPick": 42,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Emmanuel Oyebadejo",
+      "position": "DE",
+      "program": "Florida",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:emmanuel-oyebadejo",
+      "candidateRef": "beta09b3c-candidate:2027:emmanuel-oyebadejo",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://floridagators.com/sports/football/roster",
+        "publisher": "Florida Gators",
+        "supports": "Emmanuel Oyebadejo | DL | 5th | 6-6 | 299 | Manchester, England / Loreto College | University of Exeter / Jacksonville State"
+      },
+      "positionEvidence": "NDB DE/ED (EDGE #17); DraftTek DL5T; official roster DL 6-6 299 - base/5-tech end.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 17,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 17,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 126,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 153,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 70,
+          "worst": 70,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Horace Lockett",
+      "position": "NT",
+      "program": "UCF",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:horace-lockett",
+      "candidateRef": "beta09b3c-candidate:2027:horace-lockett",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ucfknights.com/sports/football/roster",
+        "publisher": "UCF Athletics",
+        "supports": "Horace Lockett, DT, Redshirt Senior, Atlanta / Westlake HS; previous school Georgia Tech"
+      },
+      "positionEvidence": "DraftTek DL1T; AtoZ DT #8; NDB 'DL'; official UCF roster DT.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 28,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 117,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        },
+        {
+          "sourceId": "atoz_dt_top25_0721",
+          "rank": 8,
+          "rankScope": "DT",
+          "publishedAt": "2026-07-21"
+        }
+      ],
+      "consensus": {
+        "rank": 167,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 117,
+          "worst": 117,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Willie Rodriguez",
+      "position": "TE",
+      "program": "Kentucky",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:willie-rodriguez",
+      "candidateRef": "beta09b3c-candidate:2027:willie-rodriguez",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ukathletics.com/sports/football/roster/player/willie-rodriguez/",
+        "publisher": "Kentucky Athletics (official roster)",
+        "supports": "Lists junior for 2026 (third college season -> 3 years removed from HS)"
+      },
+      "positionEvidence": "Kentucky roster lists tight end #81",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-te",
+          "rank": 10,
+          "rankScope": "TE",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 176,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 98,
+          "worst": 180,
+          "spread": 82
+        },
+        "projectedRange": {
+          "earliestPick": 82,
+          "latestPick": 82,
+          "mocks": 1
+        },
+        "listingCount": 2
+      },
+      "researchGroup": "other",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "McKale Boley",
+      "position": "OT",
+      "program": "Virginia",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:mckale-boley",
+      "candidateRef": "beta09b3c-candidate:2027:mckale-boley",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://virginiasports.com/sports/football/roster/",
+        "publisher": "Virginia Athletics (official)",
+        "supports": "2026-27 roster lists McKale Boley, OL, 5th Year (FETCHED)"
+      },
+      "positionEvidence": "OT: NDB OT30, AtoZ OT12; OG: Ourlads OG7",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 30,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ourlads-og",
+          "rank": 7,
+          "rankScope": "OG",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 12,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": {
+        "rank": 186,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 148,
+          "worst": 148,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 159,
+          "latestPick": 159,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Jeremiah Hasley",
+      "position": "TE",
+      "program": "Duke",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:jeremiah-hasley",
+      "candidateRef": "beta09b3c-candidate:2027:jeremiah-hasley",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://goduke.com/news/2026/9/2/football-the-complete-player",
+        "publisher": "Duke Athletics (official release)",
+        "supports": "Describes him as Duke graduate tight end; 32 career games through 2025"
+      },
+      "positionEvidence": "Duke tight end #85 (goduke.com); converted from LB in 2023",
+      "marketEvidence": [
+        {
+          "sourceId": "pff-2027-early-te",
+          "rank": 5,
+          "rankScope": "TE",
+          "publishedAt": "2026-04-28"
+        },
+        {
+          "sourceId": "ndb-2027-te",
+          "rank": 17,
+          "rankScope": "TE",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 195,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 148,
+          "worst": 163,
+          "spread": 15
+        },
+        "projectedRange": {
+          "earliestPick": 170,
+          "latestPick": 170,
+          "mocks": 1
+        },
+        "listingCount": 2
+      },
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Howard Sampson",
+      "position": "OT",
+      "program": "Texas Tech",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:howard-sampson",
+      "candidateRef": "beta09b3c-candidate:2027:howard-sampson",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://texastech.com/sports/football/roster/howard-sampson/14324",
+        "publisher": "Texas Tech Athletics (official)",
+        "supports": "Bio indexed as fifth-year OL, 6-8 330, Humble TX; 1,800+ LT snaps entering senior season 2026 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OT: NDB OT34, Ourlads OT18, AtoZ OT20; LT",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 34,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ourlads-ot",
+          "rank": 18,
+          "rankScope": "OT",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 20,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": {
+        "rank": 198,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 158,
+          "worst": 158,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 148,
+          "latestPick": 148,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Shadre Hurst",
+      "position": "OG",
+      "program": "Houston",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:shadre-hurst",
+      "candidateRef": "beta09b3c-candidate:2027:shadre-hurst",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://uhcougars.com/sports/football/roster/shadre-hurst/10008",
+        "publisher": "Houston Athletics (official)",
+        "supports": "2026 roster indexed as fifth-year OL, 6-2 304, previous school Tulane (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OG: NDB OG5, Ourlads OG10, AtoZ G; Houston LG",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 5,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-03"
+        },
+        {
+          "sourceId": "ourlads-og",
+          "rank": 10,
+          "rankScope": "OG",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-iol",
+          "rank": 12,
+          "rankScope": "IOL",
+          "publishedAt": "2026-07-31"
+        }
+      ],
+      "consensus": {
+        "rank": 202,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 160,
+          "worst": 160,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 161,
+          "latestPick": 161,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Arion Carter",
+      "position": "LB",
+      "program": "Tennessee",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:arion-carter",
+      "candidateRef": "beta09b3c-candidate:2027:arion-carter",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://utsports.com/sports/football/roster/arion-carter/23001",
+        "publisher": "Tennessee Athletics (official roster)",
+        "supports": "Senior in 2026"
+      },
+      "positionEvidence": "Tennessee roster lists linebacker",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-lb",
+          "rank": 28,
+          "rankScope": "LB",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 204,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 162,
+          "worst": 162,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 154,
+          "latestPick": 154,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Ryan Baer",
+      "position": "OT",
+      "program": "Pittsburgh",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:ryan-baer",
+      "candidateRef": "beta09b3c-candidate:2027:ryan-baer",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://pittsburghpanthers.com/sports/football/roster/ryan-baer/15126",
+        "publisher": "Pitt Athletics (official)",
+        "supports": "2026 roster/captains release indexed as fifth-year OL, No. 70, 6-7 325; enrolled January 2022 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OT: NDB OT23, Ourlads OT16, AtoZ OT19; Pitt notes RT",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 23,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ourlads-ot",
+          "rank": 16,
+          "rankScope": "OT",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 19,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": {
+        "rank": 211,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 170,
+          "worst": 170,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 217,
+          "latestPick": 217,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Amare Ferrell",
+      "position": "S",
+      "program": "Indiana",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:amare-ferrell",
+      "candidateRef": "beta09b3c-candidate:2027:amare-ferrell",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://iuhoosiers.com/sports/football/roster/amare-ferrell/18457",
+        "publisher": "Indiana Athletics (official roster)",
+        "supports": "Listed as 4th-year; 2023 recruit (Columbia HS, Lake City FL)"
+      },
+      "positionEvidence": "Indiana roster lists safety",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-s",
+          "rank": 14,
+          "rankScope": "S",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 219,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 175,
+          "worst": 175,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 167,
+          "latestPick": 167,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Bryce Hawthorne",
+      "position": "DT",
+      "program": "Iowa",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:bryce-hawthorne",
+      "candidateRef": "beta09b3c-candidate:2027:bryce-hawthorne",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://hawkeyesports.com/sports/football/roster/player/bryce-hawthorne",
+        "publisher": "University of Iowa Athletics",
+        "supports": "2026-27 profile: DL #96, 6-3 298, years: 4th, Osseo, Minn."
+      },
+      "positionEvidence": "NDB DT, DraftTek DL3T; official roster DL 6-3 298.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dt_2027",
+          "rank": 11,
+          "rankScope": "DT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 41,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 179,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 224,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 179,
+          "worst": 179,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Carson Hinzman",
+      "position": "C",
+      "program": "Ohio State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:carson-hinzman",
+      "candidateRef": "beta09b3c-candidate:2027:carson-hinzman",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ohiostatebuckeyes.com/sports/football/roster",
+        "publisher": "Ohio State Athletics (official)",
+        "supports": "2026 roster indexed as fifth-year OL, No. 75 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "C: NDB C13, Ourlads C9; IOL AtoZ 21",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-c",
+          "rank": 13,
+          "rankScope": "C",
+          "publishedAt": "2026-11-02"
+        },
+        {
+          "sourceId": "ourlads-c",
+          "rank": 9,
+          "rankScope": "C",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-iol",
+          "rank": 21,
+          "rankScope": "IOL",
+          "publishedAt": "2026-07-31"
+        }
+      ],
+      "consensus": {
+        "rank": 226,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 182,
+          "worst": 182,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Coleton Price",
+      "position": "C",
+      "program": "Kentucky",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:coleton-price",
+      "candidateRef": "beta09b3c-candidate:2027:coleton-price",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ukathletics.com/sports/football/roster",
+        "publisher": "Kentucky Athletics (official)",
+        "supports": "2026 roster lists Coleton Price, Offensive Lineman, Fifth Year (FETCHED)"
+      },
+      "positionEvidence": "C: NDB C8, Ourlads C10",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-c",
+          "rank": 8,
+          "rankScope": "C",
+          "publishedAt": "2026-11-03"
+        },
+        {
+          "sourceId": "ourlads-c",
+          "rank": 10,
+          "rankScope": "C",
+          "publishedAt": "2026-10-08"
+        }
+      ],
+      "consensus": {
+        "rank": 228,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 98,
+          "worst": 270,
+          "spread": 172
+        },
+        "projectedRange": {
+          "earliestPick": 109,
+          "latestPick": 109,
+          "mocks": 1
+        },
+        "listingCount": 2
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Anthony Donkoh",
+      "position": "OT",
+      "program": "Penn State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:anthony-donkoh",
+      "candidateRef": "beta09b3c-candidate:2027:anthony-donkoh",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gopsusports.com/sports/football/roster",
+        "publisher": "Penn State Athletics (official)",
+        "supports": "2026 roster lists Anthony Donkoh, OL, Redshirt Junior (FETCHED)"
+      },
+      "positionEvidence": "OT: NDB OT36; OG: Ourlads OG9",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 36,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ourlads-og",
+          "rank": 9,
+          "rankScope": "OG",
+          "publishedAt": "2026-10-08"
+        }
+      ],
+      "consensus": {
+        "rank": 233,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 188,
+          "worst": 188,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 156,
+          "latestPick": 156,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Cade Uluave",
+      "position": "LB",
+      "program": "BYU",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:cade-uluave",
+      "candidateRef": "beta09b3c-candidate:2027:cade-uluave",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://byucougars.com/cade-uluave-2026-byu-football-transfer-class",
+        "publisher": "BYU Athletics (official)",
+        "supports": "Senior; 34 games at Cal over three seasons; final season of eligibility"
+      },
+      "positionEvidence": "BYU roster lists linebacker (ILB per DC Kelly Poppinga)",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-lb",
+          "rank": 20,
+          "rankScope": "LB",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 234,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 189,
+          "worst": 189,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 123,
+          "latestPick": 123,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Ben Murawski",
+      "position": "OT",
+      "program": "Michigan State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:ben-murawski",
+      "candidateRef": "beta09b3c-candidate:2027:ben-murawski",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://msuspartans.com/sports/football/roster/ben-murawski/17376",
+        "publisher": "Michigan State Athletics (official)",
+        "supports": "Bio indexed as Redshirt Senior OL, 6-7 340, previous school UConn (SEARCH_INDEX; one game PDF says graduate/5th year)"
+      },
+      "positionEvidence": "OT: NDB OT37, Ourlads OT12; LT at UConn 2025",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 37,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-02"
+        },
+        {
+          "sourceId": "ourlads-ot",
+          "rank": 12,
+          "rankScope": "OT",
+          "publishedAt": "2026-10-08"
+        }
+      ],
+      "consensus": {
+        "rank": 238,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 129,
+          "worst": 256,
+          "spread": 127
+        },
+        "projectedRange": {
+          "earliestPick": 231,
+          "latestPick": 231,
+          "mocks": 1
+        },
+        "listingCount": 2
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Ian Moore",
+      "position": "OT",
+      "program": "Ohio State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:ian-moore",
+      "candidateRef": "beta09b3c-candidate:2027:ian-moore",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ohiostatebuckeyes.com/sports/football/roster/ian-moore/13320",
+        "publisher": "Ohio State Athletics (official)",
+        "supports": "2026 roster indexed as Ian Moore (69), Offensive Line, junior, 6-6 315 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "NDB OT19",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 19,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "consensus": {
+        "rank": 242,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 90,
+          "worst": 90,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Eli Finley",
+      "position": "TE",
+      "program": "Louisiana Tech",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:eli-finley",
+      "candidateRef": "beta09b3c-candidate:2027:eli-finley",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://latechsports.com/sports/football/roster/eli-finley/12283",
+        "publisher": "Louisiana Tech Athletics (official roster)",
+        "supports": "2026 roster lists senior / 4th year"
+      },
+      "positionEvidence": "Louisiana Tech roster lists tight end",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-te",
+          "rank": 6,
+          "rankScope": "TE",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 243,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 196,
+          "worst": 196,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "other",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Tobi Osunsanmi",
+      "position": "EDGE",
+      "program": "Indiana",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:tobi-osunsanmi",
+      "candidateRef": "beta09b3c-candidate:2027:tobi-osunsanmi",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://iuhoosiers.com/sports/football/roster",
+        "publisher": "Indiana University Athletics",
+        "supports": "#12 Tobi Osunsanmi, DL, 5th year, Wichita, Kan.; previous school Kansas State"
+      },
+      "positionEvidence": "NDB LB/ED, DraftTek EDGE, AtoZ EDGE (as Oluwatobi Osunsanmi); official roster DL.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 28,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 199,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        },
+        {
+          "sourceId": "atoz_edge_top25_0723",
+          "rank": 18,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-07-23"
+        }
+      ],
+      "consensus": {
+        "rank": 248,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 199,
+          "worst": 199,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 93,
+          "latestPick": 93,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Jahiem Lawson",
+      "position": "EDGE",
+      "program": "Clemson",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:jahiem-lawson",
+      "candidateRef": "beta09b3c-candidate:2027:jahiem-lawson",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://clemsontigers.com/sports/football/roster/season/2026?view=table",
+        "publisher": "Clemson Athletics",
+        "supports": "#15 Jahiem Lawson, DE, 6-2 250, 5th, Central, S.C. / D.W. Daniel HS"
+      },
+      "positionEvidence": "DraftTek EDGE; official roster DE 6-2 250.",
+      "marketEvidence": [
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 269,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 251,
+        "confidence": "CORROBORATED",
+        "range": {
+          "best": 136,
+          "worst": 269,
+          "spread": 133
+        },
+        "projectedRange": null,
+        "listingCount": 2
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Tyree Weathersby",
+      "position": "EDGE",
+      "program": "Tennessee",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:tyree-weathersby",
+      "candidateRef": "beta09b3c-candidate:2027:tyree-weathersby",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://utsports.com/sports/football/roster",
+        "publisher": "University of Tennessee Athletics",
+        "supports": "Tyree Weathersby, DL, 6-5 268, senior (spring PDF: redshirt junior)"
+      },
+      "positionEvidence": "DraftTek EDGE; official roster DL 6-5 268.",
+      "marketEvidence": [
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 204,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 254,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 204,
+          "worst": 204,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 183,
+          "latestPick": 183,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Robert Fitzgerald",
+      "position": "S",
+      "program": "Northwestern",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:robert-fitzgerald",
+      "candidateRef": "beta09b3c-candidate:2027:robert-fitzgerald",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://nusports.com/news/2021/12/15/fitzgerald-inks-15-in-early-signing-period",
+        "publisher": "Northwestern Athletics (official)",
+        "supports": "Member of Northwestern's Class of 2021 signees; 2025 roster lists redshirt junior"
+      },
+      "positionEvidence": "Northwestern safety",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-s",
+          "rank": 22,
+          "rankScope": "S",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 257,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 207,
+          "worst": 207,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 160,
+          "latestPick": 160,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "other",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Wilkin Formby",
+      "position": "OT",
+      "program": "Texas A&M",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:wilkin-formby",
+      "candidateRef": "beta09b3c-candidate:2027:wilkin-formby",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://12thman.com/sports/football/roster",
+        "publisher": "Texas A&M Athletics (official)",
+        "supports": "2026 roster lists Wilkin Formby, OL, Gr., previous school Alabama (FETCHED)"
+      },
+      "positionEvidence": "OT: Ourlads OT15; OG: NDB OG8",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 8,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-03"
+        },
+        {
+          "sourceId": "ourlads-ot",
+          "rank": 15,
+          "rankScope": "OT",
+          "publishedAt": "2026-10-08"
+        }
+      ],
+      "consensus": {
+        "rank": 259,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 116,
+          "worst": 116,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Tomiwa Durojaiye",
+      "position": "DT",
+      "program": "South Carolina",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:tomiwa-durojaiye",
+      "candidateRef": "beta09b3c-candidate:2027:tomiwa-durojaiye",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gamecocksonline.com/sports/football/roster/",
+        "publisher": "University of South Carolina Athletics",
+        "supports": "Tomiwa Durojaiye DL 6-4 291 Fifth Year Philadelphia, Pa. / Middletown (Del.) / Illinois"
+      },
+      "positionEvidence": "DraftTek DL3T; NDB DE (DL list #60); official roster DL 6-4 291; South Carolina said he was added for the interior.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 60,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 210,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 262,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 210,
+          "worst": 210,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Paki Finau",
+      "position": "OT",
+      "program": "BYU",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:paki-finau",
+      "candidateRef": "beta09b3c-candidate:2027:paki-finau",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://byucougars.com/sports/football/roster",
+        "publisher": "BYU Athletics (official)",
+        "supports": "2026 roster lists Paki Finau, Offensive Line, RS-Sophomore, previous school Washington (FETCHED)"
+      },
+      "positionEvidence": "NDB OT33",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 33,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "consensus": {
+        "rank": 265,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 124,
+          "worst": 124,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Makilan Thomas",
+      "position": "OG",
+      "program": "Virginia",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:makilan-thomas",
+      "candidateRef": "beta09b3c-candidate:2027:makilan-thomas",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://virginiasports.com/sports/football/roster/",
+        "publisher": "Virginia Athletics (official)",
+        "supports": "2026-27 roster lists Makilan Thomas, OL, 6th Year, previous school Arkansas State (FETCHED)"
+      },
+      "positionEvidence": "NDB OG9",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 9,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-03"
+        }
+      ],
+      "consensus": {
+        "rank": 266,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 125,
+          "worst": 125,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Cody Sigler",
+      "position": "DT",
+      "program": "Auburn",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:cody-sigler",
+      "candidateRef": "beta09b3c-candidate:2027:cody-sigler",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://auburntigers.com/sports/football/roster/player/cody-sigler",
+        "publisher": "Auburn Athletics",
+        "supports": "Senior defensive lineman, 6-2 302, New Hope, Ala.; previous school Arkansas State"
+      },
+      "positionEvidence": "NDB DT, DraftTek DL3T; official Auburn page defensive lineman 6-2 302.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dt_2027",
+          "rank": 12,
+          "rankScope": "DT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 54,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 313,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 269,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 128,
+          "worst": 128,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 172,
+          "latestPick": 172,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Tyler Thompson",
+      "position": "EDGE",
+      "program": "Louisville",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:tyler-thompson",
+      "candidateRef": "beta09b3c-candidate:2027:tyler-thompson",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gocards.com/sports/football/roster",
+        "publisher": "University of Louisville Athletics",
+        "supports": "Tyler Thompson 6-5 245 DL Sr. Cary, N.C. / Panther Creek, North Carolina"
+      },
+      "positionEvidence": "DraftTek EDGE; official roster DL 6-5 245 (2025-26 roster listed LB).",
+      "marketEvidence": [
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 221,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 280,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 221,
+          "worst": 221,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 176,
+          "latestPick": 176,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Danny Okoye",
+      "position": "EDGE",
+      "program": "Oklahoma",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:danny-okoye",
+      "candidateRef": "beta09b3c-candidate:2027:danny-okoye",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://soonersports.com/sports/football/roster",
+        "publisher": "University of Oklahoma Athletics",
+        "supports": "Danny Okoye, DL, Jr., Tulsa, Okla., No. 16"
+      },
+      "positionEvidence": "NDB DL/ED; official roster DL.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 48,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 65,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        }
+      ],
+      "consensus": {
+        "rank": 281,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 142,
+          "worst": 142,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Tyrique Tucker",
+      "position": "DT",
+      "program": "Indiana",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:tyrique-tucker",
+      "candidateRef": "beta09b3c-candidate:2027:tyrique-tucker",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://iuhoosiers.com/sports/football/roster",
+        "publisher": "Indiana University Athletics",
+        "supports": "#95 Tyrique Tucker, DL, 6-0 305, 5th year, Norfolk, Va.; previous school James Madison"
+      },
+      "positionEvidence": "AtoZ DT #18, DraftTek DL3T, NDB 'DL'; official roster DL 6-0 305.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 23,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 225,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        },
+        {
+          "sourceId": "atoz_dt_top25_0721",
+          "rank": 18,
+          "rankScope": "DT",
+          "publishedAt": "2026-07-21"
+        }
+      ],
+      "consensus": {
+        "rank": 285,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 225,
+          "worst": 225,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Hero Kanu",
+      "position": "DT",
+      "program": "Texas",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:hero-kanu",
+      "candidateRef": "beta09b3c-candidate:2027:hero-kanu",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://texaslonghorns.com/sports/football/roster",
+        "publisher": "University of Texas Athletics",
+        "supports": "No. 93 Hero Kanu, fifth-year DL, Geltendorf, Germany"
+      },
+      "positionEvidence": "NDB DT, AtoZ DT #15, DraftTek DL3T; official roster DL.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dt_2027",
+          "rank": 14,
+          "rankScope": "DT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 61,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 165,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        },
+        {
+          "sourceId": "atoz_dt_top25_0721",
+          "rank": 15,
+          "rankScope": "DT",
+          "publishedAt": "2026-07-21"
+        }
+      ],
+      "consensus": {
+        "rank": 286,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 150,
+          "worst": 150,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Desmeal Leigh",
+      "position": "OT",
+      "program": "Youngstown State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:desmeal-leigh",
+      "candidateRef": "beta09b3c-candidate:2027:desmeal-leigh",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ysusports.com/sports/football/roster/desmeal-leigh/8617",
+        "publisher": "Youngstown State Athletics (official)",
+        "supports": "2026 roster indexed as fifth-year OL, No. 78, 6-7 325 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OT: NDB OT20, AtoZ OT9, SI FCS list; YSU notes: LT",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 20,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 9,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        },
+        {
+          "sourceId": "si-fcs-ot",
+          "rank": null,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-12"
+        }
+      ],
+      "consensus": {
+        "rank": 294,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 236,
+          "worst": 236,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 138,
+          "latestPick": 138,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Maverick Baranowski",
+      "position": "LB",
+      "program": "Minnesota",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:maverick-baranowski",
+      "candidateRef": "beta09b3c-candidate:2027:maverick-baranowski",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gophersports.com/sports/football/roster/maverick-baranowski/22027",
+        "publisher": "Minnesota Athletics (official roster)",
+        "supports": "Fifth Year; 5 years in college"
+      },
+      "positionEvidence": "Minnesota roster lists linebacker",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-lb",
+          "rank": 22,
+          "rankScope": "LB",
+          "publishedAt": null
+        }
+      ],
+      "consensus": {
+        "rank": 300,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 244,
+          "worst": 244,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "other",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Kemari Copeland",
+      "position": "DT",
+      "program": "Virginia Tech",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:kemari-copeland",
+      "candidateRef": "beta09b3c-candidate:2027:kemari-copeland",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://hokiesports.com/sports/football/roster/kemari-copeland/14122",
+        "publisher": "Virginia Tech Athletics",
+        "supports": "Player page has a 2026 entry listed as 'Fifth Year' (media roster still shows Jr.)"
+      },
+      "positionEvidence": "AtoZ DT #10 (sometimes lined up on the edge); DraftTek DL5T; NDB 'DL'; VT media roster DL.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 30,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 248,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        },
+        {
+          "sourceId": "atoz_dt_top25_0721",
+          "rank": 10,
+          "rankScope": "DT",
+          "publishedAt": "2026-07-21"
+        }
+      ],
+      "consensus": {
+        "rank": 304,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 248,
+          "worst": 248,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "J'Mond Tapp",
+      "position": "EDGE",
+      "program": "Memphis",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:j-mond-tapp",
+      "candidateRef": "beta09b3c-candidate:2027:j-mond-tapp",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gotigersgo.com/sports/football/roster/jmond-tapp/12722",
+        "publisher": "University of Memphis Athletics",
+        "supports": "2026: #14, DL, 6-3 256, redshirt senior, Donaldsonville, La."
+      },
+      "positionEvidence": "NDB DE/ED, DraftTek EDGE, AtoZ EDGE; official roster DL; Ourlads DE.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 29,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 36,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 253,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        },
+        {
+          "sourceId": "atoz_edge_top25_0723",
+          "rank": 16,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-07-23"
+        }
+      ],
+      "consensus": {
+        "rank": 309,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 253,
+          "worst": 253,
+          "spread": 0
+        },
+        "projectedRange": {
+          "earliestPick": 192,
+          "latestPick": 192,
+          "mocks": 1
+        },
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Armondo Blount",
+      "position": "EDGE",
+      "program": "Miami",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:armondo-blount",
+      "candidateRef": "beta09b3c-candidate:2027:armondo-blount",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://miamihurricanes.com/sports/football/roster",
+        "publisher": "University of Miami Athletics",
+        "supports": "2026-27 roster: Armondo Blount, Defensive Line, Junior"
+      },
+      "positionEvidence": "DraftTek EDGE; official roster Defensive Line.",
+      "marketEvidence": [
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 261,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 315,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 261,
+          "worst": 261,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Drew Evans",
+      "position": "OG",
+      "program": "Indiana",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:drew-evans",
+      "candidateRef": "beta09b3c-candidate:2027:drew-evans",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://iuhoosiers.com/sports/football/roster/drew-evans/20931",
+        "publisher": "Indiana Athletics (official)",
+        "supports": "Bio indexed as fifth-year OL, No. 62, Wisconsin transfer (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OG: Ourlads OG17; AtoZ IOL22 (G, some C)",
+      "marketEvidence": [
+        {
+          "sourceId": "ourlads-og",
+          "rank": 17,
+          "rankScope": "OG",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-iol",
+          "rank": 22,
+          "rankScope": "IOL",
+          "publishedAt": "2026-07-31"
+        }
+      ],
+      "consensus": {
+        "rank": 333,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 284,
+          "worst": 284,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Phillip Daniels",
+      "position": "OT",
+      "program": "Ohio State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:phillip-daniels",
+      "candidateRef": "beta09b3c-candidate:2027:phillip-daniels",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ohiostatebuckeyes.com/sports/football/roster/phillip-daniels/13291",
+        "publisher": "Ohio State Athletics (official)",
+        "supports": "2026 roster indexed as senior OL, No. 70, transfer from Princeton and Minnesota (SEARCH_INDEX)"
+      },
+      "positionEvidence": "NDB OT42",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 42,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-02"
+        }
+      ],
+      "consensus": {
+        "rank": 347,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 298,
+          "worst": 298,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "T.J. Searcy",
+      "position": "EDGE",
+      "program": "Texas A&M",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:t-j-searcy",
+      "candidateRef": "beta09b3c-candidate:2027:t-j-searcy",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://12thman.com/sports/football/roster",
+        "publisher": "Texas A&M Athletics",
+        "supports": "T.J. Searcy, DE, 6-5 260, senior, Thomaston, Ga.; previous school Florida"
+      },
+      "positionEvidence": "DraftTek EDGE; official roster DE 6-5 260.",
+      "marketEvidence": [
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 299,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": {
+        "rank": 348,
+        "confidence": "SINGLE_SOURCE",
+        "range": {
+          "best": 299,
+          "worst": 299,
+          "spread": 0
+        },
+        "projectedRange": null,
+        "listingCount": 1
+      },
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Ashton Beers",
+      "position": "C",
+      "program": "Minnesota",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:ashton-beers",
+      "candidateRef": "beta09b3c-candidate:2027:ashton-beers",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gophersports.com/sports/football/roster",
+        "publisher": "Minnesota Athletics (official)",
+        "supports": "2026 roster/game notes indexed as fifth-year OL, No. 78, 6-6 320, starting center (SEARCH_INDEX)"
+      },
+      "positionEvidence": "C: Ourlads C6; IOL AtoZ 8; Minnesota starting C",
+      "marketEvidence": [
+        {
+          "sourceId": "ourlads-c",
+          "rank": 6,
+          "rankScope": "C",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-iol",
+          "rank": 8,
+          "rankScope": "IOL",
+          "publishedAt": "2026-07-31"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Ashton Craig",
+      "position": "C",
+      "program": "Notre Dame",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:ashton-craig",
+      "candidateRef": "beta09b3c-candidate:2027:ashton-craig",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://fightingirish.com/sports/football/roster/",
+        "publisher": "Notre Dame Athletics (official)",
+        "supports": "2026-27 roster lists Ashton Craig, OL, Fifth Year (FETCHED)"
+      },
+      "positionEvidence": "C: Ourlads C7, AtoZ IOL20",
+      "marketEvidence": [
+        {
+          "sourceId": "ourlads-c",
+          "rank": 7,
+          "rankScope": "C",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-iol",
+          "rank": 20,
+          "rankScope": "IOL",
+          "publishedAt": "2026-07-31"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "DJ Hicks",
+      "position": "DT",
+      "program": "Texas A&M",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:dj-hicks",
+      "candidateRef": "beta09b3c-candidate:2027:dj-hicks",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://12thman.com/sports/football/roster",
+        "publisher": "Texas A&M Athletics",
+        "supports": "DJ Hicks, DT, 6-3 293, senior, Katy, Texas"
+      },
+      "positionEvidence": "PFN DT #10 (one-gapper), AtoZ DT #4; NDB 'DL'; DraftTek DL5T; official roster DT 6-3 293.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 67,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 453,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        },
+        {
+          "sourceId": "pfn_dt_top10_0710",
+          "rank": 10,
+          "rankScope": "DT",
+          "publishedAt": "2026-07-10"
+        },
+        {
+          "sourceId": "atoz_dt_top25_0721",
+          "rank": 4,
+          "rankScope": "DT",
+          "publishedAt": "2026-07-21"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Dominick McKinley",
+      "position": "DT",
+      "program": "LSU",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:dominick-mckinley",
+      "candidateRef": "beta09b3c-candidate:2027:dominick-mckinley",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://lsusports.net/sports/fb/roster",
+        "publisher": "LSU Athletics",
+        "supports": "Dominick McKinley 96, defensive tackle, junior, 6-6 298"
+      },
+      "positionEvidence": "NDB DT, DraftTek DL3T; official LSU defensive tackle 6-6 298.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dt_2027",
+          "rank": 16,
+          "rankScope": "DT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 66,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 368,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Jason Onye",
+      "position": "DT",
+      "program": "Notre Dame",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:jason-onye",
+      "candidateRef": "beta09b3c-candidate:2027:jason-onye",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://fightingirish.com/sports/football/roster",
+        "publisher": "University of Notre Dame Athletics",
+        "supports": "2026-27 roster: Jason Onye, DL, Sixth Year"
+      },
+      "positionEvidence": "AtoZ DT #23; DraftTek DL3T; official roster DL.",
+      "marketEvidence": [
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 485,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        },
+        {
+          "sourceId": "atoz_dt_top25_0721",
+          "rank": 23,
+          "rankScope": "DT",
+          "publishedAt": "2026-07-21"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "John Walker",
+      "position": "DT",
+      "program": "Ohio State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:john-walker",
+      "candidateRef": "beta09b3c-candidate:2027:john-walker",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ohiostatebuckeyes.com/sports/football/roster",
+        "publisher": "Ohio State Athletics",
+        "supports": "John Walker | DT | 6-3 | 302 | Sr. | Kissimmee, Fla. | Osceola / UCF"
+      },
+      "positionEvidence": "NDB DT, DraftTek DL3T; official roster DT 6-3 302.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dt_2027",
+          "rank": 15,
+          "rankScope": "DT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 63,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 418,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Terrance Green",
+      "position": "DT",
+      "program": "Alabama",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:terrance-green",
+      "candidateRef": "beta09b3c-candidate:2027:terrance-green",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://rolltide.com/sports/football/roster?view=3",
+        "publisher": "Alabama Athletics",
+        "supports": "Terrance Green, DL, 6-6 313, senior, Cypress, Texas; previous school Oregon"
+      },
+      "positionEvidence": "DraftTek DL3T; NDB 'DL'; official roster DL 6-6 313.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 70,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 311,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Bryce Young",
+      "position": "EDGE",
+      "program": "Notre Dame",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:bryce-young",
+      "candidateRef": "beta09b3c-candidate:2027:bryce-young",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://fightingirish.com/sports/football/roster",
+        "publisher": "University of Notre Dame Athletics",
+        "supports": "2026-27 roster: Bryce Young, DL, Junior"
+      },
+      "positionEvidence": "NDB DL/ED; official roster DL.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 40,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 49,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Dakyus Brinkley",
+      "position": "EDGE",
+      "program": "Kansas",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:dakyus-brinkley",
+      "candidateRef": "beta09b3c-candidate:2027:dakyus-brinkley",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://kuathletics.com/sports/football/roster/dakyus-brinkley/17817",
+        "publisher": "University of Kansas Athletics",
+        "supports": "9 | Dakyus Brinkley | Defensive End | 6-3 | 255 | R-So. | Katy HS (2025: R-Fr.)"
+      },
+      "positionEvidence": "NDB DE/ED; official roster Defensive End.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 53,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 76,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Jayden Virgin-Morgan",
+      "position": "EDGE",
+      "program": "Boise State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:jayden-virgin-morgan",
+      "candidateRef": "beta09b3c-candidate:2027:jayden-virgin-morgan",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://broncosports.com/sports/football/roster/jayden-virginmorgan/11298",
+        "publisher": "Boise State Athletics",
+        "supports": "Jersey 5, EDGE, 6-3 257, fifth year, Mt. Carmel HS"
+      },
+      "positionEvidence": "NDB LB/ED, DraftTek EDGE; official roster EDGE.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 30,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 307,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Justin Greene",
+      "position": "EDGE",
+      "program": "Georgia",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:justin-greene",
+      "candidateRef": "beta09b3c-candidate:2027:justin-greene",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://georgiadogs.com/sports/football/roster",
+        "publisher": "University of Georgia Athletics",
+        "supports": "Justin Greene, DE, #91, 6-4 275, Jr., Dacula, Ga. / Mountain View HS"
+      },
+      "positionEvidence": "NDB DE/ED; official roster DE.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 60,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 88,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Kamran James",
+      "position": "EDGE",
+      "program": "Florida",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:kamran-james",
+      "candidateRef": "beta09b3c-candidate:2027:kamran-james",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://floridagators.com/sports/football/roster",
+        "publisher": "Florida Gators",
+        "supports": "Kamran James, DL, Sr., 6-6 278, Orlando, Fla. / Olympia"
+      },
+      "positionEvidence": "NDB DE/ED; official roster DL 6-6 278.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 67,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 101,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Leroy Harris III",
+      "position": "EDGE",
+      "program": "Kansas",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:leroy-harris-iii",
+      "candidateRef": "beta09b3c-candidate:2027:leroy-harris-iii",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://kuathletics.com/sports/football/roster/leroy-harris-iii/17833",
+        "publisher": "University of Kansas Athletics",
+        "supports": "2026: DE, 6-5 270, Jr., Brentwood, Tenn., Christ Presbyterian; previous school Chattanooga"
+      },
+      "positionEvidence": "NDB DE/ED, DraftTek EDGE; official roster DE.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 26,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 31,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 150,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Loghan Thomas",
+      "position": "EDGE",
+      "program": "Notre Dame",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:loghan-thomas",
+      "candidateRef": "beta09b3c-candidate:2027:loghan-thomas",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://fightingirish.com/sports/football/roster",
+        "publisher": "University of Notre Dame Athletics",
+        "supports": "2026-27 roster: Loghan Thomas, DL, Junior"
+      },
+      "positionEvidence": "NDB DL/ED; official roster DL.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 59,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 86,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Qua Russaw",
+      "position": "EDGE",
+      "program": "Ohio State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:qua-russaw",
+      "candidateRef": "beta09b3c-candidate:2027:qua-russaw",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ohiostatebuckeyes.com/sports/football/roster",
+        "publisher": "Ohio State Athletics",
+        "supports": "Qua Russaw | DE | 6-2 | 244 | Sr. | Montgomery, Ala. | Carver / Alabama"
+      },
+      "positionEvidence": "NDB LB/ED, DraftTek EDGE; official roster DE.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_edge_2027",
+          "rank": 45,
+          "rankScope": "EDGE",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 343,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Zina Umeozulu",
+      "position": "EDGE",
+      "program": "Texas",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:zina-umeozulu",
+      "candidateRef": "beta09b3c-candidate:2027:zina-umeozulu",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://texaslonghorns.com/sports/football/roster",
+        "publisher": "University of Texas Athletics",
+        "supports": "No. 19 Zina Umeozulu, junior EDGE, Allen, Texas"
+      },
+      "positionEvidence": "Official Texas roster lists EDGE; NDB lists DT (DT #18, DL #73). Official roster preferred.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dt_2027",
+          "rank": 18,
+          "rankScope": "DT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 73,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Aidan Birr",
+      "position": "K",
+      "program": "Georgia Tech",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:aidan-birr",
+      "candidateRef": "beta09b3c-candidate:2027:aidan-birr",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://ramblinwreck.com/sports/m-footbl/roster/player/aidan-birr",
+        "publisher": "Georgia Tech Athletics (official bio, fetched directly)",
+        "supports": "5th year; redshirted 2022 as true freshman (Kennedale HS)"
+      },
+      "positionEvidence": "Georgia Tech roster lists PK #33",
+      "marketEvidence": [
+        {
+          "sourceId": "fansided-2027-k",
+          "rank": 6,
+          "rankScope": "K",
+          "publishedAt": "2026-09-30"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Alex McPherson",
+      "position": "K",
+      "program": "Auburn",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:alex-mcpherson",
+      "candidateRef": "beta09b3c-candidate:2027:alex-mcpherson",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://auburntigers.com/sports/football/roster/alex-mcpherson/19460",
+        "publisher": "Auburn Athletics (official roster)",
+        "supports": "2026 senior / fifth year"
+      },
+      "positionEvidence": "Auburn roster lists kicker",
+      "marketEvidence": [
+        {
+          "sourceId": "fansided-2027-k",
+          "rank": 10,
+          "rankScope": "K",
+          "publishedAt": "2026-09-30"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "John Love",
+      "position": "K",
+      "program": "Virginia Tech",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:john-love",
+      "candidateRef": "beta09b3c-candidate:2027:john-love",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://hokiesports.com/sports/football/roster/player/john-love",
+        "publisher": "Virginia Tech Athletics (official roster)",
+        "supports": "Redshirt senior, final season"
+      },
+      "positionEvidence": "Virginia Tech roster lists K #17",
+      "marketEvidence": [
+        {
+          "sourceId": "fansided-2027-k",
+          "rank": 4,
+          "rankScope": "K",
+          "publishedAt": "2026-09-30"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Lucas Carneiro",
+      "position": "K",
+      "program": "Ole Miss",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:lucas-carneiro",
+      "candidateRef": "beta09b3c-candidate:2027:lucas-carneiro",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://olemisssports.com/sports/football/roster/lucas-carneiro/6453",
+        "publisher": "Ole Miss Athletics (official roster)",
+        "supports": "Class: Fifth Year"
+      },
+      "positionEvidence": "Ole Miss roster lists K #17",
+      "marketEvidence": [
+        {
+          "sourceId": "fansided-2027-k",
+          "rank": 2,
+          "rankScope": "K",
+          "publishedAt": "2026-09-30"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Peyton Woodring",
+      "position": "K",
+      "program": "Georgia",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:peyton-woodring",
+      "candidateRef": "beta09b3c-candidate:2027:peyton-woodring",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://georgiadogs.com/sports/football/roster/peyton-woodring/9585",
+        "publisher": "Georgia Athletics (official roster / release)",
+        "supports": "Senior, fourth season at Georgia (2023-2026)"
+      },
+      "positionEvidence": "Georgia roster lists PK #91",
+      "marketEvidence": [
+        {
+          "sourceId": "fansided-2027-k",
+          "rank": 3,
+          "rankScope": "K",
+          "publishedAt": "2026-09-30"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Stone Harrington",
+      "position": "K",
+      "program": "Texas Tech",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:stone-harrington",
+      "candidateRef": "beta09b3c-candidate:2027:stone-harrington",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://texastech.com/sports/football/roster/stone-harrington/14294",
+        "publisher": "Texas Tech Athletics (official roster)",
+        "supports": "Class: Fifth Year"
+      },
+      "positionEvidence": "Texas Tech roster lists Place Kicker #48",
+      "marketEvidence": [
+        {
+          "sourceId": "fansided-2027-k",
+          "rank": 8,
+          "rankScope": "K",
+          "publishedAt": "2026-09-30"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Tate Sandell",
+      "position": "K",
+      "program": "Oklahoma",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:tate-sandell",
+      "candidateRef": "beta09b3c-candidate:2027:tate-sandell",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://soonersports.com/sports/football/roster/tate-sandell/20171",
+        "publisher": "Oklahoma Athletics (official 2026 roster page; class as indexed by search, corroborated by cfbstats 'Senior K')",
+        "supports": "2026 senior; final year of eligibility ('one last ride')"
+      },
+      "positionEvidence": "Oklahoma roster lists PK #29; 2025 Lou Groza Award winner",
+      "marketEvidence": [
+        {
+          "sourceId": "fansided-2027-k",
+          "rank": 1,
+          "rankScope": "K",
+          "publishedAt": "2026-09-30"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Kam Robinson",
+      "position": "LB",
+      "program": "Virginia",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:kam-robinson",
+      "candidateRef": "beta09b3c-candidate:2027:kam-robinson",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://virginiasports.com/player/kam-robinson",
+        "publisher": "Virginia Athletics (official)",
+        "supports": "Official site lists him as a 2023 recruit; junior in 2025-26 -> senior 2026"
+      },
+      "positionEvidence": "Virginia linebacker",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-lb",
+          "rank": 44,
+          "rankScope": "LB",
+          "publishedAt": null
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Brendan Bett",
+      "position": "NT",
+      "program": "Florida",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:brendan-bett",
+      "candidateRef": "beta09b3c-candidate:2027:brendan-bett",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://floridagators.com/sports/football/roster",
+        "publisher": "Florida Gators",
+        "supports": "Brendan Bett, DL, Sr., 6-4 319, Gadsden, Ala. (Ellison HS); previous school Baylor"
+      },
+      "positionEvidence": "DraftTek DL1T; NDB 'DL'; official roster DL 6-4 319.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 69,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 461,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Gabriel Brownlow-Dindy",
+      "position": "NT",
+      "program": "South Carolina",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:gabriel-brownlow-dindy",
+      "candidateRef": "beta09b3c-candidate:2027:gabriel-brownlow-dindy",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gamecocksonline.com/sports/football/roster/",
+        "publisher": "University of South Carolina Athletics",
+        "supports": "Gabriel Brownlow-Dindy DL 6-3 310 Fifth Year Lakeland, Fla. / Lakeland / Texas A&M"
+      },
+      "positionEvidence": "DraftTek DL1T; NDB 'DL'; official roster DL 6-3 310.",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb_dl_2027",
+          "rank": 106,
+          "rankScope": "DL",
+          "publishedAt": "2026-11-08"
+        },
+        {
+          "sourceId": "drafttek_bigboard_2027_1125",
+          "rank": 502,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-11-25"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "dl",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Cash Cleveland",
+      "position": "OG",
+      "program": "Texas Tech",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:cash-cleveland",
+      "candidateRef": "beta09b3c-candidate:2027:cash-cleveland",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://texastech.com/sports/football/roster/cash-cleveland/14277",
+        "publisher": "Texas Tech Athletics (official)",
+        "supports": "Bio indexed as junior OL, 6-2 300, Rockwall TX / IMG Academy (SEARCH_INDEX; label may be from 2025-26 page - eligible either way)"
+      },
+      "positionEvidence": "NDB OG32; AtoZ IOL23; TTU: backup C and both G spots",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 32,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-02"
+        },
+        {
+          "sourceId": "atoz-iol",
+          "rank": 23,
+          "rankScope": "IOL",
+          "publishedAt": "2026-07-31"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Joe Brunner",
+      "position": "OG",
+      "program": "Indiana",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:joe-brunner",
+      "candidateRef": "beta09b3c-candidate:2027:joe-brunner",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://iuhoosiers.com/sports/football/roster/joe-brunner/21057",
+        "publisher": "Indiana Athletics (official)",
+        "supports": "Bio indexed as fifth-year OL, No. 56, 6-7; Wisconsin 2022-25 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OG: NDB OG10; OT: Ourlads OT24; Indiana bio: RG / LG starts",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-og",
+          "rank": 10,
+          "rankScope": "OG",
+          "publishedAt": "2026-11-03"
+        },
+        {
+          "sourceId": "ourlads-ot",
+          "rank": 24,
+          "rankScope": "OT",
+          "publishedAt": "2026-10-08"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Nick Del Grande",
+      "position": "OG",
+      "program": "Duke",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:nick-del-grande",
+      "candidateRef": "beta09b3c-candidate:2027:nick-del-grande",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://goduke.com/sports/football/roster/nick-del-grande/24473",
+        "publisher": "Duke Athletics (official)",
+        "supports": "2026 bio indexed as graduate student OL, No. 56, 6-4 300, from Coastal Carolina (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OG: Ourlads OG13; Duke projected starting LT in 2026",
+      "marketEvidence": [
+        {
+          "sourceId": "ourlads-og",
+          "rank": 13,
+          "rankScope": "OG",
+          "publishedAt": "2026-10-08"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Wendell Moe Jr.",
+      "position": "OG",
+      "program": "Tennessee",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:wendell-moe-jr",
+      "candidateRef": "beta09b3c-candidate:2027:wendell-moe-jr",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://utsports.com/sports/football/roster/wendell-moe-jr/23026",
+        "publisher": "Tennessee Athletics (official)",
+        "supports": "Bio indexed as fifth-year OL, No. 75, 6-2 330, transfer from Arizona (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OG: Ourlads OG19; IOL AtoZ 10",
+      "marketEvidence": [
+        {
+          "sourceId": "ourlads-og",
+          "rank": 19,
+          "rankScope": "OG",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-iol",
+          "rank": 10,
+          "rankScope": "IOL",
+          "publishedAt": "2026-07-31"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Andrew Gentry",
+      "position": "OT",
+      "program": "BYU",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:andrew-gentry",
+      "candidateRef": "beta09b3c-candidate:2027:andrew-gentry",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://byucougars.com/sports/football/roster",
+        "publisher": "BYU Athletics (official)",
+        "supports": "2026 roster lists Andrew Gentry, Offensive Line, RS-Senior, previous school Michigan (FETCHED)"
+      },
+      "positionEvidence": "OT: NDB OT55, AtoZ OT21",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 55,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-02"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 21,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Ben Taylor-Whitfield",
+      "position": "OT",
+      "program": "TCU",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:ben-taylor-whitfield",
+      "candidateRef": "beta09b3c-candidate:2027:ben-taylor-whitfield",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gofrogs.com/sports/football/roster/ben-taylor-whitfield/18262",
+        "publisher": "TCU Athletics (official)",
+        "supports": "2026 roster indexed as senior OL, No. 56, 6-6 320 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OT: NDB OT53, AtoZ OT13",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 53,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-02"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 13,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Champ Westbrooks",
+      "position": "OT",
+      "program": "Arizona State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:champ-westbrooks",
+      "candidateRef": "beta09b3c-candidate:2027:champ-westbrooks",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://thesundevils.com/sports/football/roster",
+        "publisher": "Arizona State Athletics (official)",
+        "supports": "2026 roster lists Champ Westbrooks (#76), OL, Junior (FETCHED)"
+      },
+      "positionEvidence": "NDB OT24",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 24,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Conner Moore",
+      "position": "OT",
+      "program": "Michigan State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:conner-moore",
+      "candidateRef": "beta09b3c-candidate:2027:conner-moore",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://msuspartans.com/sports/football/roster/conner-moore/17342",
+        "publisher": "Michigan State Athletics (official)",
+        "supports": "Bio indexed as redshirt senior OL, No. 58, 6-6 311, from Montana State; 40 consecutive starts (SEARCH_INDEX)"
+      },
+      "positionEvidence": "AtoZ OT15; MSU: both tackle spots, mostly RT",
+      "marketEvidence": [
+        {
+          "sourceId": "atoz-ot",
+          "rank": 15,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Elijah Pritchett",
+      "position": "OT",
+      "program": "Nebraska",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:elijah-pritchett",
+      "candidateRef": "beta09b3c-candidate:2027:elijah-pritchett",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://huskers.com/sports/football/roster",
+        "publisher": "Nebraska Athletics (official)",
+        "supports": "2026 roster lists Elijah Pritchett, Offensive Lineman, Fifth Year, previous school Alabama (FETCHED)"
+      },
+      "positionEvidence": "OT: NDB OT27, Ourlads OT21, AtoZ OT22",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 27,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ourlads-ot",
+          "rank": 21,
+          "rankScope": "OT",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 22,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Guerby Lambert",
+      "position": "OT",
+      "program": "Notre Dame",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:guerby-lambert",
+      "candidateRef": "beta09b3c-candidate:2027:guerby-lambert",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://fightingirish.com/sports/football/roster/",
+        "publisher": "Notre Dame Athletics (official)",
+        "supports": "2026-27 roster lists Guerby Lambert, OL, Junior (FETCHED)"
+      },
+      "positionEvidence": "OT: NDB OT32, AtoZ OT17",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 32,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 17,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Joe Cotton",
+      "position": "OT",
+      "program": "Cincinnati",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:joe-cotton",
+      "candidateRef": "beta09b3c-candidate:2027:joe-cotton",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gobearcats.com/sports/football/roster",
+        "publisher": "Cincinnati Athletics (official)",
+        "supports": "2026 roster lists Joe Cotton, OL, Fifth Year, previous school South Dakota (FETCHED)"
+      },
+      "positionEvidence": "OT: NDB OT35, Ourlads OT20, AtoZ OT16",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 35,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-18"
+        },
+        {
+          "sourceId": "ourlads-ot",
+          "rank": 20,
+          "rankScope": "OT",
+          "publishedAt": "2026-10-08"
+        },
+        {
+          "sourceId": "atoz-ot",
+          "rank": 16,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-27"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Joseph Borjon",
+      "position": "OT",
+      "program": "San Diego State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:joseph-borjon",
+      "candidateRef": "beta09b3c-candidate:2027:joseph-borjon",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://goaztecs.com/sports/football/roster/player/joseph-borjon",
+        "publisher": "San Diego State Athletics (official)",
+        "supports": "2026 roster indexed as senior OL, No. 78, 6-9 340 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "OT: NDB OT46, Ourlads OT23; SDSU LT",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 46,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-02"
+        },
+        {
+          "sourceId": "ourlads-ot",
+          "rank": 23,
+          "rankScope": "OT",
+          "publishedAt": "2026-10-08"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Joshua Sales Jr.",
+      "position": "OT",
+      "program": "Austin Peay",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:joshua-sales-jr",
+      "candidateRef": "beta09b3c-candidate:2027:joshua-sales-jr",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://letsgopeay.com/sports/football/roster/joshua-sales-jr-/11693",
+        "publisher": "Austin Peay Athletics (official)",
+        "supports": "2026 roster indexed as Gr. OL, 6-5 300; Indiana 2021-23, Purdue 2024 (SEARCH_INDEX)"
+      },
+      "positionEvidence": "NDB OT52, SI FCS list",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-ot",
+          "rank": 52,
+          "rankScope": "OT",
+          "publishedAt": "2026-11-02"
+        },
+        {
+          "sourceId": "si-fcs-ot",
+          "rank": null,
+          "rankScope": "OT",
+          "publishedAt": "2026-07-12"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "ol",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Palmer Williams",
+      "position": "P",
+      "program": "Baylor",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:palmer-williams",
+      "candidateRef": "beta09b3c-candidate:2027:palmer-williams",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://baylorbears.com/sports/football/roster/palmer-williams/13168",
+        "publisher": "Baylor Athletics (official roster / releases)",
+        "supports": "Senior punter (Advance, N.C.)"
+      },
+      "positionEvidence": "Baylor roster lists Punter",
+      "marketEvidence": [
+        {
+          "sourceId": "rayguy-2026-semifinalists",
+          "rank": null,
+          "rankScope": "P (award semifinalist, unranked)",
+          "publishedAt": "2026-11-13"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Simon McClannan",
+      "position": "P",
+      "program": "Kansas State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:simon-mcclannan",
+      "candidateRef": "beta09b3c-candidate:2027:simon-mcclannan",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://www.kstatesports.com/sports/football/roster/simon-mcclannan/11782",
+        "publisher": "Kansas State Athletics (official roster)",
+        "supports": "Junior in 2026 (sophomore 2025, freshman 2024 -> 3rd college season)"
+      },
+      "positionEvidence": "Kansas State roster lists punter #8",
+      "marketEvidence": [
+        {
+          "sourceId": "rayguy-2026-semifinalists",
+          "rank": null,
+          "rankScope": "P (award semifinalist, unranked)",
+          "publishedAt": "2026-11-13"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Tyler White",
+      "position": "P",
+      "program": "Texas A&M",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:tyler-white",
+      "candidateRef": "beta09b3c-candidate:2027:tyler-white",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://12thman.com/news/2026/08/14/white-named-to-ray-guy-award-preseason-watch-list-2026",
+        "publisher": "Texas A&M Athletics (official release)",
+        "supports": "Redshirt junior with 26 career games -> at least 4 years since HS"
+      },
+      "positionEvidence": "Texas A&M punter",
+      "marketEvidence": [
+        {
+          "sourceId": "rayguy-2026-semifinalists",
+          "rank": null,
+          "rankScope": "P (award semifinalist, unranked)",
+          "publishedAt": "2026-11-13"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Will Karoll",
+      "position": "P",
+      "program": "Texas Tech",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:will-karoll",
+      "candidateRef": "beta09b3c-candidate:2027:will-karoll",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://texastech.com/sports/football/roster/will-karoll/14364",
+        "publisher": "Texas Tech Athletics (official roster; class as indexed by search)",
+        "supports": "Senior; started at Tulane 2023-24 and UCLA 2025 (4th college season)"
+      },
+      "positionEvidence": "Texas Tech roster lists punter #49",
+      "marketEvidence": [
+        {
+          "sourceId": "rayguy-2026-semifinalists",
+          "rank": null,
+          "rankScope": "P (award semifinalist, unranked)",
+          "publishedAt": "2026-11-13"
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Dejuan Lane",
+      "position": "S",
+      "program": "Tennessee",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:dejuan-lane",
+      "candidateRef": "beta09b3c-candidate:2027:dejuan-lane",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://utsports.com/sports/football/roster/dejuan-lane/23078",
+        "publisher": "Tennessee Athletics (official roster)",
+        "supports": "2026 roster lists junior; Class of 2024 recruit (Baltimore)"
+      },
+      "positionEvidence": "Tennessee roster lists safety",
+      "marketEvidence": [
+        {
+          "sourceId": "ndb-2027-s",
+          "rank": 24,
+          "rankScope": "S",
+          "publishedAt": null
+        }
+      ],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Luke Hasz",
+      "position": "TE",
+      "program": "Ole Miss",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:luke-hasz",
+      "candidateRef": "beta09b3c-candidate:2027:luke-hasz",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://olemisssports.com/sports/football/roster/luke-hasz/6475",
+        "publisher": "Ole Miss Athletics (official roster)",
+        "supports": "2026 roster lists senior; played at Arkansas 2023-2024"
+      },
+      "positionEvidence": "Ole Miss 2026 roster lists tight end",
+      "marketEvidence": [],
+      "consensus": null,
+      "researchGroup": "other",
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations and projected ranges are not LBHT grades or CPU selection mandates."
+      ]
+    }
+  ]
+}

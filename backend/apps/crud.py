@@ -222,12 +222,12 @@ def delete_draft_pick(db: Session, draft_pick_id: int):
 
 # Create mock draft with associated user-controlled teams and mock draft picks based on specified number of rounds and year, and add to database
 def _ensure_2027_application_inventory_players(db: Session):
-    """Materialize the approved application prospect catalog into legacy Player rows.
+    """Resolve the explicitly activated application catalog without writing it.
 
-    This is application/runtime materialization only. It does not create canonical FID
-    prospect identities and does not promote base-profile records into enriched research.
-    Existing rows are updated only for legacy runtime display fields so the materialized
-    runtime matches the approved application catalog snapshot.
+    BETA-09B3D moves catalog activation into the owner-operated transactional
+    materializer. Draft creation must never become an implicit database release path.
+    Existing legacy rows remain authoritative for their stored display fields; the
+    stable application reference is used only to resolve the approved runtime set.
     """
     desired_rows = runtime_inventory_rows()
     desired_by_ref = {row["application_prospect_ref"]: row for row in desired_rows}
@@ -243,29 +243,12 @@ def _ensure_2027_application_inventory_players(db: Session):
         if player.application_prospect_ref
     }
 
-    changed = False
-    for application_ref, row in desired_by_ref.items():
-        player = existing_by_ref.get(application_ref)
-        if player is None:
-            db.add(models.Player(
-                name=row["name"],
-                position=row["position"],
-                college=row["college"],
-                rank=row["rank"],
-                year=row["year"],
-            ))
-            changed = True
-            continue
-
-        # Legacy Player fields are a runtime projection. Keep them aligned with the
-        # approved catalog materialization without claiming intelligence authority.
-        for field in ("name", "position", "college", "rank"):
-            if getattr(player, field) != row[field]:
-                setattr(player, field, row[field])
-                changed = True
-
-    if changed:
-        db.flush()
+    missing_refs = sorted(set(desired_by_ref) - set(existing_by_ref))
+    if missing_refs:
+        raise ValueError(
+            "2027 application inventory is not activated; "
+            f"{len(missing_refs)} approved prospect references are missing"
+        )
 
     desired_refs = set(desired_by_ref)
     materialized = [
@@ -276,6 +259,8 @@ def _ensure_2027_application_inventory_players(db: Session):
         .all()
         if player.application_prospect_ref in desired_refs
     ]
+    if len(materialized) != len(desired_refs):
+        raise ValueError("2027 application inventory activation is incomplete")
     return materialized
 
 
