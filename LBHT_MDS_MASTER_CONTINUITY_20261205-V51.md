@@ -6,10 +6,10 @@ Generated 2026-12-05. Supersedes V50. **V25 is released to production and comple
 
 | Item | Value |
 |---|---|
-| Release commit | `0fe56778eb2884727bde8855f020569f9b4d55f1` on `release/mds-beta09-private-beta` (Manifest V25 APPROVED) |
+| Release commit | `5f8d65504269f8ac6e89ff7ece0d4581a82abf2f` on `release/mds-beta09-private-beta` (Manifest V25.1 DEPLOYED) |
 | Database | `c6e8a0b2d4f6` (migrated at G3; projections table empty) |
 | Backend | Render `lbht-mds-api`. V25 deploy `dep-dc9qik3m8hqs739ciho0`; **live** seed-restoration deploy `dep-dc9qju5g1s2s73b4d3hg`; Auto-Deploy Off |
-| Frontend | Vercel `lbht-mds` deployment `dpl_VoduW9eUdVUGvwEpy9S9n9M5iWUR`, serving `https://draft.lbhtshow.com` |
+| Frontend | Vercel `lbht-mds` deployment `dpl_AttQpaV7nFt9qnPdma9vQZLTEMy6`, serving `https://draft.lbhtshow.com`; prior V25 `dpl_VoduW9eUdVUGvwEpy9S9n9M5iWUR` retained as rollback target |
 | Environment | `LBHT_P28_DRAFT_CAPITAL_SEED_AUTHORIZED=true`; `LBHT_FACTS_DISTINCT_PER_HOUR=40`; `LBHT_FACTS_DISTINCT_PER_DAY=60`; `LBHT_FACTS_PER_MINUTE` unset |
 | Inventory | 446 rows / 445 runtime identities / **442 draftable**; additions at ranks 442–445; P27-B2 pending 0 |
 | CFBD | **Withheld.** Empty table; inquiry not sent; ledger 70 |
@@ -59,6 +59,18 @@ Production defect reproduced 2026-12-05 against frontend deployment `dpl_VoduW9e
 - **Repair:** add only exact `GET /live-wire` routing to the outer public allowlist. No backend, database, inventory, configuration, draft-state, contributor workflow, scouting content, or CFBD change.
 - **Why prior validation missed it:** P35-R1 explicitly did not complete browser acceptance and its focused diagnostic exercised structured contributor text, not the later BETA-13 `ProspectNews` mount or the two-layer production API allowlist. V25 final smoke stayed on Overview and recorded no Scouting-tab navigation.
 - **Validation:** V25.1 route regression PASS across the complete 446-row physical frontend inventory, covering all 445 governed runtime identities and the preserved non-governed legacy row; four additions and five newly authorized identities verified; existing BETA-06DE public-routing regression PASS; production-configured Vite build PASS (711 modules, 10.87 s).
-- **Release state:** prepared only. No commit, push, deployment, database operation, inventory mutation, configuration change, CFBD action, or spending occurred. Owner deployment authorization is required.
+- **Release state:** committed as `5f8d65504269f8ac6e89ff7ece0d4581a82abf2f`, pushed to `release/mds-beta09-private-beta`, and deployed frontend-only to Vercel as `dpl_AttQpaV7nFt9qnPdma9vQZLTEMy6` on 2026-12-05. No backend deployment, database operation, inventory mutation, configuration change, CFBD action, or spending occurred.
 
 Hotfix package: `LBHT_MDS_V25_1_SCOUTING_HOTFIX_20261205.md` and `LBHT_MDS_V25_1_HOTFIX_MANIFEST_20261205.txt`.
+
+## V25.1 production closeout
+
+- **Dependency/build gate:** existing `package.json` and `package-lock.json` hashes remained unchanged after `npm ci --include=dev --ignore-scripts`; production Vite build PASS (711 modules). No tracked file outside the approved six-file manifest changed.
+- **Guarded release:** exact commit, clean worktree, remote branch equality, Vercel project identity/settings/protection, production variable names, and byte-identical 3,251-file staging tree PASS. Uploaded source list contained 3,250 files (only `frontend/.gitignore` excluded by the CLI); every uploaded file SHA-1 matched the verified staging copy.
+- **Compiled bundle:** custom domain served `/assets/index-C5NVFBQf.js`; approved `lbht-mds-api.onrender.com` present, suspended `-5q81` backend absent, and no secret/service-role markers detected. Production alias resolves to `dpl_AttQpaV7nFt9qnPdma9vQZLTEMy6`.
+- **Desktop acceptance:** PASS on draft 131. Colin Simmons, Drew Mestemaker, and Cam Coleman Scouting rendered without the workspace error boundary; Overview, Scouting, Production, Athletic, Football IQ, and Team Fit all rendered. Draft state remained 3/32 picks, Pick 4, queue 0.
+- **Mobile acceptance:** PASS at 400 x 849. Cam Coleman Scouting rendered with all six category controls, preserved content, and no workspace error boundary.
+- **Browser/runtime:** no uncaught console exception; only the expected `Backend preloaded successfully` informational message was present. Attribution and scouting content remained visible; incomplete scale data rendered as `Scale not confirmed`.
+- **API/security:** `GET /live-wire` 200; `GET /live-wire/private` 404; anonymous `POST /live-wire` 405. Backend `/health` remained healthy with build marker `MDS-5B.3C_RUNTIME_CATALOG_MATERIALIZATION_1.0`.
+- **Backend/database:** Render Auto-Deploy confirmed Off; last successfully deployed backend commit remains `0fe56778eb2884727bde8855f020569f9b4d55f1` and live backend deploy remains `dep-dc9qju5g1s2s73b4d3hg`. No backend or database deployment occurred; draft-capital seed configuration remained unchanged.
+- **Rollback:** restore Vercel deployment `dpl_VoduW9eUdVUGvwEpy9S9n9M5iWUR` if required; do not change Render or the database.
