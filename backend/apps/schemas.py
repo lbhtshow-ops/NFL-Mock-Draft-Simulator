@@ -145,6 +145,7 @@ class MockDraftBase(BaseModel):
     year: int
     runtime_contract_version: Optional[str] = "1.0"
     draft_mode: Optional[str] = "standard"
+    variation_epoch: Optional[int] = 0
     prospect_source: Optional[str] = None
     prospect_projection_version: Optional[str] = None
     prospect_inventory_version: Optional[str] = None
@@ -249,6 +250,7 @@ class MockDraftRestartResult(BaseModel):
     restored_capital_count: int
     cleared_selection_count: int
     replayed: bool = False
+    variation_epoch: Optional[int] = None
 
 class DraftCapitalAssetBase(BaseModel):
     id: int

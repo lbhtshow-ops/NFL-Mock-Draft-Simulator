@@ -10,6 +10,7 @@ import SourceInspector from "./sourceInspector/SourceInspector.jsx";
 import ModelHealth from "./modelHealth/ModelHealth.jsx";
 import ConclusionsInspector from "./conclusionsInspector/ConclusionsInspector.jsx";
 import DeveloperTools from "./developerTools/DeveloperTools.jsx";
+import IntelligenceFreshness from "./intelligenceFreshness/IntelligenceFreshness.jsx";
 import { createIdleDiagnosticState } from "./modelHealth/modelHealthFormatters.js";
 import { prepareQuarterbackProspectEvaluation } from "../../services/development/prepareQuarterbackProspectEvaluation.js";
 import "./football-intelligence-operations.css";
@@ -87,6 +88,8 @@ export default function FootballIntelligenceOperationsCenter() {
             onDiagnosticStateChange={setDiagnosticState}
           />
         </div>
+
+        <IntelligenceFreshness />
 
         <QuarterbackComponentBreakdown
           evaluation={evaluation}

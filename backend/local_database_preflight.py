@@ -21,7 +21,9 @@ EXPECTED_TABLE_COLUMNS = {
 }
 EXPECTED_TEAMS = {"Cardinals", "49ers", "Seahawks", "Rams", "Falcons", "Saints", "Panthers", "Buccaneers", "Bears", "Lions", "Packers", "Vikings", "Cowboys", "Eagles", "Commanders", "Giants", "Bills", "Dolphins", "Jets", "Patriots", "Colts", "Jaguars", "Texans", "Titans", "Chiefs", "Broncos", "Chargers", "Raiders", "Ravens", "Steelers", "Browns", "Bengals"}
 BASELINE_PROSPECT_ROWS = runtime_inventory_rows(include_prepared_expansion=False)
-PREPARED_PROSPECT_ROWS = runtime_inventory_rows(include_prepared_expansion=True)
+PREPARED_PROSPECT_ROWS = runtime_inventory_rows(include_prepared_expansion=True, include_gate5_additions=False)
+# BETA-13 Gate 5: a database synchronized with the four owner-authorized additions.
+GATE5_PROSPECT_ROWS = runtime_inventory_rows(include_prepared_expansion=True, include_gate5_additions=True)
 SELECTABLE_PROJECTION_IDENTITY_COUNT = 332
 
 def required(name):
@@ -63,9 +65,16 @@ def inspect_database(database, options):
             database_rows = [{"id": row[0], "name": row[1], "position": row[2], "college": row[3], "rank": row[4], "year": 2027} for row in players]
             baseline_reconciliation = reconcile_database_population(database_rows, BASELINE_PROSPECT_ROWS)
             prepared_reconciliation = reconcile_database_population(database_rows, PREPARED_PROSPECT_ROWS)
-            prepared_materialized = bool(prepared_reconciliation["integrity_valid"] and prepared_reconciliation["authorized_inventory_fully_present"])
-            reconciliation = prepared_reconciliation if prepared_materialized else baseline_reconciliation
-            active_rows = PREPARED_PROSPECT_ROWS if prepared_materialized else BASELINE_PROSPECT_ROWS
+            gate5_reconciliation = reconcile_database_population(database_rows, GATE5_PROSPECT_ROWS)
+            gate5_materialized = bool(gate5_reconciliation["integrity_valid"] and gate5_reconciliation["authorized_inventory_fully_present"])
+            prepared_materialized = gate5_materialized or bool(prepared_reconciliation["integrity_valid"] and prepared_reconciliation["authorized_inventory_fully_present"])
+            if gate5_materialized:
+                reconciliation, active_rows = gate5_reconciliation, GATE5_PROSPECT_ROWS
+            elif prepared_materialized:
+                reconciliation, active_rows = prepared_reconciliation, PREPARED_PROSPECT_ROWS
+            else:
+                reconciliation, active_rows = baseline_reconciliation, BASELINE_PROSPECT_ROWS
+            result["gate5AdditionsMaterialized"] = gate5_materialized
             active_identities = {(row["name"], row["position"], row["college"]) for row in active_rows}
             player_identities = {(row[1], row[2], row[3]) for row in players}
             extra_identities = player_identities - active_identities

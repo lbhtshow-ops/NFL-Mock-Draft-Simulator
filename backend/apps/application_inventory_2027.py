@@ -34,6 +34,27 @@ BETA09B3C_EXPANSION_PATH = (
     Path(__file__).resolve().parents[2]
     / "frontend" / "data" / "beta09b3c-qualified-application-expansion.json"
 )
+# BETA-13 Gate 5 (owner-authorized 2026-12-05): four official-roster-verified additions. Appended after
+# every existing row so no existing runtime rank moves. Activated in a database only by the owner-run
+# backend/scripts/materialize_beta13_inventory_additions.py.
+BETA13_GATE5_ADDITIONS_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "frontend" / "data" / "beta13-gate5-inventory-additions.json"
+)
+BETA13_GATE5_ADDITION_COUNT = 4
+
+
+def _beta13_gate5_additions() -> List[Dict[str, object]]:
+    payload = json.loads(BETA13_GATE5_ADDITIONS_PATH.read_text(encoding="utf-8"))
+    rows = payload.get("rows")
+    if (
+        payload.get("canonicalIdentityAuthority") is not False
+        or payload.get("draftYear") != RUNTIME_INVENTORY_DRAFT_YEAR
+        or not isinstance(rows, list)
+        or len(rows) != BETA13_GATE5_ADDITION_COUNT
+    ):
+        raise ValueError("BETA-13 Gate 5 additions contract is invalid")
+    return rows
 
 
 def _qualified_application_population(*, include_prepared_expansion: bool = True) -> List[Dict[str, object]]:
@@ -407,14 +428,18 @@ def _ref(name: str, discriminator: str | None = None) -> str:
     return create_application_prospect_ref(year=RUNTIME_INVENTORY_DRAFT_YEAR, name=name, discriminator=discriminator)
 
 
-def runtime_inventory_rows(*, include_prepared_expansion: bool = True) -> List[Dict[str, object]]:
+def runtime_inventory_rows(*, include_prepared_expansion: bool = True, include_gate5_additions: bool | None = None) -> List[Dict[str, object]]:
     """Return de-duplicated 2027 rows.
 
     The BETA-09B3C package is prepared application data, not a claim that the
     unchanged local database has already been materialized. Read-only database
     preflight passes ``include_prepared_expansion=False`` to validate the
     installed authorization contract without weakening any integrity check.
+    ``include_gate5_additions`` defaults to ``include_prepared_expansion``; preflight
+    passes ``False`` explicitly to recognize a database prepared before Gate 5.
     """
+    if include_gate5_additions is None:
+        include_gate5_additions = include_prepared_expansion
     merged: List[Tuple[str, str, str, str, int | None, str]] = []
     seen = set()
 
@@ -445,6 +470,14 @@ def runtime_inventory_rows(*, include_prepared_expansion: bool = True) -> List[D
             continue
         seen.add(application_ref)
         merged.append((application_ref, prospect["name"], prospect["position"], prospect["college"], int(prospect["source_ordinal"]), "BASE_PROFILE"))
+
+    if include_gate5_additions:
+        for qualified in _beta13_gate5_additions():
+            application_ref = _ref(qualified["displayName"])
+            if application_ref != qualified.get("applicationProspectRef") or application_ref in seen:
+                raise ValueError(f"BETA-13 Gate 5 addition does not resolve uniquely: {qualified.get('applicationProspectRef')}")
+            seen.add(application_ref)
+            merged.append((application_ref, qualified["displayName"], qualified["position"], qualified["program"], None, "QUALIFIED_APPLICATION_PROFILE"))
 
     rows = [
         {

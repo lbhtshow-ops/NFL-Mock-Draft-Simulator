@@ -1,5 +1,5 @@
 export const PROSPECT_DATA_QUALITY_CONTRACT = "ProspectDataQualityRegistry";
-export const PROSPECT_DATA_QUALITY_VERSION = "FIP-PROSPECT-DATA-QUALITY-1.1.0";
+export const PROSPECT_DATA_QUALITY_VERSION = "FIP-PROSPECT-DATA-QUALITY-1.2.0";
 
 export const PROSPECT_DATA_QUALITY_STATUS = Object.freeze({
   VERIFIED: "VERIFIED",
@@ -11,6 +11,7 @@ export const PROSPECT_DATA_QUALITY_REASON = Object.freeze({
   OFFICIAL_ROSTER_CONFLICT: "OFFICIAL_ROSTER_CONFLICT",
   SOURCE_METADATA_CONFLICT: "SOURCE_METADATA_CONFLICT",
   AUTHORITATIVE_SOURCE_CORRECTION: "AUTHORITATIVE_SOURCE_CORRECTION",
+  SCHOOL_UNVERIFIED: "SCHOOL_UNVERIFIED",
 });
 
 const REVIEWED_AT = "2026-08-09";
@@ -75,6 +76,34 @@ const records = Object.freeze({
     limitations: Object.freeze([
       "The original NFL Draft Buzz program value is retained in source provenance.",
       "Roster verification does not independently establish 2027 NFL Draft eligibility.",
+    ]),
+  }),
+  // BETA-13 Gate 5 (2026-12-05): school correction held until the 2026 destination is verified.
+  "app-prospect:2027:javien-toviano": Object.freeze({
+    contract: PROSPECT_DATA_QUALITY_CONTRACT,
+    contractVersion: PROSPECT_DATA_QUALITY_VERSION,
+    applicationProspectRef: "app-prospect:2027:javien-toviano",
+    status: PROSPECT_DATA_QUALITY_STATUS.REVIEW_REQUIRED,
+    severity: "LOW",
+    reviewedAt: "2026-12-05",
+    reasonCodes: Object.freeze([PROSPECT_DATA_QUALITY_REASON.SCHOOL_UNVERIFIED]),
+    disposition: "SCHOOL_HELD_DESTINATION_UNVERIFIED",
+    evidence: Object.freeze([
+      Object.freeze({
+        sourceType: "PUBLIC_REPORT",
+        publisher: "Saturday Down South",
+        url: "https://www.saturdaydownsouth.com/news/college-football/lsu-safety-wont-play-in-texas-bowl-expected-to-transfer-per-report",
+        supports: "Missed LSU's bowl game and was reported to be entering the transfer portal (December 2025).",
+      }),
+      Object.freeze({
+        sourceType: "PUBLIC_REPORT",
+        publisher: "LSU Reveille",
+        url: "https://lsureveille.com/273140/sports/lsu-javien-toviano-lawsuit-title-ix-suspension/",
+        supports: "Later 2026 coverage concerns a lawsuit against LSU; no 2026 destination school was found.",
+      }),
+    ]),
+    limitations: Object.freeze([
+      "The recorded school (LSU) is retained but unverified for 2026; it is not corrected until a destination is confirmed.",
     ]),
   }),
 });

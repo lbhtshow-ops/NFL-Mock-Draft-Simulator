@@ -10,9 +10,15 @@ param(
   # BETA-07E: restart only the backend. The running frontend (and its API proxy) is
   # left untouched and only verified; it is never stopped by this mode.
   [switch]$BackendOnly,
+  # BETA-09B3C: run the documented read-only depletion acceptance while the
+  # verified local backend/frontend children are still alive. This switch
+  # accepts no arbitrary command and does not materialize the prepared package.
+  [switch]$RunBeta09B3CAcceptance,
   # BETA-07E: the known phone-testing port proxy (LAN address -> loopback frontend).
   # It is reported, never removed or changed by this script.
-  [string]$MobileProxyListenAddress = '192.168.86.69'
+  [string]$MobileProxyListenAddress = '192.168.86.69',
+  # BETA-13 H: a password already collected by Start-Beta13Acceptance.ps1 (one prompt per session).
+  [Security.SecureString]$LocalDatabasePassword
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,7 +32,7 @@ $DraftCapitalActivationConfig = Join-Path $LogDirectory 'p28-draft-capital-activ
 $DurableTransactionsActivationConfig = Join-Path $LogDirectory 'p28-durable-transactions-activation.json'
 $DraftCapitalArtifact = Join-Path $RepositoryRoot 'frontend\data\p28-draft-capital-ownership-reconciliation.json'
 $DurableTransactionsMigration = Join-Path $RepositoryRoot 'alembic\versions\a91c7e4d2b10_add_durable_trade_history_and_baselines.py'
-$CompatibleDurableRevisions = @('a91c7e4d2b10','b82d41f0c321','c34f1e2a9b01','d45a6f3b8c21','f1a7c3d9e2b4','f2b8d4e0a6c5','a3c5e7f9b2d4')
+$CompatibleDurableRevisions = @('a91c7e4d2b10','b82d41f0c321','c34f1e2a9b01','d45a6f3b8c21','f1a7c3d9e2b4','f2b8d4e0a6c5','a3c5e7f9b2d4','b13e5a7c9d21','c6e8a0b2d4f6')
 $Python = Join-Path $RepositoryRoot 'venv\Scripts\python.exe'
 $Preflight = Join-Path $RepositoryRoot 'backend\local_database_preflight.py'
 if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) { throw "Python runtime not found: $Python" }
@@ -261,7 +267,24 @@ function Assert-ValidNFLTeams {
   }
 }
 
-$SecurePassword = Read-Host 'Local non-production PostgreSQL password' -AsSecureString
+# Windows PowerShell can run under a reduced module path where Microsoft.PowerShell.Utility
+# is unavailable and Get-FileHash is therefore not registered. Keep activation verification
+# fail-closed by hashing directly with the framework instead of depending on that cmdlet.
+function Get-LbhtSha256 {
+  param([Parameter(Mandatory=$true)][string]$LiteralPath)
+  $stream = $null
+  $sha256 = $null
+  try {
+    $stream = [System.IO.File]::OpenRead($LiteralPath)
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    return ([System.BitConverter]::ToString($sha256.ComputeHash($stream))).Replace('-', '')
+  } finally {
+    if ($null -ne $sha256) { $sha256.Dispose() }
+    if ($null -ne $stream) { $stream.Dispose() }
+  }
+}
+
+$SecurePassword = if ($null -ne $LocalDatabasePassword) { $LocalDatabasePassword } else { Read-Host 'Local non-production PostgreSQL password' -AsSecureString }
 $PasswordPointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($SecurePassword)
 $backendProcess = $null
 $frontendProcess = $null
@@ -309,7 +332,7 @@ try {
   $env:LBHT_P28_DURABLE_TRANSACTION_SCHEMA_ENABLED = $null
   if (Test-Path -LiteralPath $DraftCapitalActivationConfig -PathType Leaf) {
     $activation = Get-Content -LiteralPath $DraftCapitalActivationConfig -Raw | ConvertFrom-Json
-    $artifactHash = if (Test-Path -LiteralPath $DraftCapitalArtifact -PathType Leaf) { (Get-FileHash -Algorithm SHA256 -LiteralPath $DraftCapitalArtifact).Hash } else { '' }
+    $artifactHash = if (Test-Path -LiteralPath $DraftCapitalArtifact -PathType Leaf) { Get-LbhtSha256 -LiteralPath $DraftCapitalArtifact } else { '' }
     if ($activation.contract -ne 'P28_LOCAL_DRAFT_CAPITAL_ACTIVATION_V1' -or $activation.enabled -ne $true -or
         $activation.database -ne $DatabaseName -or $activation.host -ne $DatabaseHost -or [int]$activation.port -ne $DatabasePort -or
         $activation.revision -ne 'f8d2c9a71b44' -or $activation.artifactSha256 -ne $artifactHash) {
@@ -319,7 +342,7 @@ try {
   }
   if (Test-Path -LiteralPath $DurableTransactionsActivationConfig -PathType Leaf) {
     $durableActivation = Get-Content -LiteralPath $DurableTransactionsActivationConfig -Raw | ConvertFrom-Json
-    $migrationHash = if (Test-Path -LiteralPath $DurableTransactionsMigration -PathType Leaf) { (Get-FileHash -Algorithm SHA256 -LiteralPath $DurableTransactionsMigration).Hash } else { '' }
+    $migrationHash = if (Test-Path -LiteralPath $DurableTransactionsMigration -PathType Leaf) { Get-LbhtSha256 -LiteralPath $DurableTransactionsMigration } else { '' }
     if ($durableActivation.contract -ne 'P28_LOCAL_DURABLE_TRANSACTIONS_V1' -or $durableActivation.enabled -ne $true -or
         $durableActivation.database -ne $DatabaseName -or $durableActivation.host -ne $DatabaseHost -or [int]$durableActivation.port -ne $DatabasePort -or
         $durableActivation.revision -ne 'a91c7e4d2b10' -or $identity.alembicRevision -notin $CompatibleDurableRevisions -or
@@ -368,6 +391,20 @@ try {
   $frontendOwner = Get-PortOwner -Port $FrontendPort
   if (-not (Test-ApplicationProcess -Process $frontendOwner -Role Frontend -ExpectedLauncherId $frontendProcess.Id)) {
     throw "Frontend listener ownership verification failed. Launcher PID=$($frontendProcess.Id); listener PID=$($frontendOwner.ProcessId)."
+  }
+
+  if ($RunBeta09B3CAcceptance) {
+    $simulation = Join-Path $RepositoryRoot 'frontend\scripts\runBeta09B3CDepletionSimulation.mjs'
+    $report = Join-Path $RepositoryRoot 'frontend\data\research-beta09b3c\depletion_after.json'
+    $expansion = Join-Path $RepositoryRoot 'frontend\data\beta09b3c-qualified-application-expansion.json'
+    if (-not (Test-Path -LiteralPath $simulation -PathType Leaf) -or -not (Test-Path -LiteralPath $expansion -PathType Leaf)) {
+      throw 'BETA-09B3C acceptance artifacts are unavailable.'
+    }
+    & node $simulation $report --expansion $expansion --api "http://127.0.0.1:${BackendPort}"
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $report -PathType Leaf)) {
+      throw "BETA-09B3C depletion acceptance failed with exit code $LASTEXITCODE."
+    }
+    Write-Host "BETA-09B3C depletion acceptance completed: $report"
   }
 
   Write-Host 'Local functional-test startup verified successfully.'

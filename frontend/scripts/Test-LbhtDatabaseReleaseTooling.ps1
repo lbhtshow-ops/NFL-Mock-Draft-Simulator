@@ -113,7 +113,9 @@ function New-FixtureDatabase([string]$ExtraSql = '') {
   return $name
 }
 function Invoke-Alembic-Local([string]$Database, [string[]]$Arguments) { Use-Local $Database; Push-Location $RepositoryRoot; try { return (Invoke-Native $Python (@('-m', 'alembic') + $Arguments)) } finally { Pop-Location } }
-function Test-Ownership([string]$Database) { Use-Local $Database; $r = Invoke-Native $Python @((Join-Path $RepositoryRoot 'backend\scripts\validate_beta09b1_ownership_compat.py')); $summary = [string](@($r.Lines) | Where-Object { $_ -match 'passed' } | Select-Object -Last 1); if ($r.ExitCode -ne 0) { $summary += ' | exit ' + $r.ExitCode + ' | ' + [string](@($r.Errors) + @($r.Lines) | Where-Object { $_ } | Select-Object -Last 1) }; return @{ Ok = ($r.ExitCode -eq 0); Summary = $summary } }
+# V24: the release backend maps mock_drafts.variation_epoch (b13e5a7c9d21), so it is checked on the BETA-13 head; on
+# a3c5e7f9b2d4 it cannot run (this is why production migrates before the backend deploy).
+function Test-Ownership([string]$Database) { $up = Invoke-Alembic-Local $Database @('upgrade', 'c6e8a0b2d4f6'); if ($up.ExitCode -ne 0) { return @{ Ok = $false; Summary = 'upgrade to c6e8a0b2d4f6 failed' } }; Use-Local $Database; $r = Invoke-Native $Python @((Join-Path $RepositoryRoot 'backend\scripts\validate_beta09b1_ownership_compat.py')); $summary = [string](@($r.Lines) | Where-Object { $_ -match 'passed' } | Select-Object -Last 1); if ($r.ExitCode -ne 0) { $summary += ' | exit ' + $r.ExitCode + ' | ' + [string](@($r.Errors) + @($r.Lines) | Where-Object { $_ } | Select-Object -Last 1) }; return @{ Ok = ($r.ExitCode -eq 0); Summary = $summary } }
 function New-ValidationName { Start-Sleep -Seconds 1; return 'lbht_tooling_validation_' + (Get-Date -Format 'yyyyMMddHHmmss') }
 
 try {

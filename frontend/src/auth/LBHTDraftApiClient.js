@@ -1,5 +1,8 @@
 import axios from "axios";
 
+// BETA-13 K: a stalled session read/refresh must not hold a request open past the HTTP timeout.
+export const ACCESS_TOKEN_TIMEOUT_MS = 15000;
+
 const PRODUCTION_ORIGIN =
   "https://lbht-mds-api.onrender.com";
 
@@ -10,6 +13,8 @@ const ROUTES = [
   /^\/mock_drafts\/[0-9]+\/(?:trades|draft-capital|transactions|restart|result-share)$/,
   /^\/mock_draft_picks(?:\/[0-9]+)?$/,
   /^\/user_controlled_teams(?:\/[0-9]+)?$/,
+  // BETA-13: per-prospect FIE statistical facts (members only; server-side extraction guard).
+  /^\/prospect-intelligence\/facts\/app-prospect:[0-9]{4}:[a-z0-9-]+(?::[a-z0-9-]+)?$/,
   /^\/admin\/promotions(?:\/[0-9]+(?:\/(?:publish|unpublish|remove))?)?$/,
   // Scouting administration (P34) and designated contributors (BETA-06F-E). Authorization is
   // enforced server-side; these patterns only route the calls to the authenticated client.
@@ -65,6 +70,7 @@ export function createLBHTDraftApiClient({
   trustedOrigin,
   development = false,
   sessionAdapter,
+  tokenTimeoutMs = ACCESS_TOKEN_TIMEOUT_MS,
 } = {}) {
   if (typeof sessionAdapter?.getAccessToken !== "function") {
     throw new Error("LBHT session adapter required");
@@ -89,7 +95,13 @@ export function createLBHTDraftApiClient({
   });
 
   internal.interceptors.request.use(async config => {
-    const token = await sessionAdapter.getAccessToken();
+    // BETA-13 K: the axios timeout starts only after this interceptor, so a stalled session read or
+    // refresh used to hang a request (and a user's Draft selection) indefinitely. Bound it.
+    let tokenTimer;
+    const token = await Promise.race([
+      sessionAdapter.getAccessToken(),
+      new Promise((_, reject) => { tokenTimer = setTimeout(() => reject(new Error("LBHT session token unavailable (timeout)")), tokenTimeoutMs); }),
+    ]).finally(() => clearTimeout(tokenTimer));
 
     if (typeof token !== "string" || !token.trim()) {
       throw new Error("LBHT authentication required");

@@ -4,6 +4,10 @@ const PUBLIC_PATHS = new Set([
   "/players/by_year/",
   "/draft_picks/",
   "/promotions/active",
+  // BETA-13 amendment A: current projected draft order (read-only, no credentials).
+  "/draft-order/current",
+  // BETA-13 Package C: public news feed with verified prospect links (read-only, no credentials).
+  "/live-wire",
 ]);
 
 const PUBLIC_PATH_PATTERNS = [

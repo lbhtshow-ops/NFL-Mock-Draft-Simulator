@@ -1,3 +1,4 @@
+import { normalizeDraftWireHeadline } from "./DraftWireHeadline.js";
 const CACHE_KEY = "lbht-live-wire-last-known-good-v1";
 const EXCLUDED_SOURCE = /(?:walterfootball|walter football|charlie campbell)/i;
 const ALLOWED_CATEGORIES = new Set(["NFL", "COLLEGE", "PROSPECTS", "RUMORS"]);
@@ -14,17 +15,26 @@ export function safeLiveWireUrl(value) {
   catch { return ""; }
 }
 
+// BETA-13 Package C: links the backend made only when the full name and the school both appear in the story.
+const PROSPECT_REF = /^app-prospect:\d{4}:[a-z0-9-]+(?::[a-z0-9-]+)?$/;
+const NEWS_TYPES = new Set(["INJURY", "TRANSFER", "DECLARATION", "ELIGIBILITY", "ATHLETIC_TESTING", "PERFORMANCE", "SCOUTING_OR_GENERAL"]);
+export function linkedProspects(value) {
+  return (Array.isArray(value) ? value : []).filter(link => PROSPECT_REF.test(text(link?.applicationProspectRef, 120)) && text(link?.evidence, 60) === "FULL_NAME_AND_SCHOOL_IN_STORY")
+    .slice(0, 10).map(link => ({ applicationProspectRef: text(link.applicationProspectRef, 120), name: text(link.name, 120), newsType: NEWS_TYPES.has(text(link.newsType, 40)) ? text(link.newsType, 40) : "SCOUTING_OR_GENERAL" }));
+}
+
 export function normalizeLiveWireFeed(payload, { now = Date.now() } = {}) {
   const rows = Array.isArray(payload) ? payload : Array.isArray(payload?.items) ? payload.items : Array.isArray(payload?.articles) ? payload.articles : [];
   const seen = new Set(); const items = [];
   for (const [index, row] of rows.entries()) {
-    const headline = text(row?.headline || row?.title, 240); const publisher = text(row?.publisher || row?.source?.name || payload?.publisher, 120);
+    // BETA-13 L: ALL-CAPS publisher headlines are shown in title case; mixed-case headlines are unchanged.
+    const headline = normalizeDraftWireHeadline(text(row?.headline || row?.title, 240)); const publisher = text(row?.publisher || row?.source?.name || payload?.publisher, 120);
     const href = safeLiveWireUrl(row?.href || row?.url || row?.link || row?.links?.web?.href); const timestamp = Date.parse(text(row?.publishedAt || row?.published_at || row?.published, 80));
     const category = text(row?.category, 30).toUpperCase() || "NFL"; const verificationStatus = text(row?.verificationStatus, 40).toUpperCase() || "CREDIBLY_REPORTED";
     if (!headline || !publisher || !href || !Number.isFinite(timestamp) || timestamp > now + 300000 || !ALLOWED_CATEGORIES.has(category) || !ALLOWED_STATUSES.has(verificationStatus) || EXCLUDED_SOURCE.test(`${publisher} ${href}`)) continue;
     const fingerprint = text(row?.canonicalStoryId, 180) || href.replace(/[?#].*$/, "").replace(/\/$/, "").toLowerCase();
     if (seen.has(fingerprint)) continue; seen.add(fingerprint);
-    items.push({ id: text(row?.id, 180) || `live-wire-${index}-${timestamp}`, type: text(row?.type, 40).toLowerCase() || (category === "PROSPECTS" ? "prospect" : "league-intel"), headline, detail: text(row?.detail || row?.summary, 1000), relevanceSummary: text(row?.relevanceSummary || row?.summary || row?.detail, 1000), attribution: text(row?.attribution, 160) || publisher, publisher, publishedAt: new Date(timestamp).toISOString(), href, category, verificationStatus, canonicalStoryId: fingerprint, reportingClassification: verificationStatus === "RUMOR" ? "RUMOR" : "REPORTING", fieMutationAuthorized: false });
+    items.push({ id: text(row?.id, 180) || `live-wire-${index}-${timestamp}`, type: text(row?.type, 40).toLowerCase() || (category === "PROSPECTS" ? "prospect" : "league-intel"), headline, detail: text(row?.detail || row?.summary, 1000), relevanceSummary: text(row?.relevanceSummary || row?.summary || row?.detail, 1000), attribution: text(row?.attribution, 160) || publisher, publisher, publishedAt: new Date(timestamp).toISOString(), href, category, verificationStatus, canonicalStoryId: fingerprint, reportingClassification: verificationStatus === "RUMOR" ? "RUMOR" : "REPORTING", prospects: linkedProspects(row?.prospects), fieMutationAuthorized: false });
   }
   return items.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
@@ -38,7 +48,7 @@ function normalizeEspnSource(payload, source) {
       return {
         id: article?.id ? `espn-${article.id}` : undefined,
         canonicalStoryId: article?.id ? `espn-story-${article.id}` : undefined,
-        headline: article?.headline,
+        headline: normalizeDraftWireHeadline(article?.headline || ""),
         detail: article?.description,
         publisher: source.publisher,
         attribution: article?.byline ? `${source.publisher} · ${article.byline}` : source.publisher,

@@ -1,0 +1,15 @@
+{
+ "contract": "LBHT_B13_CFBD_BULK_FACTS",
+ "version": 1,
+ "source": "CollegeFootballData (private cache, no new requests)",
+ "cacheEnvelopes": 0,
+ "cachedSchoolSeasons": [],
+ "rules": [
+  "exact normalized name at the same school with a compatible position group",
+  "ambiguous matches are never materialized",
+  "one season per season|school; the view adds a season only when no other source records it",
+  "provider-recorded values only; games and starts are not provided by this endpoint"
+ ],
+ "profiles": [],
+ "publication": "WITHHELD_PENDING_CFBD_TERMS: bulk provider data is not shipped in the public bundle"
+}

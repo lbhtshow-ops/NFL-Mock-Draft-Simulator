@@ -2,21 +2,21 @@
 // rerun the script (or the weekly GitHub Action) to refresh it.
 // [original team, current owner, slots moved since the previous snapshot]
 const slots = [
-  ["TEN","TEN",0],["LAC","LAC",0],["MIA","MIA",0],["IND","NYJ",0],["NYJ","NYJ",0],["ARI","ARI",0],["PHI","PHI",0],["NO","NO",0],
-  ["ATL","ATL",0],["TB","TB",0],["BAL","BAL",0],["LV","LV",0],["HOU","HOU",0],["WAS","WAS",0],["DAL","NYJ",0],["NE","NE",0],
-  ["LAR","CLE",0],["SEA","SEA",0],["CAR","CAR",0],["CLE","CLE",0],["PIT","PIT",0],["GB","DAL",0],["NYG","NYG",0],["CIN","CIN",0],
-  ["JAX","PHI",0],["MIN","MIN",0],["KC","KC",0],["CHI","TEN",0],["DET","DET",0],["DEN","DEN",0],["BUF","BUF",0],["SF","SF",0],
+  ["TEN","TEN",0],["LAC","LAC",0],["MIA","MIA",0],["IND","NYJ",0],["ARI","ARI",1],["NO","NO",2],["TB","TB",3],["ATL","ATL",1],
+  ["BAL","BAL",2],["NYJ","NYJ",-5],["PHI","PHI",-4],["DAL","NYJ",3],["LV","LV",-1],["HOU","HOU",-1],["WAS","WAS",-1],["CLE","CLE",4],
+  ["GB","DAL",5],["SEA","SEA",0],["CAR","CAR",0],["NE","NE",-4],["PIT","PIT",0],["LAR","CLE",-5],["NYG","NYG",0],["CIN","CIN",0],
+  ["KC","KC",2],["JAX","PHI",-1],["DET","DET",2],["MIN","MIN",-2],["DEN","DEN",1],["CHI","TEN",-2],["BUF","BUF",0],["SF","SF",0],
 ];
 
 export const currentDynamicDraftOrderSnapshot = Object.freeze({
   contract: "FIE_DYNAMIC_NFL_DRAFT_ORDER",
   version: "1.1.0",
-  snapshotId: "2027-2026-11-23",
+  snapshotId: "2027-2026-11-30",
   season: 2026,
   draftYear: 2027,
   status: "PROJECTED",
-  generatedAt: "2026-11-29T17:58:29.071Z",
-  freshness: Object.freeze({ asOf: "2026-11-23", label: "Through Week 11", weeklyReconciliationRequired: true }),
+  generatedAt: "2026-12-04T01:21:52.061Z",
+  freshness: Object.freeze({ asOf: "2026-11-30", label: "Through Week 12", weeklyReconciliationRequired: true }),
   source: Object.freeze({ publisher: "nflverse", title: "NFL game results", url: "https://github.com/nflverse/nfldata" }),
   unresolvedTies: Object.freeze([]),
   firstRound: Object.freeze(slots.map(([originalTeam,currentTeam,change], index) => Object.freeze({ slot:index+1,round:1,originalTeam,currentTeam,ownershipStatus:originalTeam===currentTeam?"ORIGINAL":"CONFIRMED_TRADE",change }))),

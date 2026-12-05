@@ -43,11 +43,13 @@ def normalize_espn_articles(payload: dict, category: str) -> list[dict]:
             "category": item_category,
             "verificationStatus": "CREDIBLY_REPORTED",
             "type": "prospect" if item_category == "PROSPECTS" else "league-intel",
+            # ESPN team/athlete tags help confirm a prospect's school (removed after association).
+            "_categoryText": [str(c.get("description") or "") for c in article.get("categories", []) if isinstance(c, dict)],
         })
     return items
 
 
-def fetch_live_wire_feed(reader=_read_json) -> dict:
+def fetch_live_wire_feed(reader=_read_json, prospect_index=None) -> dict:
     items = []
     seen = set()
     for category, url in SOURCES:
@@ -56,6 +58,8 @@ def fetch_live_wire_feed(reader=_read_json) -> dict:
             if fingerprint not in seen:
                 seen.add(fingerprint)
                 items.append(item)
+    from .prospect_news import associate
+    associate(items, prospect_index or {})
     items.sort(key=lambda item: item["publishedAt"], reverse=True)
     return {
         "generatedAt": datetime.now(timezone.utc).isoformat(),

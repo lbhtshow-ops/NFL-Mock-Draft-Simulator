@@ -8,10 +8,11 @@
 // Only the mode, speed and incoming trade-offer preference are stored: no account,
 // token or draft data.
 import { defaultTradeOfferPreference, isTradeOfferPreference } from "../engines/tradeIntelligence/MDSTradeMarketPacing.js";
+import { STANDARD_SPEED_DELAYS, normalizeStandardDelay } from "./draftSpeed.js";
 
 export const DRAFT_MODES = Object.freeze(["broadcast", "standard", "express", "auto"]);
 const BROADCAST_DELAYS = [8000, 4000, 2000];
-const STANDARD_DELAYS = [2200, 1400, 800, 350];
+const STANDARD_DELAYS = Object.values(STANDARD_SPEED_DELAYS);
 const KEY = (draftId) => `lbht:draft-settings:v1:${draftId}`;
 
 function storage(target) {
@@ -23,7 +24,7 @@ export const isDraftMode = (value) => DRAFT_MODES.includes(value);
 
 export function isValidDelay(mode, delay) {
   const value = Number(delay);
-  return mode === "broadcast" ? BROADCAST_DELAYS.includes(value) : STANDARD_DELAYS.includes(value);
+  return mode === "broadcast" ? BROADCAST_DELAYS.includes(value) : STANDARD_DELAYS.includes(normalizeStandardDelay(value));
 }
 
 export function readDraftSettings(draftId, target) {
@@ -34,7 +35,7 @@ export function readDraftSettings(draftId, target) {
     if (!value || typeof value !== "object" || !isDraftMode(value.draftMode)) return null;
     return {
       draftMode: value.draftMode,
-      autoPickDelay: isValidDelay(value.draftMode, value.autoPickDelay) ? Number(value.autoPickDelay) : null,
+      autoPickDelay: isValidDelay(value.draftMode, value.autoPickDelay) ? (value.draftMode === "broadcast" ? Number(value.autoPickDelay) : normalizeStandardDelay(value.autoPickDelay)) : null,
       // BETA-10: records written before the preference existed use the mode default.
       tradeOffers: resolveTradeOfferPreference(value.draftMode, value.tradeOffers),
     };

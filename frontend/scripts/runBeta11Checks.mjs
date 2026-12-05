@@ -49,7 +49,8 @@ if (existsSync(after)) {
 // ---- B. Incoming offer balance ----------------------------------------------------------------
 const pacing = await load("engines/tradeIntelligence/MDSTradeMarketPacing.js");
 const engineSource = src("engines/tradeIntelligence/MDSTradeIntelligenceEngine.js");
-check(engineSource.includes('"MDS-TRADE-INTELLIGENCE-V1.12-BETA11"') && engineSource.includes("cpuInitiationEdgeRange,"), "B: engine V1.12 reports the CPU initiation edge range");
+// BETA-12 bumped the engine to V1.13 (future-pick round layout); V1.12 or later satisfies this check.
+check(/"MDS-TRADE-INTELLIGENCE-V1\.(1[2-9]|[2-9]\d)-BETA\d+"/.test(engineSource) && engineSource.includes("cpuInitiationEdgeRange,"), "B: engine V1.12+ reports the CPU initiation edge range");
 check(engineSource.includes("cpuGivesValue >= userGivesValue") && engineSource.includes("uncompensatedCpuMoveUp"), "B: CPU trade-up compensation safeguards retained");
 const evaluation = (cpuMovesUp, edge, range, required = 0) => ({ cpuMovesUp, userMovesUp: !cpuMovesUp, marketAssessment: { cpuEdgePercent: edge }, leverageAssessment: { requiredCpuEdgePercent: required, cpuInitiationEdgeRange: range } });
 const upTargets = Array.from({ length: 60 }, (_, i) => pacing.incomingOfferTargetEdge({ evaluation: evaluation(true, 0, { min: -8, max: 0 }, -8), partnerKey: i, anchorKey: 7 }));

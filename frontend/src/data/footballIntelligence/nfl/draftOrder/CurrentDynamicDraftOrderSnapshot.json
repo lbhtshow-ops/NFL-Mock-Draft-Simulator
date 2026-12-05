@@ -1,0 +1,246 @@
+{
+  "contract": "FIE_DYNAMIC_NFL_DRAFT_ORDER",
+  "version": "1.1.0",
+  "snapshotId": "2027-2026-11-30",
+  "season": 2026,
+  "draftYear": 2027,
+  "status": "PROJECTED",
+  "generatedAt": "2026-12-04T01:21:52.061Z",
+  "freshness": {
+    "asOf": "2026-11-30",
+    "label": "Through Week 12",
+    "weeklyReconciliationRequired": true
+  },
+  "source": {
+    "publisher": "nflverse",
+    "title": "NFL game results",
+    "url": "https://github.com/nflverse/nfldata"
+  },
+  "unresolvedTies": [],
+  "firstRound": [
+    {
+      "slot": 1,
+      "originalTeam": "TEN",
+      "currentTeam": "TEN",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    },
+    {
+      "slot": 2,
+      "originalTeam": "LAC",
+      "currentTeam": "LAC",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    },
+    {
+      "slot": 3,
+      "originalTeam": "MIA",
+      "currentTeam": "MIA",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    },
+    {
+      "slot": 4,
+      "originalTeam": "IND",
+      "currentTeam": "NYJ",
+      "ownershipStatus": "CONFIRMED_TRADE",
+      "change": 0
+    },
+    {
+      "slot": 5,
+      "originalTeam": "ARI",
+      "currentTeam": "ARI",
+      "ownershipStatus": "ORIGINAL",
+      "change": 1
+    },
+    {
+      "slot": 6,
+      "originalTeam": "NO",
+      "currentTeam": "NO",
+      "ownershipStatus": "ORIGINAL",
+      "change": 2
+    },
+    {
+      "slot": 7,
+      "originalTeam": "TB",
+      "currentTeam": "TB",
+      "ownershipStatus": "ORIGINAL",
+      "change": 3
+    },
+    {
+      "slot": 8,
+      "originalTeam": "ATL",
+      "currentTeam": "ATL",
+      "ownershipStatus": "ORIGINAL",
+      "change": 1
+    },
+    {
+      "slot": 9,
+      "originalTeam": "BAL",
+      "currentTeam": "BAL",
+      "ownershipStatus": "ORIGINAL",
+      "change": 2
+    },
+    {
+      "slot": 10,
+      "originalTeam": "NYJ",
+      "currentTeam": "NYJ",
+      "ownershipStatus": "ORIGINAL",
+      "change": -5
+    },
+    {
+      "slot": 11,
+      "originalTeam": "PHI",
+      "currentTeam": "PHI",
+      "ownershipStatus": "ORIGINAL",
+      "change": -4
+    },
+    {
+      "slot": 12,
+      "originalTeam": "DAL",
+      "currentTeam": "NYJ",
+      "ownershipStatus": "CONFIRMED_TRADE",
+      "change": 3
+    },
+    {
+      "slot": 13,
+      "originalTeam": "LV",
+      "currentTeam": "LV",
+      "ownershipStatus": "ORIGINAL",
+      "change": -1
+    },
+    {
+      "slot": 14,
+      "originalTeam": "HOU",
+      "currentTeam": "HOU",
+      "ownershipStatus": "ORIGINAL",
+      "change": -1
+    },
+    {
+      "slot": 15,
+      "originalTeam": "WAS",
+      "currentTeam": "WAS",
+      "ownershipStatus": "ORIGINAL",
+      "change": -1
+    },
+    {
+      "slot": 16,
+      "originalTeam": "CLE",
+      "currentTeam": "CLE",
+      "ownershipStatus": "ORIGINAL",
+      "change": 4
+    },
+    {
+      "slot": 17,
+      "originalTeam": "GB",
+      "currentTeam": "DAL",
+      "ownershipStatus": "CONFIRMED_TRADE",
+      "change": 5
+    },
+    {
+      "slot": 18,
+      "originalTeam": "SEA",
+      "currentTeam": "SEA",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    },
+    {
+      "slot": 19,
+      "originalTeam": "CAR",
+      "currentTeam": "CAR",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    },
+    {
+      "slot": 20,
+      "originalTeam": "NE",
+      "currentTeam": "NE",
+      "ownershipStatus": "ORIGINAL",
+      "change": -4
+    },
+    {
+      "slot": 21,
+      "originalTeam": "PIT",
+      "currentTeam": "PIT",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    },
+    {
+      "slot": 22,
+      "originalTeam": "LAR",
+      "currentTeam": "CLE",
+      "ownershipStatus": "CONFIRMED_TRADE",
+      "change": -5
+    },
+    {
+      "slot": 23,
+      "originalTeam": "NYG",
+      "currentTeam": "NYG",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    },
+    {
+      "slot": 24,
+      "originalTeam": "CIN",
+      "currentTeam": "CIN",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    },
+    {
+      "slot": 25,
+      "originalTeam": "KC",
+      "currentTeam": "KC",
+      "ownershipStatus": "ORIGINAL",
+      "change": 2
+    },
+    {
+      "slot": 26,
+      "originalTeam": "JAX",
+      "currentTeam": "PHI",
+      "ownershipStatus": "CONFIRMED_TRADE",
+      "change": -1
+    },
+    {
+      "slot": 27,
+      "originalTeam": "DET",
+      "currentTeam": "DET",
+      "ownershipStatus": "ORIGINAL",
+      "change": 2
+    },
+    {
+      "slot": 28,
+      "originalTeam": "MIN",
+      "currentTeam": "MIN",
+      "ownershipStatus": "ORIGINAL",
+      "change": -2
+    },
+    {
+      "slot": 29,
+      "originalTeam": "DEN",
+      "currentTeam": "DEN",
+      "ownershipStatus": "ORIGINAL",
+      "change": 1
+    },
+    {
+      "slot": 30,
+      "originalTeam": "CHI",
+      "currentTeam": "TEN",
+      "ownershipStatus": "CONFIRMED_TRADE",
+      "change": -2
+    },
+    {
+      "slot": 31,
+      "originalTeam": "BUF",
+      "currentTeam": "BUF",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    },
+    {
+      "slot": 32,
+      "originalTeam": "SF",
+      "currentTeam": "SF",
+      "ownershipStatus": "ORIGINAL",
+      "change": 0
+    }
+  ]
+}

@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import DraftProspectIntelligenceWorkspace from "./DraftProspectIntelligenceWorkspace";
 import DraftWire from "./DraftWire";
+import CanonicalFIEEvidencePanel from "./CanonicalFIEEvidencePanel";
 import { resolveSportsCanonicalNFLTeamIntelligence, resolveSportsDraftDecision, resolveSportsDraftWire, resolveSportsFIEApplicationContext, resolveSportsProspectIntelligence, resolveSportsTeamIntelligence } from "../../data/sportsIntelligence/SportsIntelligenceEngine";
 import { getNFLRosterByTeam } from "../../data/footballIntelligence/nfl/rosters";
 import { teamProfiles } from "../draftV3/WarRoom/WarRoomData";
 import "../../styles/draft-operations-next.css";
+import { STANDARD_SPEED_DELAYS } from "../../utils/draftSpeed.js";
 
 const WAR_ROOM_TABS = [
   { id: "overview", label: "Overview" },
@@ -73,7 +75,7 @@ const SPEED_OPTIONS = [
   { id: "slow", label: "Slow", delay: 2200 },
   { id: "normal", label: "Normal", delay: 1400 },
   { id: "fast", label: "Fast", delay: 800 },
-  { id: "very-fast", label: "Very Fast", delay: 350 },
+  { id: "very-fast", label: "Very Fast", delay: STANDARD_SPEED_DELAYS.veryFast },
 ];
 
 function formatClock(seconds) {
@@ -85,6 +87,10 @@ function formatClock(seconds) {
 
 function coverageLabel(classification) {
   return String(classification || "UNAVAILABLE").replaceAll("_", " ");
+}
+
+function labelizeRosterPhase(value) {
+  return String(value || "").replace(/([a-z])([A-Z])/g, "$1 $2").replaceAll("_", " ").toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function CoverageBadge({ state, compact = false }) {
@@ -171,6 +177,7 @@ function NeedMeter({ need, compact = false }) {
       <div className="next-need-track"><span style={{ width: `${need.score}%` }} /></div>
       <b>{need.score}</b>
       <small>{need.label}</small>
+      {!compact && need.reason ? <small>{need.reason} · {coverageLabel(need.source)}</small> : null}
     </div>
   );
 }
@@ -431,6 +438,12 @@ export default function DraftOperationsCenter({
     const rosterAbbreviation = warRoomTeamAbbreviation === "LAR" ? "LA" : warRoomTeamAbbreviation;
     return getNFLRosterByTeam(rosterAbbreviation);
   }, [warRoomTeamAbbreviation]);
+  const rosterSnapshot = useMemo(() => {
+    const dates = currentRoster.map((player) => player?.metadata?.lastUpdated).filter(Boolean).sort();
+    const phases = [...new Set(currentRoster.map((player) => player?.roster?.rosterPhase).filter(Boolean))];
+    const sources = [...new Set(currentRoster.map((player) => player?.metadata?.source).filter(Boolean))];
+    return { date: dates.at(-1) || null, phase: phases.length === 1 ? phases[0] : null, sources };
+  }, [currentRoster]);
   const rosterGroups = useMemo(() => {
     const groups = currentRoster.reduce((result, player) => {
       const position = player?.identity?.position || "OTHER";
@@ -485,6 +498,22 @@ export default function DraftOperationsCenter({
     setMyTeamsOpen(false);
   };
 
+  const [mobileBoardView, setMobileBoardView] = useState("cards");
+
+  const openDraftWorkspace = (target) => {
+    if (target === "trades") { onTrade(); return; }
+    if (target === "intel" && selectedPlayer) {
+      prospectWorkspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (target === "war") {
+      if (selectedPlayer) onPreviewPlayer(null);
+      window.setTimeout(() => document.querySelector(".next-war-room")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+      return;
+    }
+    document.querySelector(".next-big-board")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const scrollToProspectIntelligence = () => {
     prospectWorkspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -501,6 +530,12 @@ export default function DraftOperationsCenter({
   return (
     <div className="doc-next">
       <DraftWire feed={draftWireFeed} />
+      <nav className="lbht-new-workspace-nav" aria-label="Draft Room workspaces">
+        <button type="button" onClick={() => openDraftWorkspace("board")}>Big Board</button>
+        <button type="button" onClick={() => openDraftWorkspace("war")}>War Room</button>
+        <button type="button" disabled={!selectedPlayer} onClick={() => openDraftWorkspace("intel")}>Prospect Intel</button>
+        <button type="button" onClick={() => openDraftWorkspace("trades")}>Trade Center</button>
+      </nav>
       {draft?.year === 2027 && draft?.preview_limited ? (
         <div className="next-runtime-coverage-note" role="status">
           <strong>Development coverage</strong>
@@ -679,7 +714,11 @@ export default function DraftOperationsCenter({
             </button>
           ) : null}
 
-          <div className="next-board-scroll">
+          <div className="lbht-mobile-board-switch" role="group" aria-label="Mobile Big Board layout">
+            <button type="button" aria-pressed={mobileBoardView === "cards"} onClick={() => setMobileBoardView("cards")}>Cards</button>
+            <button type="button" aria-pressed={mobileBoardView === "compact"} onClick={() => setMobileBoardView("compact")}>Compact</button>
+          </div>
+          <div className={`next-board-scroll lbht-board-view-${mobileBoardView}`}>
             <table className="next-board-table">
               <thead>
                 <tr>
@@ -700,18 +739,18 @@ export default function DraftOperationsCenter({
 
                   return (
                     <tr key={player.id} className={selected ? "selected" : ""} onClick={() => onPreviewPlayer(player)}>
-                      <td className="rank-cell">#{player.rank}</td>
-                      <td className="player-cell">
+                      <td className="rank-cell" data-label="Rank">#{player.rank}</td>
+                      <td className="player-cell" data-label="Prospect">
                         <strong>{player.name}</strong>
                         <span>{player.position} · {player.school || player.college || "School pending"}</span>
                       </td>
-                      <td className="grade-cell">{playerGrade(player, getProspectGrade)}</td>
-                      <td>{getProspectTier(player)}</td>
-                      <td>{getProspectProjection(player)}</td>
-                      <td>
+                      <td className="grade-cell" data-label="Intel Grade">{playerGrade(player, getProspectGrade)}</td>
+                      <td data-label="Tier">{getProspectTier(player)}</td>
+                      <td data-label="Projection">{getProspectProjection(player)}</td>
+                      <td data-label="Need">
                         <span className={`next-need-badge ${needClass(need.score)}`}>{need.score || "--"}</span>
                       </td>
-                      <td>
+                      <td data-label="Queue">
                         <button
                           type="button"
                           className={`next-queue-btn ${queue.includes(player.id) ? "active" : ""}`}
@@ -724,7 +763,8 @@ export default function DraftOperationsCenter({
                           {queue.includes(player.id) ? "Queued" : "+ Queue"}
                         </button>
                       </td>
-                      <td>
+                      <td data-label="Draft" className="lbht-mobile-draft-actions">
+                        <button type="button" className="lbht-mobile-intel-action" onClick={(event) => { event.stopPropagation(); onPreviewPlayer(player); }}>View Intel</button>
                         <button
                           type="button"
                           disabled={!userTurn || isSelecting}
@@ -773,10 +813,17 @@ export default function DraftOperationsCenter({
 
           {cpuDecision?.available && cpuDecision?.recommendation ? (
             <div className="next-draft-intelligence-metrics">
+              <span><small>Path</small><b>{coverageLabel(cpuDecision?.execution?.classification)}</b></span>
               <span><small>Decision</small><b>{cpuDecision.recommendation.decisionScore ?? "--"}</b></span>
               <span><small>Confidence</small><b>{cpuDecision.recommendation.confidence ?? "--"}{Number.isFinite(cpuDecision.recommendation.confidence) ? "%" : ""}</b></span>
               <span><small>Position</small><b>{cpuDecision.recommendation.position || "--"}</b></span>
             </div>
+          ) : null}
+          {cpuDecision?.execution?.decisionIntelligence?.materialFactors?.length ? (
+            <p>{cpuDecision.execution.decisionIntelligence.materialFactors
+              .slice(0, 2)
+              .map((entry) => coverageLabel(entry.factor))
+              .join(" · ")}</p>
           ) : null}
 
           <div className="next-team-context-controls">
@@ -914,7 +961,7 @@ export default function DraftOperationsCenter({
             {warRoomTab === "roster" && (
               <section className="next-war-card next-roster-card">
                 <div className="next-war-card-title">
-                  <div><h3>Current Roster</h3><p>Current roster context for the selected franchise.</p></div>
+                  <div><h3>Roster & Depth</h3><p>{rosterSnapshot.phase ? `${labelizeRosterPhase(rosterSnapshot.phase)} roster snapshot` : "Roster snapshot"}{rosterSnapshot.date ? ` · updated ${rosterSnapshot.date}` : ""}. Starter labels appear only when the source verifies them.</p></div>
                   <span>{currentRoster.length ? `${currentRoster.length} players` : "Coverage pending"}</span>
                 </div>
                 {rosterGroups.length ? (
@@ -929,7 +976,7 @@ export default function DraftOperationsCenter({
                                 <strong>{player.identity?.playerName || "Player name pending"}</strong>
                                 <small>{player.roster?.status || "Active"}{Number.isFinite(player.identity?.experience) ? ` · ${player.identity.experience} yrs` : ""}</small>
                               </span>
-                              <em>{player.roster?.starter ? "Starter" : player.roster?.rosterRole || "Roster"}</em>
+                              <em>{player.roster?.starter === true ? "Verified starter" : player.roster?.starter === false ? "Reserve / roster" : player.roster?.rosterRole || "Depth role unverified"}</em>
                             </div>
                           ))}
                         </div>
@@ -960,6 +1007,7 @@ export default function DraftOperationsCenter({
 
             {warRoomTab === "intel" && (
               <div className="next-war-overview next-team-intel-tab">
+                <CanonicalFIEEvidencePanel teamAbbreviation={warRoomTeamAbbreviation} />
                 <section className="next-war-card">
                   <div className="next-war-card-title"><h3>Team Intelligence</h3><span>{sportsTeamIntel?.sourceClassification || "Coverage pending"}</span></div>
                   <div className="next-intel-summary-grid">
@@ -1256,11 +1304,13 @@ export default function DraftOperationsCenter({
         ) : (
           <section ref={prospectWorkspaceRef} className="next-workspace next-prospect-workspace next-prospect-workspace--reset" aria-label="Prospect Intelligence workspace">
             <DraftProspectIntelligenceWorkspace
+              key={selectedPlayer?.applicationProspectRef || selectedPlayer?.canonicalRef || selectedPlayer?.id || selectedPlayer?.name}
               player={selectedPlayer}
               intelligence={selectedSportsIntel}
               decisionContext={{
                 recommendation: selectedDecisionRecommendation,
                 teamName: warRoomTeam?.name || "Team",
+                teamAbbreviation: warRoomTeamAbbreviation,
                 pickNumber: decisionPick?.draft_pick?.pick_number ?? null,
                 round: decisionPick?.draft_pick?.round ?? null,
                 topNeed: needs.sorted?.[0]?.position || "Coverage pending",

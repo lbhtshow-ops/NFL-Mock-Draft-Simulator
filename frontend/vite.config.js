@@ -1,6 +1,9 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { Agent as HttpAgent } from "node:http";
+import path from "node:path";
+
+const UNWATCHED_ROOT_DIRS = /^(data|staging|dist|supabase|P27_HCFIT_DATA_[^/]*)(\/|$)/;
 
 // https://vite.dev/config/
 export default defineConfig(({ mode, command }) => {
@@ -20,6 +23,10 @@ export default defineConfig(({ mode, command }) => {
 
   return {
     plugins: [react()],
+    // BETA-13: the project root also holds ~1,600 cached research HTML pages and ~15,000 staging files.
+    // Without explicit entries the dependency scanner treats every .html file as an app entry, and the
+    // watcher crawls every file; together they stalled the dev server for minutes before the first page.
+    optimizeDeps: { entries: ["index.html"] },
     build: {
       rollupOptions: {
         output: {
@@ -34,6 +41,8 @@ export default defineConfig(({ mode, command }) => {
       },
     },
     server: {
+      // Only the frontend root's own data/staging/build folders are skipped; src/data (application code) stays watched.
+      watch: { ignored: [(file) => UNWATCHED_ROOT_DIRS.test(path.relative(process.cwd(), file).replaceAll("\\", "/"))] },
       proxy: {
         "/api": {
           target: proxyTarget,

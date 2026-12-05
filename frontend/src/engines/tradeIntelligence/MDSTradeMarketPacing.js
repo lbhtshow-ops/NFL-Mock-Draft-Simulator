@@ -149,10 +149,19 @@ export function filterSuppressedOffers(offers, rejectedFamilies, currentPickNumb
 
 // Chooses at most one offer to announce. `announcedFamilies` holds families already
 // announced this session; `lastAnnouncementPick` is the selection number of the last popup.
-export function selectOfferAnnouncement({ offers, announcedFamilies, dismissedIds, currentPickNumber, lastAnnouncementPick }) {
+// BETA-12: context-sensitive spacing. Express is chosen for speed, so its popups (each pauses the
+// draft) are twice as far apart; offers are still listed in the Trade Center at once, so no trade
+// is restricted, only the interruption. The gap is per draft session, so a user controlling
+// several clubs is never interrupted more often than a single-club user.
+export const OFFER_ANNOUNCEMENT_MIN_GAP_BY_MODE = Object.freeze({ standard: OFFER_ANNOUNCEMENT_MIN_GAP_PICKS, express: OFFER_ANNOUNCEMENT_MIN_GAP_PICKS * 2 });
+export function offerAnnouncementMinGap(draftMode) {
+  return OFFER_ANNOUNCEMENT_MIN_GAP_BY_MODE[String(draftMode || "").toLowerCase()] ?? OFFER_ANNOUNCEMENT_MIN_GAP_PICKS;
+}
+
+export function selectOfferAnnouncement({ offers, announcedFamilies, dismissedIds, currentPickNumber, lastAnnouncementPick, minGapPicks = OFFER_ANNOUNCEMENT_MIN_GAP_PICKS }) {
   const candidates = offers.filter((offer) => !announcedFamilies.has(incomingOfferFamily(offer)) && !dismissedIds?.has?.(offer.id));
   if (!candidates.length) return { offer: null, additional: 0, waiting: 0 };
-  const spacingOk = !Number.isFinite(lastAnnouncementPick) || !Number.isFinite(currentPickNumber) || currentPickNumber - lastAnnouncementPick >= OFFER_ANNOUNCEMENT_MIN_GAP_PICKS;
+  const spacingOk = !Number.isFinite(lastAnnouncementPick) || !Number.isFinite(currentPickNumber) || currentPickNumber - lastAnnouncementPick >= minGapPicks;
   if (!spacingOk) return { offer: null, additional: 0, waiting: candidates.length };
   return { offer: candidates[0], additional: candidates.length - 1, waiting: 0 };
 }

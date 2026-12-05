@@ -81,7 +81,8 @@ check("E: popup never outlives its offer", draft.includes("if (!incomingTradeOff
 check("E: completed user trades announce in all modes; CPU-to-CPU Broadcast only", draft.includes('if (draftMode === "broadcast" || !autonomous) setBroadcastAnnouncement({ type: "TRADE_COMPLETED"') || (draft.includes('const announceTrade = draftMode === "broadcast" || !autonomous;') && draft.includes('if (announceTrade) setBroadcastAnnouncement({ type: "TRADE_COMPLETED"')));
 // BETA-10 Package B recalibrated the engine (franchise identity, completed-trade baseline); re-pinned.
 // BETA-11 Package B: V1.12 reports cpuInitiationEdgeRange (no decision change); re-pinned.
-check("E: trade engine unchanged", sha("src/engines/tradeIntelligence/MDSTradeIntelligenceEngine.js") === "a1658ce7e279f7192238f4be8be7b4e7b7ecca9714444546854ba5f939ea40e5");
+// BETA-12 Package B: V1.13 values future picks over the actual (compensatory) round layout; re-pinned.
+check("E: trade engine unchanged", sha("src/engines/tradeIntelligence/MDSTradeIntelligenceEngine.js") === "79711bec2d1ed28d5e3b49494f6f14ecb153d0a622bb26c30a98fd56abc51db4");
 check("E: CPU selection policy unchanged", sha("src/engines/cpuSelection/CanonicalNFLCPUSelectionPolicyService.js") === "0418d4e0dc0f89c1ee3ee21d3ff1ff34dbbe00bfef32f35261797d5f5839421f");
 
 // ---------- F. Wording ----------

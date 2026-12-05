@@ -1,0 +1,186 @@
+{
+  "contract": "Beta13Gate5QualifiedApplicationProspectAdditions",
+  "contractVersion": "1.0.0",
+  "generatedAt": "2026-12-05",
+  "draftYear": 2027,
+  "qualificationDecisionRef": "LBHT_MDS_BETA13_GATE5_INVENTORY_ADDITIONS_20261205",
+  "ownerAuthorization": "Owner preparation authorization 2026-12-05 (Gate 5 V49/V25): verify and add Jackson Harris, Audavion Collins, Fred Johnson, Evan Johnson.",
+  "canonicalIdentityAuthority": false,
+  "rankAuthority": "CONTEMPORARY_MARKET_EVIDENCE_NOT_LBHT_COMPOSITE_RANK",
+  "eligibilityAuthority": "OFFICIAL_CLASS_EVIDENCE_NOT_DECLARATION_CONFIRMATION",
+  "selectionPolicy": {
+    "required": [
+      "not already in runtime inventory",
+      "official roster identity and class",
+      "ELIGIBLE_BY_CLASS"
+    ],
+    "excluded": [
+      "fabricated rankings, grades, statistics or measurements",
+      "WalterFootball"
+    ]
+  },
+  "counts": {
+    "qualified": 4,
+    "byPosition": {
+      "WR": 1,
+      "CB": 2,
+      "LB": 1
+    }
+  },
+  "rows": [
+    {
+      "displayName": "Jackson Harris",
+      "position": "WR",
+      "program": "LSU",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:jackson-harris",
+      "candidateRef": "beta13g5-candidate:2027:jackson-harris",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://lsusports.net/sports/fb/roster/player/jackson-harris",
+        "publisher": "LSU Athletics (official)",
+        "supports": "2026 bio: Wide Receiver, Redshirt Junior, No. 4, 6-2/205, Berkeley HS; 'FRESHMAN SEASON (2023 at Stanford)', Hawai'i 2025, LSU 2026. First college season 2023 -> high school class 2023, more than three NFL seasons removed by the 2027 draft. Underclassman: a declaration is required (deadline January 2027)."
+      },
+      "positionEvidence": "Wide Receiver per the official LSU bio",
+      "marketEvidence": [
+        {
+          "sourceId": "drafttek-staff-2026-09-30",
+          "rank": 45,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-09-30"
+        }
+      ],
+      "researchReferences": [
+        {
+          "publisher": "ESPN (Jordan Reid)",
+          "publishedAt": "2026-12-02",
+          "listed": "overall 15 (underclassman)"
+        },
+        {
+          "publisher": "NFL.com (Lance Zierlein)",
+          "publishedAt": "2026-12-03",
+          "listed": "23"
+        }
+      ],
+      "consensus": null,
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations are not LBHT grades or CPU selection mandates.",
+        "PFF lists a 2028 draft class; the official class (redshirt junior, first season 2023) establishes 2027 eligibility by class. PFF's label is read as a projected return, not ineligibility."
+      ]
+    },
+    {
+      "displayName": "Audavion Collins",
+      "position": "CB",
+      "program": "Penn State",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:audavion-collins",
+      "candidateRef": "beta13g5-candidate:2027:audavion-collins",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gopsusports.com/sports/football/roster/player/audavion-collins",
+        "publisher": "Penn State Athletics (official)",
+        "supports": "2026 roster and bio: CB, Redshirt Senior, No. 2, 5-11/183, Covington, Ga. (Newton HS); first college season 2022 (redshirt, Mississippi State), Penn State 2023-26."
+      },
+      "positionEvidence": "CB per the official Penn State roster",
+      "marketEvidence": [
+        {
+          "sourceId": "drafttek-staff-2026-09-30",
+          "rank": 51,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-09-30"
+        }
+      ],
+      "researchReferences": [
+        {
+          "publisher": "ESPN (Jordan Reid)",
+          "publishedAt": "2026-12-02",
+          "listed": "overall 48; CB 5"
+        }
+      ],
+      "consensus": null,
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations are not LBHT grades or CPU selection mandates."
+      ]
+    },
+    {
+      "displayName": "Fred Johnson",
+      "position": "LB",
+      "program": "South Carolina",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:fred-johnson",
+      "candidateRef": "beta13g5-candidate:2027:fred-johnson",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://gamecocksonline.com/sports/football/roster/player/fred-jayr-johnson/",
+        "publisher": "South Carolina Athletics (official)",
+        "supports": "2026 roster and bio: 'Fred \"JayR\" Johnson', LB, Junior, No. 0, 6-3/241, Norfolk, Va.; 'Graduated from Maury High School in Norfolk, Va. in December 2023' -> three NFL seasons (2024-2026) removed by the 2027 draft. Underclassman: a declaration is required."
+      },
+      "positionEvidence": "LB per the official South Carolina roster",
+      "marketEvidence": [
+        {
+          "sourceId": "drafttek-staff-2026-09-30",
+          "rank": 66,
+          "rankScope": "OVERALL",
+          "publishedAt": "2026-09-30",
+          "note": "Listed as ILB; the composite board keys unresolved observations by name and position, so this ILB observation does not attach to an LB record. Known limitation (an ILB->LB alias would also re-rank another prospect); the prospect uses his legacy inventory order."
+        }
+      ],
+      "researchReferences": [
+        {
+          "publisher": "ESPN (Jordan Reid)",
+          "publishedAt": "2026-12-02",
+          "listed": "LB 4"
+        }
+      ],
+      "consensus": null,
+      "potentialUDFA": false,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations are not LBHT grades or CPU selection mandates.",
+        "Official name includes the nickname \"JayR\"; the application display name is Fred Johnson (market and board usage)."
+      ]
+    },
+    {
+      "displayName": "Evan Johnson",
+      "position": "CB",
+      "program": "BYU",
+      "draftYear": 2027,
+      "applicationProspectRef": "app-prospect:2027:evan-johnson",
+      "candidateRef": "beta13g5-candidate:2027:evan-johnson",
+      "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+      "declarationState": "NO_ANNOUNCEMENT_FOUND",
+      "eligibilityEvidence": {
+        "url": "https://byucougars.com/sports/football/roster/player/evan-johnson",
+        "publisher": "BYU Athletics (official)",
+        "supports": "2026 roster and bio: Cornerback, RS-Senior, 6-0/185, Monterey, Calif. (Stevenson HS, senior season 2021); BYU 2022 redshirt through 2026 RS-Senior."
+      },
+      "positionEvidence": "Cornerback per the official BYU roster (also P27PopulationExpansion record)",
+      "marketEvidence": [],
+      "researchReferences": [
+        {
+          "publisher": "Pro Football Network",
+          "publishedAt": null,
+          "listed": "Round 5 projection (prepared V41 evidence)"
+        }
+      ],
+      "consensus": null,
+      "potentialUDFA": true,
+      "limitations": [
+        "Application identity only; canonical FID identity is not granted.",
+        "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+        "Market observations are not LBHT grades or CPU selection mandates.",
+        "No corroborated market rank: the prospect uses his legacy inventory order (late-round / UDFA tier)."
+      ]
+    }
+  ]
+}

@@ -130,7 +130,30 @@ function getBestNeedMultiplier(position, teamAbbreviation) {
   };
 }
 
-export function getTeamFitMultiplier({
+// BETA-12: a generic "DB" prospect (source lists him as DB, not CB or S) had no need key, so every
+// club, CB need 10 or 3, scored him at neutral need 1.00. He is now evaluated against the club's
+// stronger secondary need (CB or S). Position value stays the DB value; no position is invented.
+const SECONDARY_NEED_POSITIONS = ["CB", "S"];
+
+export function getTeamFitMultiplier(input) {
+  const position = String(input?.evaluatedPlayer?.position || "").trim().toUpperCase();
+  if (position !== "DB") return getSinglePositionTeamFit(input);
+  const candidates = SECONDARY_NEED_POSITIONS.map((needPosition) => ({
+    needPosition,
+    fit: getSinglePositionTeamFit({ ...input, evaluatedPlayer: { ...input.evaluatedPlayer, position: needPosition } }),
+  }));
+  const needOf = (fit) => (Number.isFinite(fit.combinedNeedMultiplier) ? fit.combinedNeedMultiplier : fit.needMultiplier);
+  const best = candidates.reduce((top, row) => (needOf(row.fit) > needOf(top.fit) ? row : top));
+  const ownFit = getSinglePositionTeamFit(input);
+  return {
+    ...best.fit,
+    positionValue: ownFit.positionValue,
+    duplicatePositionMultiplier: Math.min(ownFit.duplicatePositionMultiplier, best.fit.duplicatePositionMultiplier),
+    resolvedNeedPosition: best.needPosition,
+  };
+}
+
+function getSinglePositionTeamFit({
   evaluatedPlayer,
   team,
   teamAIProfile,

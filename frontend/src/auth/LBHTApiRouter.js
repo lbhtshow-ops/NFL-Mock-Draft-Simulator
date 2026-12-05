@@ -5,6 +5,8 @@ const DRAFT_ROUTES = [
   /^\/mock_drafts\/[0-9]+\/(?:trades|draft-capital|transactions|restart|result-share)$/,
   /^\/mock_draft_picks(?:\/[0-9]+)?$/,
   /^\/user_controlled_teams(?:\/[0-9]+)?$/,
+  // BETA-13: per-prospect FIE statistical facts (members only; server-side extraction guard).
+  /^\/prospect-intelligence\/facts\/app-prospect:[0-9]{4}:[a-z0-9-]+(?::[a-z0-9-]+)?$/,
   /^\/admin\/promotions(?:\/[0-9]+(?:\/(?:publish|unpublish|remove))?)?$/,
   // Scouting administration (P34) and designated contributors (BETA-06F-E). Authorization is
   // enforced server-side; these patterns only route the calls to the authenticated client.
@@ -25,6 +27,7 @@ const PUBLIC_ROUTES = [
   /^\/draft_picks\/$/,
   /^\/promotions\/active$/,
   /^\/prospects\/[^/]+\/contributor-reports$/,
+  /^\/draft-order\/current$/,
 ];
 
 function routeCategory(path) {

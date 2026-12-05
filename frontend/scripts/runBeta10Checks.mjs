@@ -56,7 +56,7 @@ check(Math.abs(Object.values(pacing.HISTORICAL_DRAFT_TRADE_RATE_BY_ROUND).reduce
 const windows = Array.from({ length: 4000 }, (_, i) => pacing.autonomousTradeWindowOpen({ sessionKey: 900 + (i % 40), pickId: i, round: 1 })).filter(Boolean).length / 4000;
 check(windows > 0.12 && windows < 0.2, `B: round-1 trade window opens at the historical rate (${(windows * 100).toFixed(1)}%)`);
 check(pacing.autonomousTradeWindowOpen({ sessionKey: 5, pickId: 9, round: 2 }) === pacing.autonomousTradeWindowOpen({ sessionKey: 5, pickId: 9, round: 2 }), "B: the trade window is deterministic for a draft and pick");
-check(/if \(!autonomousTradeWindowOpen\(\{ sessionKey: draftId, pickId: onClockPick\.id, round: onClockPick\.draft_pick\?\.round \}\)\) return null;/.test(draft), "B: the Draft Room gates CPU-to-CPU searches with the pacing window");
+check(/if \(!autonomousTradeWindowOpen\(\{ sessionKey: (?:draftId|variationSessionKey), pickId: onClockPick.id, round: onClockPick\.draft_pick\?\.round \}\)\) return null;/.test(draft), "B: the Draft Room gates CPU-to-CPU searches with the pacing window");
 check(pacing.defaultTradeOfferPreference("broadcast") === "show" && pacing.defaultTradeOfferPreference("standard") === "show" && pacing.defaultTradeOfferPreference("express") === "silent" && pacing.defaultTradeOfferPreference("auto") === "disabled", "C: mode defaults Show/Show/Silent/Disable");
 const offer = (club, anchor, id) => ({ id, fromTeam: { id: club }, anchorAssetId: anchor });
 const rejected = new Map([[pacing.incomingOfferFamily(offer(4, 11, "a")), 20]]);

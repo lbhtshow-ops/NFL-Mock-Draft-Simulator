@@ -26,6 +26,11 @@ import {
   NFL_TEAM_ORGANIZATIONAL_TENURE_ENRICHMENT_2026_WAVE6,
   NFL_TEAM_ORGANIZATIONAL_TENURE_ENRICHMENT_2026_WAVE6_VERSION,
 } from "./NFLTeamOrganizationalTenureEnrichment2026Wave6.js";
+import {
+  NFL_ORGANIZATIONAL_CHANGE_LEDGER_VERSION,
+  NFL_ORGANIZATIONAL_LAST_RECONCILED_AT,
+  applyNFLOrganizationalChanges,
+} from "../../organizationalChanges/NFLOrganizationalChangeLedger.js";
 
 export const NFL_TEAM_ORGANIZATIONAL_EVIDENCE_REGISTRY_2026_VERSION =
   "FIE-NFL-TEAM-ORGANIZATIONAL-EVIDENCE-REGISTRY-2026-1.0.0";
@@ -97,13 +102,16 @@ function recordForTeam(team, { asOf = null } = {}) {
     team: key,
     teamName: core.teamName || null,
     season: 2026,
-    asOf: asOf || core.asOf || null,
-    observations: Object.freeze([
+    // BETA-13: current holders are resolved as of the last league-wide change reconciliation,
+    // not the September snapshot date, so in-season changes in the ledger take effect.
+    asOf: asOf || NFL_ORGANIZATIONAL_LAST_RECONCILED_AT || core.asOf || null,
+    observations: applyNFLOrganizationalChanges(key, [
       ...(core.observations || []),
       ...enrichment.observations,
-    ]),
+    ], "ORGANIZATION"),
     layers: Object.freeze({
       coreSnapshotVersion: NFL_TEAM_ORGANIZATIONAL_CORE_SNAPSHOT_2026_VERSION,
+      changeLedgerVersion: NFL_ORGANIZATIONAL_CHANGE_LEDGER_VERSION,
       enrichmentWaveIds: Object.freeze([...enrichment.waveIds]),
       enrichmentWaveVersions: Object.freeze([...enrichment.waveVersions]),
     }),

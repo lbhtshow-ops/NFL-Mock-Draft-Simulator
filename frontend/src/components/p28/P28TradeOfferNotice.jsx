@@ -10,7 +10,10 @@ import { TUTORIAL_IDS } from "../tutorial/tutorialPreferences.js";
 // Rendered in a portal so it sits above the Trade Center overlay, where offers arrive.
 const teamLogo = (name = "") => `/logos/nfl/${String(name).toLowerCase().replaceAll(" ", "_")}.png`;
 
-export default function P28TradeOfferNotice({ notice, onView, onDismiss }) {
+// BETA-13 Gate 5 (G1): "Disable" closes this popup and switches the draft to Silent offers,
+// so later offers are still generated and listed in the Trade Center without a popup.
+// It is saved with the draft settings; the Draft Room's Offers control turns popups back on.
+export default function P28TradeOfferNotice({ notice, onView, onDismiss, onDisable }) {
   // BETA-07E: one-time trade tip shown inside this popup (no second dialog). It is
   // recorded as seen the first time an offer popup appears with it.
   const tip = useTutorial(TUTORIAL_IDS.TRADE_OFFER_TIP);
@@ -43,6 +46,7 @@ export default function P28TradeOfferNotice({ notice, onView, onDismiss }) {
       <div className="p28-trade-offer-actions">
         <button type="button" className="is-primary" onClick={() => onView(offer)}>View offer</button>
         <button type="button" onClick={onDismiss}>Not now</button>
+        {onDisable ? <button type="button" onClick={onDisable} title="Stop offer popups for this draft. Offers stay in the Trade Center; turn popups back on with the Offers control.">Disable</button> : null}
       </div>
     </section>,
     document.body

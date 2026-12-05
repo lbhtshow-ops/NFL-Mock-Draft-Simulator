@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# BETA-13: private research and acquisition caches (third-party pages; never publish)
+data/p27-operational-page-cache/
+data/p36-acquisition-cache/
+data/p31c-retained-document-cache/
+staging/

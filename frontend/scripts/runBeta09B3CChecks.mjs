@@ -102,8 +102,16 @@ check(/prospectPositionGroup\(model\.player\.position\)===prospectPositionGroup\
 const designations = await load("data/footballIntelligence/prospectCatalog/ProspectPositionDesignations.js");
 const pool = await load("data/footballIntelligence/prospectCatalog/DraftableProspectPool.js").catch(() => null);
 const entries = Object.values(designations.PROSPECT_POSITION_DESIGNATIONS);
-check(entries.every((d) => d.evidence.length >= 1 && d.basis && (d.position === null || ["OT", "OG", "C"].includes(d.position))), "every designation is OT/OG/C (or secondary-only) and cites evidence");
-check(entries.every((d) => d.secondaryPositions.every((p) => ["OT", "OG", "C", "IOL"].includes(p) && p !== d.position)), "secondary positions are OL designations distinct from the primary");
+// BETA-13 Gate 5 (V49): owner-approved front-seven designations join the OL set. OL entries
+// keep the original contract; defensive entries carry an approved basis and dated evidence.
+const FRONT_SEVEN = new Set(["DT", "DE", "EDGE"]);
+const isDefensive = (d) => FRONT_SEVEN.has(d.position) || d.secondaryPositions.some((p) => FRONT_SEVEN.has(p));
+const olEntries = entries.filter((d) => !isDefensive(d));
+const defensiveEntries = entries.filter(isDefensive);
+check(olEntries.every((d) => d.evidence.length >= 1 && d.basis && (d.position === null || ["OT", "OG", "C"].includes(d.position))), "every OL designation is OT/OG/C (or secondary-only) and cites evidence");
+check(olEntries.every((d) => d.secondaryPositions.every((p) => ["OT", "OG", "C", "IOL"].includes(p) && p !== d.position)), "OL secondary positions are OL designations distinct from the primary");
+check(defensiveEntries.length === 17 && defensiveEntries.every((d) => d.evidence.length >= 1 && (d.position === null || d.position === "DT") && d.secondaryPositions.every((p) => ["DE", "EDGE", "DT"].includes(p) && p !== d.position)), "front-seven designations: 7 primary DT and 10 secondary-only DE/EDGE/DT, each with evidence");
+check(Object.keys(designations.HELD_PROSPECT_POSITION_DESIGNATIONS || {}).some((k) => k.includes("brewu")) && !designations.PROSPECT_POSITION_DESIGNATIONS["app-prospect:2027:francis-brewu"], "Francis Brewu's primary-position change is held, not applied");
 const applied = designations.applyProspectPositionDesignation({ id: 9, name: "Melvin Siani", position: "OL", application_prospect_ref: "app-prospect:2027:melvin-siani" });
 check(applied.position === "OT" && applied.recordedPosition === "OL" && applied.id === 9, "a generic school OL label resolves to OT and keeps the recorded label as provenance");
 check(designations.applyProspectPositionDesignation({ id: 1, name: "X", position: "WR", application_prospect_ref: "app-prospect:2027:nobody" }).position === "WR", "prospects without a designation are unchanged");

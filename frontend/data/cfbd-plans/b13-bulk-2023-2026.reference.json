@@ -1,0 +1,78 @@
+{
+  "contract": "B13CFBDBulkPlan",
+  "purpose": "V39 year-wide bulk acquisition: player season stats and rosters, 2023-2026 (8 requests). Executed 2026-12-04; progress copy in %LOCALAPPDATA%LBHTProspectAcquisitionCFBDplans.",
+  "bulkRequests": [
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "stats-2023",
+      "endpoint": "/stats/player/season",
+      "query": {
+        "year": "2023"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "roster-2023",
+      "endpoint": "/roster",
+      "query": {
+        "year": "2023"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "stats-2024",
+      "endpoint": "/stats/player/season",
+      "query": {
+        "year": "2024"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "roster-2024",
+      "endpoint": "/roster",
+      "query": {
+        "year": "2024"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "stats-2025",
+      "endpoint": "/stats/player/season",
+      "query": {
+        "year": "2025"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "roster-2025",
+      "endpoint": "/roster",
+      "query": {
+        "year": "2025"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "stats-2026",
+      "endpoint": "/stats/player/season",
+      "query": {
+        "year": "2026"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "roster-2026",
+      "endpoint": "/roster",
+      "query": {
+        "year": "2026"
+      }
+    }
+  ]
+}

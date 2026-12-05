@@ -55,6 +55,9 @@ const basePicks = referencePicks.filter((p) => p.round <= 7).sort((a, b) => a.pi
   .map((p) => ({ id: p.id, draft_pick: { pick_number: p.pick_number, round: p.round, year: 2026 }, team: teamById.get(p.current_team_id), player: null, isFuturePick: false }));
 const futureCapital = teams.flatMap((team) => [1, 2, 3].map((round) => ({ id: `capital:2027-${team.id}-${round}`, assetUid: `2027-${team.id}-${round}`, isDraftCapitalAsset: true, isFuturePick: true, team, draft_pick: { round, pick_number: null, year: 2027 }, player: null })));
 
+let REASONS = null;
+// BETA-12: Draft.jsx tries anchor + two assets when no two-asset package fits; --cpu-packages 2 reproduces BETA-11.
+const CPU_PACKAGE_ASSETS = Number(option("--cpu-packages", "3"));
 const value = (asset) => getMDSTradePickValue(asset, tradeValueChart);
 const position = (pick) => !pick.isFuturePick && Number.isInteger(pick?.draft_pick?.pick_number) ? pick.draft_pick.pick_number : Infinity;
 
@@ -194,14 +197,20 @@ const findAutonomousCpuTrade = (state, onClockPick, userControlledTeams) => {
     const extras = state.assetsOf(buyer).filter((a) => a.id !== anchor.id && (a.isDraftCapitalAsset || a.draft_pick.pick_number > anchor.draft_pick.pick_number))
       .map((asset) => ({ asset, amount: value(asset) })).filter((e) => e.amount > 0)
       .sort((a, b) => Math.abs(targetValue - value(anchor) - a.amount) - Math.abs(targetValue - value(anchor) - b.amount)).slice(0, 12);
-    for (const extra of extras) {
-      const pkg = [anchor, extra.asset];
-      const amount = value(anchor) + extra.amount;
+    // Mirror of Draft.jsx (BETA-12): anchor + two extras when no two-asset package fits this anchor.
+    const shapes = extras.map((extra) => [extra]);
+    if (CPU_PACKAGE_ASSETS >= 3) for (let i = 0; i < extras.length; i += 1) for (let j = i + 1; j < extras.length; j += 1) shapes.push([extras[i], extras[j]]);
+    const before = candidates.length;
+    for (const shape of shapes) {
+      if (shape.length > 1 && candidates.length > before) break;
+      const pkg = [anchor, ...shape.map((e) => e.asset)];
+      const amount = value(anchor) + shape.reduce((sum, e) => sum + e.amount, 0);
       const spread = Math.abs(amount - targetValue) / Math.max(amount, targetValue) * 100;
-      if (!Number.isFinite(spread) || spread > 12) continue;
+      if (!Number.isFinite(spread) || spread > 12) { REASONS && (REASONS.spread += 1); continue; }
       const sellerEvaluation = evaluate(state, pkg, [onClockPick], buyer, seller, "CPU_RESPONSE");
       const buyerEvaluation = evaluate(state, [onClockPick], pkg, seller, buyer, "CPU");
       const opportunity = Number(buyerEvaluation.prospectOpportunityAssessment?.influencePercent || 0);
+      if (REASONS) { if (!sellerEvaluation.acceptedByCpu) REASONS.sellerRejects += 1; if (!buyerEvaluation.acceptedByCpu) REASONS.buyerRejects += 1; if (opportunity <= 0) REASONS.noOpportunity += 1; }
       if (!sellerEvaluation.acceptedByCpu || !buyerEvaluation.acceptedByCpu || !buyerEvaluation.cpuMovesUp || !sellerEvaluation.userMovesUp || opportunity <= 0) continue;
       candidates.push({ seller: seller.name, buyer: buyer.name, sellerEdge: sellerEvaluation.marketAssessment.cpuEdgePercent, score: spread - Math.min(opportunity, 5) * 0.3 });
     }
@@ -220,7 +229,9 @@ for (let made = 0; made < basePicks.length && made < allPlayers.length; made += 
   const onClock = state.picks[made];
   if (!onClock || onClock.team.id === userTeamForCpuRun.id) continue;
   cpuToCpu.picksExamined += 1;
+  REASONS = process.env.BETA12_TRADE_DEBUG && [1, 7].includes(onClock.draft_pick.round) ? { spread: 0, sellerRejects: 0, buyerRejects: 0, noOpportunity: 0 } : null;
   const trade = findAutonomousCpuTrade(state, onClock, [userTeamForCpuRun.id]);
+  if (REASONS && !trade) console.error(`no trade R${onClock.draft_pick.round} #${position(onClock)} ${onClock.team.name} ${JSON.stringify(REASONS)}`);
   if (!trade) continue;
   cpuToCpu.picksWithQualifyingTrade += 1;
   const round = onClock.draft_pick.round;
@@ -240,10 +251,10 @@ const sellerEdges = qualifying.map((q) => Number(q.sellerEdge)).sort((a, b) => a
 cpuToCpu.sellerEdgeMedian = sellerEdges.length ? sellerEdges[Math.floor((sellerEdges.length - 1) / 2)] : null;
 
 // ---- Scenario 2b: sequential offer announcements (picks 1-96, user rejects every popup) ---------
-const announcements = { teams: [], before: { popups: 0, sameClubRepeats: 0 }, after: { popups: 0, sameClubRepeats: 0, waitedForSpacing: 0 } };
+const announcements = { teams: [], before: { popups: 0, sameClubRepeats: 0 }, after: { popups: 0, sameClubRepeats: 0, waitedForSpacing: 0 }, afterExpress: { popups: 0 } };
 for (const userTeam of [...teams].sort(() => rng() - 0.5).slice(0, 4)) {
   announcements.teams.push(userTeam.name);
-  const sim = { before: { known: null, dismissed: new Set(), lastClub: new Map() }, after: { known: null, families: new Set(), rejected: new Map(), last: null, lastClub: new Map() } };
+  const sim = { before: { known: null, dismissed: new Set(), lastClub: new Map() }, after: { known: null, families: new Set(), rejected: new Map(), last: null, lastClub: new Map() }, express: { known: null, families: new Set(), rejected: new Map(), last: null } };
   for (let made = 0; made < 96; made += 1) {
     const state = stateAt(made);
     const pickNumber = made + 1;
@@ -282,7 +293,46 @@ for (const userTeam of [...teams].sort(() => rng() - 0.5).slice(0, 4)) {
         a.rejected.set(pacing.incomingOfferFamily(choice.offer), pickNumber);
       }
     }
+    {
+      const x = sim.express;
+      const visible = pacing.filterSuppressedOffers(offers, x.rejected, pickNumber);
+      if (x.known === null) { x.known = true; visible.forEach((o) => x.families.add(pacing.incomingOfferFamily(o))); continue; }
+      const choice = pacing.selectOfferAnnouncement({ offers: visible, announcedFamilies: x.families, dismissedIds: new Set(), currentPickNumber: pickNumber, lastAnnouncementPick: x.last, minGapPicks: pacing.offerAnnouncementMinGap("express") });
+      if (choice.offer) { announcements.afterExpress.popups += 1; visible.forEach((o) => x.families.add(pacing.incomingOfferFamily(o))); x.last = pickNumber; x.rejected.set(pacing.incomingOfferFamily(choice.offer), pickNumber); }
+    }
   }
+}
+
+// ---- Scenario 2c (BETA-12): one user controlling several clubs, picks 1-96 ---------------------
+// "first": offers follow the first controlled club (Draft.jsx before BETA-12, unless the user
+// switches the Trade Center club). "next": offers follow the controlled club picking soonest.
+// Same once-per-negotiation rule, club cooldown and session-wide popup spacing; the user rejects every popup.
+const multiTeam = {};
+for (const [rule, mode] of [["first", "standard"], ["next", "standard"], ["next", "express"]]) {
+  const clubs = [...teams].sort((a, b) => a.name.localeCompare(b.name)).filter((_, i) => i % 8 === 0).slice(0, 4);
+  const sim = { known: null, families: new Set(), rejected: new Map(), last: null };
+  const out = { clubs: clubs.map((c) => c.name), popups: 0, popupsByClub: {}, clubsWithOffers: new Set() };
+  for (let made = 0; made < 96; made += 1) {
+    const state = stateAt(made);
+    const pickNumber = made + 1;
+    const upcoming = (club) => Math.min(...state.assetsOf(club).map(position).filter(Number.isFinite));
+    const active = rule === "first" ? clubs[0] : [...clubs].sort((a, b) => upcoming(a) - upcoming(b))[0];
+    if (!Number.isFinite(upcoming(active))) continue;
+    const offers = buildIncomingTradeOffers(state, active, clubs.map((c) => c.id));
+    if (offers.length) out.clubsWithOffers.add(active.name);
+    const visible = pacing ? pacing.filterSuppressedOffers(offers, sim.rejected, pickNumber) : offers;
+    if (sim.known === null) { sim.known = true; visible.forEach((o) => sim.families.add(`${active.id}>${pacing.incomingOfferFamily(o)}`)); continue; }
+    const fams = new Set([...sim.families].filter((f) => f.startsWith(`${active.id}>`)).map((f) => f.split(">")[1]));
+    const choice = pacing.selectOfferAnnouncement({ offers: visible, announcedFamilies: fams, dismissedIds: new Set(), currentPickNumber: pickNumber, lastAnnouncementPick: sim.last, minGapPicks: pacing.offerAnnouncementMinGap(mode) });
+    if (choice.offer) {
+      out.popups += 1; out.popupsByClub[active.name] = (out.popupsByClub[active.name] || 0) + 1;
+      visible.forEach((o) => sim.families.add(`${active.id}>${pacing.incomingOfferFamily(o)}`));
+      sim.last = pickNumber;
+      sim.rejected.set(pacing.incomingOfferFamily(choice.offer), pickNumber);
+    }
+  }
+  out.clubsWithOffers = [...out.clubsWithOffers];
+  multiTeam[`${rule}-${mode}`] = out;
 }
 
 // ---- Scenario 4: replay of completed NFL draft trades (2011-2025) -------------------------------
@@ -344,6 +394,7 @@ const report = {
   cpuToCpu,
   historicalReplay: replay,
   announcements,
+  multiTeamAnnouncements: multiTeam,
 };
 writeFileSync(reportPath, JSON.stringify(report, null, 2));
 console.log(JSON.stringify({ engineVersion: report.engineVersion, userProposals: report.userProposals, fairTeamsNeverAccepting: fairTeamsNeverAccepting.length, incomingOffers: incoming, cpuToCpu: { ...cpuToCpu, sellerEdges: undefined }, historicalReplay: replay, announcements }, null, 1));

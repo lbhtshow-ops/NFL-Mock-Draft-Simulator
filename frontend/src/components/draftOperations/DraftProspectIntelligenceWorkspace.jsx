@@ -7,6 +7,9 @@ import { P27_EXTERNAL_EVIDENCE_RECORDS_20261123 } from "../../data/footballIntel
 import { PRODUCTION_METRIC_LABELS } from "../../data/sportsIntelligence/prospect/PositionProductionPresentation.js";
 import { resolveUnifiedProspectIntelligence } from "../../data/sportsIntelligence/prospect/UnifiedProspectIntelligenceContract.js";
 import ContributorScoutingReports from "./ContributorScoutingReports.jsx";
+import ProspectNews from "./ProspectNews.jsx";
+import { useDeliveredProspectFacts } from "./useDeliveredProspectFacts.js";
+import { resolveApplicationProspectResolution } from "../../data/footballIntelligence/prospectCatalog/ApplicationProspectCatalog.js";
 import { describeTeamSystem } from "../../engines/prospectIntelligence/ProspectSchemeFitSynthesis.js";
 
 const TABS = [
@@ -118,7 +121,7 @@ function sourceLabel(item) {
     return PUBLISHER_NAMES[host.toUpperCase().replace(/[.-]/g, "_")] || host;
   } catch { return "Source"; }
 }
-function readableSourceClassification(value){const labels={OFFICIAL_COMBINE:"Official combine",OFFICIAL_ALL_STAR:"Official all-star event",OFFICIAL_ROSTER:"Official team roster",THIRD_PARTY_REPORTED:"Published report",RETAINED_QUALIFIED:"Verified record"};return labels[String(value||"").toUpperCase()]||labelize(value);}
+function readableSourceClassification(value){const labels={OFFICIAL_COMBINE:"Official combine",OFFICIAL_PRO_DAY:"Official pro day",OFFICIAL_ALL_STAR:"Official all-star event",OFFICIAL_ROSTER:"Official team roster",THIRD_PARTY_REPORTED:"Published report",RETAINED_QUALIFIED:"Verified record"};return labels[String(value||"").toUpperCase()]||labelize(value);}
 function inchesLabel(value) {
   const inches = numberValue(value);
   if (inches === null) return null;
@@ -130,9 +133,9 @@ function playerReferences(player) {
 }
 
 const PRODUCTION_STAT_LABELS = {
-  games:"GP",starts:"GS",completions:"CMP",attempts:"ATT",passingYards:"PASS YDS",passingTouchdowns:"PASS TD",passingInterceptions:"INT",interceptions:"INT",completionPercentage:"CMP%",adjustedQbr:"QBR",passerRating:"RTG",rushingYards:"RUSH YDS",rushingTouchdowns:"RUSH TD",carries:"CAR",yardsPerCarry:"YPC",receptions:"REC",receivingYards:"REC YDS",yardsPerReception:"YPR",receivingTouchdowns:"REC TD",totalTouchdowns:"TD",offensiveSnaps:"OFF SNAPS",passBlockingSnaps:"PB SNAPS",runBlockingSnaps:"RB SNAPS",pressuresAllowed:"PRESS ALW",sacksAllowed:"SACK ALW",penalties:"PEN",tackles:"TOT",totalTackles:"TOT",soloTackles:"SOLO",sacks:"SACK",tacklesForLoss:"TFL",pressures:"PRESS",forcedFumbles:"FF",passBreakups:"PBU",passesDefended:"PD",defensiveInterceptions:"INT",coverageSnaps:"COV SNAPS",completionPercentageAllowed:"CMP% ALW",snaps:"SNAPS"
+  games:"GP",starts:"GS",gamesWithStats:"G W/ STAT",fieldGoalsMade:"FGM",fieldGoalsAttempted:"FGA",longFieldGoal:"FG LNG",extraPointsMade:"XPM",extraPointsAttempted:"XPA",punts:"PUNTS",puntYards:"P YDS",yardsPerPunt:"P AVG",longestPunt:"P LNG",inside20:"IN 20",touchbacks:"TB",completions:"CMP",attempts:"ATT",passingYards:"PASS YDS",passingTouchdowns:"PASS TD",passingInterceptions:"INT",interceptions:"INT",completionPercentage:"CMP%",adjustedQbr:"QBR",passerRating:"RTG",rushingYards:"RUSH YDS",rushingTouchdowns:"RUSH TD",carries:"CAR",yardsPerCarry:"YPC",receptions:"REC",receivingYards:"REC YDS",yardsPerReception:"YPR",receivingTouchdowns:"REC TD",totalTouchdowns:"TD",offensiveSnaps:"OFF SNAPS",passBlockingSnaps:"PB SNAPS",runBlockingSnaps:"RB SNAPS",pressuresAllowed:"PRESS ALW",sacksAllowed:"SACK ALW",penalties:"PEN",tackles:"TOT",totalTackles:"TOT",soloTackles:"SOLO",sacks:"SACK",tacklesForLoss:"TFL",pressures:"PRESS",forcedFumbles:"FF",passBreakups:"PBU",passesDefended:"PD",defensiveInterceptions:"INT",coverageSnaps:"COV SNAPS",completionPercentageAllowed:"CMP% ALW",snaps:"SNAPS"
 };
-const PRODUCTION_STAT_DEFINITIONS={games:"Games played",starts:"Games started",completions:"Pass completions",attempts:"Pass attempts",passingYards:"Passing yards",passingTouchdowns:"Passing touchdowns",passingInterceptions:"Passing interceptions",interceptions:"Interceptions",completionPercentage:"Completion percentage",adjustedQbr:"Adjusted quarterback rating",passerRating:"Passer rating",rushingYards:"Rushing yards",rushingTouchdowns:"Rushing touchdowns",carries:"Rushing attempts",yardsPerCarry:"Yards per carry",receptions:"Receptions",receivingYards:"Receiving yards",yardsPerReception:"Yards per reception",receivingTouchdowns:"Receiving touchdowns",totalTouchdowns:"Total touchdowns",offensiveSnaps:"Offensive snaps",passBlockingSnaps:"Pass-blocking snaps",runBlockingSnaps:"Run-blocking snaps",pressuresAllowed:"Pressures allowed",sacksAllowed:"Sacks allowed",penalties:"Penalties",tackles:"Total tackles",totalTackles:"Total tackles",soloTackles:"Solo tackles",sacks:"Sacks",tacklesForLoss:"Tackles for loss",pressures:"Quarterback pressures",forcedFumbles:"Forced fumbles",passBreakups:"Pass breakups",passesDefended:"Passes defended",defensiveInterceptions:"Defensive interceptions",coverageSnaps:"Coverage snaps",completionPercentageAllowed:"Completion percentage allowed",snaps:"Snaps played"};
+const PRODUCTION_STAT_DEFINITIONS={games:"Games played",starts:"Games started",gamesWithStats:"Games with a recorded statistic (not games played)",completions:"Pass completions",attempts:"Pass attempts",passingYards:"Passing yards",passingTouchdowns:"Passing touchdowns",passingInterceptions:"Passing interceptions",interceptions:"Interceptions",completionPercentage:"Completion percentage",adjustedQbr:"Adjusted quarterback rating",passerRating:"Passer rating",rushingYards:"Rushing yards",rushingTouchdowns:"Rushing touchdowns",carries:"Rushing attempts",yardsPerCarry:"Yards per carry",receptions:"Receptions",receivingYards:"Receiving yards",yardsPerReception:"Yards per reception",receivingTouchdowns:"Receiving touchdowns",totalTouchdowns:"Total touchdowns",offensiveSnaps:"Offensive snaps",passBlockingSnaps:"Pass-blocking snaps",runBlockingSnaps:"Run-blocking snaps",pressuresAllowed:"Pressures allowed",sacksAllowed:"Sacks allowed",penalties:"Penalties",tackles:"Total tackles",totalTackles:"Total tackles",soloTackles:"Solo tackles",sacks:"Sacks",tacklesForLoss:"Tackles for loss",pressures:"Quarterback pressures",forcedFumbles:"Forced fumbles",passBreakups:"Pass breakups",passesDefended:"Passes defended",defensiveInterceptions:"Defensive interceptions",coverageSnaps:"Coverage snaps",completionPercentageAllowed:"Completion percentage allowed",snaps:"Snaps played"};
 
 function factualProductionRows(profile) {
   return Object.entries(profile?.statistics || {})
@@ -163,6 +166,36 @@ function Empty({ children }) { return <div className="dpi-empty">{children}</div
 function Bullets({ items, empty = "Scouting information is not available yet." }) {
   const values = asArray(items).filter((item) => typeof item === "string" || typeof item === "number").slice(0, 6);
   return values.length ? <ul className="dpi-bullets">{values.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul> : <Empty>{empty}</Empty>;
+}
+// BETA-13 M: each measurement event is shown on its own; values from different events are never combined.
+const MEASUREMENT_FIELD_LABELS = [["heightInches","Height"],["weightPounds","Weight"],["armLengthInches","Arm length"],["handSizeInches","Hand size"],["wingspanInches","Wingspan"],["fortySeconds","40-yard dash"],["tenSplitSeconds","10-yard split"],["verticalInches","Vertical jump"],["broadJumpInches","Broad jump"],["benchReps","Bench press"],["threeConeSeconds","3-cone drill"],["shortShuttleSeconds","20-yard shuttle"]];
+function measurementValueLabel(field, value) {
+  if (field === "heightInches" || field === "broadJumpInches") return inchesLabel(value);
+  if (field === "weightPounds") return `${value} lb`;
+  if (field === "benchReps") return `${value} reps`;
+  if (/Seconds$/.test(field)) return `${Number(value).toFixed(2)} s`;
+  return `${value}″`;
+}
+function MeasurementEvents({ events }) {
+  // Listings (school roster or publisher) repeat each season: the most recent one per source is shown and the earlier
+  // seasons are named; tested events (Combine, Pro Day, all-star) are each shown.
+  const all = asArray(events);
+  const listingKey = (item) => /_LISTED$/.test(item.type) ? `${item.type}|${item.sourceId || ""}` : null;
+  const earlier = new Map();
+  const list = all.filter((item) => { const key = listingKey(item); if (!key) return true; if (!earlier.has(key)) { earlier.set(key, []); return true; } if (item.season) earlier.get(key).push(item.season); return false; });
+  const has = (type) => all.some((item) => item.type === type);
+  return <>
+    {list.map((item) => {
+      const when = item.eventDate || (item.observedAt ? new Date(item.observedAt).toLocaleDateString() : null);
+      const note = [readableSourceClassification(item.sourceClassification), item.season && !String(item.event || "").includes(String(item.season)) ? String(item.season) : null, when ? `as of ${when}` : null, earlier.get(listingKey(item))?.length ? `earlier listings: ${earlier.get(listingKey(item)).join(", ")}` : null].filter(Boolean).join(" · ");
+      return <div className="dpi-measurement-event" key={`${item.type}-${item.event || ""}-${item.season || ""}-${item.sourceId || ""}`}>
+        <SectionTitle eyebrow={item.label} title={item.event || item.label} note={note} />
+        <KeyValues rows={MEASUREMENT_FIELD_LABELS.filter(([field]) => field in (item.values || {})).map(([field, label]) => [label, measurementValueLabel(field, item.values[field])])} empty="No measurements recorded for this event." />
+      </div>;
+    })}
+    {!has("COMBINE") ? <Empty>No NFL Combine results have been published for this prospect.</Empty> : null}
+    {!has("PRO_DAY") ? <Empty>No pro day results have been published for this prospect.</Empty> : null}
+  </>;
 }
 function KeyValues({ rows, empty = "Scouting information is not available yet." }) {
   const usable = rows.filter(([, value]) => {
@@ -234,6 +267,25 @@ function Sources({ items }) {
   return sources.length ? <ul className="dpi-bullets dpi-source-list">{sources.map((item) => <li key={item.url}><a href={item.url} target="_blank" rel="noreferrer">{sourceLabel(item)}</a><small>{[readablePublisher(item.publisher) === sourceLabel(item) ? null : readablePublisher(item.publisher), item.analyst, readableDate(item.date)].filter(Boolean).join(" · ")}</small></li>)}</ul> : <Empty>No sources are available for this section.</Empty>;
 }
 
+// BETA-13 N: the approved compact table shows six statistics; every available statistic stays one tap away.
+const COMPACT_SEASON_COLUMNS = 6;
+function SeasonHistory({ presentation }) {
+  const [expanded, setExpanded] = useState(false);
+  const all = [...new Set(presentation.seasons.flatMap((season) => Object.keys(season.statistics || {})))];
+  const metrics = expanded ? all : all.slice(0, COMPACT_SEASON_COLUMNS);
+  const hidden = all.length - COMPACT_SEASON_COLUMNS;
+  return <section className="p29-dossier-section"><h3>Season history</h3><div className={`p35-production-table-wrap${expanded ? " is-expanded" : ""}`}><table className="p35-production-table"><thead><tr><th>Season</th><th>School</th>{metrics.map((metric) => <th key={metric}><abbr title={PRODUCTION_STAT_DEFINITIONS[metric] || labelize(metric)}>{PRODUCTION_STAT_LABELS[metric] || labelize(metric)}</abbr></th>)}</tr></thead><tbody>{presentation.seasons.map((season, index) => <tr key={`${season.season}-${season.school}-${index}`}><td>{season.season || "—"}</td><td title={season.school || ""}>{season.school || "—"}</td>{metrics.map((metric) => <td key={metric}>{numberValue(season.statistics?.[metric]) === null ? "—" : Number(season.statistics[metric]).toLocaleString("en-US", { maximumFractionDigits: 2 })}</td>)}</tr>)}</tbody></table></div>{hidden > 0 ? <button type="button" className="p35-production-expand" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Show key statistics" : `Show all ${all.length} statistics`}</button> : null}</section>;
+}
+
+function FactDeliveryNotice({ delivery, hasProduction }) {
+  if (!delivery) return null;
+  if (delivery.status === "LOADING") return <p className="p35-fact-delivery" role="status">Loading college statistics…</p>;
+  if (delivery.status === "AVAILABLE") return <p className="p35-fact-delivery">{delivery.attribution || "Data provided by CollegeFootballData.com"}{delivery.freshness?.observedThrough ? ` · Statistics as of ${new Date(delivery.freshness.observedThrough).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}` : ""}</p>;
+  if (delivery.status === "UNAVAILABLE") return hasProduction ? null : <p className="p35-fact-delivery">No additional college statistics are available for this prospect.</p>;
+  if (delivery.status === "LIMITED") return <p className="p35-fact-delivery" role="status">College statistics are paused for this account after many profiles in a short time. Try again later.</p>;
+  return <p className="p35-fact-delivery" role="status">College statistics could not be loaded. <button type="button" className="p35-fact-delivery-retry" onClick={delivery.retry}>Try again</button></p>;
+}
+
 export default function DraftProspectIntelligenceWorkspace({ player, intelligence, decisionContext, marketRank, marketProfile, queued = false, onToggleQueue, onClose, onPrevious, onNext, hasPrevious = false, hasNext = false }) {
   const [activeTab, setActiveTab] = useState("overview");
   const shellRef = useRef(null);
@@ -261,9 +313,13 @@ export default function DraftProspectIntelligenceWorkspace({ player, intelligenc
     return () => sticky.removeEventListener("wheel", handleStickyWheel);
   }, []);
 
+  // BETA-13: CFBD-derived facts arrive per prospect from the authenticated API in the public build.
+  const factRef = useMemo(() => { const resolution = resolveApplicationProspectResolution(player); return resolution?.status === "RESOLVED" ? resolution.prospect?.applicationProspectRef || null : null; }, [player]);
+  const factDelivery = useDeliveredProspectFacts(factRef);
+  const deliveredFacts = factDelivery?.status === "AVAILABLE" ? factDelivery.record : null;
   const model = useMemo(() => {
     const sports = intelligence || {};
-    const unified = resolveUnifiedProspectIntelligence(player, { sports, teamContext: { ...(decisionContext?.teamIntelligence || { needs: decisionContext?.needs, identity: { offensiveScheme: decisionContext?.offense, defensiveScheme: decisionContext?.defense, teamBuildingStyle: decisionContext?.teamBuildingStyle } }), name: decisionContext?.teamName || decisionContext?.teamIntelligence?.name || null }, recommendation: decisionContext?.recommendation || null, market: { rank: numberValue(marketRank), best: numberValue(marketProfile?.marketRange?.best), worst: numberValue(marketProfile?.marketRange?.worst) } });
+    const unified = resolveUnifiedProspectIntelligence(player, { deliveredFacts, sports, teamContext: { ...(decisionContext?.teamIntelligence || { needs: decisionContext?.needs, identity: { offensiveScheme: decisionContext?.offense, defensiveScheme: decisionContext?.defense, teamBuildingStyle: decisionContext?.teamBuildingStyle } }), name: decisionContext?.teamName || decisionContext?.teamIntelligence?.name || null }, recommendation: decisionContext?.recommendation || null, market: { rank: numberValue(marketRank), best: numberValue(marketProfile?.marketRange?.best), worst: numberValue(marketProfile?.marketRange?.worst) } });
     // P29: Resolve one canonical research identity.
     // Never select an ambiguous name-only match.
 
@@ -395,7 +451,7 @@ export default function DraftProspectIntelligenceWorkspace({ player, intelligenc
         ...(unified.provenance?.sources||[]),
       ].filter((source,index,all)=>all.findIndex(candidate=>candidate.url===source.url)===index),
     };
-  }, [player, intelligence, decisionContext, marketRank, marketProfile]);
+  }, [player, intelligence, decisionContext, marketRank, marketProfile, deliveredFacts]);
 
   const recommendation = decisionContext?.recommendation || null;
   const teamFit = numberValue(recommendation?.components?.teamFitScore)===null?"Not yet graded":displayScore(recommendation.components.teamFitScore);
@@ -513,7 +569,8 @@ export default function DraftProspectIntelligenceWorkspace({ player, intelligenc
   const production = (
     <div className="p29-dossier-view p35-production">
       {productionPresentation?.hasRelevantProduction ? <section className="p29-dossier-section p35-production-summary"><SectionTitle eyebrow={`${productionPresentation.position} production`} title={`${productionPresentation.latestSeason?.season || "Latest"} · ${productionPresentation.latestSeason?.school || "School unavailable"}`} note=""/><div className="p29-dossier-metrics">{productionPresentation.headline.map(item=><Metric key={item.metric} label={item.label} value={Number(item.value).toLocaleString("en-US",{maximumFractionDigits:2})}/>)}</div></section> : null}
-      {productionPresentation?.hasRelevantProduction ? <section className="p29-dossier-section"><h3>Season history</h3><div className="p35-production-table-wrap"><table className="p35-production-table"><thead><tr><th>Season</th><th>School</th>{[...new Set(productionPresentation.seasons.flatMap(season=>Object.keys(season.statistics)))].slice(0,6).map(metric=><th key={metric}><abbr title={PRODUCTION_STAT_DEFINITIONS[metric]||labelize(metric)}>{PRODUCTION_STAT_LABELS[metric]||labelize(metric)}</abbr></th>)}</tr></thead><tbody>{productionPresentation.seasons.map((season,index)=>{const metrics=[...new Set(productionPresentation.seasons.flatMap(item=>Object.keys(item.statistics)))].slice(0,6);return <tr key={`${season.season}-${season.school}-${index}`}><td>{season.season||"—"}</td><td title={season.school||""}>{season.school||"—"}</td>{metrics.map(metric=><td key={metric}>{numberValue(season.statistics?.[metric])===null?"—":Number(season.statistics[metric]).toLocaleString("en-US",{maximumFractionDigits:2})}</td>)}</tr>})}</tbody></table></div></section> : null}
+      {productionPresentation?.hasRelevantProduction ? <SeasonHistory presentation={productionPresentation}/> : null}
+      <FactDeliveryNotice delivery={factDelivery} hasProduction={Boolean(productionPresentation?.hasRelevantProduction)}/>
       {productionPresentation?.career && asArray(productionPresentation.seasons).length > 1 ? <section className="p29-dossier-section p35-production-summary"><SectionTitle eyebrow="Production totals" title={productionPresentation.career.coverageStatus==="COMPLETE"?"Career totals":"Totals for seasons shown"} note={productionPresentation.career.coverageStatus==="COMPLETE"?"Complete verified career record.":"Totals reflect the verified seasons shown."}/><div className="p29-dossier-metrics">{Object.entries(productionPresentation.career.statistics||{}).filter(([,value])=>numberValue(value)!==null).slice(0,8).map(([metric,value])=><Metric key={metric} label={PRODUCTION_METRIC_LABELS[metric]||labelize(metric)} value={Number(value).toLocaleString("en-US",{maximumFractionDigits:1})}/>)}</div></section> : null}
       {model.careerRecord && (asArray(model.careerRecord.seasons).length || model.careerRecord.careerTotals || asArray(model.careerRecord.honors).length) ? <section className="p29-dossier-section"><h3>College career</h3>{model.careerRecord.careerTotals ? <KeyValues rows={[["Career games", model.careerRecord.careerTotals.games], ["Career starts", model.careerRecord.careerTotals.starts]]}/> : null}{asArray(model.careerRecord.seasons).length ? <KeyValues rows={model.careerRecord.seasons.map((row) => [String(row.season), row.note || [row.games !== undefined && row.games !== null ? `${row.games} games` : null, row.starts !== undefined && row.starts !== null ? `${row.starts} starts` : null, row.position || null].filter(Boolean).join(" · ")])}/> : null}{asArray(model.careerRecord.honors).length ? <Bullets items={model.careerRecord.honors.map((item) => `${item.season}: ${item.text}`)}/> : null}</section> : null}
       {productionPresentation?.awards?.length ? <section className="p29-dossier-section"><h3>Awards & honors</h3><Bullets items={productionPresentation.awards}/></section> : null}
@@ -566,6 +623,7 @@ export default function DraftProspectIntelligenceWorkspace({ player, intelligenc
   const scouting = (
     <div className="p29-dossier-view">
       <ContributorScoutingReports applicationProspectRef={model.applicationProspectRef}/>
+      <ProspectNews applicationProspectRef={model.applicationProspectRef}/>
       {overviewSummary ? (
         <section className="p29-dossier-section">
           <h3>Scouting Report</h3>
@@ -626,13 +684,13 @@ export default function DraftProspectIntelligenceWorkspace({ player, intelligenc
   const measurementSet = model.athletic?.testing || model.athletic?.measurements || {};
   const measurements = measurementSet.current || measurementSet;
   const athletic = <div className="dpi-view"><section className="dpi-section"><SectionTitle eyebrow="Athletic Evaluation" title="Athletic Profile" /><TraitRows values={athleticScores} empty="Athletic trait grades are not available yet." /></section><section className="dpi-section"><SectionTitle eyebrow="Player Profile" title="Measurables & Testing" />
-<KeyValues rows={[
+{asArray(measurementSet.events).length ? <MeasurementEvents events={measurementSet.events} /> : <KeyValues rows={[
   ["Height",firstDefined(model.biography?.height,inchesLabel(model.biography?.heightInches))],
   ["Weight",firstDefined(model.biography?.weight,model.biography?.weightPounds?`${model.biography.weightPounds} lb`:null)],
   ...Object.entries(measurements).filter(([k,v]) => !["heightInches","weightPounds","sourceId","sourceClassification","observedAt","event"].includes(k) && (typeof v === "string" || typeof v === "number")).slice(0,12).map(([k,v])=>[labelize(k),v]),
   ["Measurement source", measurements.sourceClassification ? readableSourceClassification(measurements.sourceClassification) : null],
   [measurements.event ? "Measurement event" : "Retrieved", measurements.event || (measurements.observedAt ? new Date(measurements.observedAt).toLocaleDateString() : null)]
-]} empty="Measurements and testing results are not available yet." />
+]} empty="Measurements and testing results are not available yet." />}
 {asArray(model.athleticFacts).length ? <Bullets items={model.athleticFacts} /> : null}</section><section className="dpi-section"><SectionTitle eyebrow="Projection" title="Athletic Translation" />{model.athletic?.notes || model.athletic?.summary ? <p className="dpi-body">{model.athletic.notes || model.athletic.summary}</p> : <Empty>Athletic projection is not available yet.</Empty>}</section></div>;
 
   const footballScores = { ...(model.football?.scores || {}), ...(model.football?.mentalProcessing || {}) };

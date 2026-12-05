@@ -1110,3 +1110,46 @@
     width: 100%;
   }
 }
+
+/* BETA-13: Intelligence Freshness panel (monitoring view; uses the existing panel tokens). */
+.fio-freshness__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.fio-freshness__grid article {
+  padding: 14px;
+  border: 1px solid var(--fio-border);
+  border-radius: 10px;
+  background: var(--fio-panel-raised);
+}
+.fio-freshness__grid h3,
+.fio-freshness h3 {
+  margin: 0 0 6px;
+}
+.fio-freshness p,
+.fio-freshness li {
+  color: var(--fio-muted);
+  line-height: 1.45;
+}
+.fio-freshness__fresh { color: var(--fio-success); }
+.fio-freshness__stale { color: var(--fio-accent); }
+.fio-freshness__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.fio-freshness__table caption {
+  text-align: left;
+  padding-bottom: 6px;
+  color: var(--fio-muted);
+}
+.fio-freshness__table th,
+.fio-freshness__table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--fio-border);
+  text-align: left;
+}
+.fio-freshness__priorities { margin: 0; padding-left: 20px; }
+@media (max-width: 1000px) {
+  .fio-freshness__grid { grid-template-columns: 1fr; }
+}

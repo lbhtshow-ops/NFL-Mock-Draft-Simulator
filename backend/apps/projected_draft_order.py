@@ -47,25 +47,17 @@ class ProjectedOrder:
 
 
 def _read_snapshot():
-    """Return (snapshot_id, [(original, current), ...]) or raise ValueError."""
+    """Return (snapshot_id, [(original, current), ...]) or raise ValueError.
+
+    BETA-13: the order comes from draft_order_source, which serves the weekly published snapshot
+    when LBHT_DRAFT_ORDER_SNAPSHOT_URL is configured and otherwise the bundled one; both pass the
+    same validation (32 distinct known original clubs).
+    """
+    from .draft_order_source import current_first_round
     try:
-        source = SNAPSHOT_PATH.read_text(encoding="utf-8")
-    except OSError as error:
+        return current_first_round()
+    except (OSError, KeyError, TypeError) as error:
         raise ValueError(f"Projected draft-order snapshot is unavailable: {error}") from error
-    if "const slots" not in source:
-        raise ValueError("Projected draft-order snapshot has no slots block")
-    block = source.split("const slots", 1)[1].split("];", 1)[0]
-    slots = _SLOT_PATTERN.findall(block)
-    originals = [original for original, _ in slots]
-    if len(slots) != TEAMS_PER_ROUND or len(set(originals)) != TEAMS_PER_ROUND:
-        raise ValueError("Projected draft-order snapshot must list 32 distinct original teams")
-    unknown = sorted({code for slot in slots for code in slot} - set(TEAM_NAMES))
-    if unknown:
-        raise ValueError(f"Projected draft-order snapshot has unknown team codes: {unknown}")
-    match = _SNAPSHOT_ID_PATTERN.search(source)
-    if not match:
-        raise ValueError("Projected draft-order snapshot has no snapshotId")
-    return match.group(1), slots
 
 
 def _later_round_owners():

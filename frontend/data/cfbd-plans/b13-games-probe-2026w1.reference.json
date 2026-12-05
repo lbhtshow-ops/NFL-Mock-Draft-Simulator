@@ -1,0 +1,1 @@
+{"contract":"B13CFBDBulkPlan","purpose":"V40 amendment: one probe of week-wide game player box scores to evaluate games-played derivation","bulkRequests":[{"provider":"COLLEGE_FOOTBALL_DATA","state":"REQUEST_PENDING","cacheKey":"games-players-2026-w1-regular","endpoint":"/games/players","query":{"year":"2026","week":"1","seasonType":"regular"}}]}

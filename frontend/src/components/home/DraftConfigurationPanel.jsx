@@ -1,6 +1,7 @@
 import React from "react";
 import LBHTCard from "../ui/LBHTCard";
 import "../../styles/draft-modes.css";
+import { STANDARD_SPEED_DELAYS } from "../../utils/draftSpeed.js";
 
 function DraftConfigurationPanel({
   year,
@@ -17,13 +18,15 @@ function DraftConfigurationPanel({
   dots,
   error,
   onStartDraft,
+  authRequired = true,
+  setupReady = false,
   onResetSettings,
 }) {
   const speedOptions = [
     { label: "Slow", value: 2200 },
     { label: "Normal", value: 1400 },
     { label: "Fast", value: 800 },
-    { label: "Very Fast", value: 350 },
+    { label: "Very Fast", value: STANDARD_SPEED_DELAYS.veryFast },
   ];
 
   const roundOptions = [1, 2, 3, 4, 5, 6, 7];
@@ -139,12 +142,17 @@ function DraftConfigurationPanel({
             type="button"
             className="lbht_btn lbht_btn_primary"
             onClick={onStartDraft}
-            disabled={loading}
+            disabled={loading || authRequired || !setupReady}
           >
             {loading ? `Starting Draft${dots}` : "Enter Draft Room"}
           </button>
         </div>
 
+        {authRequired && (
+          <p className="mds_draft_auth_hint" role="status">
+            Sign in to your LBHT account above to unlock the Draft Room.
+          </p>
+        )}
         {error && <p className="draft_configuration_error">{error}</p>}
       </div>
     </LBHTCard>

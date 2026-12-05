@@ -24,6 +24,8 @@ AUTHORIZED_REVISIONS = {
     "f1a7c3d9e2b4",
     "f2b8d4e0a6c5",
     "a3c5e7f9b2d4",  # BETA-09B.1: Data API protection only (RLS flags and grants); no P28 table or constraint change
+    "b13e5a7c9d21",  # BETA-13: adds mock_drafts.variation_epoch (NOT NULL DEFAULT 0) only; no P28 table or constraint change
+    "c6e8a0b2d4f6",  # BETA-13: creates fie_prospect_fact_projections (RLS) only; no P28 table or constraint change
 }
 AUTHORIZED_ARTIFACT_SHA256 = "4e389a9710e8bce6d1d608dfdc9d2297b79c9858fbd4072db2296049a24dfc52"
 TEAM_NAMES = {
@@ -43,7 +45,12 @@ def _normalized_name(value: str) -> str:
 def _load_artifact():
     raw = ARTIFACT_PATH.read_bytes()
     if hashlib.sha256(raw).hexdigest() != AUTHORIZED_ARTIFACT_SHA256:
-        raise ValueError("Draft-capital ownership artifact hash is not authorized")
+        # A Windows checkout (core.autocrlf) stores the same JSON with CRLF line endings.
+        # Accept only that exact transformation of the authorized bytes; any other change fails.
+        normalized = raw.replace(b"\r\n", b"\n")
+        if normalized == raw or hashlib.sha256(normalized).hexdigest() != AUTHORIZED_ARTIFACT_SHA256:
+            raise ValueError("Draft-capital ownership artifact hash is not authorized")
+        raw = normalized
     artifact = json.loads(raw)
     if artifact.get("contract") != "P28_DRAFT_CAPITAL_OWNERSHIP_RECONCILIATION" or artifact.get("version") != "2.0.0":
         raise ValueError("Draft-capital ownership artifact contract mismatch")

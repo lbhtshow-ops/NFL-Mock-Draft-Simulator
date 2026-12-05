@@ -1,0 +1,688 @@
+{
+  "contract": "B13CFBDBulkPlan",
+  "purpose": "V40 amendment: week-wide game box scores for games-with-recorded-stat per player-season (2023-2025 full seasons incl. postseason; 2026 weeks 1-14). One request per week, all teams.",
+  "bulkRequests": [
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w1",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "1",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w2",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "2",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w3",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "3",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w4",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "4",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w5",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "5",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w6",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "6",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w7",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "7",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w8",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "8",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w9",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "9",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w10",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "10",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w11",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "11",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w12",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "12",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w13",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "13",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2026-regular-w14",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2026",
+        "week": "14",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w1",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "1",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w2",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "2",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w3",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "3",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w4",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "4",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w5",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "5",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w6",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "6",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w7",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "7",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w8",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "8",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w9",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "9",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w10",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "10",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w11",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "11",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w12",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "12",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w13",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "13",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w14",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "14",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-regular-w15",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "15",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2025-postseason-w1",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2025",
+        "week": "1",
+        "seasonType": "postseason"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w1",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "1",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w2",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "2",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w3",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "3",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w4",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "4",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w5",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "5",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w6",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "6",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w7",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "7",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w8",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "8",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w9",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "9",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w10",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "10",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w11",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "11",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w12",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "12",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w13",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "13",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w14",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "14",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-regular-w15",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "15",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2024-postseason-w1",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2024",
+        "week": "1",
+        "seasonType": "postseason"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w1",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "1",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w2",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "2",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w3",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "3",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w4",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "4",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w5",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "5",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w6",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "6",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w7",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "7",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w8",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "8",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w9",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "9",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w10",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "10",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w11",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "11",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w12",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "12",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w13",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "13",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w14",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "14",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-regular-w15",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "15",
+        "seasonType": "regular"
+      }
+    },
+    {
+      "provider": "COLLEGE_FOOTBALL_DATA",
+      "state": "REQUEST_PENDING",
+      "cacheKey": "games-players-2023-postseason-w1",
+      "endpoint": "/games/players",
+      "query": {
+        "year": "2023",
+        "week": "1",
+        "seasonType": "postseason"
+      }
+    }
+  ]
+}

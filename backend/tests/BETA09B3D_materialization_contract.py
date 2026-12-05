@@ -54,7 +54,10 @@ class PlayerFixture(SimpleNamespace):
         )
 
 
-prepared = runtime_inventory_rows(include_prepared_expansion=True)
+prepared = runtime_inventory_rows(include_prepared_expansion=True, include_gate5_additions=False)
+# BETA-13 Gate 5 (V49): the default adds exactly the four governed additions after BASE.
+_gate5 = runtime_inventory_rows(include_prepared_expansion=True)
+assert len(_gate5) == 445 and [r["application_prospect_ref"] for r in _gate5[:441]] == [r["application_prospect_ref"] for r in prepared]
 baseline = runtime_inventory_rows(include_prepared_expansion=False)
 expansion, package_refs = _catalog_contract()
 assert len(baseline) == 345
@@ -72,9 +75,17 @@ assert not _is_expected_rehearsal_loopback("127.0.0.2/32", "127.0.0.1")
 assert not _is_expected_rehearsal_loopback("::1/128", "127.0.0.1")
 assert not _is_expected_rehearsal_loopback("127.0.0.1/32", "db.example.com")
 
-players = [PlayerFixture(**{key: row[key] for key in ("name", "position", "college", "rank", "year")}) for row in prepared]
+# BETA-13 Gate 5 (V49): the V25 backend activates the 445-row inventory. A database holding
+# only the 441 BETA-09B3 rows fails closed, so the governed sync must precede the backend.
+pre_gate5_players = [PlayerFixture(**{key: row[key] for key in ("name", "position", "college", "rank", "year")}) for row in prepared]
+try:
+    crud._ensure_2027_application_inventory_players(ReadOnlySession(pre_gate5_players))
+    raise AssertionError("a database without the Gate 5 additions must fail closed")
+except ValueError as error:
+    assert "4 approved prospect references are missing" in str(error)
+players = [PlayerFixture(**{key: row[key] for key in ("name", "position", "college", "rank", "year")}) for row in _gate5]
 resolved = crud._ensure_2027_application_inventory_players(ReadOnlySession(players))
-assert len(resolved) == 441
+assert len(resolved) == 445
 try:
     crud._ensure_2027_application_inventory_players(ReadOnlySession(players[:-1]))
     raise AssertionError("incomplete activation must fail closed")

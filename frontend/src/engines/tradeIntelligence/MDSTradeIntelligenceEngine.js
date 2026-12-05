@@ -28,7 +28,7 @@ import {
 
 import { resolveNflFranchiseCode } from "../../utils/nflTeamAbbreviations.js";
 
-export const MDS_TRADE_INTELLIGENCE_VERSION = "MDS-TRADE-INTELLIGENCE-V1.12-BETA11";
+export const MDS_TRADE_INTELLIGENCE_VERSION = "MDS-TRADE-INTELLIGENCE-V1.13-BETA12";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const round1 = (value) => Math.round(value * 10) / 10;
@@ -299,6 +299,9 @@ function getCachedTradeChartEntries(chart) {
   return entries;
 }
 
+// Overall pick range of each round with compensatory picks (2026 reference order, 257 selections).
+export const TYPICAL_ROUND_LAYOUT = Object.freeze([[1, 32], [33, 64], [65, 100], [101, 138], [139, 180], [181, 216], [217, 257]]);
+
 export function getMDSTradePickValue(pick, tradeValueChart) {
   const asset = pick?.draft_pick;
   const chart = tradeValueChart?.[2025];
@@ -345,8 +348,11 @@ export function getMDSTradePickValue(pick, tradeValueChart) {
   if (knownPosition && !pick.isFuturePick) {
     value = valueAtPosition(Number(asset.pick_number));
   } else {
-    const start = (round - 1) * 32 + 1;
-    const end = round * 32;
+    // BETA-12: a pick without a known position (a future pick) is valued over its round's
+    // actual layout. The former nominal 32-per-round layout ignored compensatory picks, so a
+    // future 7th was averaged over picks 193-224 (actual 6th-round slots): 3.17x the current
+    // 7th-round average instead of 0.75x, and a future 6th 1.30x. Rounds 1-2 are unchanged.
+    const [start, end] = TYPICAL_ROUND_LAYOUT[round - 1];
     const values = [];
 
     for (let position = start; position <= end; position += 1) {

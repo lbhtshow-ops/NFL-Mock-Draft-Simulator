@@ -6,12 +6,15 @@ import { getProspectDraftEligibility } from "./ProspectEligibilityEngine.js";
 import { PROSPECT_DRAFT_ELIGIBILITY_STATUS } from "./EligibilityStatuses.js";
 import { P27_GOVERNED_IDENTITY_RECORDS } from "./P27GovernedIdentityExpansion.js";
 import { P27_POPULATION_EXPANSION_RECORDS } from "./P27PopulationExpansion.js";
+import { BETA13_GATE5_IDENTITY_CORRECTIONS } from "./Beta13Gate5IdentityCorrections.js";
 
 const VERIFIED_AT = "2026-08-09";
 
 const authoritativeRecords = Object.freeze({
   ...P27_GOVERNED_IDENTITY_RECORDS,
   ...P27_POPULATION_EXPANSION_RECORDS,
+  // BETA-13 Gate 5: official-roster school/position corrections (owner-authorized 2026-12-05).
+  ...BETA13_GATE5_IDENTITY_CORRECTIONS,
   "app-prospect:2027:carter-smith": Object.freeze({
     applicationProspectRef: "app-prospect:2027:carter-smith",
     verifiedIdentity: Object.freeze({ displayName: "Carter Smith", position: "OT", program: "Indiana" }),

@@ -54,10 +54,27 @@ function getIntelligenceScore(prospectIntelligence) {
 // Bounded team fit. Market tier is excluded (market value is counted once, in the
 // market component) and roster need is a single combined signal (TeamFitEngine).
 // The multiplicative core is clamped, then the duplicate-position penalty applies.
+// BETA-12: the market component is a consensus ordinal, and consensus boards already discount
+// RB, LB, S and TE (a top-10 RB is ranked there despite the discount). Applying the league-wide
+// discount again inside fit counted it twice: across 96 seeded drafts (24 seeds x 4 user-club
+// configurations) no RB, LB or S went in round 1 although consensus has 4 of them in its top 32;
+// RB #10 fell to pick 65 even for a club with maximum RB need, and LB #17 to 63. So the market
+// carries the positional discount and fit carries need: below-neutral positions enter fit at 1.0.
+// The premium side is unchanged and already bounded by FIT_CORE_BOUNDS.max. Specialists (K/P/LS,
+// below 0.75) keep their full BETA-11 discount because consensus barely ranks them.
+// Halving the discount (tested) still left RB #10 at a median pick of 40; a uniform compression
+// (tested) made consensus top-20 QBs fall further. Both were rejected. See research-beta12.
+const SPECIALIST_POSITION_VALUE_CEILING = 0.75;
+export function fitPositionValue(positionValue) {
+  const value = Number.isFinite(positionValue) ? positionValue : 1;
+  if (value >= 1 || value < SPECIALIST_POSITION_VALUE_CEILING) return value;
+  return 1;
+}
+
 function getTeamFitScore({ fit, teamPriorityMultiplier }) {
   const need = Number.isFinite(fit.combinedNeedMultiplier) ? fit.combinedNeedMultiplier : fit.needMultiplier;
   const core =
-    fit.positionValue *
+    fitPositionValue(fit.positionValue) *
     need *
     teamPriorityMultiplier *
     fit.positionPreferenceMultiplier *
@@ -137,7 +154,8 @@ function stableHash(value) {
 function deterministicVariance({ player, team, pick }) {
   const seed = [
     team?.id || team?.name || "team",
-    pick?.id || pick?.draft_pick?.pick_number || "pick",
+    // BETA-13: a Restart's variation epoch joins the pick key; epoch 0 keeps the original key.
+    `${pick?.id || pick?.draft_pick?.pick_number || "pick"}${Number(pick?.variationEpoch) > 0 ? `:e${Number(pick.variationEpoch)}` : ""}`,
     player?.id || player?.name || "player",
   ].join("|");
   const normalized = stableHash(seed) / 0xffffffff;

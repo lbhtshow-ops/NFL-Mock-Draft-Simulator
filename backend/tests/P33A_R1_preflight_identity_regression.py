@@ -16,7 +16,10 @@ from backend.apps.runtime_prospect_identity import (
 
 
 inventory = runtime_inventory_rows(include_prepared_expansion=False)
-prepared_inventory = runtime_inventory_rows(include_prepared_expansion=True)
+prepared_inventory = runtime_inventory_rows(include_prepared_expansion=True, include_gate5_additions=False)
+# BETA-13 Gate 5 (V49): the default adds exactly the four governed additions after BASE.
+_gate5 = runtime_inventory_rows(include_prepared_expansion=True)
+assert len(_gate5) == 445 and [r["application_prospect_ref"] for r in _gate5[:441]] == [r["application_prospect_ref"] for r in prepared_inventory]
 assert len(inventory) == 345
 assert len(prepared_inventory) == 441
 assert {row["application_prospect_ref"] for row in inventory}.issubset({row["application_prospect_ref"] for row in prepared_inventory})

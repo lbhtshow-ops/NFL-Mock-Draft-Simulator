@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { buildDraftCapitalIndex, draftCapitalOwnership, draftCapitalPositionLabel, pickCurrentTeamId, pickOriginalTeamId, sortDraftCapital } from "../../utils/draftCapitalOrdering.js";
 import { resolveSportsTeamIntelligence } from "../../data/sportsIntelligence/SportsIntelligenceEngine.js";
 import { describeTeamSystem } from "../../engines/prospectIntelligence/ProspectSchemeFitSynthesis.js";
 import "../../styles/p28-war-room-workspace.css";
@@ -136,10 +137,11 @@ function DataList({ rows, empty }) {
   ) : <p>{empty}</p>;
 }
 
-function CapitalList({ picks, team, originalTeamId }) {
-  return <div className="p28-capital-list">{[...picks].sort((a, b) => (a?.draft_pick?.pick_number || 0) - (b?.draft_pick?.pick_number || 0)).map((pick) => <article key={pick.id}>
-    <strong>Round {pick?.draft_pick?.round} · Pick {pick?.draft_pick?.pick_number}</strong>
-    <span>{String(originalTeamId(pick)) === String(team?.id) ? "Original selection" : `Acquired from ${pick?.draft_pick?.team?.name || pick?.originalTeam?.name || "another club"}`}</span>
+// BETA-13: one chronological order and label rule for all draft capital (see utils/draftCapitalOrdering.js).
+function CapitalList({ picks, team, capitalIndex, teamName }) {
+  return <div className="p28-capital-list">{sortDraftCapital(picks, capitalIndex).map((pick) => <article key={pick.id}>
+    <strong>{draftCapitalPositionLabel(pick, capitalIndex, { withYear: true })}</strong>
+    <span>{draftCapitalOwnership(pick, team?.id, teamName).label}</span>
     <small>{pick?.player ? `Selected ${pick.player.name}` : "Available"}</small>
   </article>)}</div>;
 }
@@ -177,23 +179,28 @@ export default function P28TeamWarRoomWorkspace({ team, teams, onTeamChange, myT
     ["Offensive system", describeTeamSystem(intelligence?.identity?.offensiveScheme) || intelligence?.identity?.offensiveScheme], ["Defensive system", describeTeamSystem(intelligence?.identity?.defensiveScheme) || intelligence?.identity?.defensiveScheme],
     ["Competitive window", intelligence?.organization?.competitiveWindow],
   ].filter(([, value]) => value && value !== "Not yet established");
-  const originalTeamId = (pick) => pick?.draft_pick?.team_id ?? pick?.draft_pick?.team?.id ?? pick?.original_team_id ?? pick?.originalTeam?.id;
-  const currentTeamId = (pick) => pick?.team_id ?? pick?.team?.id;
+  // Shared resolvers: session-level ownership wins over the shared base draft_pick row.
+  const originalTeamId = pickOriginalTeamId;
+  const currentTeamId = pickCurrentTeamId;
   const originalAssets = allPicks.filter((pick) => String(originalTeamId(pick)) === String(team?.id));
   const tradedAway = originalAssets.filter((pick) => String(currentTeamId(pick)) !== String(team?.id));
-  const drafted = teamPicks.filter((pick) => pick?.player);
+  const draftYear = allPicks.find((pick) => pick?.draft_pick?.year)?.draft_pick?.year ?? null;
+  const capitalIndex = buildDraftCapitalIndex(allPicks, draftYear);
+  const teamName = (id) => teams.find((item) => String(item.id) === String(id))?.name || null;
+  const drafted = sortDraftCapital(teamPicks.filter((pick) => pick?.player), capitalIndex);
   const capitalSummary = [["Day 1", 1], ["Day 2", 2], ["Day 3", 3]].map(([label, day]) => [label, teamPicks.filter((pick) => day === 1 ? Number(pick?.draft_pick?.round) === 1 : day === 2 ? [2, 3].includes(Number(pick?.draft_pick?.round)) : Number(pick?.draft_pick?.round) >= 4).length]);
 
   return <div className="p28-war-room" data-tour="war-room">
     <header><div><span>{myTeams.some((mine) => String(mine.id) === String(team?.id)) ? "YOUR FRONT OFFICE" : "TEAM WAR ROOM"}</span><h2>{team?.name || "Select a team"}</h2></div><div className="p28-war-room__team-controls"><MyTeamControl team={team} myTeams={myTeams} onMyTeam={onMyTeam} /><select aria-label="War Room team" value={team?.id || ""} onChange={(event) => onTeamChange(event.target.value)}>{teams.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></div></header>
     <nav className="p28-war-tabs" aria-label="Team War Room sections">{TABS.map(([key, label]) => <button type="button" key={key} className={view === key ? "is-active" : ""} onClick={() => setView(key)}>{label}{key === "queue" ? ` (${queuedPlayers.length})` : ""}</button>)}</nav>
-    <div className="p28-war-metrics"><div><span>TOP NEED</span><strong>{needs[0]?.position || "Not established"}</strong></div><div><span>DRAFT CAPITAL</span><strong>{teamPicks.length} picks</strong></div></div>
+    {/* BETA-13: the Top Need / Draft Capital summary belongs to Overview only; other tabs open on their own content. */}
+    {view === "overview" ? <div className="p28-war-metrics"><div><span>TOP NEED</span><strong>{needs[0]?.position || "Not established"}</strong></div><div><span>DRAFT CAPITAL</span><strong>{teamPicks.length} picks</strong></div></div> : null}
     {view === "overview" ? <><section className="p28-organization"><div><span>TEAM STRATEGY</span><h3>Front Office Profile</h3></div><DataList rows={[["General manager", personnel.find(([role]) => role === "General manager")?.[1]], ["Head coach", personnel.find(([role]) => role === "Head coach")?.[1]], ...identity.slice(0, 2)].filter(([, value]) => value)} empty="Front office information is not available yet." /></section><h3>Top Team Needs</h3><NeedsList needs={needs.slice(0, 5)} /></> : null}
     {view === "needs" ? <><h3>Team Needs</h3><NeedsList needs={needs} /></> : null}
-    {view === "drafted" ? <section className="p28-organization"><div><span>DRAFT RESULTS</span><h3>Drafted Players</h3></div>{drafted.length ? <div className="p28-capital-list">{drafted.map((pick) => <article key={pick.id}><strong>{pick.player?.name}</strong><span>{pick.player?.position} · {pick.player?.college || pick.player?.school || "School unavailable"}</span><small>Pick {pick.draft_pick?.pick_number}</small></article>)}</div> : <p>This team has not made a selection yet.</p>}</section> : null}
+    {view === "drafted" ? <section className="p28-organization"><div><span>DRAFT RESULTS</span><h3>Drafted Players</h3></div>{drafted.length ? <div className="p28-capital-list">{drafted.map((pick) => <article key={pick.id}><strong>{pick.player?.name}</strong><span>{pick.player?.position} · {pick.player?.college || pick.player?.school || "School unavailable"}</span><small>{draftCapitalPositionLabel(pick, capitalIndex)}</small></article>)}</div> : <p>This team has not made a selection yet.</p>}</section> : null}
     {view === "identity" ? <section className="p28-organization"><div><span>FOOTBALL IDENTITY</span><h3>Team Identity</h3></div><DataList rows={identity} empty="Team identity information is not available yet." /></section> : null}
     {view === "frontoffice" ? <><section className="p28-organization"><div><span>LEADERSHIP</span><h3>Front Office Leadership</h3></div><DataList rows={personnel} empty="Front office information is not available yet." /><small>{intelligence?.frontOffice?.freshness?.asOf ? `Verified ${intelligence.frontOffice.freshness.asOf}` : "Last updated: unavailable"}</small></section><section className="p28-organization"><div><span>PERSONNEL DIRECTORY</span><h3>Football operations & coaching staff</h3></div><DataList rows={directory.map(({ role, name }) => [role, name])} empty="No additional staff information is available." /></section></> : null}
-    {view === "capital" ? <div className="p28-draft-capital"><section className="p28-capital-summary">{capitalSummary.map(([label, count]) => <div key={label}><span>{label}</span><strong>{count}</strong></div>)}</section><section className="p28-organization"><div><span>CURRENT OWNERSHIP</span><h3>Draft Picks</h3></div><CapitalList picks={teamPicks} team={team} originalTeamId={originalTeamId} /></section>{tradedAway.length ? <section className="p28-organization"><div><span>TRADED AWAY</span><h3>Traded Picks</h3></div><div className="p28-capital-list">{tradedAway.map((pick) => <article key={pick.id}><strong>Round {pick?.draft_pick?.round} · Pick {pick?.draft_pick?.pick_number}</strong><span>Current owner: {pick?.team?.name || "Unknown"}</span><small>{pick?.player ? `Selected ${pick.player.name}` : "Available"}</small></article>)}</div></section> : null}</div> : null}
+    {view === "capital" ? <div className="p28-draft-capital"><section className="p28-capital-summary">{capitalSummary.map(([label, count]) => <div key={label}><span>{label}</span><strong>{count}</strong></div>)}</section><section className="p28-organization"><div><span>CURRENT OWNERSHIP</span><h3>Draft Picks</h3></div><CapitalList picks={teamPicks} team={team} capitalIndex={capitalIndex} teamName={teamName} /></section>{tradedAway.length ? <section className="p28-organization"><div><span>TRADED AWAY</span><h3>Traded Picks</h3></div><div className="p28-capital-list">{sortDraftCapital(tradedAway, capitalIndex).map((pick) => <article key={pick.id}><strong>{draftCapitalPositionLabel(pick, capitalIndex, { withYear: true })}</strong><span>Current owner: {pick?.team?.name || "Unknown"}</span><small>{pick?.player ? `Selected ${pick.player.name}` : "Available"}</small></article>)}</div></section> : null}</div> : null}
     {view === "queue" ? <section className="p28-organization"><div><span>YOUR PROSPECTS</span><h3>Draft Queue</h3></div>{queuedPlayers.length ? <div className="p28-capital-list">{queuedPlayers.map((player, index) => <article key={player.id}><strong>{index + 1}. {player.name}</strong><span>{player.position} · {player.school || player.college || "School unavailable"}</span><small>{player.drafted ? "Drafted" : "Available"}</small></article>)}</div> : <p>No prospects are queued for this team. Add and reorder players from the Draft Queue beside the Big Board.</p>}</section> : null}
   </div>;
 }

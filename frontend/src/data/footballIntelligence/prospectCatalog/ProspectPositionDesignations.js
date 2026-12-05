@@ -1,4 +1,12 @@
-// BETA-09B3E governed offensive-line position designations (application level).
+// BETA-09B3E governed offensive-line position designations (application level), extended in BETA-13
+// Gate 5 (owner-authorized 2026-12-05) to the defensive front under the same rules: generic DL -> DT
+// on a strict majority of deduplicated dated publishers (each publisher counted once, by its latest
+// observation; evidence in frontend/data/research-beta09b3c/positional/dl_sources.json and the dated
+// boards under frontend/data/research-beta09b3c/boards), and DE/EDGE/DT secondary positions with at
+// least one publisher dated on or after 2026-07-01. Secondary positions affect Big Board filters only;
+// CPU valuation and team need read the primary position. Team fit gives a generic 'DL' a uniform
+// roster-derived need and 'DT' the team-specific need path, so a primary DL -> DT change affects CPU
+// drafting (validated: closer to market consensus, see the V49 defensive position report).
 //
 // Owner requirement (2026-12-03): use OT for tackles, OG for guards and C for centers wherever
 // evidence supports it; support evidence-based secondary positions without duplicating records.
@@ -32,16 +40,18 @@ const SOURCES = Object.freeze({
   "clutch-ol": "ClutchPoints 2027 OL top 10 (2026-08-29)",
 });
 
-const D = (ref, name, { position = null, secondaryPositions = [], basis, evidence }) => Object.freeze({
+const D = (ref, name, { position = null, secondaryPositions = [], basis, evidence, confidence = null, support = null }) => Object.freeze({
   applicationProspectRef: ref,
   displayName: name,
   position,
   secondaryPositions: Object.freeze(secondaryPositions),
   basis,
+  ...(confidence ? { confidence } : {}),
+  ...(support ? { support } : {}),
   evidence: Object.freeze(evidence.map((item) => Object.freeze({ ...item, source: SOURCES[item.sourceId] || item.source || item.sourceId }))),
 });
 
-export const PROSPECT_POSITION_DESIGNATIONS_VERSION = "BETA09B3E-OL-DESIGNATIONS-1.0.0";
+export const PROSPECT_POSITION_DESIGNATIONS_VERSION = "BETA13-GATE5-FRONT7-DESIGNATIONS-1.1.0";
 
 export const PROSPECT_POSITION_DESIGNATIONS = Object.freeze({
   // Generic school label "OL" resolved by unanimous tackle evidence.
@@ -66,6 +76,34 @@ export const PROSPECT_POSITION_DESIGNATIONS = Object.freeze({
   "app-prospect:2027:greg-johnson": D("app-prospect:2027:greg-johnson", "Greg Johnson", { secondaryPositions: ["C"], basis: "SECONDARY_FROM_CURRENT_SOURCE", evidence: [{ sourceId: "ndb-c", listed: "C 1" }, { sourceId: "atoz-iol", listed: "IOL 2 (C/G)" }] }),
   "app-prospect:2027:justin-evans": D("app-prospect:2027:justin-evans", "Justin Evans", { secondaryPositions: ["OG"], basis: "SECONDARY_FROM_CURRENT_SOURCE", evidence: [{ sourceId: "ourlads-og", listed: "OG 15" }] }),
   "app-prospect:2027:coen-echols": D("app-prospect:2027:coen-echols", "Coen Echols", { secondaryPositions: ["C"], basis: "SECONDARY_FROM_CURRENT_SOURCE", evidence: [{ sourceId: "ndb-c", listed: "C 11" }] }),
+  // BETA-13 Gate 5 (owner-authorized 2026-12-05): generic school DL -> DT where a strict majority of
+  // publishers (each counted once, latest dated observation) list an interior role (CPU impact validated in V49).
+  "app-prospect:2027:xavier-gilliam": D("app-prospect:2027:xavier-gilliam", "Xavier Gilliam", { position: "DT", basis: "MAJORITY_INTERIOR_EVIDENCE_DEDUPLICATED", confidence: "HIGH", support: "8 of 13 publishers", evidence: [{ source: "A to Z Sports (2026-11-25)", listed: "DT" }, { source: "DraftTek (2026-11-25)", listed: "DL3T" }, { source: "ESPN (2026-11-27)", listed: "DT" }, { source: "FOX Sports (2026-10-30)", listed: "DT" }, { source: "NFL.com (2026-10-15)", listed: "DT" }, { source: "Pro Football Network (2026-12-02)", listed: "DT" }, { source: "Sports Illustrated (2026-12-01)", listed: "DT" }, { source: "Yahoo Sports (2026-12-02)", listed: "DT" }] }),
+  "app-prospect:2027:david-stone": D("app-prospect:2027:david-stone", "David Stone", { position: "DT", basis: "MAJORITY_INTERIOR_EVIDENCE_DEDUPLICATED", confidence: "HIGH", support: "8 of 13 publishers", evidence: [{ source: "A to Z Sports (2026-11-25)", listed: "DT" }, { source: "DraftTek (2026-11-25)", listed: "DL3T" }, { source: "ESPN (2026-11-11)", listed: "DT" }, { source: "NFL.com (2026-10-15)", listed: "DT" }, { source: "NFL Draft Buzz (2026-12-02)", listed: "DT" }, { source: "PFF (2026-04-28)", listed: "DI/IDL" }, { source: "Pro Football Network (2026-12-02)", listed: "DT" }, { source: "Sports Illustrated (2026-11-03)", listed: "DT" }] }),
+  "app-prospect:2027:a-j-holmes-jr": D("app-prospect:2027:a-j-holmes-jr", "A.J. Holmes Jr.", { position: "DT", basis: "MAJORITY_INTERIOR_EVIDENCE_DEDUPLICATED", confidence: "HIGH", support: "7 of 10 publishers", evidence: [{ source: "A to Z Sports (2026-11-25)", listed: "DT" }, { source: "CBS Sports (2026-10-14)", listed: "DT" }, { source: "DraftTek (2026-11-25)", listed: "DL3T" }, { source: "ESPN (2026-11-27)", listed: "DT" }, { source: "PFF (2026-04-28)", listed: "DI/IDL" }, { source: "Pro Football Network (2026-12-01)", listed: "DT" }, { source: "Sports Illustrated (2026-12-01)", listed: "DT" }] }),
+  "app-prospect:2027:ahmad-moten-sr": D("app-prospect:2027:ahmad-moten-sr", "Ahmad Moten Sr.", { position: "DT", basis: "MAJORITY_INTERIOR_EVIDENCE_DEDUPLICATED", confidence: "HIGH", support: "7 of 10 publishers", evidence: [{ source: "A to Z Sports (2026-11-25)", listed: "DT" }, { source: "CBS Sports (2026-10-14)", listed: "DT" }, { source: "DraftTek (2026-11-25)", listed: "DL3T" }, { source: "PFF (2026-04-28)", listed: "DI/IDL" }, { source: "Pro Football Network (2026-12-01)", listed: "DT" }, { source: "Sports Illustrated (2026-11-03)", listed: "DT" }, { source: "Yahoo Sports (2026-04-29)", listed: "DT" }] }),
+  "app-prospect:2027:tavion-gadson": D("app-prospect:2027:tavion-gadson", "Tavion Gadson", { position: "DT", basis: "MAJORITY_INTERIOR_EVIDENCE_DEDUPLICATED", confidence: "MEDIUM-HIGH", support: "6 of 8 publishers", evidence: [{ source: "A to Z Sports (2026-07-21)", listed: "DT" }, { source: "CBS Sports (2026-10-14)", listed: "DT" }, { source: "DraftTek (2026-11-25)", listed: "DL3T" }, { source: "PFF (2026-04-28)", listed: "DI" }, { source: "Pro Football Network (2026-12-01)", listed: "DT" }, { source: "Sports Illustrated (2026-11-03)", listed: "DT" }] }),
+  "app-prospect:2027:james-smith": D("app-prospect:2027:james-smith", "James Smith", { position: "DT", basis: "MAJORITY_INTERIOR_EVIDENCE_DEDUPLICATED", confidence: "MEDIUM", support: "3 of 4 publishers", evidence: [{ source: "A to Z Sports (2026-07-21)", listed: "DT" }, { source: "DraftTek (2026-11-25)", listed: "DL3T" }, { source: "Pro Football Network (2026-11-21)", listed: "DT" }] }),
+  "app-prospect:2027:mateen-ibirogba": D("app-prospect:2027:mateen-ibirogba", "Mateen Ibirogba", { position: "DT", basis: "MAJORITY_INTERIOR_EVIDENCE_DEDUPLICATED", confidence: "MEDIUM", support: "3 of 5 publishers", evidence: [{ source: "A to Z Sports (2026-07-21)", listed: "DT" }, { source: "DraftTek (2026-11-25)", listed: "DL3T" }, { source: "Pro Football Network (2026-11-21)", listed: "DT" }] }),
+  // BETA-13 Gate 5: defensive secondary positions (recorded primary unchanged; Big Board filters only).
+  "app-prospect:2027:emmanuel-oyebadejo": D("app-prospect:2027:emmanuel-oyebadejo", "Emmanuel Oyebadejo", { secondaryPositions: ["DT"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM", evidence: [{ source: "Pro Football Network (2026-12-01)", listed: "DT/EDGE" }] }),
+  "app-prospect:2027:kam-franklin": D("app-prospect:2027:kam-franklin", "Kam Franklin", { secondaryPositions: ["EDGE"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM-LOW", evidence: [{ source: "DraftTek (2026-11-25)", listed: "EDGE" }] }),
+  "app-prospect:2027:jide-abasiri": D("app-prospect:2027:jide-abasiri", "Jide Abasiri", { secondaryPositions: ["DE"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM", evidence: [{ source: "DraftTek (2026-11-25)", listed: "DL5T" }] }),
+  "app-prospect:2027:will-heldt": D("app-prospect:2027:will-heldt", "Will Heldt", { secondaryPositions: ["DE"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM", evidence: [{ source: "FOX Sports (2026-10-30)", listed: "DE" }, { source: "NFL Draft Buzz (2026-12-02)", listed: "DE" }] }),
+  "app-prospect:2027:matayo-uiagalelei": D("app-prospect:2027:matayo-uiagalelei", "Matayo Uiagalelei", { secondaryPositions: ["DE"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM", evidence: [{ source: "FOX Sports (2026-10-30)", listed: "DE" }, { source: "NFL Draft Buzz (2026-12-02)", listed: "DE" }] }),
+  "app-prospect:2027:john-henry-daley": D("app-prospect:2027:john-henry-daley", "John Henry Daley", { secondaryPositions: ["DE"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM", evidence: [{ source: "NFL Draft Buzz (2026-12-02)", listed: "DE" }] }),
+  "app-prospect:2027:kelby-collins": D("app-prospect:2027:kelby-collins", "Kelby Collins", { secondaryPositions: ["DE"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM", evidence: [{ source: "DraftTek (2026-11-25)", listed: "DL5T" }, { source: "NFL Draft Buzz (2026-11-08)", listed: "DE" }] }),
+  "app-prospect:2027:anthony-smith": D("app-prospect:2027:anthony-smith", "Anthony Smith", { secondaryPositions: ["DE"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM-LOW", evidence: [{ source: "NFL Draft Buzz (2026-11-08)", listed: "DE/ED" }] }),
+  "app-prospect:2027:devan-thompkins": D("app-prospect:2027:devan-thompkins", "Devan Thompkins", { secondaryPositions: ["DE"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM", evidence: [{ source: "FOX Sports (2026-10-30)", listed: "DE" }, { source: "NFL Draft Buzz (2026-12-02)", listed: "DE" }] }),
+  "app-prospect:2027:suntarine-perkins": D("app-prospect:2027:suntarine-perkins", "Suntarine Perkins", { secondaryPositions: ["EDGE"], basis: "SECONDARY_FROM_CURRENT_SOURCE", confidence: "MEDIUM", evidence: [{ source: "DraftTek (2026-11-25)", listed: "OLB" }, { source: "NFL Draft Buzz (2026-11-08)", listed: "LB/ED" }, { source: "Tankathon (2026-11-28)", listed: "LB/EDGE" }] }),
+});
+
+// BETA-13 Gate 5: proposals reviewed and NOT applied (kept for future scheme-aware evaluation or
+// further evidence). Nothing in the runtime reads this table.
+export const HELD_PROSPECT_POSITION_DESIGNATIONS = Object.freeze({
+  "app-prospect:2027:francis-brewu": Object.freeze({ displayName: "Francis Brewu", proposed: "DL -> DE (5-technique)", decision: "OWNER_HOLD_2026-12-05", reason: "Engines collapse DE into EDGE for valuation and team fit; a 5-technique end could wrongly satisfy a pass-rush EDGE need. Kept for future scheme-aware evaluation.", deduplicatedEvidence: "interior 4 of 7 publishers; 5-technique/DE 1", evidence: Object.freeze([{ source: "A to Z Sports (2026-07-21)", listed: "DT" }, { source: "CBS Sports (2026-10-14)", listed: "DT" }, { source: "PFF (2026-04-28)", listed: "DI" }, { source: "Pro Football Network (2026-11-21)", listed: "DT" }, { source: "DraftTek (2026-11-25)", listed: "DL5T" }]) }),
+  "app-prospect:2027:mateen-ibirogba": Object.freeze({ displayName: "Mateen Ibirogba", proposed: "secondary EDGE", decision: "HELD_INSUFFICIENT_EVIDENCE", reason: "no dated (on or after 2026-07-01) publisher lists an EDGE role; only NFL Draft Buzz lists DE" }),
+  "app-prospect:2027:sammy-omosigho": Object.freeze({ displayName: "Sammy Omosigho", proposed: "secondary EDGE", decision: "HELD_INSUFFICIENT_EVIDENCE", reason: "all six dated publishers and the official UCLA roster list LB; no edge designation found" }),
 });
 
 export function getProspectPositionDesignation(prospect) {

@@ -676,7 +676,9 @@ def restart_mock_draft(db: Session, mock_draft_id: int, restart: schemas.MockDra
             if existing.transaction_type != "RESTART" or existing.request_fingerprint != fingerprint:
                 raise HTTPException(status_code=409, detail="Transaction UID was already used for a different operation")
             assets = db.query(models.DraftTransactionAsset).filter(models.DraftTransactionAsset.transaction_id == existing.id).all()
-            return {"mock_draft_id": mock_draft_id, "transaction_uid": restart.transaction_uid, "status": "RESTART_COMMITTED", "restored_pick_count": len([row for row in assets if row.asset_type == "SELECTION"]), "restored_capital_count": len([row for row in assets if row.asset_type == "CAPITAL"]), "cleared_selection_count": 0, "replayed": True}
+            replay_draft = db.query(models.MockDraft).filter(models.MockDraft.id == mock_draft_id).first()
+            # A replayed (duplicate) Restart never increments the epoch again.
+            return {"mock_draft_id": mock_draft_id, "transaction_uid": restart.transaction_uid, "status": "RESTART_COMMITTED", "variation_epoch": int(replay_draft.variation_epoch or 0) if replay_draft else None, "restored_pick_count": len([row for row in assets if row.asset_type == "SELECTION"]), "restored_capital_count": len([row for row in assets if row.asset_type == "CAPITAL"]), "cleared_selection_count": 0, "replayed": True}
 
         draft = db.query(models.MockDraft).filter(models.MockDraft.id == mock_draft_id).with_for_update().first()
         if not draft:
@@ -721,8 +723,14 @@ def restart_mock_draft(db: Session, mock_draft_id: int, restart: schemas.MockDra
             asset.selection_status = baseline.baseline_selection_status or "UNEXERCISED"
             asset.ownership_status = metadata.get("ownershipStatus", asset.ownership_status)
         transaction.participating_team_ids_json = json.dumps(sorted(participating))
+        # BETA-13: fresh simulation variation, atomic with the restart (the draft row is locked FOR UPDATE).
+        # Atomic SQL increment (no read-modify-write), so concurrent restarts never lose an increment.
+        db.query(models.MockDraft).filter(models.MockDraft.id == mock_draft_id).update(
+            {models.MockDraft.variation_epoch: models.MockDraft.variation_epoch + 1}, synchronize_session=False)
+        db.flush()
+        new_epoch = db.query(models.MockDraft.variation_epoch).filter(models.MockDraft.id == mock_draft_id).scalar()
         db.commit()
-        return {"mock_draft_id": mock_draft_id, "transaction_uid": restart.transaction_uid, "status": "RESTART_COMMITTED", "restored_pick_count": restored_picks, "restored_capital_count": restored_capital, "cleared_selection_count": cleared, "replayed": False}
+        return {"mock_draft_id": mock_draft_id, "transaction_uid": restart.transaction_uid, "status": "RESTART_COMMITTED", "variation_epoch": int(new_epoch), "restored_pick_count": restored_picks, "restored_capital_count": restored_capital, "cleared_selection_count": cleared, "replayed": False}
     except Exception:
         db.rollback()
         raise

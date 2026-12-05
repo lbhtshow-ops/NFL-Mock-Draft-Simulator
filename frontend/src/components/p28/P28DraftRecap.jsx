@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import "../../styles/p28-results.css";
 import "../../styles/p28-beta08-results.css";
 import { summarizeTeamTrades } from "../../utils/teamTradeSummary.js";
+import { buildDraftCapitalIndex, describeDraftCapital, draftCapitalOwnership, sortDraftCapital } from "../../utils/draftCapitalOrdering.js";
 import { nflTeamAbbreviation } from "../../utils/nflTeamAbbreviations.js";
 import LBHTGuidedTour, { LBHTTourPrompt } from "../tutorial/LBHTGuidedTour.jsx";
 import { useTutorial } from "../tutorial/useTutorial.js";
@@ -131,7 +132,9 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
   const [roundFilter, setRoundFilter] = useState("all");
   const [query, setQuery] = useState("");
   const primaryTeam = controlledTeams[0]?.team || null;
-  const teamPicks = useMemo(() => primaryTeam ? picks.filter((pick) => pick.team?.id === primaryTeam.id) : [], [picks, primaryTeam]);
+  // BETA-13: shared chronological order; acquired selections are labelled.
+  const capitalIndex = useMemo(() => buildDraftCapitalIndex(picks, picks.find((pick) => pick?.draft_pick?.year)?.draft_pick?.year ?? null), [picks]);
+  const teamPicks = useMemo(() => primaryTeam ? sortDraftCapital(picks.filter((pick) => pick.team?.id === primaryTeam.id), capitalIndex) : [], [picks, primaryTeam, capitalIndex]);
   const filtered = useMemo(() => picks.filter((pick) => {
     if (teamFilter !== "all" && String(pick.team?.id) !== teamFilter) return false;
     if (roundFilter !== "all" && String(round(pick)) !== roundFilter) return false;
@@ -167,7 +170,7 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
     {primaryTeam && <section className="p28-recap-class" data-tour="recap-class">
       <header><div><span>Your draft class</span><h2>{primaryTeam.name} Draft Class</h2><p>Pick grades rate each decision on value, need and roster fit, not the player's talent.</p></div><strong>{teamPicks.length} pick{teamPicks.length === 1 ? "" : "s"}</strong></header>
       <div className="p28-recap-class__grid">{teamPicks.length ? teamPicks.map((pick) => <article key={pick.id || number(pick)}>
-        <div className="p28-recap-pick"><span>ROUND {round(pick)}</span><strong>#{number(pick)}</strong></div>
+        <div className="p28-recap-pick"><span>ROUND {round(pick)}{describeDraftCapital(pick, capitalIndex).roundPosition ? ` · PICK ${describeDraftCapital(pick, capitalIndex).roundPosition}` : ""}</span><strong>#{number(pick)}</strong>{draftCapitalOwnership(pick, primaryTeam?.id).kind === "ACQUIRED" ? <small>{draftCapitalOwnership(pick, primaryTeam?.id, (id) => picks.find((item) => String(item.team?.id) === String(id))?.team?.name || null).label}</small> : null}</div>
         <IdentityImage pick={pick} />
         <div className="p28-recap-player"><h3>{pick.player?.name}</h3><p><b>{pick.player?.position || "—"}</b>{pick.player?.college ? ` · ${pick.player.college}` : ""}</p></div>
         <dl><div className="p28-recap-pick-grade"><dt>Pick grade</dt><dd>{primaryEvaluation?.selections.find((item) => item.pick.id === pick.id)?.grade || "—"}</dd></div><div><dt>Board rank</dt><dd>{getBoardRank(pick.player) || "—"}</dd></div>{evaluationLabel(pick.player) ? <div><dt>Prospect evaluation</dt><dd>{evaluationLabel(pick.player)}</dd></div> : null}</dl>

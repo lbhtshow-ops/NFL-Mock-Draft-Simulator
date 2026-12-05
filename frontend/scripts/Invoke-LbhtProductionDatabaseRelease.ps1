@@ -50,7 +50,16 @@ $RepositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $Python = Join-Path $RepositoryRoot 'venv\Scripts\python.exe'
 $ProtectedTables = @('teams', 'players', 'draft_picks', 'mock_drafts', 'mock_draft_picks', 'user_controlled_teams')
 $NewTables = @('draft_capital_assets', 'draft_ownership_baselines', 'draft_transactions', 'draft_transaction_assets', 'lbht_promotions', 'scouting_contributor_organizations', 'scouting_contributors', 'contributor_scouting_reports', 'contributor_scouting_report_revisions', 'contributor_evidence_submissions', 'contributor_scouting_audit', 'draft_result_shares')
-$KnownChain = @('20260807_4g', 'f8d2c9a71b44', 'a91c7e4d2b10', 'b82d41f0c321', 'c34f1e2a9b01', 'd45a6f3b8c21', 'f1a7c3d9e2b4', 'f2b8d4e0a6c5', 'a3c5e7f9b2d4')
+$KnownChain = @('20260807_4g', 'f8d2c9a71b44', 'a91c7e4d2b10', 'b82d41f0c321', 'c34f1e2a9b01', 'd45a6f3b8c21', 'f1a7c3d9e2b4', 'f2b8d4e0a6c5', 'a3c5e7f9b2d4', 'b13e5a7c9d21', 'c6e8a0b2d4f6')
+# BETA-13 (V24): b13e5a7c9d21 adds mock_drafts.variation_epoch (NOT NULL DEFAULT 0); c6e8a0b2d4f6 creates
+# fie_prospect_fact_projections (RLS on, closed to the Data API roles). That table is MDS-owned, so it is in the
+# release scope (fingerprinted as a release table, not as an outside object). Both are required only when the
+# target is at or beyond the revision that creates them, so the BETA-11 path (target a3c5e7f9b2d4) is unchanged.
+$Beta13ReleaseTables = @('fie_prospect_fact_projections')
+$TargetIndex = [array]::IndexOf($KnownChain, $TargetRevision)
+$StartIndex = [array]::IndexOf($KnownChain, $ExpectedStartRevision)
+$RequiresEpochColumn = $TargetIndex -ge [array]::IndexOf($KnownChain, 'b13e5a7c9d21')
+if ($TargetIndex -ge [array]::IndexOf($KnownChain, 'c6e8a0b2d4f6')) { $NewTables = @($NewTables + $Beta13ReleaseTables) }
 $Validation = -not [string]::IsNullOrWhiteSpace($ValidationDatabase)
 $TargetLabel = if ($Validation) { 'Validation database' } else { 'Production' }
 
@@ -81,6 +90,7 @@ function Invoke-Native([string]$FilePath, [string[]]$Arguments, [switch]$Show) {
 function Exit-Early([string]$Message) { Write-Host "STOPPED: $Message" -ForegroundColor Red; exit 1 }
 if ($Validation -and $ValidationDatabase -notmatch '^lbht_tooling_validation_\d{14}$') { Exit-Early 'Validation database names must match lbht_tooling_validation_YYYYMMDDHHMMSS.' }
 if (-not $Validation -and ($ValidationConfirmation -or $ValidationInjectContentChange)) { Exit-Early 'Validation-only options cannot be used against production.' }
+if ($TargetIndex -lt 0 -or $StartIndex -lt 0 -or $StartIndex -ge $TargetIndex) { Exit-Early "Start $ExpectedStartRevision and target $TargetRevision must both be on the known release chain, start before target." }
 foreach ($tool in 'pg_dump.exe', 'pg_restore.exe', 'psql.exe', 'createdb.exe') { if (-not (Test-Path -LiteralPath (Join-Path $PgBin $tool))) { Exit-Early "$tool not found in $PgBin" } }
 $PgDump = Join-Path $PgBin 'pg_dump.exe'; $PgRestore = Join-Path $PgBin 'pg_restore.exe'; $Psql = Join-Path $PgBin 'psql.exe'; $CreateDb = Join-Path $PgBin 'createdb.exe'
 if (-not (Test-Path -LiteralPath $Python)) { Exit-Early "Repository venv not found: $Python" }
@@ -205,6 +215,11 @@ function Assert-NewTables {
   $parts = $definition.Split([char]124)
   if ($parts[0] -notin @('uuid', 'character varying(36)') -or $parts[1] -ne 'false' -or $parts[2] -ne '') { Stop-Release "mock_drafts.owner_user_id has an unsafe definition: $definition" }
   Write-Host "All $($NewTables.Count) release tables present; mock_drafts.owner_user_id is $($parts[0]), nullable, no default." -ForegroundColor Green
+  if ($RequiresEpochColumn) {
+    $epoch = Get-SqlValue "SELECT format_type(a.atttypid, a.atttypmod) || '|' || a.attnotnull::text || '|' || coalesce(pg_get_expr(d.adbin, d.adrelid), '') FROM pg_attribute a JOIN pg_class c ON c.oid = a.attrelid LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum WHERE c.oid = 'public.mock_drafts'::regclass AND a.attname = 'variation_epoch' AND NOT a.attisdropped;"
+    if ($epoch -ne 'integer|true|0') { Stop-Release "mock_drafts.variation_epoch is missing or unexpected: '$epoch' (expected integer, NOT NULL, default 0)." }
+    Write-Host 'mock_drafts.variation_epoch present (integer, NOT NULL, default 0).' -ForegroundColor Green
+  }
   # BETA-09B.1 (migration a3c5e7f9b2d4): on Supabase every MDS table must be closed to the Data API roles.
   $apiRoles = [int](Get-SqlValue "SELECT count(*) FROM pg_roles WHERE rolname IN ('anon', 'authenticated');")
   if ($apiRoles -eq 0) { Write-Host 'No Supabase Data API roles in this database (local); Data API protection not applicable.' -ForegroundColor Green; return }
@@ -218,7 +233,7 @@ function Assert-NewTables {
 # vault, realtime, plus the non-MDS public tables) is fingerprinted from the catalog: columns,
 # indexes, constraints, policies, row-security flags, triggers, functions, types and extensions.
 # It must be identical before and after a migration. Catalog reads only; no table contents.
-$ReleaseScopeTables = @($ProtectedTables + 'alembic_version' + $NewTables)
+$ReleaseScopeTables = @($ProtectedTables + 'alembic_version' + $NewTables + $Beta13ReleaseTables | Select-Object -Unique)
 function Get-BoundaryFingerprint {
   $scope = ($ReleaseScopeTables | ForEach-Object { "'$_'" }) -join ','
   $system = "('pg_catalog', 'information_schema', 'pg_toast')"

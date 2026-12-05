@@ -4,7 +4,7 @@ Defines SQLAlchemy ORM model structures for players, teams, draft picks, mock dr
 
 
 # Import necessary packages and modules
-from sqlalchemy import Column, Integer, String, ForeignKey, ARRAY, Boolean, Text, UniqueConstraint, DateTime, func
+from sqlalchemy import Column, Integer, String, ForeignKey, ARRAY, Boolean, Text, UniqueConstraint, DateTime, func, text
 from sqlalchemy.orm import relationship, deferred
 from sqlalchemy.types import TypeDecorator
 from ..database import Base
@@ -96,6 +96,9 @@ class MockDraft(Base):
     year = Column(Integer, nullable=False)
     # Historical rows remain null until an explicit, separately authorized policy exists.
     owner_user_id = Column(CanonicalUuidString(), nullable=True, index=True)
+    # BETA-13: simulation variation epoch. 0 for every new and existing session (keys unchanged);
+    # incremented only by a committed Restart transaction.
+    variation_epoch = Column(Integer, nullable=False, default=0, server_default=text("0"))
 
     mock_draft_picks = relationship("MockDraftPick", back_populates="mock_draft")
 
@@ -330,3 +333,23 @@ class UserControlledTeam(Base):
 
     mock_draft_id = Column(Integer, ForeignKey("mock_drafts.id"), nullable=False)
     team_id = Column(Integer, ForeignKey("teams.id"), nullable=False)
+
+
+# BETA-13 server-side delivery: read-only MDS projection of FIE canonical prospect statistical facts.
+# The FIE remains canonical: every row carries the FIE record id, contract version and content hash it was
+# materialized from. Rows hold acquired provider data (CollegeFootballData) for per-prospect display to
+# authenticated members only; the table is protected from the Supabase Data API (RLS, no grants).
+class FieProspectFactProjection(Base):
+    __tablename__ = "fie_prospect_fact_projections"
+
+    application_prospect_ref = Column(String(160), primary_key=True)
+    fie_record_id = Column(String(200), nullable=False)
+    fie_contract = Column(String(80), nullable=False)
+    fie_contract_version = Column(String(20), nullable=False)
+    content_hash = Column(String(64), nullable=False)
+    payload_json = Column(Text, nullable=False)
+    attribution = Column(String(120), nullable=False)
+    publication_scope = Column(String(60), nullable=False)
+    observed_through = Column(DateTime(timezone=True), nullable=True)
+    materialized_at = Column(DateTime(timezone=True), nullable=False)
+    updated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())

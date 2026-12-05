@@ -12,14 +12,29 @@ from .runtime_prospect_identity import is_runtime_identity_authorized
 
 RUNTIME_AUTHORIZED_YEAR = 2027
 
-# P27-B2: issued canonical identities that are not yet authorized for the runtime.
-PENDING_APPLICATION_REFS = frozenset({
+# P27-B2: the five issued canonical identities (P27B_B2_RC4 issuance reconciliation; RC5 review).
+P27B2_ISSUED_APPLICATION_REFS = frozenset({
     "app-prospect:2027:keon-sabb",
     "app-prospect:2027:koi-perich",
     "app-prospect:2027:yhonzae-pierre",
     "app-prospect:2027:corey-myrick",
     "app-prospect:2027:t-j-moore",
 })
+
+# BETA-13 Gate 5 (owner authorization 2026-12-05): each mapping reviewed against official roster
+# evidence, eligibility, collisions and duplicates (LBHT_MDS_P27B2_IDENTITY_RESOLUTION_20261205.md).
+# Runtime draftability only: the canonical FID issuance itself is unchanged and was not re-read from
+# the issuer (no production contact). Any ref removed from this set fails closed again.
+P27B2_AUTHORIZED_APPLICATION_REFS = frozenset({
+    "app-prospect:2027:yhonzae-pierre",
+    "app-prospect:2027:keon-sabb",
+    "app-prospect:2027:koi-perich",
+    "app-prospect:2027:t-j-moore",
+    "app-prospect:2027:corey-myrick",
+})
+
+# Issued identities not (yet) authorized for the runtime remain non-draftable.
+PENDING_APPLICATION_REFS = P27B2_ISSUED_APPLICATION_REFS - P27B2_AUTHORIZED_APPLICATION_REFS
 
 # BETA-11 Package E: base-source rows that duplicate a player already in the inventory. The rows
 # and their provenance are kept (saved drafts that hold them still resolve); they cannot be

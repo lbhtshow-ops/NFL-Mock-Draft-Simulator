@@ -19,6 +19,7 @@ const FootballIntelligenceOperationsCenter = lazy(() =>
 );
 
 const DraftRoomPreview = lazy(() => import("./pages/P28DraftPreview.jsx"));
+const ProspectIntelligencePreview = lazy(() => import("./pages/ProspectIntelligencePreview.jsx"));
 const DraftResultsPreview = lazy(() => import("./pages/DraftResultsPreview.jsx"));
 const ProspectVerificationCenter = lazy(() => import("./pages/ProspectVerificationCenter.jsx"));
 const PromotionAdmin = lazy(() => import("./pages/PromotionAdmin.jsx"));
@@ -99,6 +100,12 @@ function App() {
                 <FootballIntelligenceOperationsCenter />
               </Suspense>
             }
+          />
+        )}
+        {draftRoomPreviewEnabled && (
+          <Route
+            path="/__dev/prospect-intelligence-preview"
+            element={<Suspense fallback={<div role="status">Loading Prospect Intelligence preview…</div>}><ProspectIntelligencePreview /></Suspense>}
           />
         )}
         {draftRoomPreviewEnabled && (

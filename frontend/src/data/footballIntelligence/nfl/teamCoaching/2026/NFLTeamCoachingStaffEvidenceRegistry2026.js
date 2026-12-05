@@ -1,4 +1,5 @@
 import { NFL_TEAM_COACHING_STAFF_ROLES as R } from "../../../../../engines/teamIntelligence/context/NFLTeamCoachingSchemeEvidenceContract.js";
+import { NFL_ORGANIZATIONAL_LAST_RECONCILED_AT, applyNFLOrganizationalChanges } from "../../organizationalChanges/NFLOrganizationalChangeLedger.js";
 
 export const NFL_TEAM_COACHING_STAFF_EVIDENCE_REGISTRY_2026_VERSION =
   "FIE-NFL-TEAM-COACHING-STAFF-EVIDENCE-REGISTRY-2026-1.4.0";
@@ -1017,12 +1018,17 @@ export function mergeNFLTeamCoachingStaffEvidence2026(input = {}) {
     return input;
   }
 
+  // BETA-13: the official club listing above stays a pure point-in-time source. Verified in-season
+  // changes from the canonical FIE change ledger are applied here, where evidence is merged for
+  // team context: superseded holders are closed with effectiveTo (history kept) and current
+  // holders are added with their own provenance. Current holders resolve as of the last
+  // league-wide reconciliation unless the caller asks for a specific date.
   return Object.freeze({
     ...input,
     team: registry.team,
     season: registry.season,
-    asOf: input?.asOf || registry.asOf,
-    observations: Object.freeze([...registry.observations, ...supplied]),
+    asOf: input?.asOf || NFL_ORGANIZATIONAL_LAST_RECONCILED_AT || registry.asOf,
+    observations: applyNFLOrganizationalChanges(registry.team, [...registry.observations, ...supplied], "COACHING"),
   });
 }
 

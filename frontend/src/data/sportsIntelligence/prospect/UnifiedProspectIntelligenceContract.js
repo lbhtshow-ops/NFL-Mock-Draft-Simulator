@@ -2,6 +2,8 @@ import productionSnapshot from "../../footballIntelligence/prospectCatalog/gener
 import evaluationSnapshot from "../../footballIntelligence/prospectCatalog/generated/P27EvaluationIntelligenceSnapshot.json" with { type: "json" };
 import operationalSnapshot from "../../footballIntelligence/prospectCatalog/generated/P27OperationalResearchSnapshot.json" with { type: "json" };
 import factualSnapshot from "../../footballIntelligence/prospectCatalog/generated/P34ProspectFactualIntelligenceSnapshot.json" with { type: "json" };
+import bulkFactsSnapshot from "../../footballIntelligence/prospectCatalog/generated/B13CFBDBulkFactsSnapshot.json" with { type: "json" };
+import researchCacheMeasurements from "../../footballIntelligence/prospectCatalog/generated/B13ResearchCacheMeasurements.json" with { type: "json" };
 import { P27_EXTERNAL_EVIDENCE_RECORDS_20261123 } from "../../footballIntelligence/prospectCatalog/P27ExternalEvidenceBatch20261123.js";
 import { resolveApplicationProspectResolution } from "../../footballIntelligence/prospectCatalog/ApplicationProspectCatalog.js";
 import { APPLICATION_PROSPECT_RESOLUTION_STATUS } from "../../footballIntelligence/prospectCatalog/UnifiedApplicationProspectResolver.js";
@@ -63,7 +65,54 @@ export function reconcileDisplayProduction(existing, acquired, identity) {
   return {...(existing||{}),playerRef:identity.applicationProspectRef,displayName:identity.identity?.displayName,position:identity.identity?.officialPosition,season:latest?.season??null,school:latest?.school??null,statistics:latest?.statistics||{},seasons:presentation.seasons,careerTotals:presentation.career?.statistics||null,career:presentation.career,careerAggregationStatus:presentation.career?.coverageStatus||"UNAVAILABLE",sourceRefs:presentation.sourceRefs,presentation,evaluationStatus:existing?.evaluationStatus||"FACTUAL_PRODUCTION_ONLY"};
 }
 
-export function resolveUnifiedProspectIntelligence(player, { sports = null, teamContext = null, recommendation = null, market = null } = {}) {
+export function intakeProductionSeason(resolved, otherSeasons = []) {
+  const summary = resolved?.normalizedProspectView?.productionSummary;
+  const season = Number(summary?.season);
+  const statistics = Object.fromEntries(Object.entries(summary?.statistics || {}).filter(([, value]) => Number.isFinite(value)));
+  if (!Number.isFinite(season) || !Object.keys(statistics).length) return null;
+  if (otherSeasons.some((row) => Number(row?.season) === season)) return null;
+  return {
+    season, school: resolved?.identity?.program?.displayName || null, statistics,
+    sourceRefs: resolved?.sourceRefs || [], evidenceRefs: (resolved?.evidenceRefs || []).filter((ref) => /:production$/.test(ref)),
+    sourceClassification: "FID_GOVERNED_INTAKE", completeness: summary?.completeness || null, verifiedAt: resolved?.mapping?.reviewedAt || null,
+  };
+}
+
+// BETA-13 completion amendment B/C: bulk CollegeFootballData facts for the whole inventory
+// (scripts/runBeta13CFBDBulkMaterialization.mjs). A season joins only when no other source already
+// records that season, so transfers and differently spelled schools are never counted twice.
+const bulkFactsByRef = new Map((bulkFactsSnapshot.profiles || []).map((profile) => [profile.applicationProspectRef, profile]));
+// BETA-13 server-side delivery: the public build ships a withheld stub (CFBD terms forbid a bulk download), so
+// the facts arrive per prospect from the authenticated API (ProspectFactDelivery.js) as the SAME record shape.
+export const BUNDLED_PROSPECT_FACTS_AVAILABLE = bulkFactsByRef.size > 0;
+// Listed height/weight extracted from pages the research pipeline already acquired
+// (scripts/runBeta13CachedMeasurementExtraction.mjs): official school rosters and ESPN.
+const cachedMeasurementsByRef = (researchCacheMeasurements.records || []).reduce((map, record) => {
+  const { applicationProspectRef, ...measurement } = record;
+  map.set(applicationProspectRef, [...(map.get(applicationProspectRef) || []), measurement]);
+  return map;
+}, new Map());
+const SCHOOL_ALIASES = { "ole miss": "mississippi", "miami fl": "miami", "usc": "southern california", "pitt": "pittsburgh", "uconn": "connecticut", "ucf": "central florida", "smu": "southern methodist", "byu": "brigham young", "tcu": "texas christian", "lsu": "louisiana state", "nc state": "north carolina state" };
+const schoolKey = (value) => { const s = String(value || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, "and").replace(/\buniversity( of)?\b/g, "").replace(/[()]/g, "").replace(/\s+/g, " ").trim(); return SCHOOL_ALIASES[s] || s.replace(/[^a-z0-9 ]/g, ""); };
+// A season another source already records joins only when it is the same school: it then takes that
+// source's school spelling so the presentation merges it metric by metric (the retained value wins a
+// conflicting metric; CFBD fills metrics the other source lacks). A same season at a differently named
+// school is dropped, so a season is never counted twice.
+export function bulkProductionSeasons(bulk, otherSeasons = []) {
+  const recorded = new Map();
+  for (const row of otherSeasons) { const season = Number(row?.season); if (!Number.isFinite(season)) continue; (recorded.get(season) || recorded.set(season, []).get(season)).push(row.school || row.institution || ""); }
+  return (bulk?.cfbdProduction?.seasons || []).flatMap((row) => {
+    const season = Number(row.season);
+    if (!Number.isFinite(season) || !Object.values(row.statistics || {}).some(Number.isFinite)) return [];
+    const schools = recorded.get(season);
+    if (!schools) return [row];
+    const key = schoolKey(row.school);
+    const same = key ? schools.find((school) => schoolKey(school) === key) : null;
+    return same ? [{ ...row, school: same }] : [];
+  });
+}
+
+export function resolveUnifiedProspectIntelligence(player, { sports = null, teamContext = null, recommendation = null, market = null, deliveredFacts = null } = {}) {
   const identityResolution = resolveApplicationProspectResolution(player);
   const resolved = identityResolution.status === APPLICATION_PROSPECT_RESOLUTION_STATUS.RESOLVED ? identityResolution.prospect : null;
   const refs = refsFor(player, resolved);
@@ -95,13 +144,28 @@ const factual = factualMatches.length === 1
   // They join the history and lose to official or more recent roster records per field.
   const listedMeasurements = (retainedScouting.measurements || []).filter((record) => matches(record.playerRef) || factualIdentityRefs.has(record.playerRef));
   const factualHistory = factual?.measurements?.history?.length ? factual.measurements.history : (factual?.measurements?.current ? [factual.measurements.current] : []);
-  const measurementHistory = [...factualHistory, ...listedMeasurements.map((record) => Object.fromEntries(Object.entries({ ...record, sourceUrl: record.url }).filter(([key]) => key !== "playerRef" && key !== "url")))];
+  // A delivered record is used only for the prospect it names; otherwise the bundled record (development) applies.
+  const delivered = resolved && deliveredFacts?.applicationProspectRef === resolved.applicationProspectRef ? deliveredFacts : null;
+  const bulk = resolved ? delivered || bulkFactsByRef.get(resolved.applicationProspectRef) || null : null;
+  const measurementHistory = [...factualHistory, ...(bulk?.measurements?.history || []), ...(resolved ? cachedMeasurementsByRef.get(resolved.applicationProspectRef) || [] : []), ...listedMeasurements.map((record) => Object.fromEntries(Object.entries({ ...record, sourceUrl: record.url }).filter(([key]) => key !== "playerRef" && key !== "url")))];
   const resolvedMeasurements = measurementHistory.length ? resolveMeasurementChronology({ ...(factual?.measurements || {}), history: measurementHistory }) : null;
   const measurements = resolvedMeasurements?.current ? resolvedMeasurements : null;
+  // BETA-13: the governed FID intake record's production summary (official roster plus an
+  // independent source, reviewed at mapping) was held in the catalog but never reached this view.
+  // It joins only for a season no other source records, so a season is never counted twice
+  // under differently spelled school names.
+  const priorSeasons = [...(retainedProduction?.seasons || []), ...(retainedProduction?.season ? [retainedProduction] : []), ...(factual?.cfbdProduction?.seasons || [])];
+  const intakeSeason = intakeProductionSeason(resolved, priorSeasons);
+  const bulkSeasons = bulkProductionSeasons(bulk, [...priorSeasons, ...(intakeSeason ? [intakeSeason] : [])]);
+  const addedSeasons = [...(intakeSeason ? [intakeSeason] : []), ...bulkSeasons];
+  const acquiredProduction = addedSeasons.length
+    ? { source: "CollegeFootballData", evaluationAuthorized: false, ...(factual?.cfbdProduction || {}), seasons: [...(factual?.cfbdProduction?.seasons || []), ...addedSeasons] }
+    : factual?.cfbdProduction;
   const production = resolved
     ? reconcileDisplayProduction(
-        retainedProduction,
-        factual?.cfbdProduction,
+        // BETA-13 N: the retained snapshot's generation time bounds when its lines were observed.
+        retainedProduction ? { ...retainedProduction, observedThrough: productionSnapshot.generatedAt || null } : retainedProduction,
+        acquiredProduction,
         resolved
       )
     : retainedProduction;

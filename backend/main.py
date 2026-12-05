@@ -26,7 +26,7 @@ from .apps.promotion_authorization import require_promotion_administrator, requi
 from .apps.private_beta_authorization import require_private_beta_member
 from .apps.draft_access_authorization import draft_owner_for_creation, owned_drafts_query, require_child_access, require_draft_access
 from .apps.draft_result_sharing import create_result_share, get_shared_results, revoke_result_shares
-from .apps.live_wire_feed import fetch_live_wire_feed
+from .apps.live_wire_feed import fetch_live_wire_feed, _read_json as _read_json_default
 
 # Initialize FastAPI application
 app = FastAPI()
@@ -70,6 +70,10 @@ def get_db():
         yield db
     finally:
         db.close()
+# BETA-13: controlled per-prospect delivery of FIE statistical facts (members only; extraction-guarded).
+from .apps.prospect_fact_delivery import build_router as build_prospect_fact_router
+app.include_router(build_prospect_fact_router(get_db))
+
 
 # API endpoint for root path
 @app.get("/")
@@ -99,9 +103,15 @@ def shared_draft_results(share_token: str, db: Session = Depends(get_db)):
 
 
 @app.get("/live-wire")
-async def live_wire():
+async def live_wire(db: Session = Depends(get_db)):
+    # BETA-13 Package C: stories are linked to prospects only by full name plus school (prospect_news).
+    from .apps.prospect_news import build_prospect_index
     try:
-        return await run_in_threadpool(fetch_live_wire_feed)
+        index = build_prospect_index(crud.annotate_draftability(crud.get_players(db=db, year=2027)))
+    except Exception:
+        index = {}
+    try:
+        return await run_in_threadpool(fetch_live_wire_feed, _read_json_default, index)
     except Exception as error:
         raise HTTPException(status_code=502, detail=f"Live Wire source unavailable: {type(error).__name__}") from error
 
@@ -235,6 +245,13 @@ def _report_dict(row, db, *, public=False):
     result = {"id": row.id, "application_prospect_ref": row.application_prospect_ref, "title": row.title, "report_type": row.report_type, "sections": json.loads(row.sections_json or "{}"), "grade_value": row.grade_value, "grade_scale": row.grade_scale, "observation_date": row.observation_date, "film_context": row.film_context, "references": json.loads(row.references_json or "[]"), "video_url": row.video_url, "featured": row.featured, "status": row.status, "revision_number": row.revision_number, "updated_at": row.updated_at, "contributor": {"id": contributor.id, "display_name": contributor.display_name, "biography": contributor.biography, "avatar_url": contributor.avatar_url, "website_url": contributor.website_url, "social_links": json.loads(contributor.social_links_json or "[]")} if contributor else None, "organization": {"id": organization.id, "display_name": organization.display_name, "biography": organization.biography, "logo_url": organization.logo_url, "website_url": organization.website_url, "social_links": json.loads(organization.social_links_json or "[]")} if organization else None, "editorial_publication_is_not_fie_authorization": True}
     if not public: result["publication_permission"] = row.publication_permission
     return result
+
+@app.get("/draft-order/current")
+def current_draft_order():
+    """BETA-13: the projected draft order new drafts use, with its provenance (public, read-only)."""
+    from .apps.draft_order_source import current_snapshot
+    snapshot, provenance = current_snapshot()
+    return {**snapshot, "provenance": provenance}
 
 @app.get("/prospects/{application_prospect_ref:path}/contributor-reports")
 def public_contributor_reports(application_prospect_ref: str, db: Session = Depends(get_db)):
