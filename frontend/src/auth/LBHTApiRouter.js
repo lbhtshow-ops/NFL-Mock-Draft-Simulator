@@ -28,6 +28,10 @@ const PUBLIC_ROUTES = [
   /^\/promotions\/active$/,
   /^\/prospects\/[^/]+\/contributor-reports$/,
   /^\/draft-order\/current$/,
+  // BETA-13 Package C: ProspectNews mounts only on the shared Scouting tab.
+  // Keep this aligned with LBHTPublicApiClient so the router does not throw
+  // synchronously before the component can handle a network failure.
+  /^\/live-wire$/,
 ];
 
 function routeCategory(path) {
