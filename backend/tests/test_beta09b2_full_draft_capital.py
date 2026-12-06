@@ -64,18 +64,20 @@ class FullDraftCapitalTests(unittest.TestCase):
 
     def test_capital_covers_every_round_outside_the_simulation(self):
         session = _session()
-        for rounds, expected_2027 in ((1, [2, 3, 4, 5, 6, 7]), (3, [4, 5, 6, 7]), (7, [])):
+        for rounds in range(1, 8):
             draft, _ = _saved_draft(session, rounds)
             assets = crud.get_draft_capital_assets(session, draft.id)
-            self.assertEqual(self._rounds(assets, 2027), expected_2027, rounds)
+            self.assertEqual(self._rounds(assets, 2027), list(range(rounds + 1, 8)), rounds)
             self.assertEqual(self._rounds(assets, 2028), [1, 2, 3, 4, 5, 6, 7], rounds)
             self.assertTrue(all(asset.overall_pick is None for asset in assets))
             self.assertTrue(all(asset.selection_status == "UNEXERCISED" for asset in assets))
             # Simulation length and scheduled selections are untouched.
             self.assertEqual(session.get(models.MockDraft, draft.id).num_rounds, rounds)
             self.assertEqual(session.query(models.MockDraftPick).filter_by(mock_draft_id=draft.id).count(), 1)
-        counts = {d.num_rounds: session.query(models.DraftCapitalAsset).filter_by(mock_draft_id=d.id).count()
-                  for d in session.query(models.MockDraft).all()}
+        counts = {
+            d.num_rounds: session.query(models.DraftCapitalAsset).filter_by(mock_draft_id=d.id).count()
+            for d in session.query(models.MockDraft).all()
+        }
         self.assertEqual(counts[1], 405)  # equals the new-session materializer contract
         self.assertEqual(counts[7], 222)
 
@@ -89,7 +91,7 @@ class FullDraftCapitalTests(unittest.TestCase):
         second = [a.asset_uid for a in crud.get_draft_capital_assets(session, draft.id)]
         self.assertEqual(first, second)
         self.assertEqual(len(first), len(set(first)))
-        self.assertEqual(ensure_session_draft_capital(session, draft.id)["status"], "EXISTING")
+        self.assertEqual(ensure_session_draft_capital(session, draft.id)["status"], "EXISTING_COMPLETE")
         other_year, _ = _saved_draft(session, 1, year=2026)
         self.assertEqual(crud.get_draft_capital_assets(session, other_year.id), [])
 
@@ -106,6 +108,29 @@ class FullDraftCapitalTests(unittest.TestCase):
         reloaded = session.query(models.DraftCapitalAsset).filter_by(mock_draft_id=draft.id, asset_uid=asset.asset_uid).one()
         self.assertEqual(reloaded.current_team_id, receiver.id)
         self.assertEqual(reloaded.ownership_status, "SESSION_TRADE")
+
+    def test_partial_inventory_is_completed_without_overwriting_existing_capital(self):
+        session = _session()
+        draft, _ = _saved_draft(session, 1, baseline=True)
+        first = crud.get_draft_capital_assets(session, draft.id)[0]
+        receiver = session.query(models.Team).filter(models.Team.id != first.current_team_id).first()
+        first.current_team_id = receiver.id
+        first.ownership_status = "SESSION_TRADE"
+        keep_uid = first.asset_uid
+        session.query(models.DraftCapitalAsset).filter(
+            models.DraftCapitalAsset.mock_draft_id == draft.id,
+            models.DraftCapitalAsset.asset_uid != keep_uid,
+        ).delete(synchronize_session=False)
+        session.commit()
+
+        repaired = crud.get_draft_capital_assets(session, draft.id)
+
+        self.assertEqual(len(repaired), 405)
+        kept = next(asset for asset in repaired if asset.asset_uid == keep_uid)
+        self.assertEqual(kept.current_team_id, receiver.id)
+        self.assertEqual(kept.ownership_status, "SESSION_TRADE")
+        self.assertEqual(len({asset.asset_uid for asset in repaired}), len(repaired))
+        self.assertEqual(session.get(models.MockDraft, draft.id).num_rounds, 1)
 
     def test_out_of_scope_capital_trades_without_double_spending(self):
         session = _session()

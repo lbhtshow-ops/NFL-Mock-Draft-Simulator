@@ -1,0 +1,34 @@
+LBHT MDS V25.2 HOTFIX MANIFEST — PREPARED 2026-12-06
+
+BASELINES
+Frontend: 5f8d65504269f8ac6e89ff7ece0d4581a82abf2f
+Backend: 0fe56778eb2884727bde8855f020569f9b4d55f1
+Database: c6e8a0b2d4f6
+Branch: release/mds-beta09-private-beta
+Live backend rollback deploy: dep-dc9qju5g1s2s73b4d3hg
+Live frontend (unchanged): dpl_AttQpaV7nFt9qnPdma9vQZLTEMy6
+
+APPROVED FILES
+backend/apps/draft_capital_materializer.py
+backend/tests/test_beta09b2_full_draft_capital.py
+LBHT_MDS_V25_2_DRAFT_CAPITAL_HOTFIX_20261206.md
+LBHT_MDS_V25_2_HOTFIX_MANIFEST_20261206.txt
+LBHT_MDS_MASTER_CONTINUITY_20261206-V52.md
+
+DEPLOYMENT CLASS
+Backend-only application hotfix. No frontend deployment. No schema migration.
+The first authorized read of an incomplete saved draft can insert missing governed draft-capital rows.
+
+VERIFIED GATES
+Focused regression: PASS 8/8
+Round-count matrix: PASS 1 through 7
+Production frontend build: PASS, 711 modules
+Diff whitespace gate: PASS
+Authenticated Render and LBHT sessions: established
+Effective schema and draft 131 read-only preflight: PASS
+Render saved/effective seed authorization: false; exact correction to true owner-authorized with V25.2 deploy
+
+PROHIBITED
+No BETA-14, CFBD, inventory, prospect, subscription, redesign, or unrelated change.
+No production deployment or production database mutation outside the recorded owner authorization.
+
