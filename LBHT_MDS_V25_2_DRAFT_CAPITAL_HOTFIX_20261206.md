@@ -67,3 +67,15 @@ If an application or acceptance gate fails, stop and report before rollback. Wit
 
 Application rollback does **not** delete rows already reconciled by V25.2. Those rows are authorized durable ownership data and are intentionally preserved. Any proposal to remove them is a separate production database mutation requiring its own evidence, backup, and owner authorization.
 
+
+## Production deployment and acceptance (2026-12-06) — PASS
+
+- **Deployed:** backend `2f130d9f9076d89b945b7bee06f145343bb6dc2c` as Render `dep-dcamps8u01pc73dnrmpg`. Running `LBHT_P28_DRAFT_CAPITAL_SEED_AUTHORIZED=true`; database `c6e8a0b2d4f6`. Frontend V25.1 `dpl_AttQpaV7nFt9qnPdma9vQZLTEMy6` unchanged.
+- **Draft 131 inventory:** 0 → 405 durable assets. It equals the artifact's eligible set exactly: 0 missing, 0 extra, 0 duplicates, 0 ownership mismatches. Transactions 0, 1 round, epoch 0 and the 32 SELECTION baselines preserved; 405 CAPITAL baselines added. Repeated reads add nothing.
+- **New one-round draft 136:** seeded with the exact 405 at creation. The Trade Center shows rounds 1–7 current-year and 2028 rounds 1–7 on both sides, matching database counts per team.
+- **Mixed trade:** Titans 2027 R2 + 2028 R2 for pick 31. Backend-confirmed `SESSION_TRADE` and CONFIRMED transaction 151; persists after refresh; listed in history; correct on desktop and mobile.
+- **CPU trades:** offers containing future capital; 3 autonomous CPU-to-CPU trades recorded.
+- **Disable:** works in production.
+- **Restart:** atomic and in place; capital and pick ownership restored to baseline; 1 round unchanged.
+- **Not exercised in production:** backend stale and double-spend rejection; seven-round and four-mode matrices (automated only).
+- **Full evidence:** Master Continuity V52, section "V25.2 production acceptance and closeout".
