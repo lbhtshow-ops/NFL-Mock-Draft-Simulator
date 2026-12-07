@@ -1,0 +1,16 @@
+LBHT MDS V25.3 FRONTEND-ONLY HOTFIX MANIFEST
+Prepared: 2026-12-06
+Baseline: 0a5f2451e68b8d15dc072b2164b7f846ac5d74bb
+
+Application and regression files:
+frontend/src/components/p28/P28DraftOperationsCenter.jsx
+frontend/src/styles/lbht-final-layer.css
+frontend/scripts/verifyV253DraftQueueLayout.mjs
+
+Release documentation:
+LBHT_MDS_MASTER_CONTINUITY_20261206-V53.md
+LBHT_MDS_V25_3_DRAFT_QUEUE_HOTFIX_20261206.md
+LBHT_MDS_V25_3_HOTFIX_MANIFEST_20261206.txt
+
+Restrictions: frontend only; no backend, database, inventory, CFBD, spending, redesign, or BETA-14 changes.
+State: prepared; not committed, pushed, or deployed.
