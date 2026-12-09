@@ -2,22 +2,22 @@
 // rerun the script (or the weekly GitHub Action) to refresh it.
 // [original team, current owner, slots moved since the previous snapshot]
 const slots = [
-  ["TEN","TEN",0],["LAC","LAC",0],["MIA","MIA",0],["IND","NYJ",0],["ARI","ARI",1],["NO","NO",2],["TB","TB",3],["ATL","ATL",1],
-  ["BAL","BAL",2],["NYJ","NYJ",-5],["PHI","PHI",-4],["DAL","NYJ",3],["LV","LV",-1],["HOU","HOU",-1],["WAS","WAS",-1],["CLE","CLE",4],
-  ["GB","DAL",5],["SEA","SEA",0],["CAR","CAR",0],["NE","NE",-4],["PIT","PIT",0],["LAR","CLE",-5],["NYG","NYG",0],["CIN","CIN",0],
-  ["KC","KC",2],["JAX","PHI",-1],["DET","DET",2],["MIN","MIN",-2],["DEN","DEN",1],["CHI","TEN",-2],["BUF","BUF",0],["SF","SF",0],
+  ["LAC","LAC",1],["MIA","MIA",1],["TEN","TEN",-2],["IND","NYJ",0],["NO","NO",1],["ATL","ATL",2],["ARI","ARI",-2],["BAL","BAL",1],
+  ["NYJ","NYJ",1],["PHI","PHI",1],["TB","TB",-4],["DAL","NYJ",0],["HOU","HOU",1],["LV","LV",-1],["WAS","WAS",0],["CLE","CLE",0],
+  ["LAR","CLE",5],["SEA","SEA",0],["CAR","CAR",0],["GB","DAL",-3],["NE","NE",-1],["NYG","NYG",1],["CIN","CIN",1],["PIT","PIT",-3],
+  ["JAX","PHI",1],["KC","KC",-1],["DET","DET",0],["MIN","MIN",0],["DEN","DEN",0],["BUF","BUF",1],["CHI","TEN",-1],["SF","SF",0],
 ];
 
 export const currentDynamicDraftOrderSnapshot = Object.freeze({
   contract: "FIE_DYNAMIC_NFL_DRAFT_ORDER",
   version: "1.1.0",
-  snapshotId: "2027-2026-11-30",
+  snapshotId: "2027-2026-12-07",
   season: 2026,
   draftYear: 2027,
   status: "PROJECTED",
-  generatedAt: "2026-12-04T01:21:52.061Z",
-  freshness: Object.freeze({ asOf: "2026-11-30", label: "Through Week 12", weeklyReconciliationRequired: true }),
-  source: Object.freeze({ publisher: "nflverse", title: "NFL game results", url: "https://github.com/nflverse/nfldata" }),
+  generatedAt: "2026-12-09T00:54:55.289Z",
+  freshness: Object.freeze({ asOf: "2026-12-07", label: "Through Week 13", weeklyReconciliationRequired: true }),
+  source: Object.freeze({ publisher: "nflverse", title: "NFL game results", url: "https://github.com/nflverse/nfldata", retrievedAt: "2026-12-09T00:54:55.289Z", dataThrough: "2026-12-07" }),
   unresolvedTies: Object.freeze([]),
   firstRound: Object.freeze(slots.map(([originalTeam,currentTeam,change], index) => Object.freeze({ slot:index+1,round:1,originalTeam,currentTeam,ownershipStatus:originalTeam===currentTeam?"ORIGINAL":"CONFIRMED_TRADE",change }))),
   sevenRoundOwnershipStatus: "FROM_DRAFT_CAPITAL_ARTIFACT",

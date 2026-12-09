@@ -139,9 +139,18 @@ function currentPlayoffField(teams, results) {
 
 async function loadGames() {
   if (args.input) return parseCsv(fs.readFileSync(path.resolve(String(args.input)), "utf8"));
-  const response = await fetch(GAMES_URL);
-  if (!response.ok) throw new Error(`nflverse download failed: HTTP ${response.status}`);
-  return parseCsv(await response.text());
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(GAMES_URL, { signal: AbortSignal.timeout(20_000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return parseCsv(await response.text());
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, attempt * 2_000));
+    }
+  }
+  throw new Error(`nflverse download failed after 3 attempts: ${lastError?.message || lastError}`);
 }
 
 const code = (value) => CODE_ALIASES[value] || value;
@@ -248,7 +257,7 @@ export const currentDynamicDraftOrderSnapshot = Object.freeze({
   status: ${JSON.stringify(status)},
   generatedAt: ${JSON.stringify(generatedAt)},
   freshness: Object.freeze({ asOf: ${JSON.stringify(asOf)}, label: ${JSON.stringify(label)}, weeklyReconciliationRequired: true }),
-  source: Object.freeze({ publisher: "nflverse", title: "NFL game results", url: ${JSON.stringify(SOURCE_PAGE)} }),
+  source: Object.freeze({ publisher: "nflverse", title: "NFL game results", url: ${JSON.stringify(SOURCE_PAGE)}, retrievedAt: ${JSON.stringify(generatedAt)}, dataThrough: ${JSON.stringify(asOf)} }),
   unresolvedTies: Object.freeze(${JSON.stringify(unresolvedTies)}),
   firstRound: Object.freeze(slots.map(([originalTeam,currentTeam,change], index) => Object.freeze({ slot:index+1,round:1,originalTeam,currentTeam,ownershipStatus:originalTeam===currentTeam?"ORIGINAL":"CONFIRMED_TRADE",change }))),
   sevenRoundOwnershipStatus: "FROM_DRAFT_CAPITAL_ARTIFACT",
@@ -269,7 +278,8 @@ if (projection.status === "UNAVAILABLE") throw new Error(`Draft order unavailabl
 
 const label = freshnessLabel(inputs);
 const unchanged = label === currentSnapshot.freshness.label
-  && projection.firstRound.every((row, index) => row.originalTeam === currentSnapshot.firstRound[index]?.originalTeam);
+  && projection.firstRound.every((row, index) => row.originalTeam === currentSnapshot.firstRound[index]?.originalTeam
+    && row.currentTeam === currentSnapshot.firstRound[index]?.currentTeam);
 const generatedAt = new Date().toISOString();
 const asOf = inputs.lastGameday;
 const slots = projection.firstRound.map((row) => [row.originalTeam, row.currentTeam, unchanged ? currentSnapshot.firstRound[row.slot - 1]?.change ?? null : row.change]);

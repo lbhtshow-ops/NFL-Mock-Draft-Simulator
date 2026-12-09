@@ -61,8 +61,8 @@ def _validate(raw, origin):
     unknown = sorted({code for slot in slots for code in slot} - set(TEAM_NAMES))
     if unknown:
         raise ValueError(f"{origin}: unknown team codes {unknown}")
-    if raw.get("status") not in {"PROJECTED", "FINAL"}:
-        raise ValueError(f"{origin}: status must be PROJECTED or FINAL")
+    if raw.get("status") not in {"PROJECTED", "PROVISIONAL", "FINAL"}:
+        raise ValueError(f"{origin}: status must be PROJECTED, PROVISIONAL or FINAL")
     as_of = (raw.get("freshness") or {}).get("asOf")
     if not isinstance(as_of, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of):
         raise ValueError(f"{origin}: freshness.asOf must be YYYY-MM-DD")

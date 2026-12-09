@@ -1,0 +1,78 @@
+name: Weekly Draft Order Refresh
+
+on:
+  # Automatic schedule is intentionally added only after manual production
+  # acceptance. Until then this registered workflow is dispatch-only.
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "NFL season (blank uses the current snapshot)"
+        required: false
+        type: string
+      publish:
+        description: "Commit a validated change (false is a controlled preview)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: draft-order-weekly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Recompute and validate draft order
+        shell: bash
+        env:
+          SEASON: ${{ inputs.season }}
+        run: |
+          extra=()
+          if [[ -n "$SEASON" ]]; then
+            [[ "$SEASON" =~ ^20[0-9]{2}$ ]] || { echo "Invalid season: $SEASON"; exit 1; }
+            extra+=("--season=$SEASON")
+          fi
+          node scripts/updateDraftOrderSnapshot.mjs "${extra[@]}"
+          node scripts/validateDraftOrderSnapshot.mjs
+
+      - name: Commit validated publication
+        if: inputs.publish == true
+        shell: bash
+        run: |
+          FILE=src/data/footballIntelligence/nfl/draftOrder/CurrentDynamicDraftOrderSnapshot.js
+          JSON=src/data/footballIntelligence/nfl/draftOrder/CurrentDynamicDraftOrderSnapshot.json
+          if git diff --quiet -- "$FILE" "$JSON"; then
+            echo "Draft order unchanged; validated no-change refresh completed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$FILE" "$JSON"
+          git commit -m "chore(draft-order): publish validated weekly projection"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+
+      - name: Upload failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: draft-order-refresh-failure-${{ github.run_id }}
+          path: frontend/src/data/footballIntelligence/nfl/draftOrder/CurrentDynamicDraftOrderSnapshot.json
+          retention-days: 14
