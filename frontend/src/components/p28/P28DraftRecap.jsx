@@ -5,13 +5,25 @@ import "../../styles/p28-beta08-results.css";
 import { summarizeTeamTrades } from "../../utils/teamTradeSummary.js";
 import { buildDraftCapitalIndex, describeDraftCapital, draftCapitalOwnership, sortDraftCapital } from "../../utils/draftCapitalOrdering.js";
 import { nflTeamAbbreviation } from "../../utils/nflTeamAbbreviations.js";
+import { resolveSchoolLogo } from "../../data/schools/schoolLogos.js";
 import LBHTGuidedTour, { LBHTTourPrompt } from "../tutorial/LBHTGuidedTour.jsx";
 import { useTutorial } from "../tutorial/useTutorial.js";
+// V25.5 grade colors: one tone per letter band (A green, B light green, C amber, D orange, F red).
+// Letters come from the engine; category meters use the same score bands. "Limited" and missing grades stay neutral.
+function gradeTone(grade) {
+  const letter = String(grade || "").trim().charAt(0).toUpperCase();
+  return "ABCDF".includes(letter) && letter ? letter.toLowerCase() : undefined;
+}
+function scoreTone(score) {
+  const v = Number(score);
+  if (!Number.isFinite(v)) return undefined;
+  return v >= 90 ? "a" : v >= 80 ? "b" : v >= 70 ? "c" : v >= 60 ? "d" : "f";
+}
+
 import { TUTORIAL_IDS } from "../tutorial/tutorialPreferences.js";
 import evaluationIntelligence from "../../data/footballIntelligence/prospectCatalog/generated/P27EvaluationIntelligenceSnapshot.json" with { type: "json" };
 
 const teamLogo = (name = "") => `/logos/nfl/${name.toLowerCase().replaceAll(" ", "_")}.png`;
-const collegeLogo = (name = "") => `/logos/college/${name.replaceAll(" ", "_")}.png`;
 const number = (pick) => Number(pick?.draft_pick?.pick_number ?? 0);
 const round = (pick) => Number(pick?.draft_pick?.round ?? 0);
 const playerRefs = (player) => [player?.playerRef, player?.applicationProspectRef, player?.application_prospect_ref, player?.canonicalRef, player?.canonical_prospect_ref].filter(Boolean);
@@ -26,8 +38,8 @@ function evaluationLabel(player) {
 }
 
 function IdentityImage({ pick, team = false }) {
-  const source = team ? teamLogo(pick?.team?.name) : collegeLogo(pick?.player?.college);
-  return <span className="p28-recap-identity"><img src={source} alt="" onError={(event) => { event.currentTarget.hidden = true; }} /><b>{team ? nflTeamAbbreviation(pick?.team) : pick?.player?.position || "NFL"}</b></span>;
+  const source = team ? teamLogo(pick?.team?.name) : resolveSchoolLogo(pick?.player?.college);
+  return <span className="p28-recap-identity">{source ? <img src={source} alt="" onError={(event) => { event.currentTarget.hidden = true; }} /> : null}<b>{team ? nflTeamAbbreviation(pick?.team) : pick?.player?.position || "NFL"}</b></span>;
 }
 
 // BETA-07E: plain-language grading explanation. It describes the existing canonical
@@ -36,11 +48,17 @@ function IdentityImage({ pick, team = false }) {
 const LEGACY_DRAFT_LIMITATION = "Older drafts are evaluated using the available prospect rankings and your original selections.";
 // BETA-08: category headings, icons and descriptions for "How this grade works".
 const GRADE_CATEGORIES = [
-  { key: "value", title: "Draft Value", text: "How much value you found based on where prospects were selected.", icon: <><path d="M4 18l5-6 4 3 7-9" /><path d="M15 6h5v5" /></> },
-  { key: "needs", title: "Team Needs", text: "How effectively you addressed your team's biggest needs.", icon: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="0.8" /></> },
-  { key: "roster", title: "Roster Building", text: "How well you balanced positional value and avoided unnecessary early selections at the same position.", icon: <><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></> },
-  { key: "trades", title: "Trade Value", text: "How effectively you managed draft capital through trades.", icon: <><path d="M5 8h13l-3.5-3.5" /><path d="M19 16H6l3.5 3.5" /></> },
+  { key: "picks", title: "Pick Quality", text: "Talent, draft value, current team need, fit, positional value and opportunity cost for each selection.", icon: <><path d="M4 18l5-6 4 3 7-9" /><path d="M15 6h5v5" /></> },
+  { key: "trades", title: "Trade Performance", text: "Draft-time market value received versus value sent, from the recorded pick slots and the versioned trade chart, adjusted for how acquired picks were used. Gains beyond the market tolerance are not credited; a trade missing its slot facts stays unscored.", icon: <><path d="M5 8h13l-3.5-3.5" /><path d="M19 16H6l3.5 3.5" /></> },
+  { key: "roster", title: "Roster Improvement", text: "Whether the class addressed the team's priority needs by round 4 and avoided early investment in low-value or duplicated positions, plus authorized fit evidence when it exists.", icon: <><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></> },
+  { key: "futureCapital", title: "Future Capital", text: "Future selections gained or surrendered at discounted draft-time value, separate from current-pick trade performance.", icon: <><circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" /></> },
 ];
+function gradeModelLabel(version) {
+  const value = String(version || "");
+  if (value === "LBHT-DRAFT-EVALUATION-1.0.0") return "the original grading model (V1)";
+  const match = value.match(/EVALUATION-(\d+\.\d+)/);
+  return match ? `grading model ${match[1]}` : "the grading model in use at the time";
+}
 function readableLimitation(text) {
   const value = String(text || "");
   if (/predates server-persisted grading|first-view evaluation/i.test(value)) return LEGACY_DRAFT_LIMITATION;
@@ -60,14 +78,16 @@ function GradeExplanation({ evaluation }) {
   return <details className="p28-recap-method">
     <summary>How this grade works</summary>
     <div className="p28-recap-method__content">
-      <p className="p28-recap-method__intro">Your draft grade reflects how well you addressed team needs, found value and managed your draft capital.</p>
+      <p className="p28-recap-method__intro">Your class grade is 70% aggregated pick quality, 15% verified trade performance, 10% roster improvement and 5% future-capital efficiency. Not-applicable or unavailable evidence is identified and never replaced with an invented score.</p>
       <dl className="p28-recap-method__categories">{GRADE_CATEGORIES.map((item) => <div key={item.key}>
         <dt><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{item.icon}</svg>{item.title}</dt>
         <dd>{item.text}</dd>
       </div>)}</dl>
-      {evaluation.categories?.trades?.applicable === false ? <p className="p28-recap-method__note">If you didn't make any trades, trade value does not affect your overall grade.</p> : null}
+      {evaluation.categories?.trades?.applicable === false ? <p className="p28-recap-method__note">Trade performance does not affect this grade because there were no trades or a trade is missing the pick-slot facts needed to value it.</p> : null}
+      {evaluation.confidence ? <p className="p28-recap-method__note"><strong>Evidence confidence: {evaluation.confidence.label}</strong> · {evaluation.confidence.evidenceCoverage}% of pick-factor weight observed (assumed values excluded). Confidence describes evidence coverage, not decision quality.{evaluation.status === "PROVISIONAL" ? " This grade is provisional: authorized prospect talent evaluations are not yet available for every pick." : ""}</p> : null}
       <footer className="p28-recap-method__closing">
         <p>Your grade evaluates your draft-day decisions, not a prediction of each player's NFL career.</p>
+        {evaluation.version ? <p className="p28-recap-limitation">Graded with {gradeModelLabel(evaluation.version)}. A saved grade is never recalculated when the grading model changes.</p> : null}
         {limitations.map((item) => <p className="p28-recap-limitation" key={item}>{item}</p>)}
       </footer>
     </div>
@@ -87,14 +107,14 @@ function TradeSummary({ summary }) {
 function GradeCard({ evaluation, tradeSummary }) {
   if (!evaluation) return null;
   return <section className="p28-recap-grade" data-tour="recap-grade" aria-label={`${evaluation.team?.name || "Team"} draft evaluation`}>
-    <div className="p28-recap-grade__mark"><span>{evaluation.team?.name ? `${evaluation.team.name} draft grade` : "Draft grade"}</span><strong>{evaluation.grade}</strong>{evaluation.overallScore == null ? null : <small>{evaluation.overallScore} / 100</small>}</div>
-    <div className="p28-recap-grade__body"><h2>{evaluation.assessment}</h2><div className="p28-recap-grade__categories">{Object.entries(evaluation.categories).map(([key, item]) => <article key={key}><span>{item.label}</span><strong>{item.applicable === false ? "N/A" : item.score ?? "—"}</strong>{item.applicable !== false && Number.isFinite(Number(item.score)) ? <i className="p28-recap-meter" role="meter" aria-label={`${item.label} score`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number(item.score)}><b style={{ width: `${Math.max(0, Math.min(100, Number(item.score)))}%` }} /></i> : <small>{item.applicable === false ? (key === "trades" ? "No trades made" : "Not part of this draft") : "Not graded"}</small>}</article>)}</div>
+    <div className="p28-recap-grade__mark"><span>{evaluation.team?.name ? `${evaluation.team.name} draft grade` : "Draft grade"}</span><strong data-grade-tone={gradeTone(evaluation.grade)}>{evaluation.grade}</strong>{evaluation.overallScore == null ? null : <small>{evaluation.overallScore} / 100</small>}{evaluation.status === "PROVISIONAL" ? <em className="p28-recap-status">Provisional</em> : evaluation.status === "SUPPORTED" ? <em className="p28-recap-status p28-recap-status--supported">Fully supported</em> : null}</div>
+    <div className="p28-recap-grade__body"><h2>{evaluation.assessment}</h2><div className="p28-recap-grade__categories">{Object.entries(evaluation.categories).map(([key, item]) => <article key={key}><span>{item.label}</span><strong>{item.applicable === false ? "N/A" : item.score ?? "—"}</strong>{item.applicable !== false && Number.isFinite(Number(item.score)) ? <i className="p28-recap-meter" data-grade-tone={scoreTone(item.score)} role="meter" aria-label={`${item.label} score`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number(item.score)}><b style={{ width: `${Math.max(0, Math.min(100, Number(item.score)))}%` }} /></i> : <small>{item.applicable === false ? (key === "trades" ? "No trades made" : "Not part of this draft") : "Not graded"}</small>}</article>)}</div>
       <dl className="p28-recap-grade__summary">
         {evaluation.bestValue?.pick?.player?.name ? <div><dt>Best Value Pick</dt><dd>{evaluation.bestValue.pick.player.name}{Number.isFinite(number(evaluation.bestValue.pick)) && number(evaluation.bestValue.pick) > 0 ? ` at No. ${number(evaluation.bestValue.pick)}` : ""}</dd></div> : null}
         {evaluation.keyNeed ? <div><dt>Biggest Need Filled</dt><dd>{evaluation.keyNeed.pick.player.position} — {evaluation.keyNeed.pick.player.name}</dd></div> : null}
         {evaluation.strategy ? <div><dt>Draft Strategy</dt><dd>{evaluation.strategy}</dd></div> : null}
         {/* Only this team's own trades; league-wide ownership changes are reported separately. */}
-        {tradeSummary ? <TradeSummary summary={tradeSummary} /> : <div><dt>Your Trades</dt><dd>{evaluation.categories.trades.summary}</dd></div>}
+        {tradeSummary ? <TradeSummary summary={tradeSummary} /> : <div><dt>Your Trades</dt><dd>{evaluation.categories.trades?.summary}</dd></div>}
         {evaluation.reaches.length > 0 ? <div><dt>Potential Reaches</dt><dd>{evaluation.reaches.map((item) => `${item.pick.player.name} at No. ${number(item.pick)}`).join(", ")}</dd></div> : null}
       </dl>
       <GradeExplanation evaluation={evaluation} />
@@ -168,13 +188,19 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
     </section>
 
     {primaryTeam && <section className="p28-recap-class" data-tour="recap-class">
-      <header><div><span>Your draft class</span><h2>{primaryTeam.name} Draft Class</h2><p>Pick grades rate each decision on value, need and roster fit, not the player's talent.</p></div><strong>{teamPicks.length} pick{teamPicks.length === 1 ? "" : "s"}</strong></header>
-      <div className="p28-recap-class__grid">{teamPicks.length ? teamPicks.map((pick) => <article key={pick.id || number(pick)}>
-        <div className="p28-recap-pick"><span>ROUND {round(pick)}{describeDraftCapital(pick, capitalIndex).roundPosition ? ` · PICK ${describeDraftCapital(pick, capitalIndex).roundPosition}` : ""}</span><strong>#{number(pick)}</strong>{draftCapitalOwnership(pick, primaryTeam?.id).kind === "ACQUIRED" ? <small>{draftCapitalOwnership(pick, primaryTeam?.id, (id) => picks.find((item) => String(item.team?.id) === String(id))?.team?.name || null).label}</small> : null}</div>
+      <header><div><span>Your draft class</span><h2>{primaryTeam.name} Draft Class</h2><p>Pick grades combine authorized prospect talent with value, current need, fit, positional value and realistic opportunity cost. Missing intelligence is shown, not invented.</p></div><strong>{teamPicks.length} pick{teamPicks.length === 1 ? "" : "s"}</strong></header>
+      <div className="p28-recap-class__grid">{teamPicks.length ? teamPicks.map((pick) => {
+        const ownership = draftCapitalOwnership(pick, primaryTeam?.id, (id) => String(pick.original_team?.id) === String(id) ? pick.original_team?.name : picks.find((item) => String(item.team?.id) === String(id))?.team?.name || null);
+        const pickEvaluation = primaryEvaluation?.selections.find((item) => item.pick.id === pick.id);
+        return <article key={pick.id || number(pick)}>
+        <div className="p28-recap-pick"><span>ROUND {round(pick)}{describeDraftCapital(pick, capitalIndex).roundPosition ? ` · PICK ${describeDraftCapital(pick, capitalIndex).roundPosition}` : ""}</span><strong>#{number(pick)}</strong></div>
         <IdentityImage pick={pick} />
         <div className="p28-recap-player"><h3>{pick.player?.name}</h3><p><b>{pick.player?.position || "—"}</b>{pick.player?.college ? ` · ${pick.player.college}` : ""}</p></div>
-        <dl><div className="p28-recap-pick-grade"><dt>Pick grade</dt><dd>{primaryEvaluation?.selections.find((item) => item.pick.id === pick.id)?.grade || "—"}</dd></div><div><dt>Board rank</dt><dd>{getBoardRank(pick.player) || "—"}</dd></div>{evaluationLabel(pick.player) ? <div><dt>Prospect evaluation</dt><dd>{evaluationLabel(pick.player)}</dd></div> : null}</dl>
-      </article>) : <p className="p28-recap-empty">No completed selection is available for this controlled team.</p>}</div>
+        <dl><div className="p28-recap-pick-grade"><dt>Pick grade</dt><dd data-grade-tone={gradeTone(pickEvaluation?.grade)}>{pickEvaluation?.grade || "—"}</dd></div><div><dt>Board rank</dt><dd>{getBoardRank(pick.player) || "—"}</dd></div>{evaluationLabel(pick.player) ? <div><dt>Prospect evaluation</dt><dd>{evaluationLabel(pick.player)}</dd></div> : null}</dl>
+        {ownership.kind === "ACQUIRED" ? <small className="p28-recap-acquired">{ownership.label}</small> : null}
+        {pickEvaluation?.factors ? <details className="p28-pick-explanation"><summary>Why this pick earned {pickEvaluation.grade}{pickEvaluation.status === "PROVISIONAL" ? " · Provisional" : pickEvaluation.status === "SUPPORTED" ? " · Fully supported" : ""} · {pickEvaluation.confidence}% evidence confidence</summary><div>{Object.values(pickEvaluation.factors).map((item) => <p key={item.key}><strong>{item.label}</strong><span>{!item.available ? "Not available" : item.assumed ? `${item.score} / 100 (assumed)` : `${item.score} / 100`}</span><small>{item.reason}</small></p>)}</div></details> : null}
+      </article>;
+      }) : <p className="p28-recap-empty">No completed selection is available for this controlled team.</p>}</div>
     </section>}
 
     <section className="p28-recap-board" data-tour="recap-results">

@@ -172,7 +172,7 @@ const speed = await load("utils/draftSpeed.js");
 check(speed.STANDARD_SPEED_DELAYS.veryFast === 100 && speed.EXPRESS_CPU_DELAY_MS === 50 && speed.AUTO_CPU_DELAY_MS === 0, "Amend D: Very Fast 100 ms, Express 50 ms, Auto 0 ms");
 check(speed.STANDARD_SPEED_DELAYS.slow === 2200 && speed.STANDARD_SPEED_DELAYS.normal === 1400 && speed.STANDARD_SPEED_DELAYS.fast === 800, "Amend D: Slow, Normal and Fast unchanged");
 const draftJsx = src("pages/Draft.jsx");
-check(/if \(draftMode === "broadcast"\) \{\n\s+const speed = autoPickDelay === 2000 \? "ACCELERATED_4X"/.test(draftJsx) && /resolveBroadcastCpuDeliberation\(\{ pick, availablePlayers: players, speed \}\)\.delayMs/.test(draftJsx), "Amend D: Broadcast pacing untouched");
+check(/if \(draftMode === "broadcast"\) \{\r?\n\s+const speed = autoPickDelay === 2000 \? "ACCELERATED_4X"/.test(draftJsx) && /resolveBroadcastCpuDeliberation\(\{ pick, availablePlayers: players, speed \}\)\.delayMs/.test(draftJsx), "Amend D: Broadcast pacing untouched");
 const settings = await load("utils/draftSessionSettings.js");
 const memStore = new Map(); const store = { getItem: (k) => memStore.get(k) ?? null, setItem: (k, v) => memStore.set(k, v) };
 memStore.set("lbht:draft-settings:v1:legacy", JSON.stringify({ draftMode: "standard", autoPickDelay: 350 }));

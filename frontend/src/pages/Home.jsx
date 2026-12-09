@@ -27,8 +27,12 @@ function Home({ apiURL }) {
     const [autoPickDelay, setAutoPickDelay] = useState(1400);
     const [draftMode, setDraftModeState] = useState("standard");
     // BETA-10: incoming trade-offer preference; choosing a mode applies that mode's default.
-    const [tradeOffers, setTradeOffers] = useState(defaultTradeOfferPreference("standard"));
-    const setDraftMode = (mode) => { setDraftModeState(mode); setTradeOffers(defaultTradeOfferPreference(mode)); };
+    // V25.5: an offer preference the user picked is kept when the mode changes afterwards (re-clicking a mode
+    // used to silently reset it); until the user picks one, each mode applies its own default.
+    const [tradeOffers, setTradeOffersState] = useState(defaultTradeOfferPreference("standard"));
+    const [tradeOffersChosen, setTradeOffersChosen] = useState(false);
+    const setTradeOffers = (preference) => { setTradeOffersChosen(true); setTradeOffersState(preference); };
+    const setDraftMode = (mode) => { setDraftModeState(mode); if (!tradeOffersChosen) setTradeOffersState(defaultTradeOfferPreference(mode)); };
     const [, setYearDropdownInteracted] = useState(false);
 
     // Initialize state variables for team selection
@@ -141,7 +145,9 @@ const handleResetSettings = () => {
   setNumRounds(1);
   setYear(2027);
   setAutoPickDelay(1400);
-  setDraftMode("standard");
+  setDraftModeState("standard");
+  setTradeOffersChosen(false);
+  setTradeOffersState(defaultTradeOfferPreference("standard"));
   setSelectedTeams([]);
   setYearDropdownInteracted(false);
 };

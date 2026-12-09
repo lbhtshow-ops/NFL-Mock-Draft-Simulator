@@ -8,13 +8,20 @@ import { filterP27B2PendingIdentities } from "../data/footballIntelligence/prosp
 import { buildBoardRankMap } from "../utils/boardRanks.js";
 import { registerMarketInventory } from "../data/footballIntelligence/market/MarketOrdering.js";
 import { evaluateDraft } from "../engines/draftEvaluation/CanonicalDraftEvaluationEngine.js";
-import { loadEvaluationSnapshot, saveEvaluationSnapshot, storedHistoricalBasis } from "../engines/draftEvaluation/DraftEvaluationSnapshotStore.js";
+import { resolveTeamNeedEvidence } from "../engines/draftEvaluation/TeamNeedEvidence.js";
+import { evaluationFingerprint, loadEvaluationSnapshot, saveEvaluationSnapshot, storedHistoricalBasis } from "../engines/draftEvaluation/DraftEvaluationSnapshotStore.js";
 import { applicableDraftTransactions, tradeInputsFingerprint } from "../utils/draftTransactions.js";
 
 const asArray = (data, key) => Array.isArray(data) ? data : data?.[key] || data?.data || [];
 // Board ranks must match the Draft Room, which ranks the whole class (available +
 // drafted) on the Composite Big Board. BETA-08: the shared recap uses the same public
 // inventory, so the owner's Results and the shared recap grade identically.
+// SHA-256 (hex) of the trade-input fingerprint, matching the server-side key for stored evaluation snapshots.
+async function sha256Hex(text) {
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text ?? "")));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 function loadBoardRanks(apiURL, year, nextPicks) {
   return axios.get(`${apiURL}/players/by_year/`, { params: { year } }).then((playerResponse) => {
     const playersData = asArray(playerResponse.data, "players");
@@ -24,7 +31,7 @@ function loadBoardRanks(apiURL, year, nextPicks) {
     registerMarketInventory(playersData);
     const pickedIds = new Set(nextPicks.filter((pick) => pick.player).map((pick) => pick.player.id));
     const available = filterP27B2PendingIdentities(buildDraftableProspectPool(playersData.filter((player) => !pickedIds.has(player.id)), { draftYear: year }));
-    return buildBoardRankMap(available, nextPicks);
+    return { ranks: buildBoardRankMap(available, nextPicks), prospectPool: [...available, ...nextPicks.map((pick) => pick.player).filter(Boolean)] };
   });
 }
 const fileStem = (draft) => draft?.name?.toLowerCase().replace(/\s+/g, "_").replace(/[^a-z0-9_]/g, "") || "draft";
@@ -39,6 +46,7 @@ export default function Results({ apiURL, shared = false }) {
   const [controlledTeams, setControlledTeams] = useState([]);
   const [status, setStatus] = useState("loading");
   const [boardRanks, setBoardRanks] = useState(null);
+  const [prospectPool, setProspectPool] = useState([]);
   const [transactions, setTransactions] = useState([]);
   const [tradeHistoryAvailable, setTradeHistoryAvailable] = useState(true);
   const [evaluations, setEvaluations] = useState([]);
@@ -56,7 +64,7 @@ export default function Results({ apiURL, shared = false }) {
         setPicks(sharedPicks); setControlledTeams(asArray(bundle.controlled_teams, "teams")); setDraft(bundle.draft); setTransactions(asArray(bundle.trades, "trades")); setTradeHistoryAvailable(Array.isArray(bundle.trades));
         setStatus("ready");
         const fallbackRanks = () => new Map(sharedPicks.filter((pick) => pick.player?.id != null && Number(pick.player?.rank) > 0).map((pick) => [String(pick.player.id), Number(pick.player.rank)]));
-        loadBoardRanks(apiURL, bundle.draft?.year, sharedPicks).then((ranks) => { if (active) setBoardRanks(ranks); }).catch((error) => { console.warn("Board ranks unavailable for shared results", error); if (active) setBoardRanks(fallbackRanks()); });
+        loadBoardRanks(apiURL, bundle.draft?.year, sharedPicks).then((result) => { if (active) { setBoardRanks(result.ranks); setProspectPool(result.prospectPool); } }).catch((error) => { console.warn("Board ranks unavailable for shared results", error); if (active) setBoardRanks(fallbackRanks()); });
       }).catch((error) => { console.error("Shared draft results retrieval failed", error); if (active) setStatus("error"); });
       return () => { active = false; };
     }
@@ -75,7 +83,7 @@ export default function Results({ apiURL, shared = false }) {
       setDraft(draftResponse.data);
       setTransactions(asArray(transactionResponse.data, "transactions"));
       setStatus("ready");
-      loadBoardRanks(apiURL, draftResponse.data?.year, nextPicks).then((ranks) => { if (active) setBoardRanks(ranks); }).catch((error) => console.warn("Board ranks unavailable for results", error));
+      loadBoardRanks(apiURL, draftResponse.data?.year, nextPicks).then((result) => { if (active) { setBoardRanks(result.ranks); setProspectPool(result.prospectPool); } }).catch((error) => console.warn("Board ranks unavailable for results", error));
     }).catch((error) => {
       console.error("Draft results retrieval failed", error);
       if (active) setStatus("error");
@@ -112,17 +120,40 @@ export default function Results({ apiURL, shared = false }) {
     const teamIds = controlledTeams.map((entry) => entry.team?.id).filter((id) => id != null);
     const tradeInputs = tradeInputsFingerprint(applicableTransactions, teamIds);
     const rawTradeInputs = tradeInputsFingerprint(transactions.filter((tx) => tx?.transaction_type === "TRADE"), teamIds);
+    // V25.5: a completed draft's first evaluation is also kept on the server, so the same grade appears on every device
+    // and a newer grading model never silently changes it. Shared recaps and any server failure use the local path.
+    const durable = !shared && draftId;
+    const fingerprint = evaluationFingerprint(picks);
+    const remember = (evaluations) => {
+      if (!durable) return;
+      lbhtApi.post(`/mock_drafts/${draftId}/evaluation-snapshot`, { evaluation_version: evaluations[0]?.version || "LBHT-DRAFT-EVALUATION-1.0.0", selection_fingerprint: fingerprint, trade_inputs: tradeInputs, evaluations })
+        .then((response) => { const stored = response?.data; if (stored?.replayed && Array.isArray(stored.evaluations) && stored.evaluations.length) { saveEvaluationSnapshot(snapshotKey, picks, stored.evaluations, undefined, { tradeInputs }); setEvaluations(stored.evaluations); } })
+        .catch(() => {});
+    };
     const saved = loadEvaluationSnapshot(snapshotKey, picks, undefined, { tradeInputs, rawTradeInputs });
-    if (saved) { setEvaluations(saved); return; }
+    if (saved) { setEvaluations(saved); remember(saved); return; }
+    let active = true;
+    const serverSnapshot = durable
+      ? Promise.all([Promise.resolve().then(() => lbhtApi.get(`/mock_drafts/${draftId}/evaluation-snapshot`)), sha256Hex(tradeInputs)]).then(([response, tradeHash]) => (response?.data?.snapshots || []).find((row) => row.trade_inputs_sha256 === tradeHash)?.evaluations || null).catch(() => null)
+      : Promise.resolve(null);
+    serverSnapshot.then((stored) => {
+      if (!active) return;
+      if (Array.isArray(stored) && stored.length) { saveEvaluationSnapshot(snapshotKey, picks, stored, undefined, { tradeInputs }); setEvaluations(stored); return; }
+      computeAndRemember();
+    });
+    return () => { active = false; };
+    function computeAndRemember() {
     const basis = shared ? "SHARED_RECAP" : storedHistoricalBasis(snapshotKey) || (justCompleted ? "COMPLETED_IN_SESSION" : "FIRST_VIEW_PRESERVED_SELECTIONS");
-    const next = evaluateDraft({ picks, controlledTeams, getBoardRank: boardRank, transactions: applicableTransactions }).map((evaluation) => ({
+    const next = evaluateDraft({ picks, controlledTeams, getBoardRank: boardRank, transactions: applicableTransactions, draftYear: draft?.year, prospectPool, getTeamNeeds: resolveTeamNeedEvidence }).map((evaluation) => ({
       ...evaluation,
       historicalBasis: basis,
       limitations: basis === "FIRST_VIEW_PRESERVED_SELECTIONS" ? [...evaluation.limitations, "Older drafts are evaluated using the available prospect rankings and your original selections."] : evaluation.limitations,
     }));
     saveEvaluationSnapshot(snapshotKey, picks, next, undefined, { tradeInputs });
     setEvaluations(next);
-  }, [boardRanks, controlledTeams, draftId, justCompleted, picks, shareToken, shared, transactions, applicableTransactions]);
+    remember(next);
+    }
+  }, [boardRanks, controlledTeams, draftId, draft?.year, justCompleted, picks, prospectPool, shareToken, shared, transactions, applicableTransactions]);
   const exportPNG = async (format = "square") => {
     const target = resultsRef.current?.querySelector(`[data-share-format="${format}"]`);
     if (!target) return;

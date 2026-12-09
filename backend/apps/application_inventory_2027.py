@@ -42,6 +42,38 @@ BETA13_GATE5_ADDITIONS_PATH = (
     / "frontend" / "data" / "beta13-gate5-inventory-additions.json"
 )
 BETA13_GATE5_ADDITION_COUNT = 4
+# FIE Phase 3 / Phase 4 Package C: two governed catalog prospects missing from runtime. Included by default
+# ONLY when the package records the owner's authorization (authorizationStatus OWNER_AUTHORIZED plus
+# ownerAuthorization.authorizedBy/authorizedAt). Appended after every existing row (including Gate 5), so no
+# rank or reference moves. Activation order: materialize_fie_phase3_inventory_additions.py first, then deploy.
+FIE_PHASE3_ADDITIONS_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "frontend" / "data" / "fie-phase3-inventory-additions.json"
+)
+FIE_PHASE3_ADDITION_COUNT = 2
+
+
+def _fie_phase3_additions() -> List[Dict[str, object]]:
+    payload = json.loads(FIE_PHASE3_ADDITIONS_PATH.read_text(encoding="utf-8"))
+    rows = payload.get("rows")
+    if (
+        payload.get("canonicalIdentityAuthority") is not False
+        or payload.get("draftYear") != RUNTIME_INVENTORY_DRAFT_YEAR
+        or not isinstance(rows, list)
+        or len(rows) != FIE_PHASE3_ADDITION_COUNT
+    ):
+        raise ValueError("FIE Phase 3 additions contract is invalid")
+    return rows
+
+
+def fie_phase3_additions_authorized() -> bool:
+    payload = json.loads(FIE_PHASE3_ADDITIONS_PATH.read_text(encoding="utf-8"))
+    authorization = payload.get("ownerAuthorization") or {}
+    return (
+        payload.get("authorizationStatus") == "OWNER_AUTHORIZED"
+        and bool(authorization.get("authorizedBy"))
+        and bool(authorization.get("authorizedAt"))
+    )
 
 
 def _beta13_gate5_additions() -> List[Dict[str, object]]:
@@ -428,7 +460,7 @@ def _ref(name: str, discriminator: str | None = None) -> str:
     return create_application_prospect_ref(year=RUNTIME_INVENTORY_DRAFT_YEAR, name=name, discriminator=discriminator)
 
 
-def runtime_inventory_rows(*, include_prepared_expansion: bool = True, include_gate5_additions: bool | None = None) -> List[Dict[str, object]]:
+def runtime_inventory_rows(*, include_prepared_expansion: bool = True, include_gate5_additions: bool | None = None, include_fie_phase3_additions: bool | None = None) -> List[Dict[str, object]]:
     """Return de-duplicated 2027 rows.
 
     The BETA-09B3C package is prepared application data, not a claim that the
@@ -440,6 +472,8 @@ def runtime_inventory_rows(*, include_prepared_expansion: bool = True, include_g
     """
     if include_gate5_additions is None:
         include_gate5_additions = include_prepared_expansion
+    if include_fie_phase3_additions is None:
+        include_fie_phase3_additions = include_prepared_expansion and include_gate5_additions and fie_phase3_additions_authorized()
     merged: List[Tuple[str, str, str, str, int | None, str]] = []
     seen = set()
 
@@ -476,6 +510,14 @@ def runtime_inventory_rows(*, include_prepared_expansion: bool = True, include_g
             application_ref = _ref(qualified["displayName"])
             if application_ref != qualified.get("applicationProspectRef") or application_ref in seen:
                 raise ValueError(f"BETA-13 Gate 5 addition does not resolve uniquely: {qualified.get('applicationProspectRef')}")
+            seen.add(application_ref)
+            merged.append((application_ref, qualified["displayName"], qualified["position"], qualified["program"], None, "QUALIFIED_APPLICATION_PROFILE"))
+
+    if include_fie_phase3_additions:
+        for qualified in _fie_phase3_additions():
+            application_ref = _ref(qualified["displayName"])
+            if application_ref != qualified.get("applicationProspectRef") or application_ref in seen:
+                raise ValueError(f"FIE Phase 3 addition does not resolve uniquely: {qualified.get('applicationProspectRef')}")
             seen.add(application_ref)
             merged.append((application_ref, qualified["displayName"], qualified["position"], qualified["program"], None, "QUALIFIED_APPLICATION_PROFILE"))
 

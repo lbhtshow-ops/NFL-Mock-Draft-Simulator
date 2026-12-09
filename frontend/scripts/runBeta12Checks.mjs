@@ -66,8 +66,9 @@ if (existsSync(robustness)) {
 const tradeEngine = await load("engines/tradeIntelligence/MDSTradeIntelligenceEngine.js");
 const pacingModule = await load("engines/tradeIntelligence/MDSTradeMarketPacing.js");
 const draftSource = src("pages/Draft.jsx");
-const chartStart = draftSource.indexOf("const tradeValueChart = {");
-const chart = Function(draftSource.slice(chartStart, draftSource.indexOf("};", chartStart) + 2).replace("const tradeValueChart =", "return"))();
+// V25.5: the chart moved unchanged to engines/tradeIntelligence/MDSTradeValueChart.js; Draft.jsx imports it.
+const { MDS_TRADE_VALUE_CHART: chart } = await import("../src/engines/tradeIntelligence/MDSTradeValueChart.js");
+if (!/const tradeValueChart = MDS_TRADE_VALUE_CHART;/.test(draftSource)) throw new Error("Draft.jsx no longer uses the shared trade value chart");
 const layout = tradeEngine.TYPICAL_ROUND_LAYOUT;
 const futureRatio = (round) => {
   const [start, end] = layout[round - 1];

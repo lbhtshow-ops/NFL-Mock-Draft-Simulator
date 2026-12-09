@@ -1,0 +1,73 @@
+{
+ "contract": "FiePhase3QualifiedApplicationProspectAdditions",
+ "contractVersion": "1.0.0",
+ "generatedAt": "2026-12-08",
+ "draftYear": 2027,
+ "ownerAuthorization": {
+  "authorizedBy": "LBHT owner",
+  "authorizedAt": "2026-12-09T13:06:50Z",
+  "reference": "LBHT MDS V25.5 Production Release Authorization (2026-12-09): the owner authorizes the two prospect inventory additions"
+ },
+ "authorizationStatus": "OWNER_AUTHORIZED",
+ "canonicalIdentityAuthority": false,
+ "rankAuthority": "APPEND_ONLY_NO_LBHT_RANK",
+ "eligibilityAuthority": "OFFICIAL_CLASS_EVIDENCE_NOT_DECLARATION_CONFIRMATION",
+ "selectionPolicy": {
+  "required": [
+   "governed in the application catalog (P27 supplemental inventory)",
+   "not already in runtime inventory",
+   "official roster identity and class",
+   "ELIGIBLE_BY_CLASS"
+  ],
+  "excluded": [
+   "fabricated rankings, grades, statistics or measurements",
+   "WalterFootball"
+  ]
+ },
+ "counts": {
+  "qualified": 2,
+  "byPosition": {
+   "CB": 2
+  }
+ },
+ "rows": [
+  {
+   "displayName": "Elijah Green",
+   "position": "CB",
+   "program": "Tulsa",
+   "draftYear": 2027,
+   "applicationProspectRef": "app-prospect:2027:elijah-green",
+   "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+   "declarationState": "NOT_RESEARCHED",
+   "eligibilityEvidence": {
+    "url": "https://tulsahurricane.com/sports/football/roster/elijah-green/12794",
+    "publisher": "Tulsa Athletics (official)",
+    "supports": "Official timeline fact '2026 Junior' (P27 eligibility evidence batch 1); identity VERIFIED 2026-08-09 (ProspectVerificationContract)."
+   },
+   "limitations": [
+    "Application identity only; canonical FID identity is not granted.",
+    "Class-based eligibility is distinct from a confirmed NFL Draft declaration.",
+    "Appended after every existing runtime row; no existing rank or reference moves."
+   ]
+  },
+  {
+   "displayName": "Jalyn Crawford",
+   "position": "CB",
+   "program": "Ole Miss",
+   "draftYear": 2027,
+   "applicationProspectRef": "app-prospect:2027:jalyn-crawford",
+   "eligibilityState": "ELIGIBLE_BY_CLASS_NOT_DECLARATION_CONFIRMED",
+   "declarationState": "NOT_RESEARCHED",
+   "eligibilityEvidence": {
+    "url": "https://olemisssports.com/sports/football/roster/jalyn-crawford/6569",
+    "publisher": "Ole Miss Athletics (official)",
+    "supports": "Official 2026 roster: CB, academic year Jr. (Junior), transfer from Auburn; also listed as 'Jay Crawford' in roster media metadata. Academic-year class only; first college season not confirmed."
+   },
+   "limitations": [
+    "Application identity only; canonical FID identity is not granted.",
+    "Eligibility rests on academic-year class (Jr.), weaker than a first-season date; owner review advised.",
+    "Appended after every existing runtime row; no existing rank or reference moves."
+   ]
+  }
+ ]
+}

@@ -1,4 +1,7 @@
 import { DRAFT_EVALUATION_VERSION } from "./CanonicalDraftEvaluationEngine.js";
+// Every evaluation version that has produced a saved grade. A matching snapshot from any of them is shown as saved,
+// never silently recalculated under a newer model.
+export const PRESERVED_VERSIONS = new Set(["LBHT-DRAFT-EVALUATION-1.0.0", "LBHT-DRAFT-EVALUATION-2.0.0-CANDIDATE", "LBHT-DRAFT-EVALUATION-2.1.0-CANDIDATE", DRAFT_EVALUATION_VERSION]);
 
 export function evaluationFingerprint(picks = []) {
   return picks.filter((pick) => pick?.player).map((pick) => [pick.id, pick.player.id, pick.team?.id, pick.draft_pick?.pick_number].join(":" )).sort().join("|");
@@ -15,7 +18,9 @@ function readRecord(draftId, storage) {
 export function loadEvaluationSnapshot(draftId, picks, storage = globalThis.localStorage, { tradeInputs = null, rawTradeInputs = null } = {}) {
   if (!storage || !draftId) return null;
   const value = readRecord(draftId, storage);
-  if (value?.version !== DRAFT_EVALUATION_VERSION || value?.fingerprint !== evaluationFingerprint(picks)) return null;
+  // Preserve an already-saved V1 result. Candidate activation never silently
+  // recalculates a matching historical browser-local snapshot.
+  if (!PRESERVED_VERSIONS.has(value?.version) || value?.fingerprint !== evaluationFingerprint(picks)) return null;
   if (tradeInputs === null) return value.evaluations;
   if (value.tradeInputs !== undefined) return value.tradeInputs === tradeInputs ? value.evaluations : null;
   return rawTradeInputs === "none" && tradeInputs === "none" ? value.evaluations : null;

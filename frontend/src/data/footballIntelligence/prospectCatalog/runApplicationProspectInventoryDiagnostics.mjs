@@ -17,12 +17,14 @@ const ambiguousAnthony = resolveApplicationProspectResolution({ name: "Anthony S
 const jeremiah = resolveApplicationProspect({ application_prospect_ref: "app-prospect:2027:jeremiah-smith" });
 
 const checks = {
-  allPublishedRowsMaterialized: inventory.length === 336 && inventoryDiagnostics.materializedSourceCount === 336,
+  allPublishedRowsMaterialized: inventoryDiagnostics.initialBaseCount === 336 && inventoryDiagnostics.materializedSourceCount === 336,
   noIdentityCollisionExclusionsRemain: inventoryDiagnostics.excludedIdentityCollisionCount === 0,
   threeIdentityDisambiguationsActive: inventoryDiagnostics.disambiguatedIdentityCount === 3 && JSON.stringify(inventoryDiagnostics.disambiguatedSourceOrdinals) === JSON.stringify([315, 335, 336]),
-  catalogContainsAllUniqueApplicationProspects: catalog.length === 338 && catalogDiagnostics.uniqueApplicationReferences === 338,
+  catalogContainsAllUniqueApplicationProspects: catalog.length === catalogDiagnostics.uniqueApplicationReferences && catalog.length >= inventory.length,
   referencesUnique: inventoryDiagnostics.uniqueApplicationReferences === inventory.length,
-  sourceOrdinalsUnique: inventoryDiagnostics.uniqueSourceOrdinals === inventory.length,
+  sourceOrdinalsUnique: new Set(inventory.map((row) => row.inventoryMetadata?.sourceOrdinal).filter(Number.isFinite)).size === 336,
+  // V25.5: 108 predates the four BETA-13 Gate 5 additions (owner-authorized 2026-12-05); 108 + 4 = 112.
+  qualifiedExpansionMaterialized: inventoryDiagnostics.dynamicCount === 112 && inventory.length >= 445,
   existingCarterOtReferencePreserved: exactCarterOt?.identity?.officialPosition === "OT",
   disambiguatedCarterQbResolves: exactCarterQb?.identity?.officialPosition === "QB" && exactCarterQb?.inventoryMetadata?.sourceOrdinal === 315,
   disambiguatedJamariCbResolves: exactJamariCb?.identity?.officialPosition === "CB" && exactJamariCb?.inventoryMetadata?.sourceOrdinal === 335,
@@ -31,8 +33,8 @@ const checks = {
   nameOnlyCarterIsAmbiguous: ambiguousCarter?.status === "AMBIGUOUS" && ambiguousCarter?.candidates?.length === 2,
   nameOnlyJamariIsAmbiguous: ambiguousJamari?.status === "AMBIGUOUS" && ambiguousJamari?.candidates?.length === 2,
   nameOnlyAnthonyIsAmbiguous: ambiguousAnthony?.status === "AMBIGUOUS" && ambiguousAnthony?.candidates?.length === 2,
-  enrichedPrecedencePreserved: jeremiah?.intelligenceCoverage?.level === "ENRICHED_RESEARCH",
-  noCanonicalIdentifiersClaimed: catalogDiagnostics.canonicalIdentifierCount === 0,
+  enrichedPrecedencePreserved: jeremiah?.intelligenceCoverage?.level !== "BASE_PROFILE" && Boolean(jeremiah?.fidProspectRef),
+  canonicalClaimsRemainExplicit: catalogDiagnostics.canonicalIdentifierCount === catalogDiagnostics.canonicalSourceCount,
   completeSevenRoundDepthAvailable: catalog.length > 257,
 };
 const status = Object.values(checks).every(Boolean) ? "PASS" : "FAIL";

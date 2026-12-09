@@ -50,7 +50,7 @@ $RepositoryRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $Python = Join-Path $RepositoryRoot 'venv\Scripts\python.exe'
 $ProtectedTables = @('teams', 'players', 'draft_picks', 'mock_drafts', 'mock_draft_picks', 'user_controlled_teams')
 $NewTables = @('draft_capital_assets', 'draft_ownership_baselines', 'draft_transactions', 'draft_transaction_assets', 'lbht_promotions', 'scouting_contributor_organizations', 'scouting_contributors', 'contributor_scouting_reports', 'contributor_scouting_report_revisions', 'contributor_evidence_submissions', 'contributor_scouting_audit', 'draft_result_shares')
-$KnownChain = @('20260807_4g', 'f8d2c9a71b44', 'a91c7e4d2b10', 'b82d41f0c321', 'c34f1e2a9b01', 'd45a6f3b8c21', 'f1a7c3d9e2b4', 'f2b8d4e0a6c5', 'a3c5e7f9b2d4', 'b13e5a7c9d21', 'c6e8a0b2d4f6')
+$KnownChain = @('20260807_4g', 'f8d2c9a71b44', 'a91c7e4d2b10', 'b82d41f0c321', 'c34f1e2a9b01', 'd45a6f3b8c21', 'f1a7c3d9e2b4', 'f2b8d4e0a6c5', 'a3c5e7f9b2d4', 'b13e5a7c9d21', 'c6e8a0b2d4f6', 'e3a9c5d7f1b8')
 # BETA-13 (V24): b13e5a7c9d21 adds mock_drafts.variation_epoch (NOT NULL DEFAULT 0); c6e8a0b2d4f6 creates
 # fie_prospect_fact_projections (RLS on, closed to the Data API roles). That table is MDS-owned, so it is in the
 # release scope (fingerprinted as a release table, not as an outside object). Both are required only when the
@@ -60,6 +60,11 @@ $TargetIndex = [array]::IndexOf($KnownChain, $TargetRevision)
 $StartIndex = [array]::IndexOf($KnownChain, $ExpectedStartRevision)
 $RequiresEpochColumn = $TargetIndex -ge [array]::IndexOf($KnownChain, 'b13e5a7c9d21')
 if ($TargetIndex -ge [array]::IndexOf($KnownChain, 'c6e8a0b2d4f6')) { $NewTables = @($NewTables + $Beta13ReleaseTables) }
+# V25.5: e3a9c5d7f1b8 creates draft_evaluation_snapshots (insert-only durable grades; RLS on, closed to the Data API
+# roles). Required only when the target is at or beyond it, so every earlier path is unchanged. Package D's
+# d7f1b3c5e9a2 must follow it in the chain (its down_revision is repointed to e3a9c5d7f1b8 when Package D merges).
+$V255ReleaseTables = @('draft_evaluation_snapshots')
+if ($TargetIndex -ge [array]::IndexOf($KnownChain, 'e3a9c5d7f1b8')) { $NewTables = @($NewTables + $V255ReleaseTables) }
 $Validation = -not [string]::IsNullOrWhiteSpace($ValidationDatabase)
 $TargetLabel = if ($Validation) { 'Validation database' } else { 'Production' }
 
@@ -233,7 +238,7 @@ function Assert-NewTables {
 # vault, realtime, plus the non-MDS public tables) is fingerprinted from the catalog: columns,
 # indexes, constraints, policies, row-security flags, triggers, functions, types and extensions.
 # It must be identical before and after a migration. Catalog reads only; no table contents.
-$ReleaseScopeTables = @($ProtectedTables + 'alembic_version' + $NewTables + $Beta13ReleaseTables | Select-Object -Unique)
+$ReleaseScopeTables = @($ProtectedTables + 'alembic_version' + $NewTables + $Beta13ReleaseTables + $V255ReleaseTables | Select-Object -Unique)
 function Get-BoundaryFingerprint {
   $scope = ($ReleaseScopeTables | ForEach-Object { "'$_'" }) -join ','
   $system = "('pg_catalog', 'information_schema', 'pg_toast')"

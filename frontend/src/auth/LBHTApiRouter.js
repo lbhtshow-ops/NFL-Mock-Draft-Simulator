@@ -2,7 +2,7 @@ const DRAFT_ROUTES = [
   /^\/beta\/access$/,
   /^\/mock_drafts\/bootstrap$/,
   /^\/mock_drafts(?:\/[0-9]+)?$/,
-  /^\/mock_drafts\/[0-9]+\/(?:trades|draft-capital|transactions|restart|result-share)$/,
+  /^\/mock_drafts\/[0-9]+\/(?:trades|draft-capital|transactions|restart|result-share|evaluation-snapshot)$/,
   /^\/mock_draft_picks(?:\/[0-9]+)?$/,
   /^\/user_controlled_teams(?:\/[0-9]+)?$/,
   // BETA-13: per-prospect FIE statistical facts (members only; server-side extraction guard).

@@ -26,6 +26,7 @@ from .apps.promotion_authorization import require_promotion_administrator, requi
 from .apps.private_beta_authorization import require_private_beta_member
 from .apps.draft_access_authorization import draft_owner_for_creation, owned_drafts_query, require_child_access, require_draft_access
 from .apps.draft_result_sharing import create_result_share, get_shared_results, revoke_result_shares
+from .apps.draft_evaluation_snapshots import list_snapshots as list_evaluation_snapshots, save_snapshot as save_evaluation_snapshot
 from .apps.live_wire_feed import fetch_live_wire_feed, _read_json as _read_json_default
 
 # Initialize FastAPI application
@@ -557,6 +558,17 @@ def create_mock_draft_result_share(mock_draft_id: int, db: Session = Depends(get
 @app.delete("/mock_drafts/{mock_draft_id}/result-share")
 def revoke_mock_draft_result_shares(mock_draft_id: int, db: Session = Depends(get_db), identity=Depends(require_private_beta_member)):
     return revoke_result_shares(db, mock_draft_id, identity)
+
+# V25.5: durable completed-draft evaluation snapshots (owner or authorized draft access only; first write wins).
+@app.get("/mock_drafts/{mock_draft_id}/evaluation-snapshot")
+def read_draft_evaluation_snapshots(mock_draft_id: int, db: Session = Depends(get_db), identity=Depends(require_private_beta_member)):
+    require_draft_access(db, mock_draft_id, identity)
+    return list_evaluation_snapshots(db, mock_draft_id)
+
+@app.post("/mock_drafts/{mock_draft_id}/evaluation-snapshot")
+def write_draft_evaluation_snapshot(mock_draft_id: int, payload: dict, db: Session = Depends(get_db), identity=Depends(require_private_beta_member)):
+    require_draft_access(db, mock_draft_id, identity)
+    return save_evaluation_snapshot(db, mock_draft_id, payload, identity)
 
 @app.post("/mock_drafts/{mock_draft_id}/restart", response_model=schemas.MockDraftRestartResult)
 def restart_mock_draft(mock_draft_id: int, restart: schemas.MockDraftRestartCreate, db: Session = Depends(get_db), identity=Depends(require_private_beta_member)):

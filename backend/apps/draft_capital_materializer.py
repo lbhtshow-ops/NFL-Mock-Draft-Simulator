@@ -26,6 +26,7 @@ AUTHORIZED_REVISIONS = {
     "a3c5e7f9b2d4",  # BETA-09B.1: Data API protection only (RLS flags and grants); no P28 table or constraint change
     "b13e5a7c9d21",  # BETA-13: adds mock_drafts.variation_epoch (NOT NULL DEFAULT 0) only; no P28 table or constraint change
     "c6e8a0b2d4f6",  # BETA-13: creates fie_prospect_fact_projections (RLS) only; no P28 table or constraint change
+    "e3a9c5d7f1b8",  # V25.5: creates draft_evaluation_snapshots (RLS, FK to mock_drafts) only; no P28 table or constraint change
 }
 AUTHORIZED_ARTIFACT_SHA256 = "4e389a9710e8bce6d1d608dfdc9d2297b79c9858fbd4072db2296049a24dfc52"
 TEAM_NAMES = {

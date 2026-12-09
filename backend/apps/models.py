@@ -114,6 +114,22 @@ class DraftResultShare(Base):
     revoked_at = Column(DateTime(timezone=True), nullable=True)
 
 
+# V25.5: insert-only completed-draft evaluation snapshots (migration e3a9c5d7f1b8). The first stored evaluation for a
+# draft's exact selections and trade inputs is shown on every device and is never recalculated by a newer model.
+class DraftEvaluationSnapshot(Base):
+    __tablename__ = "draft_evaluation_snapshots"
+    __table_args__ = (UniqueConstraint("mock_draft_id", "selection_fingerprint_sha256", "trade_inputs_sha256", name="uq_draft_evaluation_snapshot_inputs"),)
+    id = Column(Integer, primary_key=True)
+    mock_draft_id = Column(Integer, ForeignKey("mock_drafts.id", ondelete="CASCADE"), nullable=False, index=True)
+    evaluation_version = Column(String(80), nullable=False)
+    selection_fingerprint_sha256 = Column(String(64), nullable=False)
+    trade_inputs_sha256 = Column(String(64), nullable=False)
+    payload_json = Column(Text, nullable=False)
+    payload_sha256 = Column(String(64), nullable=False)
+    created_by = Column(String(80), nullable=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
 # Define ORM model for MockDraftPick
 class MockDraftPick(Base):
     __tablename__ = "mock_draft_picks"

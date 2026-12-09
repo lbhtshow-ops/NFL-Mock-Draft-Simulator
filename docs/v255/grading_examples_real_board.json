@@ -1,0 +1,153 @@
+{
+ "version": "LBHT-DRAFT-EVALUATION-2.2.0-CANDIDATE",
+ "examples": [
+  {
+   "label": "Exceptional — value at every slot, top needs first",
+   "team": "Tennessee Titans",
+   "note": "Each pick is a prospect who fell well past his board slot, at TEN's top needs in priority order.",
+   "grade": "A",
+   "score": 94.2,
+   "status": "PROVISIONAL",
+   "categories": {
+    "picks": 93.9,
+    "trades": null,
+    "roster": 96,
+    "futureCapital": null
+   },
+   "picks": [
+    "9. Zereoue Williams (OT, Utah; board #6) A- 90.2",
+    "41. Marquise Lightfoot (EDGE, Miami; board #21) A 94.2",
+    "73. Isaiah Sategna III (WR, Oklahoma; board #12) A 96.8",
+    "108. Eli Finley (TE, Louisiana Tech; board #42) A 96.8",
+    "146. Kam Robinson (LB, Virginia; board #87) A+ 97.1",
+    "185. Drew Mestemaker (QB, Oklahoma State; board #132) A 93.1",
+    "220. Brice Pollock (CB, Texas Tech; board #158) A- 92.6"
+   ],
+   "reaches": 0,
+   "assessment": "An exceptional class: strong value, priority needs met and disciplined roster building."
+  },
+  {
+   "label": "Historic haul — extreme falls at premium needs",
+   "team": "Tennessee Titans",
+   "note": "Every pick fell 30–140 slots and fills a top need. Only possible if the CPU board collapses.",
+   "grade": "A",
+   "score": 94.6,
+   "status": "PROVISIONAL",
+   "categories": {
+    "picks": 94.4,
+    "trades": null,
+    "roster": 96,
+    "futureCapital": null
+   },
+   "picks": [
+    "9. Zereoue Williams (OT, Utah; board #6) A- 90.2",
+    "41. Sebastian Cheeks (EDGE, Wisconsin; board #14) A 96.1",
+    "73. Isaiah Sategna III (WR, Oklahoma; board #12) A 96.8",
+    "108. Willie Rodriguez (TE, Kentucky; board #27) A 96.8",
+    "146. Cade Uluave (LB, BYU; board #39) A+ 97.2",
+    "185. DJ Lagway (QB, Baylor; board #109) A 94",
+    "220. Leonard Moore (CB, Notre Dame; board #129) A- 92.6"
+   ],
+   "reaches": 0,
+   "assessment": "An exceptional class: strong value, priority needs met and disciplined roster building."
+  },
+  {
+   "label": "Average — best available at slot",
+   "team": "Tennessee Titans",
+   "note": "Every pick is the board prospect closest to the slot, any position; fit is whatever falls.",
+   "grade": "B",
+   "score": 86.4,
+   "status": "PROVISIONAL",
+   "categories": {
+    "picks": 86.3,
+    "trades": null,
+    "roster": 87.3,
+    "futureCapital": null
+   },
+   "picks": [
+    "9. Austin Siereveld (IOL, Ohio State; board #9) B 83.4",
+    "41. Ian Moore (OT, Ohio State; board #41) B+ 89.2",
+    "73. Jayden Virgin-Morgan (EDGE, Boise State; board #73) B+ 89.1",
+    "108. Luke Hasz (TE, Ole Miss; board #108) B+ 88.2",
+    "146. Tae Johnson (S, Notre Dame; board #146) B 84.3",
+    "185. Kelley Jones (CB, Mississippi State; board #185) B 83.8",
+    "220. Adon Shuler (S, Notre Dame; board #220) B 84.3"
+   ],
+   "reaches": 0,
+   "assessment": "A solid class with useful additions and a few debatable decisions."
+  },
+  {
+   "label": "Poor — reaches at positions TEN does not need",
+   "team": "Tennessee Titans",
+   "note": "Reaches of 2–3x slot value at low needs.",
+   "grade": "F",
+   "score": 58.1,
+   "status": "PROVISIONAL",
+   "categories": {
+    "picks": 58.4,
+    "trades": null,
+    "roster": 56,
+    "futureCapital": null
+   },
+   "picks": [
+    "9. Nate Frazier (RB, Georgia; board #115) F 52.2",
+    "41. Dejuan Lane (S, Tennessee; board #107) F 52.6",
+    "73. Samson Okunlola (OG, Miami; board #178) F 50.6",
+    "108. Raleek Brown (RB, Texas; board #190) F 50.7",
+    "146. Tate Sandell (K, Oklahoma; board #86) A- 91.6",
+    "185. Will Karoll (P, Texas Tech; board #106) A- 91.6",
+    "220. Javien Toviano (S, LSU; board #424) F 49.5"
+   ],
+   "reaches": 5,
+   "assessment": "A failing class: costly reaches and decisions that do not address the roster."
+  },
+  {
+   "label": "Failing — severe reaches, wrong positions",
+   "team": "Tennessee Titans",
+   "note": "First-round pick on the board's #120 RB, a kicker in round 2.",
+   "grade": "F",
+   "score": 55.8,
+   "status": "PROVISIONAL",
+   "categories": {
+    "picks": 56.1,
+    "trades": null,
+    "roster": 54,
+    "futureCapital": null
+   },
+   "picks": [
+    "9. Caden Durham (RB, LSU; board #116) F 52.2",
+    "41. Tate Sandell (K, Oklahoma; board #86) F 53.5",
+    "73. Kamari Wilson (S, West Virginia; board #325) F 50.9",
+    "108. Will Karoll (P, Texas Tech; board #106) B- 82.3",
+    "146. A'Marion Peterson (RB, UTSA; board #430) F 48.8"
+   ],
+   "reaches": 4,
+   "assessment": "A failing class: costly reaches and decisions that do not address the roster."
+  },
+  {
+   "label": "Same picks, different team (team-specific)",
+   "team": "New York Jets",
+   "note": "Same profile as the TEN exceptional class; NYJ need OT 0, EDGE 20.",
+   "grade": "A-",
+   "score": 90.9,
+   "status": "PROVISIONAL",
+   "categories": {
+    "picks": 91.4,
+    "trades": null,
+    "roster": 87.3,
+    "futureCapital": null
+   },
+   "picks": [
+    "9. Zereoue Williams (OT, Utah; board #6) B 85.5",
+    "41. Marquise Lightfoot (EDGE, Miami; board #21) B+ 89.5",
+    "73. Isaiah Sategna III (WR, Oklahoma; board #12) A 96.8",
+    "108. Eli Finley (TE, Louisiana Tech; board #42) A 96.8",
+    "146. Kam Robinson (LB, Virginia; board #87) A+ 97.1",
+    "185. Drew Mestemaker (QB, Oklahoma State; board #132) A- 91.2",
+    "220. Brice Pollock (CB, Texas Tech; board #158) A- 92.6"
+   ],
+   "reaches": 0,
+   "assessment": "A strong class with sound value and a clear roster plan."
+  }
+ ]
+}

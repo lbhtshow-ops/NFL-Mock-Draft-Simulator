@@ -39,6 +39,8 @@
 .p28-recap-player h3{font-size:1.2rem;white-space:normal}
 .p28-recap-player p{font-size:.94rem;margin-top:4px}
 .p28-recap-player p b{color:#83c4ff}
+.p28-recap-acquired{grid-column:1/-1;min-width:0;padding-top:10px;border-top:1px solid rgba(153,184,216,.13);color:#83c4ff;font-size:.8rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.p28-pick-explanation{grid-column:1/-1;min-width:0;padding-top:8px;border-top:1px solid rgba(153,184,216,.13)}.p28-pick-explanation summary{cursor:pointer;color:#83c4ff;font-size:.82rem;font-weight:800}.p28-pick-explanation>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.p28-pick-explanation p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;margin:0;padding:8px;border-radius:8px;background:#0b1927}.p28-pick-explanation p strong,.p28-pick-explanation p span{font-size:.78rem}.p28-pick-explanation p small{grid-column:1/-1;color:#9fb0c0;font-size:.72rem;line-height:1.35}
 .p28-recap-class dl{gap:20px;align-items:flex-end}
 .p28-recap-class dt{font-size:.75rem;letter-spacing:.06em}
 .p28-recap-class dd{font-size:.94rem}
@@ -58,3 +60,21 @@
 @media(max-width:1000px){.p28-recap-table__head,.p28-recap-table__row{grid-template-columns:70px 1fr 1.5fr 60px}.p28-recap-table__head span:nth-child(5),.p28-recap-table__row>span:nth-child(5){display:none}}
 @media(max-width:900px){.p28-recap-grade{grid-template-columns:1fr}.p28-recap-grade__mark strong{font-size:4.75rem}.p28-recap-grade__summary{grid-template-columns:1fr}}
 @media(max-width:650px){.p28-recap{font-size:16px}.p28-recap-hero h1{font-size:2.25rem}.p28-recap-actions{grid-template-columns:1fr 1fr}.p28-recap-actions .is-primary{grid-column:auto}.p28-recap-grade{padding:18px}.p28-recap-grade__categories{grid-template-columns:1fr 1fr}.p28-recap-grade__categories strong{font-size:1.75rem}.p28-recap-class__grid article{grid-template-columns:64px 44px minmax(0,1fr)}.p28-recap-player h3{font-size:1.15rem}.p28-recap-table{overflow-x:hidden}.p28-recap-table__row{grid-template-columns:56px minmax(0,1fr) 52px;gap:8px}.p28-recap-table__row>div{min-width:0}.p28-recap-table__row>div span b,.p28-recap-table__row>div span small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p28-recap-export-menu>div{left:0;right:auto}}
+@media(max-width:650px){.p28-pick-explanation>div{grid-template-columns:1fr}}
+
+/* V25.5: evidence status beside the class grade (provisional vs fully supported). */
+.p28-recap-status{display:inline-block;justify-self:center;margin-top:8px;padding:3px 10px;border:1px solid rgba(245,181,68,.45);border-radius:999px;color:#f5b544;font-size:.72rem;font-style:normal;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.p28-recap-status--supported{border-color:rgba(84,201,140,.5);color:#6fd6a0}
+/* V25.5 grade colors by letter band (after the BETA-07D polish rules so they take precedence). */
+.p28-recap{--grade-a:#3cc47f;--grade-b:#9bd35f;--grade-c:#e6b54a;--grade-d:#ee8a3c;--grade-f:#ef5b52}
+.p28-recap-grade__mark strong[data-grade-tone=a],.p28-recap-pick-grade dd[data-grade-tone=a]{color:var(--grade-a)}
+.p28-recap-grade__mark strong[data-grade-tone=b],.p28-recap-pick-grade dd[data-grade-tone=b]{color:var(--grade-b)}
+.p28-recap-grade__mark strong[data-grade-tone=c],.p28-recap-pick-grade dd[data-grade-tone=c]{color:var(--grade-c)}
+.p28-recap-grade__mark strong[data-grade-tone=d],.p28-recap-pick-grade dd[data-grade-tone=d]{color:var(--grade-d)}
+.p28-recap-grade__mark strong[data-grade-tone=f],.p28-recap-pick-grade dd[data-grade-tone=f]{color:var(--grade-f)}
+.p28-recap .p28-recap-class .p28-recap-pick-grade dd[data-grade-tone=a]{color:var(--grade-a)}
+.p28-recap .p28-recap-class .p28-recap-pick-grade dd[data-grade-tone=b]{color:var(--grade-b)}
+.p28-recap .p28-recap-class .p28-recap-pick-grade dd[data-grade-tone=c]{color:var(--grade-c)}
+.p28-recap .p28-recap-class .p28-recap-pick-grade dd[data-grade-tone=d]{color:var(--grade-d)}
+.p28-recap .p28-recap-class .p28-recap-pick-grade dd[data-grade-tone=f]{color:var(--grade-f)}
+.p28-recap-meter[data-grade-tone] b{background:var(--meter-tone)}
+.p28-recap-meter[data-grade-tone=a]{--meter-tone:var(--grade-a)}.p28-recap-meter[data-grade-tone=b]{--meter-tone:var(--grade-b)}.p28-recap-meter[data-grade-tone=c]{--meter-tone:var(--grade-c)}.p28-recap-meter[data-grade-tone=d]{--meter-tone:var(--grade-d)}.p28-recap-meter[data-grade-tone=f]{--meter-tone:var(--grade-f)}
