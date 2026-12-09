@@ -1,8 +1,12 @@
 name: Weekly Draft Order Refresh
 
 on:
-  # Automatic schedule is intentionally added only after manual production
-  # acceptance. Until then this registered workflow is dispatch-only.
+  # GitHub schedules are UTC-only. These paired triggers plus the Eastern
+  # offset guard below produce exactly one Tuesday 10:00 AM America/New_York
+  # run in both daylight and standard time.
+  schedule:
+    - cron: "0 14 * * 2"
+    - cron: "0 15 * * 2"
   workflow_dispatch:
     inputs:
       season:
@@ -30,17 +34,42 @@ jobs:
       run:
         working-directory: frontend
     steps:
+      - name: Enforce the single Eastern schedule window
+        id: schedule_gate
+        shell: bash
+        working-directory: .
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          run=false
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            run=true
+          else
+            eastern_offset="$(TZ=America/New_York date +%z)"
+            if [[ "$EVENT_SCHEDULE" == "0 14 * * 2" && "$eastern_offset" == "-0400" ]]; then
+              run=true
+            elif [[ "$EVENT_SCHEDULE" == "0 15 * * 2" && "$eastern_offset" == "-0500" ]]; then
+              run=true
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "event=$EVENT_NAME schedule=$EVENT_SCHEDULE run=$run"
+
       - name: Checkout default branch
+        if: steps.schedule_gate.outputs.run == 'true'
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
 
       - name: Configure Node.js
+        if: steps.schedule_gate.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Recompute and validate draft order
+        if: steps.schedule_gate.outputs.run == 'true'
         shell: bash
         env:
           SEASON: ${{ inputs.season }}
@@ -54,7 +83,7 @@ jobs:
           node scripts/validateDraftOrderSnapshot.mjs
 
       - name: Commit validated publication
-        if: inputs.publish == true
+        if: steps.schedule_gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.publish == true)
         shell: bash
         run: |
           FILE=src/data/footballIntelligence/nfl/draftOrder/CurrentDynamicDraftOrderSnapshot.js
