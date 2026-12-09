@@ -1,0 +1,39 @@
+LBHT MDS weekly draft-order production activation manifest
+Date: 2026-12-08 America/New_York
+
+APPLICATION_BASELINE  156118dda1ac1e7c4ff74f1881ee33b2012deeb8
+APPLICATION_RELEASE   851c1638635936628d33a0e1eb22ebf5725058fe
+DEFAULT_REGISTRATION  5c44033e85565e84b5752d9c6546332826aee4ab
+DEFAULT_ACTIVATION    f1f3ffb3c4ffe8bf3890d7df7ca45ad2ee699443
+RENDER_DEPLOY         dep-dccamdt9fdbs73fbqo90
+SNAPSHOT              2027-2026-12-07
+PREVIEW_RUN           48202297391 success
+PUBLISH_RUN           48202374628 success
+
+SHA-256  PATH / ARTIFACT
+EDA85AD12BF41A090DE78E82C2C1ED04F74E4D8CD40C2364D70A15ED1E7C2F9E  .github/workflows/draft-order-weekly-refresh.yml (default branch activation)
+73705F82E9A1848355592EBA4C98453F45239E8A8A75F4BFA064F4AB28DF6F98  backend/apps/draft_order_source.py
+89EDA05E7AE804CB1133F04FDBA0656483B4815AD0321B6365562D939E72A2C0  backend/scripts/verify_weekly_draft_order_refresh.py
+F35DDF5834539250C78C35067A278C0A0BCEA38BCAA495C4293D4C6D90F36FD1  frontend/scripts/updateDraftOrderSnapshot.mjs
+722E6D56231C82B0A936B63836799C50D8F6DDD12DF8E36371C073CCD3E5284B  frontend/scripts/validateDraftOrderSnapshot.mjs
+124957FE4953EFBF78CC5E45CB32CC6CD67664A93801D12E7F0C928AF65181F0  frontend/src/data/footballIntelligence/nfl/draftOrder/CurrentDynamicDraftOrderSnapshot.js
+7A9FE2DEA391EA41D151ACD42A590B3683B8A0818C4E570E5CF1B9E236C7AD8D  frontend/src/data/footballIntelligence/nfl/draftOrder/CurrentDynamicDraftOrderSnapshot.json
+21E302D0AA3101DCB989C96012CCB8255DEBF6845FA62E158F965000F1F5C86C  frontend/src/engines/draftOrder/DynamicNFLDraftOrderService.js
+4EAE77C75AC68135F644D8453ED77AFA70C483C9E620C139714696D17505D8B8  LBHT_MDS_WEEKLY_DRAFT_ORDER_CORRECTION_20261208_V1.md
+7DC425423AE02A43941675A7FB49BFE53B48AD95D4AFE94EFD90589EAF368552  LBHT_MDS_MASTER_CONTINUITY_20261208-V57.md
+B516A054C805FC6CDE58F1357E9CF53D988A3B5F6BF0DD6D8201BC9962677621  LBHT_MDS_WEEKLY_DRAFT_ORDER_CANONICAL_HANDOFF_20261208_V1.md
+
+VALIDATION
+- Manual preview and publication: PASS.
+- Raw canonical snapshot HTTP 200: PASS.
+- Render exact commit deployment and health: PASS.
+- Backend REMOTE canonical read-back: PASS.
+- Production homepage: PASS.
+- Owner-controlled one-round draft 154: PASS 32/32.
+- Owner-controlled seven-round draft 157: PASS 257/257.
+- Existing saved draft 141 read-back: PASS.
+- Responsive 430 x 849 Results rendering: PASS.
+- Schedule gate matrix: PASS 6/6.
+
+OUTSTANDING
+- First actual scheduled Tuesday execution and notification routing remain an operational follow-up.
