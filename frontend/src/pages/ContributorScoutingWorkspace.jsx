@@ -8,6 +8,30 @@ import { TUTORIAL_IDS } from "../components/tutorial/tutorialPreferences.js";
 import { useTutorial } from "../components/tutorial/useTutorial.js";
 import { REPORT_SECTIONS, STUDIO_FILTERS, STUDIO_STATUS, positionTraitGuide, reportCompleteness } from "../components/scouting/scoutingReportGuide.js";
 
+// Maintenance RC: guided onboarding for new contributors. Shown until the contributor has sent a report
+// for review (or hides it). It only points at the page; it never changes a report or an account.
+const ONBOARDING_SENT = new Set(["SUBMITTED", "PUBLISHED", "REJECTED", "UNPUBLISHED", "ARCHIVED"]);
+export function ContributorOnboarding({ profile, reports, onTour, onStart, tourAvailable }) {
+  const storageKey = `lbht.scouting.onboarding.hidden.${profile?.contributor?.id ?? "me"}`;
+  const [hidden, setHidden] = useState(() => { try { return window.localStorage.getItem(storageKey) === "1"; } catch { return false; } });
+  const started = reports.length > 0;
+  const sent = reports.some((row) => ONBOARDING_SENT.has(row.status));
+  if (hidden || sent) return null;
+  const hide = () => { try { window.localStorage.setItem(storageKey, "1"); } catch { /* private mode: hide for this visit only */ } setHidden(true); };
+  const hasPhoto = Boolean(profile?.contributor?.avatar_url);
+  const steps = [
+    { done: true, title: "Your analyst profile is set up", body: `You write as ${profile?.contributor?.display_name || "your analyst name"} for ${profile?.organization?.display_name || "your organization"}. ${hasPhoto ? "Your photo appears on published reports." : "Your photo and your organization's logo are added by LBHT editors: send them to your editor if they're missing."}` },
+    { done: false, title: "Learn the report format", body: "A complete report has a summary, strengths, and weaknesses and development areas. Position traits, football IQ, athletic profile, NFL projection and scheme fit make it stronger.", action: tourAvailable ? ["Take the two-minute tour", onTour] : null },
+    { done: started, title: "Start your first report", body: "Choose a prospect from the LBHT prospect list, give the report a title and save a draft whenever you like. Drafts are private to you.", action: started ? null : ["Start a report", onStart] },
+    { done: sent, title: "Send it for review", body: "When the checklist is complete, submit it. An LBHT editor reads every report; they may return it with a note asking for changes before it's published." },
+    { done: false, title: "Publication", body: "Published reports appear on the prospect's Prospect Intelligence page with your name, photo, organization, evaluation date and your grade. Your grade is always shown as your own opinion, never as an LBHT evaluation." },
+  ];
+  return <section className="lbht-onboarding" aria-labelledby="lbht-onboarding-heading">
+    <header><h2 id="lbht-onboarding-heading">Getting started</h2><button type="button" onClick={hide}>Hide</button></header>
+    <ol>{steps.map((step) => <li key={step.title} className={step.done ? "is-done" : ""}><span aria-hidden="true">{step.done ? "✓" : ""}</span><div><b>{step.title}{step.done ? <span className="lbht-visually-hidden"> (done)</span> : null}</b><p>{step.body}</p>{step.action ? <button type="button" className="is-primary" onClick={step.action[1]}>{step.action[0]}</button> : null}</div></li>)}</ol>
+  </section>;
+}
+
 // BETA-06F-E designated scouting contributor workspace; BETA-10 Package D "Contributor Studio".
 // All permissions are enforced by the backend (/contributor/scouting/*); this page only reflects
 // what the server allows. Contributors never publish, archive or feature: those stay editorial.
@@ -193,6 +217,7 @@ export default function ContributorScoutingWorkspace() {
         </div>
       </header>
       {notice ? <p role="status" className="lbht-scouting-notice">{notice}</p> : null}
+      <ContributorOnboarding profile={profile} reports={reports} onTour={() => { setPromptDismissed(true); setTourOpen(true); }} onStart={() => { reset(); scrollToEditor(); }} tourAvailable={tutorial.available} />
       {returnedCount ? <p className="lbht-studio-alert">{returnedCount === 1 ? "1 report was" : `${returnedCount} reports were`} returned for changes. <button type="button" onClick={() => setFilter("returned")}>Show returned</button></p> : null}
 
       <section className="lbht-studio-reports" data-tour="studio-reports" aria-labelledby="studio-reports-heading">

@@ -99,10 +99,24 @@ The commands for each gate are given in the conversation at that gate.
 
 | Item | Value |
 |---|---|
-| Release commit `<C>` | (pending) |
-| Backup file / SHA-256 | (pending) |
-| Package C evidence | (pending) |
-| Render deploy ID | (pending) |
-| DB revision after G5 | (pending) |
-| Vercel deployment ID | (pending) |
-| Production verification | (pending) |
+| Release commit `<C>` | `925e76b884e08076b0d16683617e475069076d46`, pushed to `origin/release/mds-beta09-private-beta` (verified by ls-remote) |
+| Backup file / SHA-256 | `mds-production-c6e8a0b2d4f6-20261209-090458.dump` / `0F118F47C1C04D3A4AAC71A8394E76AC3030F25FC5D05212182B4BCA95CE21DF` (manifest revision `c6e8a0b2d4f6`, hash re-verified). G1 Inspect PASS; G2 Rehearse PASS on `lbht_prod_rehearsal_20261209090602`: 14 release tables, protected content unchanged, 1,422 outside-scope catalog entries matched, 101 restore messages all Supabase-specific skips |
+| Package C evidence | G3 PASS: 446 → 448, inserted 2, package refs present 2, protected fingerprints and security boundary unchanged, canonical FIE unchanged. `D:\LBHT\MDS Production Backups\V255-packagec-20261209-091031\activate.json` (re-read and confirmed) |
+| Render deploy ID | G4: commit `925e76b`, Live; initiated 2026-12-09 09:12:49 EST, 48.7 s (deploy ID to be recorded). Verified read-only: `/health` 200; 32 teams; V57 order through Week 13 (LAC, MIA, TEN, IND→NYJ, NO; data through 2026-12-07); snapshot GET/POST 401 (previously 404); draft bootstrap READY; 448 rows / 447 runtime prospects incl. Elijah Green and Jalyn Crawford; Carter Smith the 1 known-ineligible exclusion |
+| DB revision after G5 | `e3a9c5d7f1b8` (owner Migrate PASS): `draft_evaluation_snapshots` created; protected contents unchanged; 1,547 outside-scope catalog entries unchanged; 14 release tables; 21 MDS tables closed to Data API roles; 161 drafts and 11,742 selections preserved. Post-G5 read-back: V57 order unchanged (2027-2026-12-07, Through Week 13) |
+| Vercel deployment ID | `dpl_B33E4zNNxDAQLGFvGtTWhsJ5xBeQ` (READY, target production, meta lbhtCommit `925e76b`, lbhtManifest V25.5, created 2026-12-09 09:20:12 EST); URL `lbht-qfbnofesr-lbhtshow-ops-projects.vercel.app`; aliases draft.lbhtshow.com, lbht-mds.vercel.app, lbht-mds-lbhtshow-ops-projects.vercel.app. Evidence `D:\LBHT\MDS Production Backups\R9C-vercel-20261209-091951` |
+| Production verification | **Automated G7 PASS** (Claude, 2026-12-09): the custom domain serves entry `index-D-hQO3DI.js` (V25.3 was `index-DbWnaDb6.js`). Compiled-bundle gate over all 40 chunks: `lbht-mds-api.onrender.com` present, `-5q81` absent, sign-in project URL present, no `service_role`; the only `sb_secret_` match is the Supabase client's key-type check `startsWith("sb_secret_")`, with no key value. V25.5 markers present: engine 2.2.0, legacy 1.0.0, `evaluation-snapshot`, `data-grade-tone`, Very Fast 100 ms, Elijah Green, Jalyn Crawford. Fixture preview route absent. Homepage: 32 teams, Through Week 13, four speeds, three offer settings, no console errors. Contributor reports read 200. Frontend intelligence data unchanged (only a diagnostics script differs from `d021e79`). **Owner signed-in G7:** `V25_5_PRODUCTION_ACCEPTANCE.md`, pending |
+
+## 7. Player counts
+
+Production holds **446** 2027 player rows: **445** runtime-eligible prospects plus **1** retained ineligible record. That record is Carter Smith (QB, Indiana), ref `app-prospect:2027:carter-smith:source-315`. It is listed in `known_ineligible_application_refs`, so it is kept for historical drafts and excluded from the draft pool. After G3 the counts are **448** rows and **447** runtime prospects.
+
+## 8. Rollback (preserves all new user activity; restoring a backup is the last resort)
+
+| State reached | Rollback |
+|---|---|
+| G3 only | None needed. The current backend ignores the two rows. |
+| G4 (backend 925e76b, DB `c6e8a0b2d4f6`) | Render: redeploy `851c1638635936628d33a0e1eb22ebf5725058fe`. Compatible with `c6e8a0b2d4f6` and the extra rows. |
+| G5 (DB `e3a9c5d7f1b8`) with backend 925e76b | Keep the backend. If the backend itself must go back, **first** run `alembic downgrade c6e8a0b2d4f6` from the release tree, then redeploy `851c163`. The old backend refuses draft creation at `e3a9c5d7f1b8`. The downgrade drops only `draft_evaluation_snapshots`: drafts, accounts, picks, trades and grades in browsers are untouched, and Results recompute. |
+| G6 (frontend) | Vercel: promote V25.3 `dpl_DkqEAajRZsupCjhW3vxaATKGWp3V`. It works with the new backend, because it never calls the snapshot route. |
+| Data corruption only | Restore `mds-production-c6e8a0b2d4f6-20261209-090458.dump`. This loses activity after 2026-12-09 09:04 local. |

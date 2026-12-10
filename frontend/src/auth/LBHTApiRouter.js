@@ -13,6 +13,10 @@ const DRAFT_ROUTES = [
   /^\/admin\/scouting\/(?:organizations|contributors|reports)$/,
   /^\/admin\/scouting\/contributors\/[0-9]+\/account$/,
   /^\/admin\/scouting\/contributors\/designations$/,
+  // Maintenance RC: logo and analyst photo uploads, administrator member search.
+  /^\/admin\/scouting\/organizations\/[0-9]+\/logo$/,
+  /^\/admin\/scouting\/contributors\/[0-9]+\/avatar$/,
+  /^\/admin\/scouting\/members\/search$/,
   /^\/me\/scouting-roles$/,
   /^\/admin\/scouting\/reports\/[0-9]+(?:\/(?:publish|unpublish|archive|reject|evidence))?$/,
   /^\/admin\/scouting\/evidence\/[0-9]+\/(?:qualify|withdraw)$/,

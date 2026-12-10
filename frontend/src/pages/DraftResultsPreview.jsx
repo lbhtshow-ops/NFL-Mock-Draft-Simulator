@@ -9,6 +9,7 @@ const RANK_OFFSETS = [-6, 9, 0, -14, 3, null, -2];
 
 export default function DraftResultsPreview() {
   const selections = draftResultsFixture.view?.history || [];
+  const partialCoverage = new URLSearchParams(globalThis.location?.search || "").get("coverage") === "partial";
   const team = { id: "fixture-team-alpha", name: "Browns" };
   const longNameTeam = { id: "fixture-team-origin", name: "Washington Commanders" };
   const picks = selections.map((selection, index) => ({
@@ -21,7 +22,8 @@ export default function DraftResultsPreview() {
       position: selection.officialPosition,
       college: index === 0 ? "Ole Miss" : selection.program,
       rank: RANK_OFFSETS[index % RANK_OFFSETS.length] === null ? null : Math.max(1, selection.overallPick + RANK_OFFSETS[index % RANK_OFFSETS.length]),
-      gradingIntelligence: { talent: { authorized: true, score: 94, confidence: 88, source: "isolated visual fixture" }, schemeRoleRoster: { authorized: true, score: 91, confidence: 84, source: "isolated visual fixture" } },
+      // V25.5.1: ?coverage=partial previews the common production case (most picks without an LBHT scouting report).
+      gradingIntelligence: partialCoverage && index % 3 !== 1 ? undefined : { talent: { authorized: true, score: 94, confidence: 88, source: "isolated visual fixture" }, schemeRoleRoster: { authorized: true, score: 91, confidence: 84, source: "isolated visual fixture" } },
     },
   }));
   const boardRank = (player) => player?.rank ?? null;

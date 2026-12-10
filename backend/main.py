@@ -35,6 +35,9 @@ app = FastAPI()
 # /admin/scouting/reports/{id}/reject is not captured by the generic transition route.
 from .apps.contributor_workflow import router as contributor_workflow_router
 app.include_router(contributor_workflow_router)
+# Maintenance RC: contributor media uploads and administrator member search (routes do not overlap).
+from .apps.contributor_media import router as contributor_media_router
+app.include_router(contributor_media_router)
 
 # Set up CORS middleware to allow requests from frontend application.
 # BETA-09A: production sets LBHT_CORS_ORIGINS to the exact frontend origin

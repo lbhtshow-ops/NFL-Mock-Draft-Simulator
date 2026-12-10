@@ -68,6 +68,10 @@ const draftApi = createLBHTDraftApiClient({
   sessionAdapter,
 });
 
+// Uploaded scouting images are stored as API-relative paths (/scouting/media/<id>.webp).
+const SCOUTING_MEDIA_PATH = /^\/scouting\/media\/[0-9a-f-]{36}\.webp$/;
+export const resolveLBHTMediaUrl = (url) => (typeof url === "string" && SCOUTING_MEDIA_PATH.test(url) ? `${baseURL}${url}` : url || null);
+
 export const lbhtApi = createLBHTApiRouter({
   draftApi,
   publicApi,

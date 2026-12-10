@@ -118,3 +118,86 @@ a.lbht-help-button { text-decoration: none; font-family: inherit; font-size: .8r
   .lbht-studio-header__actions .lbht-scouting-back { flex-basis: 100%; }
 }
 .lbht-studio-editor, .lbht-studio-card, .lbht-studio-reports > h2 + .lbht-scouting-tabs { text-align: left; }
+
+/* Maintenance RC: readable typography, separate admin views, vertical review layout, image uploads,
+   member search, contributor onboarding and prominent analyst identity on published reports. */
+.p34-contributor-admin, .p34-contributor-reports { font-size: 1rem; line-height: 1.55; }
+.p34-contributor-admin label, .p34-contributor-reports h5, .lbht-scouting-preview h4 { text-transform: none; }
+.p34-contributor-admin h2 { font-size: 1.35rem; margin: 0 0 8px; }
+.lbht-admin-views { display: flex; flex-wrap: wrap; gap: 8px; width: min(1180px, 100%); margin: 0 auto 18px; padding-bottom: 12px; border-bottom: 1px solid #304050; }
+.p34-contributor-admin .lbht-admin-views button { font-size: 1rem; font-weight: 750; background: #13263a; }
+.p34-contributor-admin .lbht-admin-views button.is-active { background: #d8b66b; color: #171109; }
+.lbht-admin-views b { margin-left: 8px; padding: 0 7px; border-radius: 999px; background: #f5b544; color: #171109; font-size: .85rem; }
+.p34-contributor-admin .p34-report-list article.lbht-scouting-report { display: grid; gap: 12px; justify-content: stretch; padding: 18px 4px; }
+.p34-contributor-admin .p34-report-list article.lbht-scouting-report { text-align: left; }
+.p34-contributor-admin .p34-report-list article.lbht-scouting-report > div.lbht-scouting-reader { display: block; }
+.p34-contributor-admin .p34-report-list article.lbht-scouting-report > form.lbht-scouting-return { display: grid; }
+.lbht-scouting-report__head { display: flex; gap: 14px; align-items: flex-start; }
+.lbht-scouting-report__head h3 { font-size: 1.2rem; }
+.lbht-scouting-avatar { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid #d8b66b; }
+.lbht-scouting-report.is-reading { background: #0c1824; border-radius: 12px; padding-inline: 16px; }
+.lbht-scouting-reader { max-width: 72ch; padding: 8px 0 4px; font-size: 1.06rem; line-height: 1.7; color: #e6edf3; }
+.lbht-scouting-reader__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 18px; margin: 0 0 14px; padding: 14px; border: 1px solid #304050; border-radius: 10px; background: #0b1622; }
+.lbht-scouting-reader__facts dt { color: #9fb0c0; font-size: .85rem; }
+.lbht-scouting-reader__facts dd { margin: 2px 0 0; font-weight: 700; }
+.lbht-scouting-reader h4 { margin: 22px 0 6px; color: #e5c985; font-size: 1.1rem; }
+.lbht-scouting-reader p { margin: 0 0 12px; white-space: pre-wrap; }
+.lbht-scouting-analyst { align-items: flex-start; text-align: left; }
+.lbht-scouting-analysts > h2, .lbht-scouting-analysts > p { text-align: left; }
+.lbht-scouting-analyst__identity { flex: 1 1 220px; }
+.lbht-image-field { flex: 1 1 300px; }
+.lbht-image-field__label { display: block; margin-bottom: 6px; color: #c4d0da; font-weight: 700; }
+.lbht-image-field__body { display: flex; gap: 14px; align-items: flex-start; }
+.lbht-image-field__preview { display: grid; place-items: center; flex: none; width: 96px; height: 96px; border: 1px dashed #405366; border-radius: 10px; background: #fff; color: #5d6670; font-size: .85rem; overflow: hidden; }
+.lbht-image-field.is-avatar .lbht-image-field__preview { border-radius: 50%; background: #07131f; color: #9fb0c0; }
+.lbht-image-field__preview img { width: 100%; height: 100%; object-fit: contain; }
+.lbht-image-field.is-avatar .lbht-image-field__preview img { object-fit: cover; }
+.lbht-image-field__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lbht-image-field__actions p, .lbht-image-field__actions small { flex: 1 1 100%; margin: 0; color: #9fb0c0; }
+.p34-contributor-admin .lbht-image-field__actions button.is-primary { background: #d8b66b; color: #171109; font-weight: 850; }
+.lbht-image-field__error { color: #ff9b8a; }
+.lbht-member-link { flex: 1 1 340px; }
+.p34-contributor-admin .lbht-member-link form { padding: 0; border: 0; background: none; }
+.lbht-member-link__search { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.lbht-member-link__search label { flex: 1 1 240px; margin: 0; }
+.lbht-member-link__results { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.lbht-member-link__results li { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid #304050; border-radius: 8px; background: #0b1622; }
+.lbht-member-link__results li div { display: grid; }
+.lbht-member-link__results li span { color: #9fb0c0; overflow-wrap: anywhere; }
+.lbht-member-link__results em { color: #9fb0c0; }
+.p34-contributor-admin .lbht-member-link__results button.is-primary { background: #d8b66b; color: #171109; font-weight: 850; }
+.lbht-member-link__manual summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: #8cc8ff; }
+.lbht-member-link__manual form { display: flex; flex-wrap: wrap; gap: 8px; }
+.lbht-member-link__manual input { flex: 1 1 260px; }
+.lbht-member-link.is-linked { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lbht-onboarding { width: min(1180px, 100%); margin: 0 auto 22px; padding: 18px 20px; border: 1px solid rgba(216, 182, 107, .35); border-radius: 14px; background: #101c28; }
+.lbht-onboarding > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lbht-onboarding ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.lbht-onboarding li { display: flex; gap: 12px; align-items: flex-start; }
+.lbht-onboarding li > span { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 2px solid #5d6670; border-radius: 50%; color: #071019; font-weight: 900; }
+.lbht-onboarding li.is-done > span { border-color: #6fd39b; background: #6fd39b; }
+.lbht-onboarding li p { margin: 2px 0 8px; color: #c4d0da; }
+.p34-contributor-admin .lbht-onboarding button.is-primary { background: #d8b66b; color: #171109; font-weight: 850; }
+.lbht-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.p34-contributor-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.p34-contributor-avatar { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid #d8b66b; }
+.p34-contributor-avatar.is-initials { display: grid; place-items: center; background: #203448; color: #e5c985; font-weight: 850; font-size: 1.2rem; }
+.p34-contributor-identity__text { display: grid; gap: 2px; flex: 1 1 200px; }
+.p34-contributor-identity__text > b { font-size: 1.15rem; color: #fff; }
+.p34-contributor-org { display: inline-flex; align-items: center; gap: 8px; color: #c4d0da; font-weight: 650; }
+.p34-contributor-org img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; background: #fff; }
+.p34-contributor-identity .p34-contributor-date { color: #aab8c5; font-size: .95rem; }
+.p34-contributor-grade-badge { display: grid; justify-items: center; min-width: 110px; padding: 8px 12px; border: 1px solid #d8b66b; border-radius: 10px; background: #0b1622; text-align: center; }
+.p34-contributor-grade-badge small { color: #aab8c5; font-size: .78rem; }
+.p34-contributor-grade-badge strong { color: #e8d6ac; font-size: 1.35rem; line-height: 1.2; }
+.p34-contributor-grade-badge span { color: #aab8c5; font-size: .8rem; }
+.p34-contributor-identity em { color: #d8b66b; font-weight: 750; }
+.p34-contributor-reports > article h4 { font-size: 1.2rem; margin: 12px 0 6px; }
+.p34-contributor-reports > article p { line-height: 1.65; }
+.p34-contributor-reports .p34-contributor-grade { color: #9fb0c0; font-size: .92rem; }
+
+/* Onboarding acceptance (desktop + 375 px): a checklist reads left-aligned (App.css centres text by default), and
+   its buttons meet a 40 px touch target. */
+.lbht-onboarding, .lbht-onboarding li, .lbht-onboarding li > div { text-align: left; }
+.lbht-onboarding button { min-height: 40px; padding: 8px 14px; }
+@media (max-width: 600px) { .lbht-onboarding li > div > button { width: 100%; } }

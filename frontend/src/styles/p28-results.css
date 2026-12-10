@@ -78,3 +78,31 @@
 .p28-recap .p28-recap-class .p28-recap-pick-grade dd[data-grade-tone=f]{color:var(--grade-f)}
 .p28-recap-meter[data-grade-tone] b{background:var(--meter-tone)}
 .p28-recap-meter[data-grade-tone=a]{--meter-tone:var(--grade-a)}.p28-recap-meter[data-grade-tone=b]{--meter-tone:var(--grade-b)}.p28-recap-meter[data-grade-tone=c]{--meter-tone:var(--grade-c)}.p28-recap-meter[data-grade-tone=d]{--meter-tone:var(--grade-d)}.p28-recap-meter[data-grade-tone=f]{--meter-tone:var(--grade-f)}
+/* V25.5.1 Draft Recap readability: larger explanation text; plain-language reasons first; technical detail optional. */
+.p28-pick-explanation{padding-top:12px}
+.p28-pick-explanation summary{font-size:1rem;line-height:1.4}
+.p28-pick-explanation>.p28-pick-explanation__body{display:block;margin-top:12px;text-align:left}
+.p28-pick-reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.p28-pick-reasons li{padding:12px 14px;border-radius:10px;background:#0b1927}
+.p28-pick-reasons li>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.p28-pick-reasons strong{font-size:1rem;color:#eef4fa}
+.p28-pick-reasons__verdict{font-size:.94rem;font-weight:850;color:#c4d0dc}
+.p28-pick-reasons__verdict[data-grade-tone=a]{color:var(--grade-a)}.p28-pick-reasons__verdict[data-grade-tone=b]{color:var(--grade-b)}.p28-pick-reasons__verdict[data-grade-tone=c]{color:var(--grade-c)}.p28-pick-reasons__verdict[data-grade-tone=d]{color:var(--grade-d)}.p28-pick-reasons__verdict[data-grade-tone=f]{color:var(--grade-f)}
+.p28-pick-reasons p{margin:6px 0 0;font-size:1rem;line-height:1.5;color:#d3dde7}
+.p28-pick-coverage{margin:12px 0 0;padding:12px 14px;border-left:3px solid #f5b544;border-radius:0 10px 10px 0;background:rgba(245,181,68,.07);font-size:1rem;line-height:1.5;color:#e6edf4}
+.p28-pick-technical,.p28-recap-method__technical{margin-top:12px}
+.p28-pick-technical summary,.p28-recap-method__technical summary{cursor:pointer;color:#9fb0c0;font-size:.9rem;font-weight:750}
+.p28-pick-technical>div,.p28-recap-method__technical>div{display:grid;gap:8px;margin-top:10px;padding:12px 14px;border:1px solid rgba(153,184,216,.16);border-radius:10px;font-size:.9rem;line-height:1.5;color:#b5c3d2}
+.p28-pick-technical p,.p28-recap-method__technical p{margin:0}
+.p28-pick-technical dl{display:grid;gap:6px;margin:0}
+.p28-pick-technical dl div{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:4px 12px;min-width:0}
+.p28-pick-technical dt{color:#c4d0dc;font-size:.88rem;letter-spacing:0;text-transform:none}
+.p28-pick-technical dd{margin:0;font-size:.88rem}
+.p28-pick-technical dd small{display:block;color:#8fa2b5;font-size:.84rem}
+.p28-recap-coverage{text-align:left;margin:10px 0 0;padding:10px 14px;border-left:3px solid #f5b544;border-radius:0 10px 10px 0;background:rgba(245,181,68,.07);color:#e6edf4 !important;font-size:1rem;line-height:1.5}
+.p28-recap-method{font-size:1rem}
+.p28-recap-method summary{font-size:1rem}
+.p28-recap-method__content p,.p28-recap-method__categories dd{font-size:1rem}
+.p28-recap-method .p28-recap-limitation{font-size:.94rem;color:#c4d0dc}
+.p28-recap-class .p28-pick-technical dl{display:grid;gap:6px}
+@media(max-width:650px){.p28-pick-reasons{grid-template-columns:1fr}.p28-pick-technical dl div{grid-template-columns:1fr}}

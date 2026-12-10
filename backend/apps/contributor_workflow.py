@@ -214,7 +214,7 @@ def reject_submitted_report(report_id: int, payload: ReviewDecisionWrite, db: Se
 def contributor_profile(context=Depends(require_designated_contributor)):
     _, contributor, organization = context
     return {
-        "contributor": {"id": contributor.id, "display_name": contributor.display_name},
+        "contributor": {"id": contributor.id, "display_name": contributor.display_name, "avatar_url": contributor.avatar_url},
         "organization": {"id": organization.id, "display_name": organization.display_name, "logo_url": organization.logo_url},
     }
 
