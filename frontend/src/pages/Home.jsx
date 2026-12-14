@@ -258,12 +258,14 @@ const handleResetSettings = () => {
                 // not a sign-in failure, so the member session is kept.
                 setError("The simulator could not verify your account right now. You are still signed in; try again in a moment.");
             } else if (err?.response?.status === 403) {
-                setError("This LBHT account is not authorized for the restricted private beta.");
+                setError("This LBHT account doesn't have access to the private beta yet.");
             } else if (err?.response?.status === 401) {
                 setMemberSession(null);
                 setError("Your LBHT session has expired. Sign in again.");
             } else {
-                setError(detail ? `Failed to create mock draft: ${detail}` : "Failed to create mock draft.");
+                // The server's detail is kept for support in the console, not shown to members.
+                if (detail) console.error("Mock draft creation failed:", detail);
+                setError("We couldn't start your mock draft. Please try again.");
             }
         } finally {
             setLoading(false);

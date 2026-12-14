@@ -142,10 +142,9 @@ function buildRuntimeItems({ draft, currentTeam, currentPick, cpuDecision, fieAp
       id: `decision-${currentPick?.id || recommendation.playerId || recommendation.name}`,
       type: DRAFT_WIRE_ITEM_TYPES.LEAGUE_INTEL,
       priority: 25,
-      headline: `${recommendation.name} topped ${possessive} Draft Intelligence board.`,
-      detail: Number.isFinite(recommendation.confidence)
-        ? `${cpuDecision?.execution?.classification || "UNCLASSIFIED"} · Decision confidence ${recommendation.confidence}% · ${recommendation.position || "Prospect"}`
-        : `${cpuDecision?.execution?.classification || "UNCLASSIFIED"} · ${recommendation.position || "Prospect"} · Draft Intelligence decision support`,
+      // V25.6 RC2: member-facing wording. Decision classification codes and confidence stay in the decision trace.
+      headline: `${recommendation.name} was the top prospect on ${possessive} draft board.`,
+      detail: recommendation.position || "Prospect",
     });
   }
 

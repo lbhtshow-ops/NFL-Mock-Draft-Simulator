@@ -42,6 +42,21 @@ import { buildPositionFilterOptions, prospectMatchesPositionFilter } from "../en
 // reloaded from the saved draft instead of retrying.
 const isStaleDraftConflict = (err) => err?.response?.status === 409 && /pick already made/i.test(String(err?.response?.data?.detail || ""));
 const STALE_DRAFT_NOTICE = { kind: "rejected", title: "Draft updated elsewhere", message: "This draft was updated in another tab or window. Reload the saved draft to continue." };
+// V25.6 RC2: a member selection whose outcome is unknown (no response, a lost response, a server error or a timeout).
+// The saved draft is authoritative, so the draft is locked through the existing recovery state until it is reloaded;
+// the selection is never resubmitted automatically. The notice stays until dismissed.
+const SELECTION_UNCERTAIN_NOTICE = { kind: "warning", title: "Selection not confirmed", message: "We couldn't confirm whether your selection was saved. Reload your draft to check your picks before continuing.", persistent: true };
+const RECOVERY_REQUIRED_NOTICE = { kind: "warning", title: "Refresh required", message: "Reload your draft to check your picks before continuing.", persistent: true };
+// Confirmed rejection only for refusals the MDS API raises before its single commit on PUT /mock_draft_picks:
+// 401/403 (member authorization), 404 (pick not found), 409 (pick or prospect already taken) and 422 (validation),
+// each answered with the API's own error body. Any other status, or a 4xx without that body (for example from an
+// intermediary), is treated as an uncertain outcome. A 409 "pick already made" is handled first as a stale draft.
+const CONFIRMED_REJECTION_STATUSES = new Set([401, 403, 404, 409, 422]);
+const isConfirmedSelectionRejection = (err) => {
+  const status = Number(err?.response?.status);
+  const detail = err?.response?.data?.detail;
+  return CONFIRMED_REJECTION_STATUSES.has(status) && (typeof detail === "string" || Array.isArray(detail));
+};
 const pauseStorageKey = (draftId) => `lbht-draft-paused:${draftId}`;
 function readPersistedPause(draftId) {
   try { return window.sessionStorage.getItem(pauseStorageKey(draftId)) === "true"; } catch { return false; }
@@ -1116,7 +1131,7 @@ setPlayers(draftablePlayers);
 
     // Load draft data if not already loaded
     useEffect(() => {
-      if (!tradeNotice) return undefined;
+      if (!tradeNotice || tradeNotice.persistent) return undefined;
       const timeout = window.setTimeout(() => setTradeNotice(null), 5000);
       return () => window.clearTimeout(timeout);
     }, [tradeNotice]);
@@ -1144,8 +1159,12 @@ setPlayers(draftablePlayers);
             return;
         }
 
+        if (draftRecoveryRequiredRef.current) {
+            // Repeated attempts while the saved draft is unreconciled are refused, with the reason shown.
+            setTradeNotice(RECOVERY_REQUIRED_NOTICE);
+            return;
+        }
         if (
-            draftRecoveryRequiredRef.current ||
             draftRecoveryRef.current ||
             manualSelectionRef.current ||
             tradeExecutionRef.current ||
@@ -1191,14 +1210,17 @@ setPlayers(draftablePlayers);
                 // Backend is authoritative: remove the prospect from this session's board
                 // so it cannot be chosen again. The pick was not recorded.
                 setPlayers((prevPlayers) => prevPlayers.filter((player) => player.id !== selectedPlayer.id));
-                setTradeNotice({ kind: "rejected", title: "Prospect not available", message: `${selectedPlayer.name} is not authorized for this draft and was removed from the board. Choose another prospect.` });
-            } else if (err?.code === "SELECTION_TIMEOUT") {
-                // The request may still land; a reload reconciles with the saved draft.
+                setTradeNotice({ kind: "rejected", title: "Prospect not available", message: `${selectedPlayer.name} isn't available in this draft and was removed from the board. Choose another prospect.` });
+            } else if (isConfirmedSelectionRejection(err)) {
+                // Confirmed by the server: the selection was refused and nothing was saved.
+                setTradeNotice({ kind: "rejected", title: "Selection not saved", message: "The selection was not recorded. Your clock was held while it was sent; choose again." });
+            } else {
+                // Timeout, lost response, network failure or server error: the request may have been saved.
+                // Reuse the existing recovery lock; a reload reconciles with the saved draft.
                 draftRecoveryRequiredRef.current = true;
                 setPaused(true);
-                setTradeNotice({ kind: "warning", title: "Selection not confirmed", message: "The server did not confirm this selection in time. The draft is paused and your clock was not charged; reload the draft to continue." });
-            } else {
-                setTradeNotice({ kind: "rejected", title: "Selection not saved", message: "The selection was not recorded. Your clock was held while it was sent; choose again." });
+                runtimeDiagnostics.record("USER_SELECTION_OUTCOME_UNCERTAIN", { pickId: currentPick.id, status: err?.response?.status ?? null, code: err?.code || null });
+                setTradeNotice(SELECTION_UNCERTAIN_NOTICE);
             }
         } finally {
             manualSelectionRef.current = false;
@@ -1561,7 +1583,7 @@ setPlayers(draftablePlayers);
                 setTradeNotice({
                   kind: "rejected",
                   title: "CPU selection unavailable",
-                  message: "No executable prospect was returned. Draft paused; no unauthorized selection was made."
+                  message: "The CPU couldn't make this pick. No player was selected and the draft is paused. Press Resume to try again."
                 });
                 return;
             }
@@ -1573,7 +1595,7 @@ setPlayers(draftablePlayers);
                 setTradeNotice({
                   kind: "rejected",
                   title: "CPU selection blocked",
-                  message: "Prospect eligibility validation failed. Draft paused without making a selection."
+                  message: "The CPU chose a player who isn't eligible in this draft. No player was selected and the draft is paused. Press Resume to try again."
                 });
                 return;
             }
@@ -1606,8 +1628,8 @@ setPlayers(draftablePlayers);
                   kind: "rejected",
                   title: "CPU selection not saved",
                   message: notAuthorized
-                    ? "The backend rejected repeated CPU selections as not authorized. Draft paused; reload the draft to refresh the authorized prospect pool."
-                    : "The backend did not confirm this selection. Draft paused for recovery."
+                    ? "The CPU kept choosing players who aren't available in this draft. No player was selected and the draft is paused. Reload the draft to refresh the available players."
+                    : "We couldn't confirm whether this pick was saved. The draft is paused. Reload the draft and check your saved picks before continuing."
                 });
                 return;
             }
@@ -1644,11 +1666,7 @@ setPlayers(draftablePlayers);
     // so the CPU cannot move the target while the confirmation is open.
     const initiateUndoPick = () => {
         if (draftRecoveryRequiredRef.current) {
-            setTradeNotice({
-                kind: "warning",
-                title: "Refresh required",
-                message: "Reload the saved draft before continuing."
-            });
+            setTradeNotice(RECOVERY_REQUIRED_NOTICE);
             return;
         }
 
@@ -1775,7 +1793,7 @@ setPlayers(draftablePlayers);
             setTradeNotice({
                 kind: "success",
                 title: "Selection undone",
-                message: "The selection was reversed and ownership was preserved. Resume when ready."
+                message: "The pick was undone. Resume when you're ready."
             });
         } catch (error) {
             draftRecoveryRequiredRef.current = true;
@@ -2254,8 +2272,8 @@ const picksDataFromIds = (pickIds) =>
         recordTradeDiagnostic("VALIDATION_REJECTED", { reason: "UNPERSISTED_ASSET", selectedIds });
         setTradeNotice({
           kind: "warning",
-          title: "Unsupported trade assets",
-          message: "One or more selected assets are not backed by this saved draft session."
+          title: "Pick not available",
+          message: "One or more of these picks isn't part of this draft. Choose different picks."
         });
         return;
       }
@@ -2370,7 +2388,7 @@ const picksDataFromIds = (pickIds) =>
       const prolongedTradeTimer = window.setTimeout(() => setTradeNotice({
         kind: "warning",
         title: "Saving trade",
-        message: "Saving ownership changes to the draft is taking longer than usual."
+        message: "Saving the trade is taking longer than usual."
       }), ACCESS_TOKEN_TIMEOUT_MS);
       const transactionUid = window.crypto?.randomUUID?.() || `trade-${draftId}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
       const requestBody = {
@@ -2458,7 +2476,7 @@ const picksDataFromIds = (pickIds) =>
         if (announceTrade) setTradeNotice({
           kind: "success",
           title: "Trade saved",
-          message: "Draft-pick ownership was saved successfully."
+          message: "The picks have changed hands."
         });
         if (announceTrade) p32QueueAudio(
           tradeSoundRef.current,
@@ -2474,7 +2492,7 @@ const picksDataFromIds = (pickIds) =>
         setTradeNotice({
           kind: "rejected",
           title: "Trade not completed",
-          message: error?.response?.data?.detail || "The atomic ownership update was not committed. Export the trade diagnostic for review."
+          message: "We couldn't confirm whether this trade was saved. The draft is paused. Reload the draft and check which team owns each pick before continuing."
         });
         setPaused(true);
         draftRecoveryRequiredRef.current = true;
@@ -2634,15 +2652,13 @@ const picksDataFromIds = (pickIds) =>
         setTradeNotice({
           kind: "success",
           title: "Draft restarted",
-          message: "All selections were cleared and initial session ownership was restored atomically."
+          message: "All picks were cleared and every team has its original picks back."
         });
       } catch (error) {
         console.error("Draft restart failed:", error);
 
         alert(
-          "Restart was not fully confirmed: " +
-          (error instanceof Error ? error.message : String(error)) +
-          "\nNo client-side ownership reset will be attempted. Reload the saved backend state before continuing."
+          "The draft restart couldn't be confirmed. The page will reload to show your saved draft."
         );
 
         draftRecoveryRequiredRef.current = true;
@@ -2980,11 +2996,7 @@ const picksDataFromIds = (pickIds) =>
           tutorialSuspended={showTradeModal || showConfirmUndoModal || showConfirmRestartModal}
           onPause={() => {
             if (draftRecoveryRequiredRef.current) {
-              setTradeNotice({
-                kind: "warning",
-                title: "Refresh required",
-                message: "Reload the saved draft before continuing."
-              });
+              setTradeNotice(RECOVERY_REQUIRED_NOTICE);
               return;
             }
 

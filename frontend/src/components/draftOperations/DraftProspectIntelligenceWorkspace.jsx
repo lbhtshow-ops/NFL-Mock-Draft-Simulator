@@ -616,7 +616,7 @@ export default function DraftProspectIntelligenceWorkspace({ player, intelligenc
     <button type="button" className="p29-report-link" onClick={() => setActiveTab("scouting")}>View full scouting report</button>
   </section> : null;
   // Attribution, method and evaluation limits live in one expandable references section.
-  const methodNotes = [model.scouting?.basis?.note, lbht?.disclosure, model.schemeFit?.available ? "Scheme and team compatibility are inferred from the documented scouting traits, not from film study in a specific scheme." : null].filter(Boolean);
+  const methodNotes = [model.scouting?.basis?.note, lbht?.disclosure, model.schemeFit?.available ? "Scheme and team fit are based on the scouting traits in this report, not on film study of this team's scheme." : null].filter(Boolean);
   const scoutingSourceItems = model.sources.filter(item => sourceKind(item) === "scouting");
   const scoutingReferences = scoutingSourceItems.length || methodNotes.length ? <details className="p29-dossier-references"><summary>Scouting references</summary>{scoutingSourceItems.length ? <Sources items={scoutingSourceItems}/> : null}{methodNotes.map((note) => <p key={note} className="p29-dossier-empty p29-report-basis">{note}</p>)}</details> : null;
 

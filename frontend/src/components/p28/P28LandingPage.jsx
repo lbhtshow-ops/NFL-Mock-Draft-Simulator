@@ -34,9 +34,9 @@ const GETTING_STARTED_STEPS = [
 ];
 
 const CAPABILITIES = [
-  ["Composite board", "Market ranking and independent LBHT evaluation remain distinct."],
-  ["Prospect dossiers", "Position-aware evidence, traits, production and projection context."],
-  ["Team war rooms", "Roster needs, draft capital and organizational intelligence for all 32 teams."],
+  ["Big Board", "Where the draft world ranks each prospect, alongside LBHT's own scouting."],
+  ["Prospect reports", "Traits, college production and how each prospect projects to the NFL."],
+  ["Team war rooms", "Roster needs, draft capital, team tendencies and draft strategies for all 32 teams."],
   ["Seven-round control", "Pause, trade, undo, restart, save and export through 257 selections."],
 ];
 
@@ -102,7 +102,7 @@ export default function P28LandingPage({
         <div className="p28-landing-hero__copy">
           <span className="p28-landing-kicker">LBHT · 2027 Draft Operations</span>
           <h1>Build the class.<br /><em>Defend every pick.</em></h1>
-          <p>Run a complete NFL mock draft with a persistent Composite Big Board, evidence-aware prospect intelligence, 32 team war rooms and transparent CPU decision authority.</p>
+          <p>Run a complete NFL mock draft with a Big Board that stays with you, in-depth prospect scouting, war rooms for all 32 teams and CPU teams that make their own picks and trade offers.</p>
           <div className="p28-landing-hero__actions">
             <a className="p28-button p28-button--gold" href="#draft-setup">Configure a draft</a>
             <a className="p28-button p28-button--quiet" href="#lbht-member-access">{signedIn ? "Account connected" : "Member sign in"}</a>
@@ -116,10 +116,10 @@ export default function P28LandingPage({
           <div className="p28-hero-console__clock"><small>ON THE CLOCK</small><strong>1:42</strong><span>Pick 08 · Team context active</span></div>
           <div className="p28-hero-console__layout">
             <div className="p28-hero-console__board">
-              <header>COMPOSITE BIG BOARD <span>LIVE</span></header>
-              {["QB · Prospect dossier", "EDGE · Team fit", "OT · Market range", "WR · Evidence profile"].map((row, index) => <div key={row}><b>{index + 1}</b><span>{row}</span><i /></div>)}
+              <header>BIG BOARD <span>LIVE</span></header>
+              {["QB · Scouting report", "EDGE · Team fit", "OT · Projected draft range", "WR · College production"].map((row, index) => <div key={row}><b>{index + 1}</b><span>{row}</span><i /></div>)}
             </div>
-            <div className="p28-hero-console__intel"><span>WAR ROOM</span><strong>Need + value + scheme</strong><div><i /><i /><i /></div><p>Unknown evidence stays unknown.</p></div>
+            <div className="p28-hero-console__intel"><span>WAR ROOM</span><strong>Need + value + scheme</strong><div><i /><i /><i /></div><p>We never guess at missing scouting.</p></div>
           </div>
         </div>
       </section>
