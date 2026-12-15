@@ -68,12 +68,13 @@ export default function Results({ apiURL, shared = false }) {
       }).catch((error) => { console.error("Shared draft results retrieval failed", error); if (active) setStatus("error"); });
       return () => { active = false; };
     }
-    Promise.all([
+    // V25.6: a client-side refusal (for example a malformed draft URL) becomes the page's handled error state instead of an exception.
+    Promise.resolve().then(() => Promise.all([
       lbhtApi.get(`/mock_draft_picks/${draftId}`),
       lbhtApi.get(`/user_controlled_teams/${draftId}`),
       lbhtApi.get(`/mock_drafts/${draftId}`),
       lbhtApi.get(`/mock_drafts/${draftId}/transactions`),
-    ]).then(([pickResponse, teamResponse, draftResponse, transactionResponse]) => {
+    ])).then(([pickResponse, teamResponse, draftResponse, transactionResponse]) => {
       if (!active) return;
       const nextPicks = asArray(pickResponse.data, "picks").sort((a, b) => Number(a.draft_pick?.pick_number) - Number(b.draft_pick?.pick_number));
       const ids = asArray(teamResponse.data, "teams").map((entry) => entry.team_id);
@@ -126,7 +127,9 @@ export default function Results({ apiURL, shared = false }) {
     const fingerprint = evaluationFingerprint(picks);
     const remember = (evaluations) => {
       if (!durable) return;
-      lbhtApi.post(`/mock_drafts/${draftId}/evaluation-snapshot`, { evaluation_version: evaluations[0]?.version || "LBHT-DRAFT-EVALUATION-1.0.0", selection_fingerprint: fingerprint, trade_inputs: tradeInputs, evaluations })
+      // V25.6: saving the durable copy is best-effort and must never break the recap. Deferring the call turns a client-side
+      // refusal into the handled rejection below (a synchronous throw here blanked the page when a saved grade was reopened).
+      Promise.resolve().then(() => lbhtApi.post(`/mock_drafts/${draftId}/evaluation-snapshot`, { evaluation_version: evaluations[0]?.version || "LBHT-DRAFT-EVALUATION-1.0.0", selection_fingerprint: fingerprint, trade_inputs: tradeInputs, evaluations }))
         .then((response) => { const stored = response?.data; if (stored?.replayed && Array.isArray(stored.evaluations) && stored.evaluations.length) { saveEvaluationSnapshot(snapshotKey, picks, stored.evaluations, undefined, { tradeInputs }); setEvaluations(stored.evaluations); } })
         .catch(() => {});
     };

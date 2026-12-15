@@ -46,7 +46,9 @@ function IdentityImage({ pick, team = false }) {
 // BETA-07E: plain-language grading explanation. It describes the existing canonical
 // grading engine (draft value, team needs, positional roster building, trades) and
 // adds no criteria. Technical persistence notes stay in development documentation.
-const LEGACY_DRAFT_LIMITATION = "Older drafts are evaluated using the available prospect rankings and your original selections.";
+// Shown when a draft's grade was calculated on its first Results view on this device (no saved grade existed here):
+// the grade uses the grading model and prospect rankings available at that time, from the member's original selections.
+const LEGACY_DRAFT_LIMITATION = "This draft's original grade wasn't saved on this device, so it was graded the first time its results were opened here, using your original selections and the grading model and prospect rankings available then.";
 // BETA-08: category headings, icons and descriptions for "How this grade works".
 const GRADE_CATEGORIES = [
   { key: "picks", title: "Pick Quality", text: "Did you select talented players, get good value with your picks and find players who make sense for your team?", icon: <><path d="M4 18l5-6 4 3 7-9" /><path d="M15 6h5v5" /></> },
@@ -109,7 +111,7 @@ function gradeModelLabel(version) {
 }
 function readableLimitation(text) {
   const value = String(text || "");
-  if (/predates server-persisted grading|first-view evaluation/i.test(value)) return LEGACY_DRAFT_LIMITATION;
+  if (/predates server-persisted grading|first-view evaluation|older drafts are evaluated/i.test(value)) return LEGACY_DRAFT_LIMITATION;
   if (/draft-time market ranks were unavailable/i.test(value)) return "Some draft-day prospect rankings were unavailable, so those picks were graded without them instead of receiving extra credit.";
   // V25.5.1: the engine's stored limitation text, in plain football language (the stored evaluation is unchanged).
   if (/talent evaluations were unavailable/i.test(value)) return `${SCOUTING_COVERAGE_TEXT} Talent is never guessed from a player's ranking.`;
@@ -210,11 +212,13 @@ function GradeExplanation({ evaluation }) {
   const limitations = [...new Set((evaluation.limitations || []).map(readableLimitation).filter(Boolean))];
   const unmapped = unmappedLimitations(evaluation);
   const historical = Boolean(evaluation.version) && evaluation.version !== DRAFT_EVALUATION_VERSION;
+  // The current model's weights and category descriptions apply only to a grade explicitly saved with the current model.
+  const currentModel = evaluation.version === DRAFT_EVALUATION_VERSION;
   return <details className="p28-recap-method">
     <summary>How this grade works</summary>
     <div className="p28-recap-method__content">
-      {historical ? <p className="p28-recap-method__intro">This grade was saved with {gradeModelLabel(evaluation.version)}, an earlier version of LBHT's draft grading. It keeps its original method and isn't recalculated, so it may weigh your decisions differently than the current model described below.</p> : <p className="p28-recap-method__intro">Your class grade is mostly about the quality of your picks (70%), then your trades (15%), how well the class filled roster needs (10%) and future picks gained or spent (5%). Anything we can't evaluate is left out, never guessed.</p>}
-      {evaluation.version === LEGACY_V1_VERSION ? null : <dl className="p28-recap-method__categories">{GRADE_CATEGORIES.map((item) => <div key={item.key}>
+      {historical ? <p className="p28-recap-method__intro">This grade was saved with {gradeModelLabel(evaluation.version)}, an earlier version of LBHT's draft grading. It keeps its original method and isn't recalculated, so it may weigh your decisions differently than the current model.</p> : !currentModel ? <p className="p28-recap-method__intro">The grading model for this grade wasn't recorded, so its weights and method aren't described here. The grade is shown as it was saved.</p> : <p className="p28-recap-method__intro">Your class grade is mostly about the quality of your picks (70%), then your trades (15%), how well the class filled roster needs (10%) and future picks gained or spent (5%). Anything we can't evaluate is left out, never guessed.</p>}
+      {!currentModel ? null : <dl className="p28-recap-method__categories">{GRADE_CATEGORIES.map((item) => <div key={item.key}>
         <dt><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{item.icon}</svg>{item.title}</dt>
         <dd>{item.text}</dd>
       </div>)}</dl>}
@@ -329,7 +333,7 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
     </section>
 
     {primaryTeam && <section className="p28-recap-class" data-tour="recap-class">
-      <header><div><span>Your draft class</span><h2>{primaryTeam.name} Draft Class</h2><p>{primaryEvaluation?.version === LEGACY_V1_VERSION ? "This draft was graded with LBHT's original model, which graded each pick on draft value, team need and roster building." : "Each pick is graded on draft value, team need and positional value, plus LBHT scouting on talent and fit wherever a complete scouting evaluation exists. Missing scouting is never guessed."}</p>{(() => {
+      <header><div><span>Your draft class</span><h2>{primaryTeam.name} Draft Class</h2><p>{primaryEvaluation?.version === LEGACY_V1_VERSION ? "This draft was graded with LBHT's original model, which graded each pick on draft value, team need and roster building." : primaryEvaluation?.version && primaryEvaluation.version !== DRAFT_EVALUATION_VERSION ? `This draft was graded with ${gradeModelLabel(primaryEvaluation.version)}, an earlier version of LBHT's draft grading, and keeps its original method. See How this grade works.` : primaryEvaluation && !primaryEvaluation.version ? "The grading model for this draft wasn't recorded, so its method isn't described here. See How this grade works." : "Each pick is graded on draft value, team need and positional value, plus LBHT scouting on talent and fit wherever a complete scouting evaluation exists. Missing scouting is never guessed."}</p>{(() => {
         // Only grades that carry factor detail (2.x); original-model (V1) grades never used scouting reports.
         const graded = (primaryEvaluation?.selections || []).filter((item) => item.factors);
         const scouted = graded.filter((item) => item.factors?.talent?.available).length;

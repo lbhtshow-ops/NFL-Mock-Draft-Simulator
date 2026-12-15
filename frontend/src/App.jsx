@@ -8,6 +8,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
 import axios from "axios";
 import LBHTApplicationShell from "./components/layout/LBHTApplicationShell.jsx";
+import P29WorkspaceErrorBoundary from "./components/p28/P29WorkspaceErrorBoundary.jsx";
 import "./App.css";
 import "./styles/p28-foundation.css";
 
@@ -72,7 +73,7 @@ function App() {
        <Routes>
         <Route path="/" element={<Suspense fallback={<div className="p28-route-state" role="status">Preparing the simulator…</div>}><Home apiURL={apiURL} /></Suspense>} />
         <Route path="/draft/:draftId" element={<Suspense fallback={<div className="p28-route-state" role="status">Opening the Draft Operations Center…</div>}><Draft apiURL={apiURL} /></Suspense>} />
-        <Route path="/results/:draftId" element={<Suspense fallback={<div className="p28-route-state" role="status">Building the draft recap…</div>}><Results apiURL={apiURL} /></Suspense>} />
+        <Route path="/results/:draftId" element={<P29WorkspaceErrorBoundary workspace="Draft results"><Suspense fallback={<div className="p28-route-state" role="status">Building the draft recap…</div>}><Results apiURL={apiURL} /></Suspense></P29WorkspaceErrorBoundary>} />
         <Route path="/shared-results/:shareToken" element={<Suspense fallback={<div className="p28-route-state" role="status">Opening shared draft results…</div>}><Results apiURL={apiURL} shared /></Suspense>} />
         <Route path="/admin/promotions" element={<Suspense fallback={<div className="p28-route-state" role="status">Checking administrator access…</div>}><PromotionAdmin /></Suspense>} />
         <Route path="/admin/scouting" element={<Suspense fallback={<div className="p28-route-state" role="status">Checking scouting administrator access…</div>}><ContributorScoutingAdmin /></Suspense>} />
