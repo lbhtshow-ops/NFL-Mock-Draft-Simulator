@@ -18,6 +18,8 @@ import { TUTORIAL_IDS } from "../tutorial/tutorialPreferences.js";
 import { buildBoardRankMap } from "../../utils/boardRanks.js";
 import P28StillOnBoardAlert from "./P28StillOnBoardAlert.jsx";
 import P28OnDeckCue from "./P28OnDeckCue.jsx";
+import P28TurnVibration from "./P28TurnVibration.jsx";
+import { useTradedPickFlash } from "./useTradedPickFlash.js";
 import { formatBoardRange } from "../../utils/boardRangeFormat.js";
 // V25.5: speed choices come from the shared module so the draft room always matches the home page and the actual delay.
 import { STANDARD_SPEED_OPTIONS } from "../../utils/draftSpeed.js";
@@ -67,6 +69,7 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
   const completed=picks.filter(p=>p.player);
   const userTurn=Boolean(currentPick&&userControlledTeams.includes(currentPick.team?.id));
   const canDraft=userTurn&&!isSelecting&&!paused&&Boolean(currentPick);
+  const tradedPickIds=useTradedPickFlash(picks,draftMode,userControlledTeams);
   const accent=TEAM_ACCENTS[team?.name]||TEAM_ACCENTS[currentTeam?.name]||"#3d91e8";
   const available=useMemo(()=>[...filteredPlayers].sort(compareByMarketBoard),[filteredPlayers]);
   const overallMarketRanks=useMemo(()=>buildBoardRankMap(allPlayers,picks),[allPlayers,picks]);
@@ -209,8 +212,9 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
   const position=asset.pickNumber==null?"Position TBD":`Pick ${asset.pickNumber}`;
   return `Round ${round} - ${position}`;
 }).join(" · ")}</p></>:<><span>THE PICK IS IN</span><h2>{broadcastAnnouncement.team?.name} select {broadcastAnnouncement.player?.name}</h2><p>Round {broadcastAnnouncement.round} · Pick {broadcastAnnouncement.pickNumber} · {broadcastAnnouncement.player?.position} · {broadcastAnnouncement.player?.school||broadcastAnnouncement.player?.college||"College pending"}</p>{broadcastAnnouncement.evaluation?.grade||broadcastAnnouncement.analysis?<small>{broadcastAnnouncement.evaluation?.grade?`LBHT evaluation ${broadcastAnnouncement.evaluation.grade}`:broadcastAnnouncement.analysis}</small>:null}</>}</section>:null}
-    <P28StillOnBoardAlert draftId={draft?.id} players={allPlayers} picks={picks} rankMap={overallMarketRanks} currentPick={currentPick} enabled={draftMode==="broadcast"||userTurn} />
+    <P28StillOnBoardAlert draftId={draft?.id} players={allPlayers} picks={picks} rankMap={overallMarketRanks} currentPick={currentPick} enabled={draftMode==="broadcast"||userTurn} muted={soundsMuted} volume={soundVolume} />
     <P28OnDeckCue picks={picks} currentPick={currentPick} userControlledTeams={userControlledTeams} countdown={draftMode!=="express"} />
+    <P28TurnVibration pickId={currentPick?.id} userTurn={userTurn} muted={soundsMuted} />
     <header className="p28-doc-nav"><div><span>LBHT</span><strong>Draft Operations Center</strong></div>{draftRoomTour.available?<button type="button" className="lbht-help-button p28-doc-help" data-tour="help-menu" onClick={startDraftRoomTour}>Help &amp; Tutorial</button>:null}{scoutingNav.map(item=><a key={item.to} className="lbht-help-button p28-doc-help lbht-scouting-link" href={item.to} target="_blank" rel="noopener">{item.label}</a>)}<div><b>{draft?.name||"2027 Mock Draft"}</b><span>{completed.length} / {picks.length} picks · {decisionTraceCount} decision traces</span></div></header>
     <P28DraftWire wire={wire} myTeamRefs={myTeamRefs} />
     <section data-tour="current-selection" className={`p28-command-deck${r6Preview&&r6ControlsOpen?" r6-controls-open":""}`}>
@@ -224,6 +228,7 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
       currentPick={currentPick}
       userControlledTeams={userControlledTeams}
       getPickNumber={pickNumber}
+      tradedPickIds={tradedPickIds}
       onTeamSelect={id=>{
         setTeamId(id);
         setActiveTab("war");
@@ -322,7 +327,8 @@ function P32DraftTimeline({
   currentPick,
   userControlledTeams = [],
   getPickNumber,
-  onTeamSelect
+  onTeamSelect,
+  tradedPickIds = null
 }) {
   const stripRef = P32React.useRef(null);
   const currentRef = P32React.useRef(null);
@@ -463,7 +469,7 @@ function P32DraftTimeline({
               key={p.id}
               ref={active ? currentRef : null}
               type="button"
-              className={`${active ? "is-current" : ""}${userControlled ? " is-user-controlled" : ""}`}
+              className={`${active ? "is-current" : ""}${userControlled ? " is-user-controlled" : ""}${tradedPickIds?.has(p.id) ? " is-traded" : ""}`}
               aria-current={active ? "step" : undefined}
               onClick={() => onTeamSelect(p.team?.id)}
               style={{

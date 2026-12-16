@@ -8,6 +8,7 @@ import { nflTeamAbbreviation } from "../../utils/nflTeamAbbreviations.js";
 import { resolveSchoolLogo } from "../../data/schools/schoolLogos.js";
 import LBHTGuidedTour, { LBHTTourPrompt } from "../tutorial/LBHTGuidedTour.jsx";
 import { useTutorial } from "../tutorial/useTutorial.js";
+import P28DraftReplay from "./P28DraftReplay.jsx";
 // V25.5 grade colors: one tone per letter band (A green, B light green, C amber, D orange, F red).
 // Letters come from the engine; category meters use the same score bands. "Limited" and missing grades stay neutral.
 function gradeTone(grade) {
@@ -352,7 +353,7 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
         {primaryTeam ? <span className="p28-recap-team-logo"><img src={teamLogo(primaryTeam.name)} alt="" onError={(event) => { event.currentTarget.hidden = true; }} /><b>{nflTeamAbbreviation(primaryTeam)}</b></span> : <span className="p28-recap-team-logo"><b>LBHT</b></span>}
         <div><h1>{draftYear} NFL Mock Draft</h1><p>{subtitle}</p></div>
       </div>
-      <div className="p28-recap-actions" data-tour="recap-actions">{tourAvailable ? <button type="button" className="lbht-help-button" onClick={startResultsTour}>Help &amp; Tutorial</button> : null}<button onClick={onShare}>Share Draft</button><button className="is-primary" onClick={onNewDraft}>New Mock Draft</button></div>
+      <div className="p28-recap-actions" data-tour="recap-actions">{tourAvailable ? <button type="button" className="lbht-help-button" onClick={startResultsTour}>Help &amp; Tutorial</button> : null}<P28DraftReplay picks={picks} /><button onClick={onShare}>Share Draft</button><button className="is-primary" onClick={onNewDraft}>New Mock Draft</button></div>
     </section>
 
     {evaluations.map((evaluation) => <GradeCard key={evaluation.team?.id || evaluation.team?.name} evaluation={evaluation} tradeSummary={evaluation.team?.id != null ? summarizeTeamTrades({ transactions, teamId: evaluation.team.id, draftYear: draft?.year, picks, historyAvailable: tradeHistoryAvailable }) : null} />)}

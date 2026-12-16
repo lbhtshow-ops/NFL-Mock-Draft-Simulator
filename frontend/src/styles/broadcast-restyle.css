@@ -1007,3 +1007,117 @@ html body .ltw-overlay :is(button, select):focus-visible { outline: 2px solid va
   }
   #root .p28-doc .p28-on-deck[data-away="0"] ~ .p28-command-deck .p28-current-team::after { content: "ON THE CLOCK"; }
 }
+
+/* ======================= Trade flash on the timeline ======================= */
+/* useTradedPickFlash marks picks that just changed hands with .is-traded for a few
+   seconds: a red edge and a "TRADED" tag, flashing where motion is allowed. */
+#root .p28-pick-strip > button.is-traded {
+  position: relative;
+  box-shadow: inset 0 0 0 2px var(--bc-live);
+}
+#root .p28-pick-strip > button.is-traded::after {
+  content: "TRADED";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  background: var(--bc-live);
+  color: #fff;
+  font-family: var(--bc-font-display);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #root .p28-pick-strip > button.is-traded { animation: bc-traded-flash 0.5s ease-in-out 6; }
+  @keyframes bc-traded-flash { 50% { box-shadow: inset 0 0 0 2px var(--bc-live), inset 0 0 26px rgba(212, 51, 42, 0.6); } }
+}
+
+/* ======================= Draft replay (Results) ======================= */
+/* P28DraftReplay renders its overlay into body, so these rules start from html body. */
+html body .p28-replay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483060; /* above the tour prompt (2147483050), so the replay owns the screen while it plays */
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 18px;
+  padding: clamp(16px, 4vw, 48px);
+  background: radial-gradient(circle at 50% 0, rgba(61, 145, 232, 0.18), transparent 40rem), #04090f;
+  color: var(--bc-text);
+  font-synthesis: weight style;
+}
+html body .p28-replay > header { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+html body .p28-replay > header > span {
+  justify-self: start;
+  padding: 4px 10px;
+  background: var(--bc-live);
+  color: #fff;
+  font-family: var(--bc-font-display);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+html body .p28-replay > header > b { justify-self: end; font-family: var(--bc-font-display); letter-spacing: 0.08em; }
+html body .p28-replay > header > i { grid-column: 1 / -1; display: block; height: 4px; background: rgba(255, 255, 255, 0.12); }
+html body .p28-replay > header > i > em { display: block; height: 100%; background: var(--bc-gold); transition: width 0.3s; }
+html body .p28-replay-card {
+  align-self: center;
+  justify-self: center;
+  width: min(880px, 100%);
+  display: grid;
+  border-left: 10px solid var(--pick-team);
+  background: #fff;
+  color: #0b1220;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.6));
+}
+html body .p28-replay-card > span {
+  justify-self: start;
+  padding: 6px 14px;
+  background: var(--pick-team);
+  color: var(--pick-ink);
+  font-family: var(--bc-font-display);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+html body .p28-replay-card > h2 {
+  margin: 10px 18px 4px;
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: #0b1220;
+}
+html body .p28-replay-card > p { margin: 0 18px 14px; font-weight: 700; color: #334155; }
+html body .p28-replay-recent { margin: 0 auto; padding: 0; width: min(880px, 100%); list-style: none; display: grid; gap: 4px; color: var(--bc-muted); font-size: 0.85rem; }
+html body .p28-replay-recent b { display: inline-block; min-width: 2.4em; color: var(--bc-gold); font-family: var(--bc-font-display); }
+html body .p28-replay > footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+html body .p28-replay > footer button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0;
+  background: var(--bc-panel);
+  color: var(--bc-text);
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+html body .p28-replay > footer button:disabled { opacity: 0.4; cursor: default; }
+html body .p28-replay > footer button.is-stop { background: var(--bc-gold); border-color: var(--bc-gold); color: var(--bc-gold-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  html body .p28-replay-card { animation: bc-replay-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes bc-replay-in { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+@media (max-width: 760px) {
+  html body .p28-replay { gap: 12px; padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
+  html body .p28-replay-card > h2 { margin: 8px 12px 4px; }
+  html body .p28-replay-card > p { margin: 0 12px 12px; font-size: 0.85rem; }
+  html body .p28-replay-recent { font-size: 0.78rem; }
+  html body .p28-replay > footer button { flex: 1 1 40%; padding: 10px 8px; }
+}

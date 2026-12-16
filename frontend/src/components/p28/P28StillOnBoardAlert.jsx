@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { playAlertTone } from "./broadcastCues.js";
 
 // "Still on the board" alert (owner-approved broadcast feature, 2026-12-16).
 // Display only: it reads the Big Board rank the board already shows ("Overall #N")
@@ -15,7 +16,7 @@ function stillOnBoardGap(pickNumber) {
   return Math.max(5, Math.ceil(pickNumber * 0.15));
 }
 
-export default function P28StillOnBoardAlert({ draftId, players = [], picks = [], rankMap, currentPick, enabled = false }) {
+export default function P28StillOnBoardAlert({ draftId, players = [], picks = [], rankMap, currentPick, enabled = false, muted = false, volume = 0.7 }) {
   const [alert, setAlert] = useState(null);
   const announced = useRef(new Set());
   const pickId = currentPick?.id ?? null;
@@ -37,6 +38,7 @@ export default function P28StillOnBoardAlert({ draftId, players = [], picks = []
     if (!best || announced.current.has(String(best.id))) return;
     if (pickNumber - bestRank < stillOnBoardGap(pickNumber)) return;
     announced.current.add(String(best.id));
+    playAlertTone({ muted, volume });
     setAlert({ key: `${pickId}:${best.id}`, player: best, rank: bestRank, pickNumber, round: currentPick?.draft_pick?.round ?? null });
     // Only a new pick coming on the clock should trigger a check.
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -26,7 +26,7 @@ const DRAFT_FILE = "frontend/src/pages/Draft.jsx";
 const ALERT_FILE = "frontend/src/components/p28/P28StillOnBoardAlert.jsx";
 const ALERT_LINES = [
   'import P28StillOnBoardAlert from "./P28StillOnBoardAlert.jsx";',
-  '<P28StillOnBoardAlert draftId={draft?.id} players={allPlayers} picks={picks} rankMap={overallMarketRanks} currentPick={currentPick} enabled={draftMode==="broadcast"||userTurn} />',
+  '<P28StillOnBoardAlert draftId={draft?.id} players={allPlayers} picks={picks} rankMap={overallMarketRanks} currentPick={currentPick} enabled={draftMode==="broadcast"||userTurn} muted={soundsMuted} volume={soundVolume} />',
 ];
 // Approved new feature (owner, 2026-12-16): build-up to your pick, a display-only
 // countdown cue rendered once in the Draft Room.
@@ -35,7 +35,22 @@ const ONDECK_LINES = [
   'import P28OnDeckCue from "./P28OnDeckCue.jsx";',
   '<P28OnDeckCue picks={picks} currentPick={currentPick} userControlledTeams={userControlledTeams} countdown={draftMode!=="express"} />',
 ];
-const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === CLOCK_FILE || f === DRAFT_FILE || f === ALERT_FILE || f === ONDECK_FILE || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
+// Approved new features (owner, 2026-12-16): the trade flash on the timeline, sound
+// and vibration cues, and the draft replay on Results.
+const FLASH_FILE = "frontend/src/components/p28/useTradedPickFlash.js";
+const CUES_FILE = "frontend/src/components/p28/broadcastCues.js";
+const VIBRATION_FILE = "frontend/src/components/p28/P28TurnVibration.jsx";
+const REPLAY_FILE = "frontend/src/components/p28/P28DraftReplay.jsx";
+const RECAP_FILE = "frontend/src/components/p28/P28DraftRecap.jsx";
+const FEATURE_LINES = [
+  'import P28TurnVibration from "./P28TurnVibration.jsx";',
+  'import { useTradedPickFlash } from "./useTradedPickFlash.js";',
+  'const tradedPickIds=useTradedPickFlash(picks,draftMode,userControlledTeams);',
+  'tradedPickIds={tradedPickIds}',
+  'tradedPickIds = null',
+  '<P28TurnVibration pickId={currentPick?.id} userTurn={userTurn} muted={soundsMuted} />',
+];
+const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === CLOCK_FILE || f === DRAFT_FILE || f === ALERT_FILE || f === ONDECK_FILE || [FLASH_FILE, CUES_FILE, VIBRATION_FILE, REPLAY_FILE, RECAP_FILE].includes(f) || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
 const other = changed.filter((f) => !allowed(f));
 check("only stylesheets, main.jsx imports and this check changed", other.length === 0, other.join(", "));
 
@@ -43,10 +58,10 @@ const mainDiff = git("diff", BASE, "--", "frontend/src/main.jsx").split("\n").fi
 check("main.jsx changes are stylesheet imports only", mainDiff.every((l) => /^\+import ["'][./\w-]+\.css["'];?\s*$/.test(l)), mainDiff.join(" | "));
 
 const clockDiff = git("diff", "-w", BASE, "--", CLOCK_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l));
-const APPROVED = [/\$\{!paused&&typeof timeLeft==="number"&&timeLeft<=(30\?" is-late"|10\?" is-final"):""\}/g, /,"--clock-team":TEAM_ACCENTS\[currentTeam\?\.name\]\|\|"#3d91e8"/g, / data-clock-team=\{currentTeam\?\.name\|\|""\}/g, / style=\{\{"--pick-team":TEAM_ACCENTS\[broadcastAnnouncement\.team\?\.name\]\|\|"#3d91e8"\}\} data-pick-team=\{broadcastAnnouncement\.team\?\.name\|\|""\}/g];
+const APPROVED = [/\$\{!paused&&typeof timeLeft==="number"&&timeLeft<=(30\?" is-late"|10\?" is-final"):""\}/g, /,"--clock-team":TEAM_ACCENTS\[currentTeam\?\.name\]\|\|"#3d91e8"/g, / data-clock-team=\{currentTeam\?\.name\|\|""\}/g, / style=\{\{"--pick-team":TEAM_ACCENTS\[broadcastAnnouncement\.team\?\.name\]\|\|"#3d91e8"\}\} data-pick-team=\{broadcastAnnouncement\.team\?\.name\|\|""\}/g, /\$\{tradedPickIds\?\.has\(p\.id\) \? " is-traded" : ""\}/g, /(?<=^\s*onTeamSelect),$/g];
 const strip = (l) => APPROVED.reduce((t, rx) => t.replace(rx, ""), l.slice(1));
-const minus = clockDiff.filter((l) => l[0] === "-").map(strip), plus = clockDiff.filter((l) => l[0] === "+" && !ALERT_LINES.includes(l.slice(1).trim()) && !ONDECK_LINES.includes(l.slice(1).trim())).map(strip);
-const clockOk = minus.length === plus.length && minus.length <= 3 && minus.every((l, i) => l === plus[i]);
+const minus = clockDiff.filter((l) => l[0] === "-").map(strip), plus = clockDiff.filter((l) => l[0] === "+" && !ALERT_LINES.includes(l.slice(1).trim()) && !ONDECK_LINES.includes(l.slice(1).trim()) && !FEATURE_LINES.includes(l.slice(1).trim())).map(strip);
+const clockOk = minus.length === plus.length && minus.length <= 5 && minus.every((l, i) => l === plus[i]);
 check("Draft Room markup changes are only the approved clock, team-colour and announcement hooks", clockOk, clockDiff.length + " changed lines");
 
 const draftDiff = git("diff", "-w", BASE, "--", DRAFT_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l)).map((l) => l[0] + l.slice(1).trim());
@@ -67,6 +82,14 @@ const onDeckAdded = ONDECK_LINES.filter((line) => clockDiff.some((l) => l[0] ===
 check("Build-up cue is added once, with only its import and render line", onDeckAdded === 0 || onDeckAdded === ONDECK_LINES.length);
 const onDeckSrc = fs.existsSync(ONDECK_FILE) ? fs.readFileSync(ONDECK_FILE, "utf8") : "";
 check("Build-up cue is display only (no API calls, storage, timers or draft actions)", !/lbhtApi|fetch\(|axios|localStorage|sessionStorage|onSelectPlayer|setPicks|onTrade|setTimeout|setInterval|useState|useEffect/.test(onDeckSrc));
+const featureAdded = FEATURE_LINES.filter((line) => clockDiff.some((l) => l[0] === "+" && l.slice(1).trim() === line)).length;
+check("Trade flash and vibration are added once, with only their approved lines", featureAdded === 0 || featureAdded === FEATURE_LINES.length);
+const featureSrc = [FLASH_FILE, CUES_FILE, VIBRATION_FILE, REPLAY_FILE].map((f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "")).join("\n");
+check("Trade flash, cues and replay are display only (no API calls, storage or draft actions)", !/lbhtApi|fetch\(|axios|localStorage|sessionStorage|onSelectPlayer|setPicks|onTrade|onNewDraft|onShare|onExport/.test(featureSrc));
+const recapDiff = git("diff", "-w", BASE, "--", RECAP_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l)).map((l) => l[0] + l.slice(1).trim());
+const recapMinus = recapDiff.filter((l) => l[0] === "-").map((l) => l.slice(1));
+const recapPlus = recapDiff.filter((l) => l[0] === "+").map((l) => l.slice(1)).filter((l) => l !== 'import P28DraftReplay from "./P28DraftReplay.jsx";').map((l) => l.replace("<P28DraftReplay picks={picks} />", ""));
+check("Results change is only the Replay Draft button", recapDiff.length === 0 || (recapDiff.length === 3 && recapMinus.length === 1 && recapPlus.length === 1 && recapMinus[0] === recapPlus[0]), recapDiff.join(" | ").slice(0, 300));
 check("Draft.jsx change is only the approved user pick announcement", draftDiff.length === 0 || (draftDiff.length === draftExpected.length && [...draftDiff].sort().every((l, i) => l === [...draftExpected].sort()[i])), draftDiff.join(" | ").slice(0, 400));
 
 const src = (p) => fs.readFileSync(p, "utf8");
