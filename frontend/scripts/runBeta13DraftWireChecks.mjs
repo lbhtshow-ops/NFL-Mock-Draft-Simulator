@@ -39,6 +39,11 @@ const wireCss = readFileSync(path.join(root, "src", "styles", "p28-draft-wire.cs
 const firstHeadlineReset = wireCss.match(/\.p28-doc \.p28-news-track>span:first-child\{([^}]*)\}/)?.[1] || "";
 check(["color:inherit", "letter-spacing:normal", "text-transform:none", "font-size:.76rem", "font-weight:inherit"].every((rule) => firstHeadlineReset.split(";").includes(rule)), "first ticker headline is not restyled as an uppercase eyebrow and keeps the ticker size and weight (selector collision fixed)", firstHeadlineReset);
 check(/\.p28-news-wire\{-webkit-text-size-adjust:100%;text-size-adjust:100%\}/.test(wireCss), "iOS text autosizing is off for the Draft Wire ticker only");
+// V25.6.1 (Gate 7 W1): measured pixel motion replaces the percentage CSS animation that blanked on iOS Safari.
+const wireJsx = readFileSync(path.join(root, "src", "components", "p28", "P28DraftWire.jsx"), "utf8");
+check(/\.p28-news-track\{display:flex;width:max-content\}/.test(wireCss) && !/\.p28-news-track\{[^}]*animation:p28-wire-scroll/.test(wireCss), "ticker track has no percentage CSS animation");
+check(/const TICKER_SECONDS_PER_SET=80;/.test(wireJsx) && /translateX\(\$\{-offset\.toFixed\(2\)\}px\)/.test(wireJsx) && /offset%=setWidth/.test(wireJsx), "ticker moves by a measured pixel offset at the approved speed and wraps at one headline set");
+check(/prefers-reduced-motion: reduce/.test(wireJsx) && /pausedRef\.current/.test(wireJsx) && /ref=\{trackRef\}/.test(wireJsx), "ticker motion honours reduced motion and the hover, focus and Pause states");
 for (const [ok, name, detail] of results) console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` -- ${detail}` : ""}`);
 const passed = results.filter(([ok]) => ok).length;
 console.log(`BETA-13 Draft Wire headlines: ${passed}/${results.length} passed`);
