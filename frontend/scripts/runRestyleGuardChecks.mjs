@@ -21,7 +21,14 @@ const CLOCK_FILE = "frontend/src/components/p28/P28DraftOperationsCenter.jsx";
 // Approved Draft.jsx change (owner, 2026-12-16): the user's own pick shows "The pick
 // is in" in every mode, replacing the "Selection confirmed" notice.
 const DRAFT_FILE = "frontend/src/pages/Draft.jsx";
-const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === CLOCK_FILE || f === DRAFT_FILE || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
+// Approved new feature (owner, 2026-12-16): the "Still on the board" alert, a new
+// display-only component rendered once in the Draft Room.
+const ALERT_FILE = "frontend/src/components/p28/P28StillOnBoardAlert.jsx";
+const ALERT_LINES = [
+  'import P28StillOnBoardAlert from "./P28StillOnBoardAlert.jsx";',
+  '<P28StillOnBoardAlert draftId={draft?.id} players={allPlayers} picks={picks} rankMap={overallMarketRanks} currentPick={currentPick} enabled={draftMode==="broadcast"||userTurn} />',
+];
+const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === CLOCK_FILE || f === DRAFT_FILE || f === ALERT_FILE || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
 const other = changed.filter((f) => !allowed(f));
 check("only stylesheets, main.jsx imports and this check changed", other.length === 0, other.join(", "));
 
@@ -31,7 +38,7 @@ check("main.jsx changes are stylesheet imports only", mainDiff.every((l) => /^\+
 const clockDiff = git("diff", "-w", BASE, "--", CLOCK_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l));
 const APPROVED = [/\$\{!paused&&typeof timeLeft==="number"&&timeLeft<=(30\?" is-late"|10\?" is-final"):""\}/g, /,"--clock-team":TEAM_ACCENTS\[currentTeam\?\.name\]\|\|"#3d91e8"/g, / data-clock-team=\{currentTeam\?\.name\|\|""\}/g, / style=\{\{"--pick-team":TEAM_ACCENTS\[broadcastAnnouncement\.team\?\.name\]\|\|"#3d91e8"\}\} data-pick-team=\{broadcastAnnouncement\.team\?\.name\|\|""\}/g];
 const strip = (l) => APPROVED.reduce((t, rx) => t.replace(rx, ""), l.slice(1));
-const minus = clockDiff.filter((l) => l[0] === "-").map(strip), plus = clockDiff.filter((l) => l[0] === "+").map(strip);
+const minus = clockDiff.filter((l) => l[0] === "-").map(strip), plus = clockDiff.filter((l) => l[0] === "+" && !ALERT_LINES.includes(l.slice(1).trim())).map(strip);
 const clockOk = minus.length === plus.length && minus.length <= 3 && minus.every((l, i) => l === plus[i]);
 check("Draft Room markup changes are only the approved clock, team-colour and announcement hooks", clockOk, clockDiff.length + " changed lines");
 
@@ -45,6 +52,10 @@ const draftExpected = [
   '+setTradeNotice(null);',
   '+setBroadcastAnnouncement({ type: "SELECTION", team: currentPick.team, player: selectedPlayer, round: currentPick?.draft_pick?.round, pickNumber: currentPick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer) });',
 ];
+const alertAdded = ALERT_LINES.filter((line) => clockDiff.some((l) => l[0] === "+" && l.slice(1).trim() === line)).length;
+check("Still on the board alert is added once, with only its import and render line", alertAdded === 0 || alertAdded === ALERT_LINES.length);
+const alertSrc = fs.existsSync(ALERT_FILE) ? fs.readFileSync(ALERT_FILE, "utf8") : "";
+check("Still on the board alert is display only (no API calls, storage or draft actions)", !/lbhtApi|fetch\(|axios|localStorage|sessionStorage|onSelectPlayer|setPicks|onTrade/.test(alertSrc));
 check("Draft.jsx change is only the approved user pick announcement", draftDiff.length === 0 || (draftDiff.length === draftExpected.length && [...draftDiff].sort().every((l, i) => l === [...draftExpected].sort()[i])), draftDiff.join(" | ").slice(0, 400));
 
 const src = (p) => fs.readFileSync(p, "utf8");

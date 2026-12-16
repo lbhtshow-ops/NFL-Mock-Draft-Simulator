@@ -874,3 +874,63 @@ html body .ltw-overlay :is(button, select):focus-visible { outline: 2px solid va
   #root .p28-doc .p28-broadcast-announcement.is-selection > button { top: 34px; }
   #root .p28-doc .p28-broadcast-announcement.is-trade_completed { padding: 12px 50px 12px 14px; }
 }
+
+/* ======================= "Still on the board" alert ======================= */
+/* A gold banner at the top; facts only (Big Board rank and pick). Clicks pass
+   through it except on its dismiss button. If a trade banner is showing at the
+   same time, the alert sits below it. */
+#root .p28-doc .p28-still-on-board {
+  position: fixed;
+  z-index: 2400;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 28px));
+  padding: 12px 56px 12px 20px;
+  border-left: 8px solid var(--bc-night);
+  background: var(--bc-gold);
+  color: var(--bc-gold-ink);
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+  font-synthesis: weight style;
+}
+#root .p28-doc .p28-broadcast-announcement.is-trade_completed ~ .p28-still-on-board { top: 160px; }
+#root .p28-doc .p28-still-on-board > span {
+  font-family: var(--bc-font-display);
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+}
+#root .p28-doc .p28-still-on-board > h2 {
+  margin: 2px 0;
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--bc-gold-ink);
+}
+#root .p28-doc .p28-still-on-board > p { margin: 0; font-weight: 700; color: var(--bc-gold-ink); }
+#root .p28-doc .p28-still-on-board > small { display: block; margin-top: 2px; color: var(--bc-gold-ink); }
+#root .p28-doc .p28-still-on-board > button {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid rgba(23, 17, 9, 0.5);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--bc-gold-ink);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #root .p28-doc .p28-still-on-board { animation: bc-trade-drop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+@media (max-width: 760px) {
+  #root .p28-doc .p28-still-on-board { padding: 10px 50px 10px 14px; }
+  #root .p28-doc .p28-broadcast-announcement.is-trade_completed ~ .p28-still-on-board { top: 150px; }
+}

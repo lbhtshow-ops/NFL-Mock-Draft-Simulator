@@ -16,6 +16,7 @@ import LBHTGuidedTour, { LBHTTourPrompt } from "../tutorial/LBHTGuidedTour.jsx";
 import { useTutorial } from "../tutorial/useTutorial.js";
 import { TUTORIAL_IDS } from "../tutorial/tutorialPreferences.js";
 import { buildBoardRankMap } from "../../utils/boardRanks.js";
+import P28StillOnBoardAlert from "./P28StillOnBoardAlert.jsx";
 import { formatBoardRange } from "../../utils/boardRangeFormat.js";
 // V25.5: speed choices come from the shared module so the draft room always matches the home page and the actual delay.
 import { STANDARD_SPEED_OPTIONS } from "../../utils/draftSpeed.js";
@@ -207,6 +208,7 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
   const position=asset.pickNumber==null?"Position TBD":`Pick ${asset.pickNumber}`;
   return `Round ${round} - ${position}`;
 }).join(" · ")}</p></>:<><span>THE PICK IS IN</span><h2>{broadcastAnnouncement.team?.name} select {broadcastAnnouncement.player?.name}</h2><p>Round {broadcastAnnouncement.round} · Pick {broadcastAnnouncement.pickNumber} · {broadcastAnnouncement.player?.position} · {broadcastAnnouncement.player?.school||broadcastAnnouncement.player?.college||"College pending"}</p>{broadcastAnnouncement.evaluation?.grade||broadcastAnnouncement.analysis?<small>{broadcastAnnouncement.evaluation?.grade?`LBHT evaluation ${broadcastAnnouncement.evaluation.grade}`:broadcastAnnouncement.analysis}</small>:null}</>}</section>:null}
+    <P28StillOnBoardAlert draftId={draft?.id} players={allPlayers} picks={picks} rankMap={overallMarketRanks} currentPick={currentPick} enabled={draftMode==="broadcast"||userTurn} />
     <header className="p28-doc-nav"><div><span>LBHT</span><strong>Draft Operations Center</strong></div>{draftRoomTour.available?<button type="button" className="lbht-help-button p28-doc-help" data-tour="help-menu" onClick={startDraftRoomTour}>Help &amp; Tutorial</button>:null}{scoutingNav.map(item=><a key={item.to} className="lbht-help-button p28-doc-help lbht-scouting-link" href={item.to} target="_blank" rel="noopener">{item.label}</a>)}<div><b>{draft?.name||"2027 Mock Draft"}</b><span>{completed.length} / {picks.length} picks · {decisionTraceCount} decision traces</span></div></header>
     <P28DraftWire wire={wire} myTeamRefs={myTeamRefs} />
     <section data-tour="current-selection" className={`p28-command-deck${r6Preview&&r6ControlsOpen?" r6-controls-open":""}`}>
