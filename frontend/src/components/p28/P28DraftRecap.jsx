@@ -67,7 +67,38 @@ const categoryTitle = (evaluation, key, item) => (evaluation?.version === LEGACY
 function categoryUnavailableText(key, item) {
   if (key === "trades") return item?.evidenceStatus === "VALUATION_INCOMPLETE" ? "Not graded" : "No trades made";
   if (key === "futureCapital") return /not recorded/i.test(String(item?.summary || "")) ? "Not graded" : "No future picks traded";
-  return "Not part of this draft";
+  // V25.6.3 (Gate 7 G5): show the engine's actual reason instead of "Not part of this draft".
+  if (key === "roster" && /fewer than three selections/i.test(String(item?.summary || ""))) return "Graded with three or more picks";
+  return "Not graded";
+}
+// V25.6.3 (Gate 7 G3): the engine's class sentence is written for several picks. For a one-pick class the same
+// score band is described in the singular. Display only; the engine's text stays unchanged in the evaluation.
+const SINGLE_PICK_ASSESSMENT = {
+  "An exceptional class: strong value, priority needs met and disciplined roster building.": "An exceptional pick: strong value at a priority need.",
+  "A strong class with sound value and a clear roster plan.": "A strong pick with sound value and a clear roster purpose.",
+  "A solid class with useful additions and a few debatable decisions.": "A solid pick with a few debatable aspects.",
+  "An uneven class: some sound picks offset by costly decisions.": "A mixed pick: sound in some respects, costly in others.",
+  "A poor class with significant reaches or roster-building errors.": "A poor pick: a significant reach or a roster-building error.",
+  "A failing class: costly reaches and decisions that do not address the roster.": "A failing pick: a costly reach that does not address the roster.",
+};
+const selectionCountOf = (evaluation) => Number.isFinite(Number(evaluation?.selectionCount)) ? Number(evaluation.selectionCount) : (evaluation?.selections || []).length;
+function assessmentText(evaluation) {
+  const text = evaluation?.assessment;
+  if (!text) return text;
+  return selectionCountOf(evaluation) === 1 ? SINGLE_PICK_ASSESSMENT[text] || text : text;
+}
+// V25.6.3 (Gate 7 G2): the engine's bestValue is simply the highest-scoring pick, so a one-pick class always showed
+// its pick as "Best Value Pick", even when the same pick was listed as a reach. Show it only with two or more picks,
+// for a pick taken at or after its board slot and not listed as a reach. Display only.
+function bestValueSelection(evaluation) {
+  if (selectionCountOf(evaluation) < 2) return null;
+  // Saved evaluations are restored from JSON, so match reaches by pick number and player, not object identity.
+  const pickKey = (item) => `${number(item?.pick)}|${item?.pick?.player?.name || ""}`;
+  const reaches = new Set((evaluation?.reaches || []).map(pickKey));
+  const candidates = (evaluation?.selections || []).filter((item) => item?.pick?.player?.name && Number.isFinite(Number(item.score)) && !reaches.has(pickKey(item))
+    && item.factors?.value && !item.factors.value.assumed && Number.isFinite(Number(item.factors.value.delta)) && Number(item.factors.value.delta) >= 0);
+  if (!candidates.length) return null;
+  return candidates.slice().sort((a, b) => Number(b.score) - Number(a.score))[0];
 }
 // V25.6 RC2: the trade assessment restates the grading engine's own per-trade results (value direction, the
 // market-tolerance cap and how acquired picks were used) in football language. It adds no thresholds and draws no
@@ -251,11 +282,12 @@ function TradeSummary({ summary, assessment }) {
 
 function GradeCard({ evaluation, tradeSummary }) {
   if (!evaluation) return null;
+  const bestValue = bestValueSelection(evaluation);
   return <section className="p28-recap-grade" data-tour="recap-grade" aria-label={`${evaluation.team?.name || "Team"} draft evaluation`}>
     <div className="p28-recap-grade__mark"><span>{evaluation.team?.name ? `${evaluation.team.name} draft grade` : "Draft grade"}</span><strong data-grade-tone={gradeTone(evaluation.grade)}>{evaluation.grade}</strong>{evaluation.overallScore == null ? null : <small>{evaluation.overallScore} / 100</small>}{evaluation.status === "PROVISIONAL" ? <em className="p28-recap-status">{incompleteLabel(evaluation.selections)}</em> : evaluation.status === "SUPPORTED" ? <em className="p28-recap-status p28-recap-status--supported">Complete evaluation</em> : null}</div>
-    <div className="p28-recap-grade__body">{evaluation.assessment ? <h2>{/does not contain enough evidence/i.test(evaluation.assessment) ? "There isn't enough information yet to give this draft a complete grade." : evaluation.assessment}</h2> : null}<div className="p28-recap-grade__categories">{Object.entries(evaluation.categories || {}).map(([key, item]) => <article key={key}><span>{categoryTitle(evaluation, key, item)}</span><strong>{item.applicable === false ? "N/A" : item.score ?? "—"}</strong>{item.applicable !== false && Number.isFinite(Number(item.score)) ? <i className="p28-recap-meter" data-grade-tone={scoreTone(item.score)} role="meter" aria-label={`${categoryTitle(evaluation, key, item)} score`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number(item.score)}><b style={{ width: `${Math.max(0, Math.min(100, Number(item.score)))}%` }} /></i> : <small>{item.applicable === false ? categoryUnavailableText(key, item) : "Not graded"}</small>}</article>)}</div>
+    <div className="p28-recap-grade__body">{evaluation.assessment ? <h2>{/does not contain enough evidence/i.test(evaluation.assessment) ? "There isn't enough information yet to give this draft a complete grade." : assessmentText(evaluation)}</h2> : null}<div className="p28-recap-grade__categories">{Object.entries(evaluation.categories || {}).map(([key, item]) => <article key={key}><span>{categoryTitle(evaluation, key, item)}</span><strong>{item.applicable === false ? "N/A" : item.score ?? "—"}</strong>{item.applicable !== false && Number.isFinite(Number(item.score)) ? <i className="p28-recap-meter" data-grade-tone={scoreTone(item.score)} role="meter" aria-label={`${categoryTitle(evaluation, key, item)} score`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number(item.score)}><b style={{ width: `${Math.max(0, Math.min(100, Number(item.score)))}%` }} /></i> : <small>{item.applicable === false ? categoryUnavailableText(key, item) : "Not graded"}</small>}</article>)}</div>
       <dl className="p28-recap-grade__summary">
-        {evaluation.bestValue?.pick?.player?.name ? <div><dt>Best Value Pick</dt><dd>{evaluation.bestValue.pick.player.name}{Number.isFinite(number(evaluation.bestValue.pick)) && number(evaluation.bestValue.pick) > 0 ? ` at No. ${number(evaluation.bestValue.pick)}` : ""}</dd></div> : null}
+        {bestValue ? <div><dt>Best Value Pick</dt><dd>{bestValue.pick.player.name}{Number.isFinite(number(bestValue.pick)) && number(bestValue.pick) > 0 ? ` at No. ${number(bestValue.pick)}` : ""}</dd></div> : null}
         {evaluation.keyNeed ? <div><dt>Biggest Need Filled</dt><dd>{evaluation.keyNeed.pick.player.position} — {evaluation.keyNeed.pick.player.name}</dd></div> : null}
         {evaluation.strategy ? <div><dt>Draft Strategy</dt><dd>{evaluation.strategy}</dd></div> : null}
         {/* Only this team's own trades; league-wide ownership changes are reported separately. */}
@@ -272,7 +304,7 @@ function ShareGraphic({ format, draft, evaluation }) {
   const visible = selections.slice(0, format === "square" ? 10 : 8);
   return <section className={`p28-share-card is-${format}`} data-share-format={format} aria-hidden="true">
     <header><b>LBHT</b><span>{draft?.year || 2027} DRAFT RECAP</span><strong>{evaluation?.grade || "—"}</strong></header>
-    <div className="p28-share-card__team">{evaluation?.team && <img src={teamLogo(evaluation.team.name)} alt="" />}<div><span>{evaluation?.team?.name || "Your team"}</span><h2>{evaluation?.assessment || "Draft complete"}</h2></div></div>
+    <div className="p28-share-card__team">{evaluation?.team && <img src={teamLogo(evaluation.team.name)} alt="" />}<div><span>{evaluation?.team?.name || "Your team"}</span><h2>{assessmentText(evaluation) || "Draft complete"}</h2></div></div>
     <div className="p28-share-card__picks">{visible.map((item) => <div key={item.pick.id || number(item.pick)}><b>R{round(item.pick)} · #{number(item.pick)}</b><span>{item.pick.player.name}</span><small>{item.pick.player.position} · {item.pick.player.college}</small></div>)}</div>
     {selections.length > visible.length && <p>+ {selections.length - visible.length} more selection{selections.length - visible.length === 1 ? "" : "s"}</p>}
     <footer><b>Build your draft at LBHTShow.com</b><span>Independent simulator · Not affiliated with the NFL</span></footer>

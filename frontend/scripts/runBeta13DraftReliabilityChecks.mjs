@@ -71,10 +71,11 @@ await check("diagnostics ring is bounded and persisted; broken storage is tolera
 // --- Draft.jsx wiring (the runtime must use the policy, not a parallel copy)
 const draft = readFileSync(path.join(root, "src", "pages", "Draft.jsx"), "utf8");
 const wiring = {
-  "clock tick goes through resolveClockTick": /resolveClockTick\(\{ deadline: clockDeadlineRef\.current/.test(draft),
+  "clock tick goes through resolveClockTick": /resolveClockTick\(\{ deadline: clockDeadline, now, previousRemaining: prev/.test(draft),
   "manual selection is deadline-bounded": /withDeadline\(lbhtApi\.put\(`\/mock_draft_picks\/\$\{currentPick\.id\}`/.test(draft),
   "selection lock is released in finally": /\} finally \{\s*manualSelectionRef\.current = false;\s*setIsSelecting\(false\);/.test(draft),
-  "trade clock reset moves the deadline": /clockDeadlineRef\.current = Number\.isFinite\(resetClock\)/.test(draft),
+  // V25.6.3 (Gate 7 B2): a traded pick keeps its running clock; a user who receives it gets the grace period.
+  "trade on the clock keeps the running clock (moves the deadline only for the grace period)": !/const resetClock = getPickClockSeconds/.test(draft) && /resolveBroadcastOwnerChangeClock\(\{ remaining, isUserPick/.test(draft) && /clockDeadlineRef\.current = Date\.now\(\) \+ \(granted \* 1000\) \/ clockRateRef\.current/.test(draft),
   "controlled clubs normalized at load; empty set stops the draft": /normalizeControlledTeamIds\(userTeamsData\)/.test(draft) && /CONTROLLED_TEAMS_EMPTY/.test(draft),
   "no raw includes() on pick club ids remains": !/userControlledTeams\.includes\(currentPick\.team\.id\)/.test(draft),
   "clock expiry is recorded for user clubs": /runtimeDiagnostics\.record\("CLOCK_EXPIRED"/.test(draft),

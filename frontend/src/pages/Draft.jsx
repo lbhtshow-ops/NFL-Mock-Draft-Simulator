@@ -32,7 +32,7 @@ import { buildDraftCapitalIndex, compareDraftCapital } from "../utils/draftCapit
 import { evaluateMDSTrade as evaluateBaseMDSTrade, getMDSTradePickValue, resolveMDSLeadershipPackageAdjustment } from "../engines/tradeIntelligence/MDSTradeIntelligenceEngine.js";
 import { sortSessionPicks } from "../utils/draftRestart.js";
 import { registerMarketInventory } from "../data/footballIntelligence/market/MarketOrdering.js";
-import { getDraftClockSeconds, hasDraftCountdown, resolveBroadcastClockTransition, resolveBroadcastCpuDeliberation } from "../engines/draftRuntime/BroadcastDraftRuntimePolicy.js";
+import { broadcastClockRate, broadcastSpeedFromDelay, getDraftClockSeconds, hasDraftCountdown, rescaleClockDeadline, resolveBroadcastClockTransition, resolveBroadcastCpuDeliberation, resolveBroadcastCpuPickAt, resolveBroadcastOwnerChangeClock } from "../engines/draftRuntime/BroadcastDraftRuntimePolicy.js";
 import { createDraftAudioEventLedger, draftAudioEventId } from "../engines/draftRuntime/DraftAudioEventLedger.js";
 import { createDraftAudioOutput } from "../engines/draftRuntime/DraftAudioOutput.js";
 import { buildPositionFilterOptions, prospectMatchesPositionFilter } from "../engines/draftRuntime/ProspectPositionGroups.js";
@@ -317,8 +317,7 @@ function Draft({ apiURL, resolveGovernedRecommendation = null }) {
 
     const getCpuDelayForMode = (pick = currentPick) => {
       if (draftMode === "broadcast") {
-        const speed = autoPickDelay === 2000 ? "ACCELERATED_4X" : autoPickDelay === 4000 ? "ACCELERATED_2X" : "REAL_TIME";
-        return resolveBroadcastCpuDeliberation({ pick, availablePlayers: players, speed }).delayMs;
+        return resolveBroadcastCpuDeliberation({ pick, availablePlayers: players, speed: broadcastSpeedFromDelay(autoPickDelay) }).delayMs;
       }
       if (draftMode === "express") return EXPRESS_CPU_DELAY;
       if (draftMode === "auto") return AUTO_CPU_DELAY_MS; // no presentation delay
@@ -602,6 +601,9 @@ const tradeTeamPicks = getTradeAssets(tradeTeam);
     const timerRef = useRef(null);
     const timeoutRef = useRef(null);
     const clockDeadlineRef = useRef(null);
+    // V25.6.3 (Gate 7 B1, B2): the rate the Broadcast deadline was set at, and who is on the clock since when.
+    const clockRateRef = useRef(1);
+    const broadcastOwnerRef = useRef(null);
     const onTheClockRef = useRef(null);
     const onTheClockSoundRef = useRef(null);
     const draftPickSoundRef = useRef(null);
@@ -1003,6 +1005,9 @@ setPlayers(draftablePlayers);
 
         // Check if the current pick is assigned to a user-controlled team and if it is different from the previous pick
         const isUserPick = isControlledTeam(userControlledTeams, currentPick.team.id);
+        const isBroadcastClock = hasDraftCountdown(draftMode);
+        // V25.6.3 (Gate 7 B1): the Broadcast speed is the visible clock's rate while a CPU club is on the clock.
+        const rate = isBroadcastClock ? broadcastClockRate({ speed: broadcastSpeedFromDelay(autoPickDelay), isUserPick: isUserPick && !autoMode }) : 1;
         if (currentPick.id !== previousPickIdRef.current) {
             const fullClock = getPickClockSeconds(currentPick?.draft_pick?.round || 1);
             let persistedClock = null;
@@ -1011,7 +1016,8 @@ setPlayers(draftablePlayers);
             } catch {}
             const nextClock = resolveBroadcastClockTransition({ previousPickId: previousPickIdRef.current, currentPickId: currentPick.id, persistedClock: hasDraftCountdown(draftMode) ? persistedClock : null, currentRemaining: timeLeft, fullClock });
             setTimeLeft(nextClock);
-            clockDeadlineRef.current = Number.isFinite(nextClock) ? Date.now() + nextClock * 1000 : null;
+            clockDeadlineRef.current = Number.isFinite(nextClock) ? Date.now() + (nextClock * 1000) / rate : null;
+            clockRateRef.current = rate;
 
             if (isUserPick && previousPickIdRef.current !== null) {
                 p32QueueAudio(
@@ -1022,6 +1028,33 @@ setPlayers(draftablePlayers);
             }
 
             previousPickIdRef.current = currentPick.id;
+        }
+
+        // V25.6.3 (Gate 7 B1, B2): track who is on the clock since when, measured on the clock. A traded pick keeps
+        // its running clock for the new owner (a user-controlled club gets at least the grace period).
+        const clockRemainingNow = () => Number.isFinite(clockDeadlineRef.current)
+          ? Math.max(0, ((clockDeadlineRef.current - Date.now()) * clockRateRef.current) / 1000)
+          : (Number.isFinite(timeLeft) ? timeLeft : null);
+        if (isBroadcastClock) {
+            const owner = broadcastOwnerRef.current;
+            if (!owner || owner.pickId !== currentPick.id) {
+                broadcastOwnerRef.current = { pickId: currentPick.id, teamId: currentPick.team.id, startRemaining: clockRemainingNow(), deliberation: null };
+            } else if (owner.teamId !== currentPick.team.id) {
+                const remaining = clockRemainingNow();
+                const granted = resolveBroadcastOwnerChangeClock({ remaining, isUserPick: isUserPick && !autoMode });
+                broadcastOwnerRef.current = { pickId: currentPick.id, teamId: currentPick.team.id, startRemaining: granted, deliberation: null };
+                if (Number.isFinite(granted) && Number.isFinite(remaining) && granted > remaining) {
+                    setTimeLeft(Math.ceil(granted));
+                    if (Number.isFinite(clockDeadlineRef.current)) clockDeadlineRef.current = Date.now() + (granted * 1000) / clockRateRef.current;
+                }
+            }
+        }
+        const cpuOnClock = (!isUserPick || autoMode) && !currentPick.player && players.length > 0;
+        let cpuPickAt = null;
+        if (isBroadcastClock && cpuOnClock) {
+            const owner = broadcastOwnerRef.current;
+            if (owner && !Number.isFinite(owner.deliberation)) owner.deliberation = resolveBroadcastCpuDeliberation({ pick: currentPick, availablePlayers: players, speed: "REAL_TIME" }).realTimeSeconds;
+            cpuPickAt = resolveBroadcastCpuPickAt({ ownerStartRemaining: owner?.startRemaining, deliberationSeconds: owner?.deliberation });
         }
 
         // Clear any existing timer or timeout
@@ -1036,9 +1069,11 @@ setPlayers(draftablePlayers);
             return;
         }
 
-        const shouldRunVisibleClock = hasDraftCountdown(draftMode);
+        const shouldRunVisibleClock = isBroadcastClock;
         if (shouldRunVisibleClock) {
-            if (!clockDeadlineRef.current && Number.isFinite(timeLeft)) clockDeadlineRef.current = Date.now() + timeLeft * 1000;
+            if (!clockDeadlineRef.current && Number.isFinite(timeLeft)) clockDeadlineRef.current = Date.now() + (timeLeft * 1000) / rate;
+            else if (clockRateRef.current !== rate) clockDeadlineRef.current = rescaleClockDeadline({ deadline: clockDeadlineRef.current, now: Date.now(), fromRate: clockRateRef.current, toRate: rate });
+            clockRateRef.current = rate;
             timerRef.current = setInterval(() => {
                 setTimeLeft(prev => {
                     if (paused) {
@@ -1057,21 +1092,32 @@ setPlayers(draftablePlayers);
                     };
                     // BETA-13 K: time the user cannot use (own selection or a trade in flight, recovery)
                     // is never charged to a user-controlled club: the tick holds the deadline.
-                    const tick = resolveClockTick({ deadline: clockDeadlineRef.current, now: Date.now(), previousRemaining: prev, pickAlreadyMade: Boolean(currentPick.player), ...lockState });
-                    clockDeadlineRef.current = tick.deadline;
+                    // The tick runs in clock time: one tick is one clock second at every rate.
+                    const now = Date.now();
+                    const tickRate = clockRateRef.current;
+                    const clockDeadline = Number.isFinite(clockDeadlineRef.current) ? now + (clockDeadlineRef.current - now) * tickRate : clockDeadlineRef.current;
+                    const tick = resolveClockTick({ deadline: clockDeadline, now, previousRemaining: prev, pickAlreadyMade: Boolean(currentPick.player), ...lockState });
+                    clockDeadlineRef.current = Number.isFinite(tick.deadline) ? now + (tick.deadline - now) / tickRate : tick.deadline;
+                    // A CPU club picks once its deliberation has elapsed on the clock. handleAutoSelectPlayer refuses
+                    // while a selection, trade or recovery is in flight, so it is simply retried on the next tick.
+                    if (!tick.expiry && Number.isFinite(cpuPickAt) && tick.remaining <= cpuPickAt) handleAutoSelectPlayer(currentPick);
                     if (!tick.expiry) return tick.remaining;
                     const expiry = tick.expiry;
                     if (isUserPick || expiry.action !== "AUTO_SELECT") runtimeDiagnostics.record("CLOCK_EXPIRED", { pickId: currentPick.id, teamId: currentPick.team?.id ?? null, isUserPick, action: expiry.action, reason: expiry.reason, controlledTeams: userControlledTeams.length });
                     if (expiry.action === "HOLD") return 0;
+                    // V25.6.3 (Gate 7 B2): the clock no longer pauses for trades, so a CPU expiry blocked by an
+                    // in-flight operation keeps ticking at 0:00 and selects as soon as the operation settles.
+                    if (expiry.action === "NONE" && expiry.reason !== "PICK_ALREADY_MADE") return 0;
                     clearInterval(timerRef.current);
                     if (expiry.action === "AUTO_SELECT") handleAutoSelectPlayer(currentPick);
                     return 0;
                 });
-            }, 1000);
+            }, 1000 / rate);
         }
 
         // Auto: the engine also makes the user's picks (no manual selection).
-        if ((!isUserPick || autoMode) && !currentPick.player && players.length > 0) {
+        // Broadcast CPU picks are made by the clock above (deliberation measured on the clock).
+        if (!isBroadcastClock && cpuOnClock) {
             timeoutRef.current = setTimeout(() => {
                 if (!autoPickInProgressRef.current.active) {
                     handleAutoSelectPlayer(currentPick);
@@ -2381,7 +2427,10 @@ const picksDataFromIds = (pickIds) =>
         return;
       }
 
-      setPaused(true);
+      // V25.6.3 (Gate 7 B2): Broadcast keeps running while a trade is saved. The in-flight trade still blocks any
+      // selection (handleAutoSelectPlayer refuses and the user's clock is held), so no pick can race the trade.
+      const pausedForTradeSave = !hasDraftCountdown(draftMode);
+      if (pausedForTradeSave) setPaused(true);
       // BETA-13 Gate 5 (G2): no routine "Saving trade" notice. The confirmation control shows
       // a processing state; a notice appears only if the save is prolonged.
       if (!autonomous) setTradeProcessing(true);
@@ -2452,19 +2501,13 @@ const picksDataFromIds = (pickIds) =>
         if (!autonomous) setTradePartner(null);
         if (!autonomous) setTradedPicks({ currentTeam: [], tradePartner: [] });
         if (!autonomous) setTradeEvaluation(null);
-        if (changes.some(change =>
-          !change.pick.isDraftCapitalAsset &&
-          change.pick.id === currentPick?.id
-        )) {
-          const resetClock = getPickClockSeconds(currentPick?.draft_pick?.round || 1);
-          setTimeLeft(resetClock);
-          // BETA-13 K: the running timer reads the deadline, not timeLeft; move it too.
-          clockDeadlineRef.current = Number.isFinite(resetClock) ? Date.now() + resetClock * 1000 : null;
-        }
+        // V25.6.3 (Gate 7 B2): trading the pick on the clock no longer resets it to a full clock. As at the real
+        // draft the clock keeps running for the new owner; the clock effect gives a user-controlled club that
+        // receives it at least the grace period.
         // BETA-08: a completed trade never resumes a draft held by the tour or an offer
         // popup, behind an open dialog, or one the user had paused before opening the
         // Trade Center.
-        if (autonomous ? !blockingUiRef.current : tradeCenterResumeRef.current) {
+        if (pausedForTradeSave && (autonomous ? !blockingUiRef.current : tradeCenterResumeRef.current)) {
           if (pauseHoldsRef.current.size === 0) setPaused(false);
           else pauseHoldSessionRef.current = { resume: true }; // the remaining hold resumes it
         }
@@ -3042,10 +3085,12 @@ const picksDataFromIds = (pickIds) =>
           }}
           onUndo={initiateUndoPick}
           onTrade={() => {
-            tradeCenterResumeRef.current = pauseHoldsRef.current.size === 0 && draftIsRunning();
+            // V25.6.3 (Gate 7 B2): opening the Trade Center pauses Standard and Express, never Broadcast.
+            const broadcastRunning = hasDraftCountdown(draftMode);
+            tradeCenterResumeRef.current = !broadcastRunning && pauseHoldsRef.current.size === 0 && draftIsRunning();
             setActiveTradeTeam(tradeTeam);
             setShowTradeModal(true);
-            setPaused(true);
+            if (!broadcastRunning) setPaused(true);
           }}
           onRestart={() => setShowConfirmRestartModal(true)}
           onAutoPickDelayChange={setAutoPickDelay}
@@ -3128,11 +3173,13 @@ const picksDataFromIds = (pickIds) =>
             // Opens the Trade Center (from any workspace) on this offer. Opening the
             // Trade Center pauses the simulation exactly as the Trade button does.
             // BETA-08: the popup's pause passes to the Trade Center without resuming.
-            tradeCenterResumeRef.current = transferPauseHold("offer");
-            pausedRef.current = true;
+            // V25.6.3 (Gate 7 B2): in Broadcast, viewing an offer opens the Trade Center without pausing.
+            const broadcastRunning = hasDraftCountdown(draftMode);
+            tradeCenterResumeRef.current = transferPauseHold("offer") && !broadcastRunning;
+            if (!broadcastRunning) pausedRef.current = true;
             setActiveTradeTeam(tradeTeam);
             setShowTradeModal(true);
-            setPaused(true);
+            if (!broadcastRunning) setPaused(true);
             setTradePartner(offer.fromTeam);
             setTradedPicks({ currentTeam: offer.yourAssetIds, tradePartner: offer.partnerAssetIds });
             setTradeEvaluation(offer.evaluation);

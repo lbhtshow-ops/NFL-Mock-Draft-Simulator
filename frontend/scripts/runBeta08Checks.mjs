@@ -40,7 +40,7 @@ check("stored record holds only mode, speed and offer preference", Object.keys(J
 const draft = read("src/pages/Draft.jsx");
 check("mode resolved synchronously before first render", draft.includes("const [initialDraftSettings] = useState(() => resolveDraftSettings(draftId, location.state));") && draft.includes("const [draftMode] = useState(initialDraftSettings.draftMode);"));
 check("unknown mode is never recorded as a guess", draft.includes('if (initialDraftSettings.source === "unknown") return;'));
-check("countdown stays Broadcast-only (unchanged policy)", draft.includes("const shouldRunVisibleClock = hasDraftCountdown(draftMode);"));
+check("countdown stays Broadcast-only (unchanged policy)", draft.includes("const isBroadcastClock = hasDraftCountdown(draftMode);") && draft.includes("const shouldRunVisibleClock = isBroadcastClock;"));
 check("saved Broadcast clock kept while the draft loads", draft.includes("if (!hasDraftCountdown(draftMode)) {\n        window.sessionStorage.removeItem(`p28-broadcast-clock:${draftId}`);\n        return;\n      }\n      if (!currentPick?.id || !Number.isFinite(timeLeft)) return;"));
 check("pause persistence unchanged", draft.includes("const [paused, setPaused] = useState(() => readPersistedPause(draftId));"));
 
@@ -80,15 +80,16 @@ check("B: one pause-hold registry for tour and offers", d2.includes("const pause
 check("B: hold resumes only a draft that was running (or paused by a trade save)", d2.includes("const draftIsRunning = () => !pausedRef.current || tradeExecutionRef.current;") && d2.includes("if (holds.size === 0) pauseHoldSessionRef.current = draftIsRunning() ? { resume: true } : null;"));
 check("B: last hold resumes only its own running draft", d2.includes("if (!holds.delete(owner) || holds.size > 0) return false;") && d2.includes("if (!session?.resume) return false;"));
 check("B: resume waits for in-flight work and never over a dialog", d2.includes("if (pauseHoldsRef.current.size > 0 || !pausedRef.current || blockingUiRef.current) return;") && d2.includes("window.setTimeout(() => resumeHeldDraft(attempt + 1), 250);"));
-check("B: a completed trade no longer resumes a held draft", d2.includes("if (autonomous ? !blockingUiRef.current : tradeCenterResumeRef.current) {\n          if (pauseHoldsRef.current.size === 0) setPaused(false);"));
+// V25.6.3 (Gate 7 B2): only Standard and Express pause to save a trade, so only they resume afterwards.
+check("B: a completed trade no longer resumes a held draft", d2.includes("const pausedForTradeSave = !hasDraftCountdown(draftMode);") && d2.includes("if (pausedForTradeSave && (autonomous ? !blockingUiRef.current : tradeCenterResumeRef.current)) {\n          if (pauseHoldsRef.current.size === 0) setPaused(false);"));
 check("B: Resume is held during the tour", d2.includes('if (pauseHoldsRef.current.has("tutorial")) {') && d2.includes("The draft resumes when you finish or close the tour."));
 check("B: restart never ends the tour's pause", d2.includes('pauseHoldsRef.current.delete("offer");\n        if (pauseHoldsRef.current.size === 0) { pauseHoldSessionRef.current = null; setPaused(false); }'));
 check("B: tour holds before the welcome prompt", ops.includes('if(!holdDraftForTour())return; // no safe pause yet: offer the tour later\n    tourPromptedRef.current=true;\n    setTourPhase("prompt");'));
 check("C: Standard/Express offers take a hold with the popup", d2.includes('if (draftMode === "standard" || draftMode === "express") acquirePauseHold("offer");\n          setTradeOfferNotice('));
 check("C: no 12-second dismissal in Standard/Express; kept for Broadcast/Auto", d2.includes('if (draftMode === "standard" || draftMode === "express") return undefined;\n      const timeout = window.setTimeout(() => setTradeOfferNotice(null), 12000);'));
 check("C: popup closing (Not now, close, invalid, finished) releases its hold, never in the render that raises it", d2.includes('if (!offerNoticeShownRef.current) return;\n      offerNoticeShownRef.current = false;\n      if (pauseHoldsRef.current.has("offer")) releasePauseHold("offer");'));
-check("C: View offer transfers the pause without resuming", d2.includes('tradeCenterResumeRef.current = transferPauseHold("offer");\n            pausedRef.current = true;'));
-check("C: Trade Center close resumes only a draft that was running", d2.includes("if (tradeCenterResumeRef.current) {\n                if (pauseHoldsRef.current.size === 0) setPaused(false);") && d2.includes("tradeCenterResumeRef.current = pauseHoldsRef.current.size === 0 && draftIsRunning();"));
+check("C: View offer transfers the pause without resuming", d2.includes('tradeCenterResumeRef.current = transferPauseHold("offer") && !broadcastRunning;\n            if (!broadcastRunning) pausedRef.current = true;'));
+check("C: Trade Center close resumes only a draft that was running", d2.includes("if (tradeCenterResumeRef.current) {\n                if (pauseHoldsRef.current.size === 0) setPaused(false);") && d2.includes("tradeCenterResumeRef.current = !broadcastRunning && pauseHoldsRef.current.size === 0 && draftIsRunning();"));
 check("C: notification dedup and sound pairing unchanged", d2.includes("const storageKey = `lbht:announced-trade-offers:${draftId}`;") && /type: "TRADE_OFFER", subjectId: (newestIds|covered\.map)/.test(d2));
 check("C: Not now still never rejects the offer", read("src/components/p28/P28TradeOfferNotice.jsx").includes('<button type="button" onClick={onDismiss}>Not now</button>') && d2.includes("onDismiss={() => setTradeOfferNotice(null)}"));
 
@@ -117,12 +118,12 @@ const d3 = read("src/pages/Draft.jsx");
 const ops3 = read("src/components/p28/P28DraftOperationsCenter.jsx");
 const land3 = read("src/components/p28/P28LandingPage.jsx");
 const prog = read("src/components/p28/P28AutoDraftProgress.jsx");
-check("Modes: Broadcast pacing untouched", d3.includes('const speed = autoPickDelay === 2000 ? "ACCELERATED_4X" : autoPickDelay === 4000 ? "ACCELERATED_2X" : "REAL_TIME";') && d3.includes('if (draftMode === "broadcast") return [8000, 4000, 2000].includes(requested) ? requested : 8000;'));
+check("Modes: Broadcast pacing untouched", d3.includes("resolveBroadcastCpuDeliberation({ pick, availablePlayers: players, speed: broadcastSpeedFromDelay(autoPickDelay) }).delayMs") && d3.includes('if (draftMode === "broadcast") return [8000, 4000, 2000].includes(requested) ? requested : 8000;'));
 check("Modes: Standard keeps the chosen speed", d3.includes("      return autoPickDelay;\n"));
 // BETA-13 amendment D: Express has its own fastest interactive delay (shared speed module, 50 ms).
 check("Modes: Express runs at its fastest interactive pace with no speed choice", d3.includes("const EXPRESS_CPU_DELAY = EXPRESS_CPU_DELAY_MS;") && d3.includes('if (draftMode === "express") return EXPRESS_CPU_DELAY;\n      if (draftMode === "auto") return AUTO_CPU_DELAY_MS;') && d3.includes('if (draftMode === "express") return EXPRESS_CPU_DELAY;\n      return Number.isFinite') && ops3.includes('{draftMode==="express"?null:<select '));
-check("Modes: Express still stops for the user's pick", d3.includes("if ((!isUserPick || autoMode) && !currentPick.player && players.length > 0) {"));
-check("Modes: Auto picks for every team with the same engine call", d3.includes("if ((!isUserPick || autoMode) && !currentPick.player && players.length > 0) {\n            timeoutRef.current = setTimeout(() => {\n                if (!autoPickInProgressRef.current.active) {\n                    handleAutoSelectPlayer(currentPick);"));
+check("Modes: Express still stops for the user's pick", d3.includes("const cpuOnClock = (!isUserPick || autoMode) && !currentPick.player && players.length > 0;"));
+check("Modes: Auto picks for every team with the same engine call", d3.includes("if (!isBroadcastClock && cpuOnClock) {\n            timeoutRef.current = setTimeout(() => {\n                if (!autoPickInProgressRef.current.active) {\n                    handleAutoSelectPlayer(currentPick);"));
 check("Modes: Auto never renders the Draft Room", /if \(autoMode\) \{\n\s*return <P28AutoDraftProgress/.test(d3) && d3.indexOf("if (autoMode) {\n      return <P28AutoDraftProgress") < d3.indexOf("<P28DraftOperationsCenter"));
 check("Modes: Auto has no offers, popups, sounds or countdown", /if \(!draft \|\| autoMode( \|\| tradeOfferPreference === "disabled")?\) return \[\];/.test(d3) && d3.includes('draftMode === "auto" || // BETA-08: Auto has no Draft Room presentation') && read("src/engines/draftRuntime/BroadcastDraftRuntimePolicy.js").includes('=== "broadcast";'));
 check("Modes: Auto keeps autonomous trade safeguards (user teams never auto-trade)", d3.includes("userControlledTeams.includes(onClockPick.team.id) ||") && d3.includes("const autonomousProposal = findAutonomousCpuTrade(pick);"));

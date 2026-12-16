@@ -96,4 +96,34 @@ export function resolveBroadcastCpuDeliberation({ pick, availablePlayers = [], s
   });
 }
 
-export default Object.freeze({ getDraftClockConfiguration, getDraftClockSeconds, hasDraftCountdown, resolveBroadcastClockTransition, resolveBroadcastCpuDeliberation });
+// V25.6.3 (Gate 7 B1, B2): Broadcast playback speed and a clock that keeps running.
+// - The speed is how fast the visible clock runs while a CPU club is on the clock: 2x and 4x run the clock two
+//   and four times as fast, so a speed change is visible. A user-controlled club's clock always runs in real time.
+// - A CPU club picks when its deliberation (in clock seconds, the REAL_TIME value) has elapsed on the clock since it
+//   went on the clock. Because this is measured on the clock, a speed change, a pause and resume, or a re-render no
+//   longer restarts deliberation, and the CPU's choice is unchanged by speed.
+// - When the pick on the clock is traded, the clock keeps running for the new owner, as at the real draft. A
+//   user-controlled club that receives the pick with less than BROADCAST_TRADE_GRACE_SECONDS left gets that much.
+export const BROADCAST_TRADE_GRACE_SECONDS = 30;
+export const broadcastSpeedFromDelay = autoPickDelay => (Number(autoPickDelay) === 2000 ? "ACCELERATED_4X" : Number(autoPickDelay) === 4000 ? "ACCELERATED_2X" : "REAL_TIME");
+export function broadcastClockRate({ speed = "REAL_TIME", isUserPick = false } = {}) {
+  if (isUserPick) return 1;
+  return ({ REAL_TIME: 1, ACCELERATED_2X: 2, ACCELERATED_4X: 4 })[speed] || 1;
+}
+/** Converts a remaining clock between rates without losing time: remaining clock milliseconds are preserved. */
+export function rescaleClockDeadline({ deadline, now, fromRate = 1, toRate = 1 }) {
+  if (!Number.isFinite(deadline)) return deadline;
+  return now + ((deadline - now) * fromRate) / toRate;
+}
+/** The clock reading (seconds remaining) at which a CPU club that went on the clock at ownerStartRemaining picks. */
+export function resolveBroadcastCpuPickAt({ ownerStartRemaining, deliberationSeconds }) {
+  if (!Number.isFinite(ownerStartRemaining) || !Number.isFinite(deliberationSeconds)) return null;
+  return Math.max(0, ownerStartRemaining - Math.max(0, deliberationSeconds));
+}
+/** The clock a club receives when the pick on the clock changes owner. */
+export function resolveBroadcastOwnerChangeClock({ remaining, isUserPick }) {
+  if (!Number.isFinite(remaining)) return remaining;
+  return isUserPick ? Math.max(remaining, BROADCAST_TRADE_GRACE_SECONDS) : remaining;
+}
+
+export default Object.freeze({ getDraftClockConfiguration, getDraftClockSeconds, hasDraftCountdown, resolveBroadcastClockTransition, resolveBroadcastCpuDeliberation, broadcastClockRate, broadcastSpeedFromDelay, rescaleClockDeadline, resolveBroadcastCpuPickAt, resolveBroadcastOwnerChangeClock });

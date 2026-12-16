@@ -169,15 +169,15 @@ const chrono = resolveMeasurementChronology({ history: [{ heightInches: 74, weig
 check(chrono.current.heightInches === 74 && chrono.current.weightPounds === 230, "Amend B: a listed measurement never overrides a verified one");
 // D: draft speed
 const speed = await load("utils/draftSpeed.js");
-check(speed.STANDARD_SPEED_DELAYS.veryFast === 100 && speed.EXPRESS_CPU_DELAY_MS === 50 && speed.AUTO_CPU_DELAY_MS === 0, "Amend D: Very Fast 100 ms, Express 50 ms, Auto 0 ms");
+check(speed.STANDARD_SPEED_DELAYS.veryFast === 25 && speed.EXPRESS_CPU_DELAY_MS === 50 && speed.AUTO_CPU_DELAY_MS === 0, "Amend D (V25.6.3): Very Fast 25 ms, Express 50 ms, Auto 0 ms");
 check(speed.STANDARD_SPEED_DELAYS.slow === 2200 && speed.STANDARD_SPEED_DELAYS.normal === 1400 && speed.STANDARD_SPEED_DELAYS.fast === 800, "Amend D: Slow, Normal and Fast unchanged");
 const draftJsx = src("pages/Draft.jsx");
-check(/if \(draftMode === "broadcast"\) \{\r?\n\s+const speed = autoPickDelay === 2000 \? "ACCELERATED_4X"/.test(draftJsx) && /resolveBroadcastCpuDeliberation\(\{ pick, availablePlayers: players, speed \}\)\.delayMs/.test(draftJsx), "Amend D: Broadcast pacing untouched");
+check(/resolveBroadcastCpuDeliberation\(\{ pick, availablePlayers: players, speed: broadcastSpeedFromDelay\(autoPickDelay\) \}\)\.delayMs/.test(draftJsx) && /resolveBroadcastCpuDeliberation\(\{ pick: currentPick, availablePlayers: players, speed: "REAL_TIME" \}\)\.realTimeSeconds/.test(draftJsx), "Amend D: Broadcast pacing untouched");
 const settings = await load("utils/draftSessionSettings.js");
 const memStore = new Map(); const store = { getItem: (k) => memStore.get(k) ?? null, setItem: (k, v) => memStore.set(k, v) };
 memStore.set("lbht:draft-settings:v1:legacy", JSON.stringify({ draftMode: "standard", autoPickDelay: 350 }));
-check(settings.readDraftSettings("legacy", store)?.autoPickDelay === 100, "Amend D: a saved draft at the old Very Fast restores at the new Very Fast");
-check(/if \(\(!isUserPick \|\| autoMode\) && !currentPick\.player/.test(draftJsx) && /if \(paused\) \{/.test(draftJsx), "Amend D: user on-clock stop and Pause still gate the CPU timer");
+check(settings.readDraftSettings("legacy", store)?.autoPickDelay === 25, "Amend D: a saved draft at the old Very Fast restores at the new Very Fast");
+check(/const cpuOnClock = \(!isUserPick \|\| autoMode\) && !currentPick\.player/.test(draftJsx) && /if \(paused\) \{/.test(draftJsx), "Amend D: user on-clock stop and Pause still gate the CPU timer");
 const profilePath = path.join(root, "data", "research-beta13", "draft_speed_profile.json");
 if (existsSync(profilePath)) {
   const profile = JSON.parse(readFileSync(profilePath, "utf8"));
