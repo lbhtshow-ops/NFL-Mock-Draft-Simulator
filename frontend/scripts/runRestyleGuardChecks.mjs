@@ -18,7 +18,10 @@ const check = (name, ok, detail = "") => results.push({ name, ok, detail });
 // - the Draft Room root gets --clock-team and data-clock-team (team colour takeover);
 // - the Broadcast announcement gets --pick-team and data-pick-team (pick-is-in lower third).
 const CLOCK_FILE = "frontend/src/components/p28/P28DraftOperationsCenter.jsx";
-const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === CLOCK_FILE || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
+// Approved Draft.jsx change (owner, 2026-12-16): the user's own pick shows "The pick
+// is in" in every mode, replacing the "Selection confirmed" notice.
+const DRAFT_FILE = "frontend/src/pages/Draft.jsx";
+const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === CLOCK_FILE || f === DRAFT_FILE || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
 const other = changed.filter((f) => !allowed(f));
 check("only stylesheets, main.jsx imports and this check changed", other.length === 0, other.join(", "));
 
@@ -31,6 +34,18 @@ const strip = (l) => APPROVED.reduce((t, rx) => t.replace(rx, ""), l.slice(1));
 const minus = clockDiff.filter((l) => l[0] === "-").map(strip), plus = clockDiff.filter((l) => l[0] === "+").map(strip);
 const clockOk = minus.length === plus.length && minus.length <= 3 && minus.every((l, i) => l === plus[i]);
 check("Draft Room markup changes are only the approved clock, team-colour and announcement hooks", clockOk, clockDiff.length + " changed lines");
+
+const draftDiff = git("diff", "-w", BASE, "--", DRAFT_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l)).map((l) => l[0] + l.slice(1).trim());
+const draftExpected = [
+  '-setTradeNotice({ kind: "success", title: "Selection confirmed", message: `${selectedPlayer.name} was successfully recorded for ${currentPick.team.name}.` });',
+  '-if (draftMode === "broadcast") setBroadcastAnnouncement({ type: "SELECTION", team: currentPick.team, player: selectedPlayer, round: currentPick?.draft_pick?.round, pickNumber: currentPick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer) });',
+  '+// Owner decision (2026-12-16): the user\'s own pick shows "The pick is in" in',
+  '+// every draft mode instead of the old "Selection confirmed" notice. Clearing',
+  '+// the notice keeps the old effect of replacing any earlier notice.',
+  '+setTradeNotice(null);',
+  '+setBroadcastAnnouncement({ type: "SELECTION", team: currentPick.team, player: selectedPlayer, round: currentPick?.draft_pick?.round, pickNumber: currentPick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer) });',
+];
+check("Draft.jsx change is only the approved user pick announcement", draftDiff.length === 0 || (draftDiff.length === draftExpected.length && [...draftDiff].sort().every((l, i) => l === [...draftExpected].sort()[i])), draftDiff.join(" | ").slice(0, 400));
 
 const src = (p) => fs.readFileSync(p, "utf8");
 const ops = src("frontend/src/components/p28/P28DraftOperationsCenter.jsx");

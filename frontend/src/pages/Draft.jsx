@@ -1240,8 +1240,11 @@ setPlayers(draftablePlayers);
               0,
               draftAudioEventId({ draftId, epoch: p33AudioEpochRef.current, type: "SELECTION", pickId: currentPick.id, subjectId: selectedPlayer.id })
             );
-            setTradeNotice({ kind: "success", title: "Selection confirmed", message: `${selectedPlayer.name} was successfully recorded for ${currentPick.team.name}.` });
-            if (draftMode === "broadcast") setBroadcastAnnouncement({ type: "SELECTION", team: currentPick.team, player: selectedPlayer, round: currentPick?.draft_pick?.round, pickNumber: currentPick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer) });
+            // Owner decision (2026-12-16): the user's own pick shows "The pick is in" in
+            // every draft mode instead of the old "Selection confirmed" notice. Clearing
+            // the notice keeps the old effect of replacing any earlier notice.
+            setTradeNotice(null);
+            setBroadcastAnnouncement({ type: "SELECTION", team: currentPick.team, player: selectedPlayer, round: currentPick?.draft_pick?.round, pickNumber: currentPick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer) });
         } catch (err) {
             console.error("Failed to select player: ", err);
             runtimeDiagnostics.record("USER_SELECTION_FAILED", { pickId: currentPick.id, ms: Date.now() - selectionStartedAt, status: err?.response?.status ?? null, code: err?.code || null });
