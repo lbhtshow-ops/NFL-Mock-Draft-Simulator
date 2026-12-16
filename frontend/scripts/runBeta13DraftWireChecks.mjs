@@ -35,7 +35,10 @@ const espn = normalizeLiveWireFeed({ articles: [{ id: 9, headline: "TEXAS QB ARC
 check(!espn.length || espn[0].headline === "Texas QB Arch Manning Declares for 2027 NFL Draft", "ESPN article payload path normalized", JSON.stringify(espn));
 
 const wireCss = readFileSync(path.join(root, "src", "styles", "p28-draft-wire.css"), "utf8");
-check(/\.p28-doc \.p28-news-track>span:first-child\{color:inherit;letter-spacing:normal;text-transform:none\}/.test(wireCss), "first ticker headline is not restyled as an uppercase eyebrow (selector collision fixed)");
+// V25.6.1 (Gate 7 W1): the reset also restores the ticker size and weight, so the first headline matches its copy.
+const firstHeadlineReset = wireCss.match(/\.p28-doc \.p28-news-track>span:first-child\{([^}]*)\}/)?.[1] || "";
+check(["color:inherit", "letter-spacing:normal", "text-transform:none", "font-size:.76rem", "font-weight:inherit"].every((rule) => firstHeadlineReset.split(";").includes(rule)), "first ticker headline is not restyled as an uppercase eyebrow and keeps the ticker size and weight (selector collision fixed)", firstHeadlineReset);
+check(/\.p28-news-wire\{-webkit-text-size-adjust:100%;text-size-adjust:100%\}/.test(wireCss), "iOS text autosizing is off for the Draft Wire ticker only");
 for (const [ok, name, detail] of results) console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` -- ${detail}` : ""}`);
 const passed = results.filter(([ok]) => ok).length;
 console.log(`BETA-13 Draft Wire headlines: ${passed}/${results.length} passed`);
