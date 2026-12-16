@@ -2,4 +2,9 @@
 
 /* BETA-13 L: the Draft Room eyebrow rule (.p28-doc span:first-child) also matched the first ticker headline,
    rendering it in uppercase, letter-spaced eyebrow blue. Ticker headlines keep the approved ticker style. */
-.p28-doc .p28-news-track>span:first-child{color:inherit;letter-spacing:normal;text-transform:none}
+.p28-doc .p28-news-track>span:first-child{color:inherit;letter-spacing:normal;text-transform:none;font-size:.76rem;font-weight:inherit}
+
+/* V25.6.1 (Gate 7 W1): the eyebrow rule also forced the first headline to .72rem / weight 850, so it rendered in a
+   different size and weight from its looping copy and every other headline. Size and weight now match the ticker.
+   iOS Safari text autosizing is turned off for the ticker only, so its wide one-line track keeps the approved size. */
+.p28-news-wire{-webkit-text-size-adjust:100%;text-size-adjust:100%}
