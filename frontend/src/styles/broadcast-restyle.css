@@ -413,3 +413,248 @@
   font-size: clamp(0.74rem, 1.05vw, 0.95rem);
   letter-spacing: clamp(0.02em, 0.2vw, 0.07em);
 }
+
+/* ======================= Step 3: Trade Center ======================= */
+/* The Trade Center is drawn outside #root (a portal on <body>), so these rules
+   start from "html body" to outrank the existing .ltw-overlay rules. Colours,
+   corners and type only: its layout and scrolling are unchanged. */
+html body .ltw-overlay { background: rgba(3, 8, 14, 0.9); }
+html body .ltw-overlay .ltw-shell {
+  background: var(--bc-navy);
+  border: 1px solid var(--bc-line);
+  border-top: 3px solid var(--bc-blue);
+  border-radius: 0;
+}
+html body .ltw-overlay .ltw-heading {
+  background: linear-gradient(100deg, rgba(61, 145, 232, 0.14), transparent 60%), var(--bc-night);
+  border-bottom: 1px solid var(--bc-line);
+}
+html body .ltw-overlay .ltw-heading h2,
+html body .ltw-overlay .ltw-tab-panel h3,
+html body .ltw-overlay .ltw-team h3,
+html body .ltw-overlay .ltw-evaluation h3 {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-synthesis: weight style;
+}
+html body .ltw-overlay .ltw-kicker,
+html body .ltw-overlay .ltw-team header span {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--bc-gold);
+}
+html body .ltw-overlay .ltw-tabs { background: var(--bc-night); border-bottom: 1px solid var(--bc-line); }
+html body .ltw-overlay .ltw-tabs button {
+  border-radius: 0;
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-synthesis: weight style;
+}
+html body .ltw-overlay .ltw-tabs button.is-active {
+  background: var(--bc-panel-2);
+  border-color: transparent;
+  box-shadow: inset 0 -3px 0 var(--bc-gold);
+}
+html body .ltw-overlay .ltw-tabs b { border-radius: 0; background: var(--bc-live); }
+html body .ltw-overlay .ltw-pair label { font-family: var(--bc-font-display); letter-spacing: 0.1em; text-transform: uppercase; }
+html body .ltw-overlay .ltw-pair select { border-radius: 0; background: var(--bc-night); border-color: var(--bc-line); }
+html body .ltw-overlay .ltw-swap { color: var(--bc-gold); }
+html body .ltw-overlay .ltw-team,
+html body .ltw-overlay .ltw-evaluation,
+html body .ltw-overlay .ltw-tab-panel,
+html body .ltw-overlay .ltw-secondary > section {
+  border-radius: 0;
+  background: var(--bc-panel);
+  border-color: var(--bc-line);
+}
+html body .ltw-overlay .ltw-team header { border-top-width: 3px; }
+html body .ltw-overlay .ltw-asset-year,
+html body .ltw-overlay .ltw-assets button,
+html body .ltw-overlay .ltw-asset-icon,
+html body .ltw-overlay .ltw-tendencies,
+html body .ltw-overlay .ltw-offer-list article,
+html body .ltw-overlay .ltw-offer-list button,
+html body .ltw-overlay .ltw-dismissed button,
+html body .ltw-overlay .ltw-close { border-radius: 0; }
+html body .ltw-overlay .ltw-asset-year,
+html body .ltw-overlay .ltw-assets button { background: var(--bc-night); border-color: var(--bc-line); }
+html body .ltw-overlay .ltw-assets button[aria-pressed=true] { background: var(--bc-panel-2); border-color: var(--bc-blue-hot); }
+html body .ltw-overlay .ltw-verdict { border-radius: 0; background: var(--bc-panel-2); border-left-color: var(--bc-gold); }
+html body .ltw-overlay .ltw-verdict strong { font-family: var(--bc-font-display); font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; }
+html body .ltw-overlay .ltw-stat { border-bottom-color: var(--bc-line); }
+html body .ltw-overlay .ltw-stat strong { font-family: var(--bc-font-display); font-weight: 800; font-size: 1.1em; }
+html body .ltw-overlay .ltw-footer { background: var(--bc-night); border-top: 1px solid var(--bc-line); box-shadow: none; }
+html body .ltw-overlay .ltw-footer button,
+html body .ltw-overlay .ltw-close {
+  border-radius: 0;
+  background: var(--bc-panel);
+  border-color: var(--bc-line);
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+/* Send stays the one bright action, in the same gold as Draft Room primary buttons */
+html body .ltw-overlay .ltw-footer .ltw-submit:not(:disabled) {
+  background: var(--bc-gold) !important;
+  border-color: var(--bc-gold) !important;
+  color: var(--bc-gold-ink) !important;
+}
+html body .ltw-overlay .ltw-footer .ltw-submit:disabled {
+  background: var(--bc-panel-2) !important;
+  border-color: var(--bc-line) !important;
+  color: var(--bc-muted) !important;
+}
+html body .ltw-overlay :is(button, select):focus-visible { outline: 2px solid var(--bc-blue-hot); outline-offset: 2px; }
+
+/* ======================= Step 3: Team War Room ======================= */
+#root .p28-war-room :is(select, button, .p28-war-metrics > div, .p28-need-list > div, .p28-organization, .p28-organization dl > div, .p28-capital-summary > div, .p28-capital-list article) {
+  border-radius: 0;
+}
+#root .p28-war-room :is(.p28-war-metrics > div, .p28-organization, .p28-capital-summary > div, .p28-capital-list article) {
+  background: var(--bc-panel);
+  border-color: var(--bc-line);
+}
+#root .p28-war-room :is(.p28-war-metrics > div, .p28-capital-summary > div) { border-top: 3px solid var(--bc-blue); }
+#root .p28-war-room > header h2,
+#root .p28-war-room h2 {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+#root .p28-war-room h3,
+#root .p28-war-room :is(.p28-war-metrics, .p28-capital-summary) span {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+#root .p28-war-room :is(.p28-war-metrics, .p28-capital-summary) strong {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  font-size: 1.2em;
+}
+#root .p28-war-tabs button {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+#root .p28-war-tabs button[aria-selected="true"],
+#root .p28-war-tabs button.is-active { box-shadow: inset 0 -3px 0 var(--bc-gold); }
+#root .p28-war-room .p28-my-team { font-family: var(--bc-font-display); font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* ======================= Step 3: Prospect Intelligence ======================= */
+#root .p28-workspace-pane :is(.dpi-shell, .dpi-dossier, .dpi-dossier-command, .dpi-dossier-summary > *, .dpi-metric, .dpi-decision-panel, .p29-dossier-section, .p29-dossier-metrics > *, .dpi-dossier-tabs, .dpi-dossier-tabs .dpi-tab, .dpi-tabs button, .dpi-close, .p29-dossier-references, .dpi-queue-action, .p35-prospect-nav button) {
+  border-radius: 0;
+}
+#root .p28-workspace-pane :is(.dpi-dossier-command, .p29-dossier-section) {
+  background: var(--bc-panel);
+  border-color: var(--bc-line);
+}
+#root .p28-workspace-pane .dpi-player-name {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+#root .p28-workspace-pane :is(.dpi-kicker, .dpi-section-title) {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+#root .p28-workspace-pane .dpi-kicker { color: var(--bc-gold); }
+#root .p28-workspace-pane .p29-dossier-section h2,
+#root .p28-workspace-pane .p29-dossier-section h3 {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+#root .p28-workspace-pane :is(.dpi-dossier-tabs .dpi-tab, .dpi-tabs button, .dpi-queue-action, .p35-prospect-nav button) {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+#root .p28-workspace-pane :is(.dpi-dossier-tabs .dpi-tab, .dpi-tabs button)[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--bc-gold); }
+
+/* ======================= Step 3: Draft Results ======================= */
+/* The share images (.p28-share-card) are left exactly as they are, so a shared
+   graphic looks the same as before. */
+#root .p28-recap { font-synthesis: weight style; }
+#root .p28-recap :is(.p28-recap-hero, .p28-recap-grade, .p28-recap-grade__categories article, .p28-recap-metrics article, .p28-recap-board, .p28-recap-class__grid article, .p28-recap-table, .p28-recap-method__content, .p28-recap-class, .p28-recap-method__technical > div, .p28-pick-reasons li, .p28-pick-coverage, .p28-pick-technical > div, .p28-recap-export-menu > div, .p28-recap-filters input, .p28-recap-filters select, .p28-recap-export-menu summary, .p28-recap-footer a, .p28-recap-coverage, button):not(.p28-share-card-stage *) {
+  border-radius: 0;
+}
+#root .p28-recap :is(.p28-recap-hero, .p28-recap-metrics article, .p28-recap-board, .p28-recap-class, .p28-recap-class__grid article) {
+  background: var(--bc-panel);
+  border-color: var(--bc-line);
+}
+#root .p28-recap .p28-recap-hero { border-top: 3px solid var(--bc-blue); }
+#root .p28-recap .p28-recap-grade { border-top: 3px solid var(--bc-gold); }
+#root .p28-recap .p28-recap-hero h1,
+#root .p28-recap .p28-recap-board h2,
+#root .p28-recap .p28-recap-class h2 {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+#root .p28-recap .p28-recap-grade__mark strong,
+#root .p28-recap .p28-recap-grade__mark b,
+#root .p28-recap .p28-recap-pick-grade,
+#root .p28-recap .p28-recap-metrics strong,
+#root .p28-recap .p28-recap-grade__categories strong {
+  font-family: var(--bc-font-display);
+  font-weight: 900;
+}
+#root .p28-recap .p28-recap-table__head {
+  font-family: var(--bc-font-display);
+  letter-spacing: 0.14em;
+}
+#root .p28-recap .p28-recap-pick {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+}
+#root .p28-recap :is(.p28-recap-actions button, .p28-recap-actions a, .p28-recap-export-menu summary, .p28-recap-footer a, .p28-recap-filters button) {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Trade launcher panel in the Draft Room workspace */
+#root .p28-workspace-pane .p28-trade-panel > span {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--bc-gold);
+}
+#root .p28-workspace-pane .p28-trade-panel h2 {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+#root .p28-workspace-pane .p28-trade-panel :is(button, div) { border-radius: 0; }
+#root .p28-workspace-pane .p28-trade-panel button {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  #root .p28-recap :is(.p28-recap-actions button, .p28-recap-actions a) { letter-spacing: 0.02em; }
+}

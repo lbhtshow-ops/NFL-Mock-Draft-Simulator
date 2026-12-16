@@ -38,6 +38,8 @@ const anim = added.filter(({ d }) => /(^\+|^)[^\n]*(animation|@keyframes)/m.test
 check("new animations sit behind prefers-reduced-motion: no-preference", anim.length === 0, anim.join(", "));
 const wire = added.filter(({ d }) => /p28-news-(wire|ticker|track)\s*[{,:]/.test(d.split("\n").filter((l) => !/:not\(/.test(l)).join("\n"))).map(({ f }) => f);
 check("Draft Wire styles are not restyled", wire.length === 0, wire.join(", "));
+const share = added.filter(({ d }) => /p28-share-card/.test(d.split("\n").filter((l) => !/:not\(/.test(l) && !/^\+?\s*(\/\*|\*)/.test(l)).join("\n"))).map(({ f }) => f);
+check("share images are not restyled", share.length === 0, share.join(", "));
 const remote = added.filter(({ d }) => /@import\s+url\(["']?https?:|fonts\.googleapis/.test(d)).map(({ f }) => f);
 check("no remote fonts or stylesheets", remote.length === 0, remote.join(", "));
 
