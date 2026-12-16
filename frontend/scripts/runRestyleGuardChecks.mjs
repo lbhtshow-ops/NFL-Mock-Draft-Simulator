@@ -13,12 +13,23 @@ const changed = [...new Set([...git("diff", "--name-only", BASE).split("\n"), ..
 const results = [];
 const check = (name, ok, detail = "") => results.push({ name, ok, detail });
 
-const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
+// Approved markup changes (owner, 2026-12-16), nothing else in this file:
+// - the clock gets is-late / is-final classes (amber, then red, as time runs out);
+// - the Draft Room root gets --clock-team and data-clock-team (team colour takeover).
+const CLOCK_FILE = "frontend/src/components/p28/P28DraftOperationsCenter.jsx";
+const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === CLOCK_FILE || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
 const other = changed.filter((f) => !allowed(f));
 check("only stylesheets, main.jsx imports and this check changed", other.length === 0, other.join(", "));
 
 const mainDiff = git("diff", BASE, "--", "frontend/src/main.jsx").split("\n").filter((l) => /^[+-][^+-]/.test(l));
 check("main.jsx changes are stylesheet imports only", mainDiff.every((l) => /^\+import ["'][./\w-]+\.css["'];?\s*$/.test(l)), mainDiff.join(" | "));
+
+const clockDiff = git("diff", "-w", BASE, "--", CLOCK_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l));
+const APPROVED = [/\$\{!paused&&typeof timeLeft==="number"&&timeLeft<=(30\?" is-late"|10\?" is-final"):""\}/g, /,"--clock-team":TEAM_ACCENTS\[currentTeam\?\.name\]\|\|"#3d91e8"/g, / data-clock-team=\{currentTeam\?\.name\|\|""\}/g];
+const strip = (l) => APPROVED.reduce((t, rx) => t.replace(rx, ""), l.slice(1));
+const minus = clockDiff.filter((l) => l[0] === "-").map(strip), plus = clockDiff.filter((l) => l[0] === "+").map(strip);
+const clockOk = minus.length === plus.length && minus.length <= 2 && minus.every((l, i) => l === plus[i]);
+check("Draft Room markup changes are only the approved clock and team-colour hooks", clockOk, clockDiff.length + " changed lines");
 
 const src = (p) => fs.readFileSync(p, "utf8");
 const ops = src("frontend/src/components/p28/P28DraftOperationsCenter.jsx");
