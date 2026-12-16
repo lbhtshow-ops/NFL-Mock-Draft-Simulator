@@ -202,7 +202,7 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
   const availableQueued=queuedPlayers.filter(player=>!picks.some(pick=>pick.player?.id===player.id));
   const draftedQueued=queuedPlayers.filter(player=>picks.some(pick=>pick.player?.id===player.id));
   return <main className={`p28-doc${r6Preview ? " p35-r5" : ""}`} style={{"--team-accent":accent,"--clock-team":TEAM_ACCENTS[currentTeam?.name]||"#3d91e8"}} data-clock-team={currentTeam?.name||""}>
-    {broadcastAnnouncement?<section className={`p28-broadcast-announcement is-${broadcastAnnouncement.type.toLowerCase()}`} role="status" aria-live="assertive"><button type="button" onClick={onDismissBroadcastAnnouncement} aria-label="Dismiss announcement">×</button>{broadcastAnnouncement.type==="TRADE_COMPLETED"?<><span>TRADE COMPLETE</span><h2>{broadcastAnnouncement.teams?.map(item=>item?.name).filter(Boolean).join(" ↔ ")}</h2><p>{broadcastAnnouncement.assets?.map(asset=>{
+    {broadcastAnnouncement?<section className={`p28-broadcast-announcement is-${broadcastAnnouncement.type.toLowerCase()}`} style={{"--pick-team":TEAM_ACCENTS[broadcastAnnouncement.team?.name]||"#3d91e8"}} data-pick-team={broadcastAnnouncement.team?.name||""} role="status" aria-live="assertive"><button type="button" onClick={onDismissBroadcastAnnouncement} aria-label="Dismiss announcement">×</button>{broadcastAnnouncement.type==="TRADE_COMPLETED"?<><span>TRADE COMPLETE</span><h2>{broadcastAnnouncement.teams?.map(item=>item?.name).filter(Boolean).join(" ↔ ")}</h2><p>{broadcastAnnouncement.assets?.map(asset=>{
   const round=asset.round??"TBD";
   const position=asset.pickNumber==null?"Position TBD":`Pick ${asset.pickNumber}`;
   return `Round ${round} - ${position}`;

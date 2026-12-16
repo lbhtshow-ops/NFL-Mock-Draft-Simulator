@@ -717,3 +717,160 @@ html body .ltw-overlay :is(button, select):focus-visible { outline: 2px solid va
 @media (prefers-reduced-motion: no-preference) {
   #root .p28-command-deck .p28-current-team { transition: border-color 0.4s ease; }
 }
+
+/* ======================= "The pick is in" lower third ======================= */
+/* Restyles the app's existing Broadcast announcement (same content and timing).
+   It sits at the bottom like a TV lower third, in the colour of the team that
+   picked, and never blocks a click: only its dismiss button takes the pointer.
+   Trade offers use the same class but are drawn outside .p28-doc, so they are
+   untouched. */
+#root .p28-doc .p28-broadcast-announcement.is-selection {
+  --pick-ink: #000;
+  top: auto;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(880px, calc(100vw - 28px));
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.55));
+  text-align: left;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "label name" "label meta" "label note";
+  animation: none;
+}
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Cardinals"],
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Falcons"],
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Ravens"],
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Packers"],
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Texans"],
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Chiefs"],
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Giants"],
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Jets"],
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Eagles"],
+#root .p28-doc .p28-broadcast-announcement[data-pick-team="Seahawks"] { --pick-ink: #fff; }
+#root .p28-doc .p28-broadcast-announcement.is-selection > span {
+  grid-area: label;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  max-width: 9.5em;
+  background: var(--pick-team);
+  color: var(--pick-ink);
+  font-family: var(--bc-font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.1em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+#root .p28-doc .p28-broadcast-announcement.is-selection > :is(h2, p, small) {
+  margin: 0;
+  background: #f3f6fb;
+  color: #08111e;
+  padding-inline: 20px 48px;
+}
+#root .p28-doc .p28-broadcast-announcement.is-selection > h2 {
+  grid-area: name;
+  padding-top: 12px;
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(1.3rem, 2.6vw, 2.1rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  font-synthesis: weight style;
+  overflow-wrap: anywhere;
+}
+#root .p28-doc .p28-broadcast-announcement.is-selection > p {
+  grid-area: meta;
+  padding-top: 4px;
+  padding-bottom: 12px;
+  color: #2c3c55;
+  font-weight: 600;
+}
+#root .p28-doc .p28-broadcast-announcement.is-selection > small {
+  grid-area: note;
+  margin-top: -8px;
+  padding-bottom: 12px;
+  color: #2c3c55;
+}
+#root .p28-doc .p28-broadcast-announcement.is-selection > button {
+  pointer-events: auto;
+  top: 8px;
+  right: 8px;
+  border-radius: 0;
+  border-color: #c5d2e3;
+  background: #fff;
+  color: #08111e;
+}
+
+/* ======================= Trade alert banner ======================= */
+#root .p28-doc .p28-broadcast-announcement.is-trade_completed {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 28px));
+  padding: 14px 56px 14px 20px;
+  border: 0;
+  border-left: 8px solid var(--bc-gold);
+  border-radius: 0;
+  background: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.14) 0 12px, transparent 12px 24px), var(--bc-live);
+  box-shadow: none;
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.55));
+  color: #fff;
+  text-align: left;
+  pointer-events: none;
+  animation: none;
+}
+#root .p28-doc .p28-broadcast-announcement.is-trade_completed > span {
+  color: #fff;
+  font-family: var(--bc-font-display);
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+}
+#root .p28-doc .p28-broadcast-announcement.is-trade_completed > h2 {
+  margin: 4px 0 2px;
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  text-transform: uppercase;
+  font-synthesis: weight style;
+}
+#root .p28-doc .p28-broadcast-announcement.is-trade_completed > p { margin: 0; color: #fff; font-weight: 600; }
+#root .p28-doc .p28-broadcast-announcement.is-trade_completed > button {
+  pointer-events: auto;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border-radius: 0;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #root .p28-doc .p28-broadcast-announcement.is-selection { animation: bc-lower-third-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  #root .p28-doc .p28-broadcast-announcement.is-trade_completed { animation: bc-trade-drop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes bc-lower-third-in { from { transform: translate(-50%, 140%); } to { transform: translateX(-50%); } }
+  @keyframes bc-trade-drop { from { transform: translate(-50%, -160%); } to { transform: translateX(-50%); } }
+}
+
+@media (max-width: 760px) {
+  /* Sits above the phone's bottom bar; the label folds above the name */
+  #root .p28-doc .p28-broadcast-announcement.is-selection {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "name" "meta" "note";
+  }
+  #root .p28-doc .p28-broadcast-announcement.is-selection > span { max-width: none; padding: 6px 14px; font-size: 0.8rem; }
+  #root .p28-doc .p28-broadcast-announcement.is-selection > :is(h2, p, small) { padding-inline: 14px 44px; }
+  #root .p28-doc .p28-broadcast-announcement.is-selection > button { top: 34px; }
+  #root .p28-doc .p28-broadcast-announcement.is-trade_completed { padding: 12px 50px 12px 14px; }
+}
