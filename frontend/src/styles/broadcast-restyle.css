@@ -934,3 +934,76 @@ html body .ltw-overlay :is(button, select):focus-visible { outline: 2px solid va
   #root .p28-doc .p28-still-on-board { padding: 10px 50px 10px 14px; }
   #root .p28-doc .p28-broadcast-announcement.is-trade_completed ~ .p28-still-on-board { top: 150px; }
 }
+
+/* ======================= Build-up to your pick ======================= */
+/* P28OnDeckCue renders a screen-reader announcement with data-away (3, 2, 1, or 0
+   when a user team is on the clock). The visible tag hangs on the current
+   selection panel and the user's next pick pulses on the timeline, so nothing in
+   the layout moves. */
+#root .p28-doc .p28-on-deck {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+#root .p28-doc .p28-on-deck ~ .p28-command-deck .p28-current-team { position: relative; }
+#root .p28-doc .p28-on-deck ~ .p28-command-deck .p28-current-team::after {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border: 2px solid var(--bc-gold);
+  background: transparent;
+  color: var(--bc-gold);
+  font-family: var(--bc-font-display);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#root .p28-doc .p28-on-deck[data-away="3"] ~ .p28-command-deck .p28-current-team::after { content: "YOU'RE UP IN 3"; }
+#root .p28-doc .p28-on-deck[data-away="2"] ~ .p28-command-deck .p28-current-team::after { content: "YOU'RE UP IN 2"; }
+#root .p28-doc .p28-on-deck[data-away="1"] ~ .p28-command-deck .p28-current-team::after {
+  content: "YOU'RE NEXT";
+  background: var(--bc-gold);
+  color: var(--bc-gold-ink);
+}
+#root .p28-doc .p28-on-deck[data-away="0"] ~ .p28-command-deck .p28-current-team::after {
+  content: "YOU'RE ON THE CLOCK";
+  background: var(--bc-gold);
+  color: var(--bc-gold-ink);
+}
+#root .p28-doc .p28-on-deck[data-away="0"] ~ .p28-command-deck .p28-current-team {
+  box-shadow: inset 0 0 0 2px var(--bc-gold);
+}
+/* The user's next pick on the timeline (the first user pick after the current one). */
+#root .p28-doc .p28-on-deck:not([data-away="0"]) ~ section .p28-pick-strip > button.is-current ~ button.is-user-controlled:not(.is-current ~ .is-user-controlled ~ .is-user-controlled) {
+  box-shadow: inset 0 0 0 2px var(--bc-gold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #root .p28-doc .p28-on-deck:not([data-away="0"]) ~ section .p28-pick-strip > button.is-current ~ button.is-user-controlled:not(.is-current ~ .is-user-controlled ~ .is-user-controlled) {
+    animation: bc-on-deck-pulse 1.4s ease-in-out infinite;
+  }
+  #root .p28-doc .p28-on-deck[data-away="0"] ~ .p28-command-deck .p28-current-team { animation: bc-on-clock-flash 0.5s ease-in-out 4; }
+  #root .p28-doc .p28-on-deck[data-away="0"] ~ .p28-command-deck .p28-current-team::after { animation: bc-on-clock-tag 0.5s ease-in-out 4; }
+  @keyframes bc-on-deck-pulse { 50% { box-shadow: inset 0 0 0 2px var(--bc-gold), inset 0 0 22px rgba(245, 181, 68, 0.45); } }
+  @keyframes bc-on-clock-flash { 50% { box-shadow: inset 0 0 0 2px var(--bc-gold), 0 0 0 4px rgba(245, 181, 68, 0.55); } }
+  @keyframes bc-on-clock-tag { 50% { background: #fff; } }
+}
+@media (max-width: 760px) {
+  #root .p28-doc .p28-on-deck ~ .p28-command-deck .p28-current-team::after {
+    top: 6px;
+    right: 6px;
+    padding: 2px 6px;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+  #root .p28-doc .p28-on-deck[data-away="0"] ~ .p28-command-deck .p28-current-team::after { content: "ON THE CLOCK"; }
+}
