@@ -23,6 +23,10 @@
   --bc-blue-hot: #5fb0ff;
   --bc-gold: #f5b544;
   --bc-live: #d4332a; /* white text on it meets 4.5:1 contrast */
+  /* The game clock: a bright green with dark digits (well over 4.5:1 contrast).
+     Change these two values to try another clock colour. */
+  --bc-clock: #2fd07c;
+  --bc-clock-ink: #04140b;
   --bc-text: #f3f6fb;
   --bc-muted: #8fa3bf;
   --bc-muted-2: #c5d2e3;
@@ -103,9 +107,9 @@
 }
 
 #root .p28-command-deck .p28-draft-clock {
-  background: var(--bc-live);
-  border-color: var(--bc-live);
-  color: #fff;
+  background: var(--bc-clock);
+  border-color: var(--bc-clock);
+  color: var(--bc-clock-ink);
   clip-path: polygon(0 0, calc(100% - var(--bc-cut)) 0, 100% var(--bc-cut), 100% 100%, 0 100%);
 }
 #root .p28-draft-clock > span,
@@ -113,7 +117,7 @@
   font-family: var(--bc-font-display);
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--bc-clock-ink);
 }
 #root .p28-draft-clock strong {
   font-family: var(--bc-font-display);
@@ -121,7 +125,7 @@
   font-variant-numeric: tabular-nums;
   font-size: clamp(2.4rem, 3.6vw, 3.2rem);
   line-height: 1;
-  color: #fff;
+  color: var(--bc-clock-ink);
 }
 #root .p28-command-deck .p28-draft-clock.is-paused {
   background: var(--bc-panel);
@@ -187,10 +191,10 @@
 }
 #root .p28-pick-strip > button.is-user-controlled { border-top-color: var(--bc-gold) !important; }
 #root .p28-pick-strip > button.is-current {
-  border-top-color: var(--bc-live) !important;
+  border-top-color: var(--bc-clock) !important;
   background: var(--bc-panel) !important;
 }
-#root .p28-pick-strip > button.is-current > span:first-child { color: var(--bc-live) !important; }
+#root .p28-pick-strip > button.is-current > span:first-child { color: var(--bc-clock) !important; }
 
 /* ---------- Draft Room: board and workspace panels ---------- */
 #root .p28-board-pane,
@@ -350,7 +354,7 @@
   font-weight: 900;
 }
 
-/* The draft-night console becomes a score bug: red clock, square panels */
+/* The draft-night console becomes a score bug: green clock, square panels */
 #root .p28-hero-console,
 #root .p28-hero-console__board,
 #root .p28-hero-console__intel {
@@ -362,17 +366,17 @@
 #root .p28-hero-console { border-top: 3px solid var(--bc-blue); }
 #root .p28-hero-console__clock {
   border-radius: 0;
-  background: var(--bc-live);
-  border-color: var(--bc-live);
+  background: var(--bc-clock);
+  border-color: var(--bc-clock);
   clip-path: polygon(0 0, calc(100% - var(--bc-cut)) 0, 100% var(--bc-cut), 100% 100%, 0 100%);
 }
 #root .p28-hero-console__clock > span,
-#root .p28-hero-console__clock small { color: rgba(255, 255, 255, 0.92); }
+#root .p28-hero-console__clock small { color: var(--bc-clock-ink); }
 #root .p28-hero-console__clock strong {
   font-family: var(--bc-font-display);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: var(--bc-clock-ink);
 }
 
 /* Capability rail, draft-order preview, setup panels */
@@ -657,4 +661,12 @@ html body .ltw-overlay :is(button, select):focus-visible { outline: 2px solid va
 }
 @media (max-width: 760px) {
   #root .p28-recap :is(.p28-recap-actions button, .p28-recap-actions a) { letter-spacing: 0.02em; }
+}
+
+/* ---------- Home: breathing room inside the boxed member access section ---------- */
+#root .p28-access-section { padding-inline: clamp(20px, 3.5vw, 48px); }
+#root .p28-access-section > .mds_member_access { border-radius: 0 !important; }
+#root .p28-access-section .mds_member_access :is(input, button) { border-radius: 0; }
+@media (max-width: 760px) {
+  #root .p28-access-section { padding-inline: 16px; }
 }
