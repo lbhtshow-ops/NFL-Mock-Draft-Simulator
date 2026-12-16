@@ -1,0 +1,47 @@
+// Restyle guard (RESTYLE_SAFETY_PLAN.md section 4): the restyle may only change
+// stylesheets, plus import lines in main.jsx and this check script. Any other change
+// fails. It also confirms the class names and the 760px phone width the
+// JavaScript depends on still exist, and that every new animation honours
+// reduced motion.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+const BASE = process.env.RESTYLE_BASE || "aff23143f40f005c48b768efa651ebad35464cca";
+const git = (...a) => execFileSync("git", a, { encoding: "utf8" });
+const root = git("rev-parse", "--show-toplevel").trim();
+process.chdir(root);
+const changed = [...new Set([...git("diff", "--name-only", BASE).split("\n"), ...git("ls-files", "--others", "--exclude-standard").split("\n")])].filter(Boolean);
+const results = [];
+const check = (name, ok, detail = "") => results.push({ name, ok, detail });
+
+const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
+const other = changed.filter((f) => !allowed(f));
+check("only stylesheets, main.jsx imports and this check changed", other.length === 0, other.join(", "));
+
+const mainDiff = git("diff", BASE, "--", "frontend/src/main.jsx").split("\n").filter((l) => /^[+-][^+-]/.test(l));
+check("main.jsx changes are stylesheet imports only", mainDiff.every((l) => /^\+import ["'][./\w-]+\.css["'];?\s*$/.test(l)), mainDiff.join(" | "));
+
+const src = (p) => fs.readFileSync(p, "utf8");
+const ops = src("frontend/src/components/p28/P28DraftOperationsCenter.jsx");
+const doc = src("frontend/src/components/draftOperations/DraftOperationsCenter.jsx");
+const tour = src("frontend/src/components/tutorial/LBHTGuidedTour.jsx");
+const draft = src("frontend/src/pages/Draft.jsx");
+check("class hooks: .p28-command-deck and .p28-doc (Draft Room)", ops.includes('".p28-doc"') && ops.includes('".p28-command-deck"'));
+check("class hooks: .next-war-room and .next-big-board", doc.includes("next-war-room") && doc.includes("next-big-board"));
+check("class hooks: guided tour targets .p28-mobile-dock and .p28-command-deck", tour.includes("p28-mobile-dock") && tour.includes("p28-command-deck"));
+check("class hooks: .draft_picks auto-scroll", draft.includes("draft_picks"));
+check("phone width is still 760px in the JavaScript", /max-width:\s*760px/.test(ops));
+
+const added = changed.filter((f) => /\.css$/.test(f) && fs.existsSync(f)).map((f) => ({ f, d: git("diff", BASE, "--", f) || src(f) }));
+const otherBreakpoints = added.flatMap(({ f, d }) => [...d.matchAll(/^\+?.*@media[^{]*max-width:\s*(\d+)px/gm)].filter((m) => m[1] !== "760").map((m) => `${f}:${m[1]}`));
+check("new restyle CSS uses only the 760px phone width", otherBreakpoints.length === 0, otherBreakpoints.join(", "));
+const anim = added.filter(({ d }) => /(^\+|^)[^\n]*(animation|@keyframes)/m.test(d) && !/prefers-reduced-motion:\s*no-preference/.test(d)).map(({ f }) => f);
+check("new animations sit behind prefers-reduced-motion: no-preference", anim.length === 0, anim.join(", "));
+const wire = added.filter(({ d }) => /p28-news-(wire|ticker|track)\s*[{,:]/.test(d.split("\n").filter((l) => !/:not\(/.test(l)).join("\n"))).map(({ f }) => f);
+check("Draft Wire styles are not restyled", wire.length === 0, wire.join(", "));
+const remote = added.filter(({ d }) => /@import\s+url\(["']?https?:|fonts\.googleapis/.test(d)).map(({ f }) => f);
+check("no remote fonts or stylesheets", remote.length === 0, remote.join(", "));
+
+for (const r of results) console.log(`${r.ok ? "PASS" : "FAIL"} ${r.name}${r.ok || !r.detail ? "" : " -> " + r.detail}`);
+const passed = results.filter((r) => r.ok).length;
+console.log(`Restyle guard: ${passed}/${results.length} passed`);
+process.exitCode = passed === results.length ? 0 : 1;

@@ -1,0 +1,415 @@
+/*
+ * Broadcast restyle, step 2: the TV-graphics look from
+ * docs/design-directions/broadcast-draftroom.html, applied to the shared shell
+ * and the Draft Room.
+ *
+ * Rules for this file (see RESTYLE_SAFETY_PLAN.md):
+ * - Style only. No element, class, label or behaviour changes.
+ * - The Draft Wire (.p28-news-wire) is the approved V25.6 design and is left
+ *   exactly as it is.
+ * - The phone layout switches at 760px, the same width the JavaScript uses.
+ * - Every animation sits behind prefers-reduced-motion: no-preference.
+ * - The pick timeline sets its look with inline styles in the markup, so the
+ *   rules for it need !important. They are confined to that one section.
+ */
+
+/* ---------- New values for the design settings ---------- */
+:root {
+  --bc-night: #050b13;
+  --bc-navy: #0a1626;
+  --bc-panel: #0f2036;
+  --bc-panel-2: #16304f;
+  --bc-blue: #3d91e8;
+  --bc-blue-hot: #5fb0ff;
+  --bc-gold: #f5b544;
+  --bc-live: #d4332a; /* white text on it meets 4.5:1 contrast */
+  --bc-text: #f3f6fb;
+  --bc-muted: #8fa3bf;
+  --bc-muted-2: #c5d2e3;
+  --bc-line: #1d3150;
+  --bc-radius-sm: 0px;
+  --bc-radius-md: 0px;
+  --bc-radius-lg: 0px;
+  --bc-cut: 12px;
+  --bc-shadow: none;
+  /* Condensed display type from fonts already on the device (no download):
+     Windows Bahnschrift, Apple Avenir Next Condensed, Android condensed Roboto. */
+  --bc-font-display: "Saira Condensed", "Bahnschrift Condensed", "Bahnschrift", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
+}
+
+/* ---------- Page background: thin diagonal light rails ---------- */
+:root body {
+  background:
+    linear-gradient(115deg, transparent 0 62%, rgba(61, 145, 232, 0.07) 62% 62.3%, transparent 62.3% 66%, rgba(61, 145, 232, 0.05) 66% 66.2%, transparent 66.2%) fixed,
+    linear-gradient(180deg, #071224 0, var(--bc-night) 520px);
+}
+#root .p28-app-shell { background: transparent; }
+
+/* ---------- Shared shell: top bar ---------- */
+#root .p28-site-header {
+  background: rgba(5, 11, 19, 0.94);
+  border-bottom: 1px solid var(--bc-line);
+  box-shadow: none;
+}
+#root .p28-site-brand strong,
+#root .p28-site-brand b {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+#root .p28-site-nav a {
+  font-family: var(--bc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#root .p28-site-nav__status {
+  border-radius: 0;
+  font-family: var(--bc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- Draft Room: sub-header ---------- */
+#root .p28-doc-nav strong { font-family: var(--bc-font-display); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+#root .p28-doc-nav button { border-radius: 0; }
+
+/* ---------- Draft Room: command deck as a broadcast score bug ---------- */
+#root .p28-command-deck > * {
+  border-radius: 0;
+  background: var(--bc-navy);
+  border: 1px solid var(--bc-line);
+  box-shadow: none;
+}
+#root .p28-current-team {
+  border-top: 3px solid var(--bc-blue);
+  border-left: 4px solid var(--bc-blue);
+}
+#root .p28-current-team > span {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--bc-gold);
+}
+#root .p28-current-team strong {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+#root .p28-command-deck .p28-draft-clock {
+  background: var(--bc-live);
+  border-color: var(--bc-live);
+  color: #fff;
+  clip-path: polygon(0 0, calc(100% - var(--bc-cut)) 0, 100% var(--bc-cut), 100% 100%, 0 100%);
+}
+#root .p28-draft-clock > span,
+#root .p28-draft-clock small {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.9);
+}
+#root .p28-draft-clock strong {
+  font-family: var(--bc-font-display);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+  line-height: 1;
+  color: #fff;
+}
+#root .p28-command-deck .p28-draft-clock.is-paused {
+  background: var(--bc-panel);
+  border-color: var(--bc-line);
+}
+#root .p28-draft-clock.is-paused strong,
+#root .p28-draft-clock.is-paused > span { color: var(--bc-gold); }
+
+#root .p28-sim-controls { border-top: 3px solid var(--bc-blue); }
+#root .p28-sim-controls button,
+#root .p28-sim-controls select {
+  border-radius: 0;
+  background: var(--bc-navy);
+  border: 1px solid var(--bc-line);
+  color: var(--bc-text);
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+#root .p28-sim-controls button:hover:not(:disabled),
+#root .p28-sim-controls select:hover { border-color: var(--bc-blue); }
+#root .p28-sim-controls button:disabled { opacity: 0.4; }
+/* The one gold action in the deck (Skip CPU Pick) keeps its gold. */
+#root .p28-sim-controls button.is-primary,
+#root .p28-sim-controls button[class*="primary"] { background: var(--bc-gold); color: var(--bc-gold-ink); border-color: var(--bc-gold); }
+
+/* ---------- Draft Room: pick timeline as a broadcast tracker ---------- */
+#root section[aria-label="Complete draft timeline"] {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+#root section[aria-label="Complete draft timeline"] > div > strong {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.16em !important;
+  color: var(--bc-muted) !important;
+}
+#root section[aria-label="Complete draft timeline"] > div > div > button {
+  border-radius: 0 !important;
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#root .p28-pick-strip > button {
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-top: 3px solid var(--bc-line) !important;
+  background: var(--bc-navy) !important;
+}
+#root .p28-pick-strip > button > span:first-child {
+  font-family: var(--bc-font-display);
+  letter-spacing: 0.08em;
+  color: var(--bc-muted) !important;
+}
+#root .p28-pick-strip > button strong {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+#root .p28-pick-strip > button.is-user-controlled { border-top-color: var(--bc-gold) !important; }
+#root .p28-pick-strip > button.is-current {
+  border-top-color: var(--bc-live) !important;
+  background: var(--bc-panel) !important;
+}
+#root .p28-pick-strip > button.is-current > span:first-child { color: var(--bc-live) !important; }
+
+/* ---------- Draft Room: board and workspace panels ---------- */
+#root .p28-board-pane,
+#root .p28-workspace-pane {
+  border-radius: 0;
+  background: var(--bc-navy);
+  border: 1px solid var(--bc-line);
+  border-top: 3px solid var(--bc-blue);
+  box-shadow: none;
+}
+#root .p28-board-pane > header span,
+#root .p28-empty-state > span {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--bc-gold);
+}
+#root .p28-board-pane > header h1,
+#root .p28-empty-state h2 {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+#root .p28-board-tabs button,
+#root .p28-workspace-tabs button,
+#root .p28-workspace-pane > nav button {
+  border-radius: 0;
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#root .p28-board-tabs button.is-active { box-shadow: inset 0 -3px 0 var(--bc-gold); }
+#root .p28-board-tools input,
+#root .p28-board-tools select { border-radius: 0; }
+
+/* Board rows */
+#root .p28-board-head { font-family: var(--bc-font-display); letter-spacing: 0.14em; }
+#root .p28-board-list .p28-rank {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.35em;
+}
+#root .p28-board-list .p29-prospect-name strong {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  font-size: 1.12em;
+  letter-spacing: 0.01em;
+}
+#root .p28-row-actions button {
+  border-radius: 0;
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Dialogs and the mobile dock ---------- */
+#root .p28-confirm section { border-radius: 0; border-top: 3px solid var(--bc-gold); }
+#root .p28-confirm h2 { font-family: var(--bc-font-display); font-style: italic; font-weight: 900; text-transform: uppercase; }
+#root .p28-confirm button { border-radius: 0; font-family: var(--bc-font-display); font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+
+@media (max-width: 760px) {
+  #root .p28-mobile-dock { border-radius: 0; border-top: 3px solid var(--bc-blue); }
+  #root .p28-mobile-dock button { border-radius: 0; font-family: var(--bc-font-display); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+  #root .p28-current-team strong { font-size: 1.5rem; }
+  #root .p28-draft-clock strong { font-size: 2.2rem; }
+}
+
+/* ---------- Keyboard focus stays clearly visible on the new colours ---------- */
+#root .p28-doc :is(button, select, input, a):focus-visible {
+  outline: 2px solid var(--bc-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Square corners across the Draft Room (the Draft Wire keeps its own) ---------- */
+#root .p28-doc :is(button, select, input, .p28-board-list > div, .p28-board-list > article, .p28-board-list > button, .r6-more-menu, .p28-trade-panel):not(.p28-news-wire *, .p28-news-wire) {
+  border-radius: 0;
+}
+#root .p28-doc .lbht-help-button {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+#root .p28-doc .r6-controls-toggle {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* Workspace tabs stay on one line */
+#root .p28-workspace-pane > nav button,
+#root .p28-workspace-pane > header button {
+  font-size: clamp(0.72rem, 1.05vw, 0.95rem);
+  letter-spacing: clamp(0.01em, 0.15vw, 0.04em);
+  line-height: 1.1;
+}
+/* Fonts without an italic style still lean, as in the mockup */
+#root .p28-doc { font-synthesis: weight style; }
+
+/* ======================= Home ======================= */
+#root .p28-landing { font-synthesis: weight style; }
+#root .p28-landing-kicker,
+#root .p28-section-heading > span,
+#root .p28-hero-console__bar,
+#root .p28-hero-console__clock > span {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+#root .p28-landing-kicker,
+#root .p28-section-heading > span { color: var(--bc-gold); }
+#root .p28-landing-hero h1 {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+}
+#root .p28-section-heading h2,
+#root .p28-landing h2 {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+#root .p28-landing :is(button, a.p28-button, .p28-landing-hero__actions a, select, input):not(.p28-team-grid button) {
+  border-radius: 0;
+}
+#root .p28-landing-hero__actions :is(a, button),
+#root .p28-config-actions button,
+#root .p28-mode-grid button,
+#root .p28-choice-row button,
+#root .p28-speed-row button {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+#root .p28-landing-proof > * {
+  border-radius: 0;
+  border-left: 0;
+  border-top: 3px solid var(--bc-blue);
+  background: var(--bc-navy);
+}
+#root .p28-landing-proof strong,
+#root .p28-landing-proof b {
+  font-family: var(--bc-font-display);
+  font-weight: 900;
+}
+
+/* The draft-night console becomes a score bug: red clock, square panels */
+#root .p28-hero-console,
+#root .p28-hero-console__board,
+#root .p28-hero-console__intel {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--bc-navy);
+  border-color: var(--bc-line);
+}
+#root .p28-hero-console { border-top: 3px solid var(--bc-blue); }
+#root .p28-hero-console__clock {
+  border-radius: 0;
+  background: var(--bc-live);
+  border-color: var(--bc-live);
+  clip-path: polygon(0 0, calc(100% - var(--bc-cut)) 0, 100% var(--bc-cut), 100% 100%, 0 100%);
+}
+#root .p28-hero-console__clock > span,
+#root .p28-hero-console__clock small { color: rgba(255, 255, 255, 0.92); }
+#root .p28-hero-console__clock strong {
+  font-family: var(--bc-font-display);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+/* Capability rail, draft-order preview, setup panels */
+#root .p28-capability-rail strong,
+#root .p28-capability-rail h3 {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+#root .p28-order-preview,
+#root .p28-access-section,
+#root .p28-config-panel,
+#root .p28-team-selector {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--bc-navy);
+  border: 1px solid var(--bc-line);
+  border-top: 3px solid var(--bc-blue);
+}
+#root .p28-order-strip > * { border-radius: 0; }
+#root .p28-mode-grid button.is-active,
+#root .p28-choice-row button.is-active,
+#root .p28-speed-row button.is-active { box-shadow: inset 0 -3px 0 var(--bc-gold); }
+#root .p28-team-grid button { border-radius: 0; }
+#root .p28-team-grid button strong { font-family: var(--bc-font-display); font-weight: 800; letter-spacing: 0.02em; }
+/* Mode and speed descriptions stay in normal case for readability */
+#root .p28-mode-grid button :is(small, span, em),
+#root .p28-speed-row button :is(small, span, em) {
+  font-family: var(--bc-font-body);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Labels in the deck scale with the window, so tablet widths do not clip them */
+#root .p28-sim-controls :is(button, select) {
+  font-size: clamp(0.74rem, 1.05vw, 0.95rem);
+  letter-spacing: clamp(0.02em, 0.2vw, 0.07em);
+}
