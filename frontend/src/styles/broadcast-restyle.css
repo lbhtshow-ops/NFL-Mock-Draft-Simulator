@@ -5,8 +5,9 @@
  *
  * Rules for this file (see RESTYLE_SAFETY_PLAN.md):
  * - Style only. No element, class, label or behaviour changes.
- * - The Draft Wire (.p28-news-wire) is the approved V25.6 design and is left
- *   exactly as it is.
+ * - The Draft Wire (.p28-news-wire) gets a new look only (owner, 2026-12-16).
+ *   Its motion and behaviour are left exactly as they are; see the
+ *   "Draft Wire" section at the end.
  * - The phone layout switches at 760px, the same width the JavaScript uses.
  * - Every animation sits behind prefers-reduced-motion: no-preference.
  * - The pick timeline sets its look with inline styles in the markup, so the
@@ -1120,4 +1121,249 @@ html body .p28-replay > footer button.is-stop { background: var(--bc-gold); bord
   html body .p28-replay-card > p { margin: 0 12px 12px; font-size: 0.85rem; }
   html body .p28-replay-recent { font-size: 0.78rem; }
   html body .p28-replay > footer button { flex: 1 1 40%; padding: 10px 8px; }
+}
+
+/* ======================= Draft Wire (owner-approved restyle, 2026-12-16) =======================
+   Look only. The ticker's motion is driven by P28DraftWire.jsx (a measured
+   translateX on .p28-news-track), so nothing here sets transform, animation,
+   display, width, overflow, position or white-space on the wire, the ticker or
+   the track; the guard check fails if it does. Content, filters, the Pause and
+   News center buttons, links and the reduced-motion fallback are unchanged. */
+#root .p28-news-wire {
+  border: 0;
+  border-top: 1px solid var(--bc-line);
+  border-bottom: 3px solid var(--bc-blue);
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--bc-navy), var(--bc-night));
+  padding-block: 0;
+  padding-left: 0;
+  align-items: stretch;
+}
+/* The label sits in a gold slanted block, as in the broadcast mockup. */
+#root .p28-news-wire > strong {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 22px 0 14px;
+  background: var(--bc-gold);
+  color: var(--bc-gold-ink);
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+#root .p28-news-wire > .p28-news-ticker,
+#root .p28-news-wire > .p28-news-actions { align-self: center; }
+/* Soft fade at both ends of the crawl (paint only; the ticker's size is unchanged). */
+#root .p28-news-ticker {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+/* Headlines: condensed broadcast type. The first headline gets the same look as the rest. */
+#root .p28-news-track > span,
+#root .p28-news-track > span:first-child {
+  font-family: var(--bc-font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--bc-text);
+}
+#root .p28-news-track > span > a { color: var(--bc-text); }
+/* A small gold diamond between stories; it has no text, so screen readers skip it. */
+#root .p28-news-track > span::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  background: var(--bc-gold);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+#root .p28-news-track b {
+  border-radius: 0;
+  font-family: var(--bc-font-display);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+#root .p28-news-actions button,
+#root .p28-news-center button {
+  border-radius: 0;
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+#root .p28-news-actions button { background: var(--bc-panel); border-color: var(--bc-line); }
+#root .p28-news-actions button[aria-expanded="true"] { background: var(--bc-gold); border-color: var(--bc-gold); color: var(--bc-gold-ink); }
+
+/* News Center */
+#root .p28-news-center {
+  border-radius: 0;
+  border: 1px solid var(--bc-line);
+  border-top: 0;
+  background: var(--bc-night);
+}
+#root .p28-news-center > header span {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--bc-gold);
+}
+#root .p28-news-center h2 {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+#root .p28-news-center > nav button { background: var(--bc-panel); border-color: var(--bc-line); }
+#root .p28-news-center > nav button.is-active {
+  border-color: var(--bc-line);
+  background: var(--bc-panel-2);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--bc-gold);
+}
+#root .p28-news-list article {
+  border-radius: 0;
+  border-left-width: 4px;
+  background: var(--bc-navy);
+}
+#root .p28-news-list article:hover { background: var(--bc-panel); }
+#root .p28-news-meta b {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bc-gold);
+}
+#root .p28-news-list h3 {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  font-size: 1.12rem;
+  letter-spacing: 0.01em;
+}
+
+/* ======================= Big Board prospect cards ======================= */
+/* Each row is a broadcast player bar: a coloured rail on the left, a slanted
+   position tag, and a gold rail on the prospect being scouted. */
+#root .p28-board-list > article {
+  border-left: 4px solid var(--bc-blue);
+  background: var(--bc-navy);
+}
+#root .p28-board-list > article:hover { background: var(--bc-panel); }
+#root .p28-board-list > article.is-selected {
+  border-left-color: var(--bc-gold);
+  background: var(--bc-panel-2);
+  box-shadow: inset 0 0 0 1px rgba(245, 181, 68, 0.35);
+}
+#root .p28-board-list > article.is-selected .p28-rank { color: var(--bc-gold); }
+#root :is(.p28-board-list, .p28-queue-list) .p28-prospect-id > i {
+  border-radius: 0;
+  border: 0;
+  background: #1d5ea8; /* white text on it is 6:1 */
+  color: #fff;
+  font-family: var(--bc-font-display);
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding-right: 12px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+#root .p28-board-list .p28-range {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+#root .p28-queue-list > article { border-radius: 0; border-left: 4px solid var(--bc-gold); }
+#root .p28-queue-list .p28-queue-priority { font-family: var(--bc-font-display); font-style: italic; font-weight: 900; }
+@media (prefers-reduced-motion: no-preference) {
+  #root .p28-board-list > article { transition: background-color 0.15s ease; }
+}
+
+/* ======================= Prospect Intelligence: player graphic ======================= */
+#root .p28-workspace-pane .dpi-dossier-command { border-top: 3px solid var(--bc-gold); }
+#root .p28-workspace-pane .dpi-position {
+  border-radius: 0;
+  border: 0;
+  background: #1d5ea8;
+  color: #fff;
+  font-family: var(--bc-font-display);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+#root .p28-workspace-pane .dpi-dossier-summary .dpi-metric {
+  background: var(--bc-navy);
+  border-color: var(--bc-line);
+  border-top: 3px solid var(--bc-blue);
+}
+#root .p28-workspace-pane .dpi-dossier-summary .dpi-metric span {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+#root .p28-workspace-pane .dpi-dossier-summary .dpi-metric strong {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  color: var(--bc-gold);
+}
+/* Tabs: flat, with a gold underline on the open one (no box). */
+#root .p28-workspace-pane .dpi-dossier-tabs .dpi-tab {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+#root .p28-workspace-pane .dpi-dossier-tabs .dpi-tab:hover { background: var(--bc-panel); }
+#root .p28-workspace-pane .dpi-dossier-tabs .dpi-tab.is-active {
+  border-color: transparent;
+  background: var(--bc-panel-2);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--bc-gold);
+}
+#root .p28-workspace-pane .p29-dossier-section > h2,
+#root .p28-workspace-pane .p29-dossier-section > h3 {
+  border-left: 4px solid var(--bc-gold);
+  padding-left: 10px;
+  font-style: italic;
+}
+
+/* ======================= Team War Room: front-office graphic ======================= */
+#root .p28-doc .p28-war-room .p28-war-tabs button {
+  border-radius: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+#root .p28-doc .p28-war-room .p28-war-tabs button:hover { background: var(--bc-panel); }
+#root .p28-doc .p28-war-room .p28-war-tabs button.is-active,
+#root .p28-doc .p28-war-room .p28-war-tabs button[aria-selected="true"] {
+  border-color: transparent;
+  background: var(--bc-panel-2);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--bc-gold);
+}
+#root .p28-war-room .p28-my-team button {
+  border-radius: 0;
+  border: 1px solid var(--bc-gold);
+  background: transparent;
+  color: var(--bc-gold);
+}
+#root .p28-war-room .p28-my-team button.is-active { background: var(--bc-gold); color: var(--bc-gold-ink); box-shadow: none; }
+#root .p28-doc .p28-war-room section.p28-organization { border-left: 4px solid var(--bc-gold); }
+#root .p28-war-room .p28-need-list > div {
+  border-left: 4px solid var(--bc-blue);
+  background: var(--bc-navy);
+}
+#root .p28-war-room .p28-need-list > div > span {
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.1em;
+  color: var(--bc-text);
+}
+#root .p28-war-room .p28-need-list > div > i { border-radius: 0; background: var(--bc-night); }
+#root .p28-war-room .p28-need-list > div > i > b {
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--bc-blue), var(--bc-blue-hot));
 }

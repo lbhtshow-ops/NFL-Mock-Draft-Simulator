@@ -108,8 +108,26 @@ const otherBreakpoints = added.flatMap(({ f, d }) => [...d.matchAll(/^\+?.*@medi
 check("new restyle CSS uses only the 760px phone width", otherBreakpoints.length === 0, otherBreakpoints.join(", "));
 const anim = added.filter(({ d }) => /(^\+|^)[^\n]*(animation|@keyframes)/m.test(d) && !/prefers-reduced-motion:\s*no-preference/.test(d)).map(({ f }) => f);
 check("new animations sit behind prefers-reduced-motion: no-preference", anim.length === 0, anim.join(", "));
-const wire = added.filter(({ d }) => /p28-news-(wire|ticker|track)\s*[{,:]/.test(d.split("\n").filter((l) => !/:not\(/.test(l)).join("\n"))).map(({ f }) => f);
-check("Draft Wire styles are not restyled", wire.length === 0, wire.join(", "));
+// Draft Wire (owner approved a new look, 2026-12-16): its look may change, but not
+// how the ticker moves or whether it shows. P28DraftWire.jsx moves .p28-news-track
+// with a measured translateX, so no new rule may set motion, layout or visibility
+// on the wire, the ticker or the track, or hide the headlines.
+const RESTYLE_CSS = "frontend/src/styles/broadcast-restyle.css";
+const restyleRules = fs.existsSync(RESTYLE_CSS) ? [...fs.readFileSync(RESTYLE_CSS, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] })) : [];
+const WIRE_SELF = /\.p28-news-(wire|ticker|track)(\.[\w-]+|:[\w-]+(\([^)]*\))?)*$/;
+const WIRE_MOTION = /(^|[;\s])(transform|translate|animation[\w-]*|display|width|max-width|overflow[\w-]*|position|white-space|visibility|opacity|contain|will-change|text-size-adjust|-webkit-text-size-adjust)\s*:/;
+const WIRE_HIDE = /(^|[;\s])(display\s*:\s*none|visibility\s*:|opacity\s*:|white-space\s*:|transform\s*:|animation[\w-]*\s*:|font-size\s*:)/;
+const wireBad = restyleRules.filter(({ sel, body }) => sel.split(",").map((x) => x.trim()).some((x) => {
+  if (/:not\(/.test(x)) return false;
+  // The label block may stretch and lay out its own text (it is hidden on phones by older layers).
+  if (/\.p28-news-wire\s*>\s*strong$/.test(x)) return /(^|[;\s])(visibility|opacity|position)\s*:/.test(body);
+  if (WIRE_SELF.test(x)) return WIRE_MOTION.test(body);
+  if (/\.p28-news-track\s*>\s*span(:first-child)?(\s*>\s*a)?$/.test(x)) return WIRE_HIDE.test(body);
+  return false;
+})).map(({ sel }) => sel.replace(/\s+/g, " "));
+check("Draft Wire ticker motion, size and visibility are untouched by the restyle", wireBad.length === 0, wireBad.join(" | "));
+const wireSrc = git("diff", BASE, "--", "frontend/src/components/p28/P28DraftWire.jsx", "frontend/src/styles/p28-draft-wire.css");
+check("Draft Wire component and its own stylesheet are unchanged", wireSrc.trim() === "");
 const share = added.filter(({ d }) => /p28-share-card/.test(d.split("\n").filter((l) => !/:not\(/.test(l) && !/^\+?\s*(\/\*|\*)/.test(l)).join("\n"))).map(({ f }) => f);
 check("share images are not restyled", share.length === 0, share.join(", "));
 const remote = added.filter(({ d }) => /@import\s+url\(["']?https?:|fonts\.googleapis/.test(d)).map(({ f }) => f);
