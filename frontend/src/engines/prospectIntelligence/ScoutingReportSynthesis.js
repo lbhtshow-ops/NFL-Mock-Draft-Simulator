@@ -129,7 +129,25 @@ export function classifyObservationTraits(text, position) {
   return traits.filter((trait) => trait.patterns.test(text)).map((trait) => trait.id);
 }
 
-function classify(text, traits) {
+// FIE permitted-sources change (2026-12-17): published scouting wording is not shipped. Each
+// observation is classified ahead of time (one trait per position group), and the shipped record
+// carries only that classification: { t: { QB: "placement", RB: null, ... } }.
+const traitsForGroup = (group) => [...TAXONOMY[group], ...GENERAL_TRAITS.filter((general) => !TAXONOMY[group].some((trait) => trait.id === general.id))];
+export const SCOUTING_TRAIT_GROUPS = Object.freeze(Object.keys(TAXONOMY));
+export function preclassifyObservation(text) {
+  return Object.fromEntries(SCOUTING_TRAIT_GROUPS.map((group) => [group, classifyText(text, traitsForGroup(group))[0]?.id || null]));
+}
+
+function classify(item, traits, group = null) {
+  if (item && typeof item === "object" && item.t) {
+    const id = group ? item.t[group] : null;
+    const trait = id ? traits.find((candidate) => candidate.id === id) : null;
+    return trait ? [trait] : [];
+  }
+  return classifyText(item, traits);
+}
+
+function classifyText(text, traits) {
   const key = String(text).trim().toLowerCase().replace(/-/g, " ").replace(/\s+/g, " ");
   const candidates = SUPERLATIVES[key] || [];
   const direct = candidates.map((id) => traits.find((trait) => trait.id === id)).filter(Boolean);
@@ -194,7 +212,7 @@ export function synthesizeScoutingReport({ displayName = null, position = null, 
     const publisher = publisherOf(record);
     for (const [polarity, items] of [["strength", record.strengths || []], ["concern", record.concerns || []]]) {
       for (const item of items) {
-        const matched = classify(item, traits);
+        const matched = classify(item, traits, group);
         if (!matched.length) { unclassified += 1; continue; }
         // An observation supports its most specific trait only (first match), so one
         // sentence is never counted as several separate strengths.

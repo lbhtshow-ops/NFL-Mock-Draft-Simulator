@@ -68,35 +68,8 @@
         {
           "url": "https://lsusports.net/sports/fb/roster/player/jordan-seaton",
           "publisher": "LSU_ATHLETICS"
-        },
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
         }
-      ],
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "OT",
-            "statistics": {
-              "soloTackles": 1,
-              "passesDefended": 0,
-              "sacks": 0,
-              "tacklesForLoss": 0,
-              "tackles": 2
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      }
+      ]
     },
     {
       "playerRef": "prospect:vosh_Q9l3OJZOmjUcbiYcw",
@@ -164,53 +137,10 @@
           "heightInches": 74,
           "weightPounds": 301
         },
-        "history": [
-          {
-            "heightInches": 74,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 301,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "LSU",
-            "position": "C",
-            "statistics": {
-              "tacklesForLoss": 0,
-              "tackles": 1,
-              "soloTackles": 1,
-              "passesDefended": 0,
-              "sacks": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:whit-weeks",
@@ -234,69 +164,10 @@
           "heightInches": 75,
           "weightPounds": 223
         },
-        "history": [
-          {
-            "heightInches": 75,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 223,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "LB",
-            "statistics": {
-              "tackles": 25,
-              "soloTackles": 12,
-              "passesDefended": 1,
-              "tacklesForLoss": 2.5,
-              "sacks": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2025,
-            "school": "LSU",
-            "position": "LB",
-            "statistics": {
-              "tacklesForLoss": 3,
-              "tackles": 27,
-              "passesDefended": 0,
-              "soloTackles": 14,
-              "sacks": 1.5
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:stephiylan-green",
@@ -320,53 +191,10 @@
           "heightInches": 75,
           "weightPounds": 296
         },
-        "history": [
-          {
-            "heightInches": 75,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 296,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "DT",
-            "statistics": {
-              "passesDefended": 0,
-              "tackles": 18,
-              "sacks": 1.5,
-              "tacklesForLoss": 3,
-              "soloTackles": 5
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:princewill-umanmielen",
@@ -390,53 +218,10 @@
           "heightInches": 76,
           "weightPounds": 244
         },
-        "history": [
-          {
-            "heightInches": 76,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 244,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "EDGE",
-            "statistics": {
-              "soloTackles": 21,
-              "sacks": 10,
-              "tacklesForLoss": 15,
-              "tackles": 48,
-              "passesDefended": 3
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:eugene-wilson-iii",
@@ -460,36 +245,10 @@
           "heightInches": 71,
           "weightPounds": 190
         },
-        "history": [
-          {
-            "heightInches": 71,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 190,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:sam-leavitt",
@@ -513,61 +272,10 @@
           "heightInches": 74,
           "weightPounds": 216
         },
-        "history": [
-          {
-            "heightInches": 74,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 216,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "QB",
-            "statistics": {
-              "rushingTouchdowns": 8,
-              "tacklesForLoss": 0,
-              "passingTouchdowns": 21,
-              "sacks": 0,
-              "passingYards": 3248,
-              "tackles": 2,
-              "carries": 119,
-              "soloTackles": 2,
-              "interceptions": 12,
-              "completions": 292,
-              "attempts": 413,
-              "rushingYards": 369,
-              "passesDefended": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:caden-durham",
@@ -591,71 +299,10 @@
           "heightInches": 69,
           "weightPounds": 200
         },
-        "history": [
-          {
-            "heightInches": 69,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 200,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "RB",
-            "statistics": {
-              "rushingTouchdowns": 0,
-              "carries": 13,
-              "rushingYards": 37,
-              "receptions": 2,
-              "receivingYards": 7,
-              "receivingTouchdowns": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2025,
-            "school": "LSU",
-            "position": "RB",
-            "statistics": {
-              "receptions": 16,
-              "rushingYards": 505,
-              "rushingTouchdowns": 3,
-              "carries": 111,
-              "receivingYards": 91,
-              "receivingTouchdowns": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:trey-dez-green",
@@ -679,68 +326,10 @@
           "heightInches": 79,
           "weightPounds": 237
         },
-        "history": [
-          {
-            "heightInches": 79,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 237,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "TE",
-            "statistics": {
-              "receivingTouchdowns": 4,
-              "receivingYards": 569,
-              "rushingTouchdowns": 0,
-              "rushingYards": 7,
-              "receptions": 47,
-              "carries": 2
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2025,
-            "school": "LSU",
-            "position": "TE",
-            "statistics": {
-              "receivingYards": 433,
-              "receptions": 33,
-              "receivingTouchdowns": 7
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:jordan-ross",
@@ -764,53 +353,10 @@
           "heightInches": 77,
           "weightPounds": 246
         },
-        "history": [
-          {
-            "heightInches": 77,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 246,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "EDGE",
-            "statistics": {
-              "sacks": 5.5,
-              "soloTackles": 18,
-              "passesDefended": 7,
-              "tackles": 36,
-              "tacklesForLoss": 11
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:ty-benefield",
@@ -834,53 +380,10 @@
           "heightInches": 75,
           "weightPounds": 208
         },
-        "history": [
-          {
-            "heightInches": 75,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 208,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "S",
-            "statistics": {
-              "passesDefended": 5,
-              "sacks": 5,
-              "tacklesForLoss": 5.5,
-              "tackles": 63,
-              "soloTackles": 26
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:jayce-brown",
@@ -904,54 +407,10 @@
           "heightInches": 71,
           "weightPounds": 175
         },
-        "history": [
-          {
-            "heightInches": 71,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 175,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:35.318Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "WR",
-            "statistics": {
-              "receivingTouchdowns": 0,
-              "carries": 1,
-              "receptions": 8,
-              "rushingYards": 4,
-              "receivingYards": 89,
-              "rushingTouchdowns": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:dashawn-spears",
@@ -975,69 +434,10 @@
           "heightInches": 75,
           "weightPounds": 209
         },
-        "history": [
-          {
-            "heightInches": 75,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 209,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:38.201Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "LSU",
-            "position": "S",
-            "statistics": {
-              "tackles": 6,
-              "soloTackles": 4,
-              "sacks": 1,
-              "tacklesForLoss": 1,
-              "passesDefended": 1
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2025,
-            "school": "LSU",
-            "position": "S",
-            "statistics": {
-              "passesDefended": 2,
-              "tacklesForLoss": 3,
-              "sacks": 1,
-              "soloTackles": 19,
-              "tackles": 28
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:drayk-bowen",
@@ -1061,69 +461,10 @@
           "heightInches": 74,
           "weightPounds": 234
         },
-        "history": [
-          {
-            "heightInches": 74,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 234,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "LB",
-            "statistics": {
-              "tackles": 67,
-              "passesDefended": 3,
-              "sacks": 3.5,
-              "soloTackles": 33,
-              "tacklesForLoss": 4.5
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "LB",
-            "statistics": {
-              "sacks": 0,
-              "soloTackles": 24,
-              "tacklesForLoss": 1,
-              "tackles": 45,
-              "passesDefended": 2
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:christian-gray",
@@ -1147,69 +488,10 @@
           "heightInches": 72,
           "weightPounds": 196
         },
-        "history": [
-          {
-            "heightInches": 72,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 196,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "CB",
-            "statistics": {
-              "sacks": 0,
-              "tackles": 18,
-              "soloTackles": 12,
-              "tacklesForLoss": 1,
-              "passesDefended": 10
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "CB",
-            "statistics": {
-              "tackles": 28,
-              "sacks": 0,
-              "tacklesForLoss": 0,
-              "soloTackles": 19,
-              "passesDefended": 5
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:jaden-greathouse",
@@ -1233,70 +515,10 @@
           "heightInches": 73,
           "weightPounds": 212
         },
-        "history": [
-          {
-            "heightInches": 73,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 212,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "WR",
-            "statistics": {
-              "receivingTouchdowns": 0,
-              "receivingYards": 73,
-              "receptions": 4
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "WR",
-            "statistics": {
-              "soloTackles": 1,
-              "tacklesForLoss": 0,
-              "receivingTouchdowns": 2,
-              "sacks": 0,
-              "passesDefended": 0,
-              "receptions": 26,
-              "tackles": 1,
-              "receivingYards": 416
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:boubacar-traore",
@@ -1320,69 +542,10 @@
           "heightInches": 77,
           "weightPounds": 253
         },
-        "history": [
-          {
-            "heightInches": 77,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 253,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "EDGE",
-            "statistics": {
-              "passesDefended": 0,
-              "sacks": 6.5,
-              "tacklesForLoss": 10,
-              "tackles": 37,
-              "soloTackles": 23
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "EDGE",
-            "statistics": {
-              "tacklesForLoss": 12.5,
-              "tackles": 44,
-              "sacks": 6,
-              "soloTackles": 27,
-              "passesDefended": 4
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:adon-shuler",
@@ -1406,69 +569,10 @@
           "heightInches": 72,
           "weightPounds": 205
         },
-        "history": [
-          {
-            "heightInches": 72,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 205,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "S",
-            "statistics": {
-              "tackles": 52,
-              "sacks": 1,
-              "tacklesForLoss": 2,
-              "passesDefended": 5,
-              "soloTackles": 29
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "S",
-            "statistics": {
-              "passesDefended": 1,
-              "soloTackles": 30,
-              "tacklesForLoss": 3.5,
-              "sacks": 1,
-              "tackles": 52
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:charles-jagusah",
@@ -1492,36 +596,10 @@
           "heightInches": 77,
           "weightPounds": 330
         },
-        "history": [
-          {
-            "heightInches": 77,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 330,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:sullivan-absher",
@@ -1545,53 +623,10 @@
           "heightInches": 79,
           "weightPounds": 320
         },
-        "history": [
-          {
-            "heightInches": 79,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 320,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "OG",
-            "statistics": {
-              "tackles": 1,
-              "tacklesForLoss": 0,
-              "passesDefended": 0,
-              "soloTackles": 1,
-              "sacks": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:joe-otting",
@@ -1615,53 +650,10 @@
           "heightInches": 76,
           "weightPounds": 309
         },
-        "history": [
-          {
-            "heightInches": 76,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 309,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "C",
-            "statistics": {
-              "sacks": 0,
-              "soloTackles": 1,
-              "tackles": 2,
-              "passesDefended": 0,
-              "tacklesForLoss": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:cj-carr",
@@ -1685,88 +677,10 @@
           "heightInches": 74,
           "weightPounds": 215
         },
-        "history": [
-          {
-            "heightInches": 74,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 215,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "QB",
-            "statistics": {
-              "carries": 41,
-              "passingYards": 2741,
-              "completions": 195,
-              "passingTouchdowns": 24,
-              "tacklesForLoss": 0,
-              "passesDefended": 0,
-              "interceptions": 6,
-              "rushingYards": 33,
-              "tackles": 1,
-              "soloTackles": 0,
-              "rushingTouchdowns": 3,
-              "sacks": 0,
-              "attempts": 293
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "QB",
-            "statistics": {
-              "tacklesForLoss": 0,
-              "rushingTouchdowns": 4,
-              "passingYards": 2966,
-              "rushingYards": 100,
-              "passesDefended": 0,
-              "completions": 231,
-              "receivingYards": -5,
-              "receptions": 1,
-              "soloTackles": 1,
-              "receivingTouchdowns": 0,
-              "sacks": 0,
-              "interceptions": 4,
-              "attempts": 342,
-              "carries": 35,
-              "tackles": 1,
-              "passingTouchdowns": 27
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:leonard-moore",
@@ -1790,69 +704,10 @@
           "heightInches": 74,
           "weightPounds": 197
         },
-        "history": [
-          {
-            "heightInches": 74,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 197,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "CB",
-            "statistics": {
-              "tackles": 31,
-              "sacks": 0,
-              "passesDefended": 7,
-              "soloTackles": 23,
-              "tacklesForLoss": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "CB",
-            "statistics": {
-              "soloTackles": 17,
-              "tackles": 20,
-              "tacklesForLoss": 1,
-              "passesDefended": 7,
-              "sacks": 0
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:kyngstonn-viliamu-asa",
@@ -1876,69 +731,10 @@
           "heightInches": 75,
           "weightPounds": 234
         },
-        "history": [
-          {
-            "heightInches": 75,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 234,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "LB",
-            "statistics": {
-              "tacklesForLoss": 7.5,
-              "sacks": 3,
-              "soloTackles": 25,
-              "passesDefended": 2,
-              "tackles": 48
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "LB",
-            "statistics": {
-              "soloTackles": 21,
-              "passesDefended": 0,
-              "tackles": 33,
-              "sacks": 1,
-              "tacklesForLoss": 3.5
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:anthonie-knapp",
@@ -1962,36 +758,10 @@
           "heightInches": 77,
           "weightPounds": 305
         },
-        "history": [
-          {
-            "heightInches": 77,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 305,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:jordan-faison",
@@ -2015,76 +785,10 @@
           "heightInches": 71,
           "weightPounds": 185
         },
-        "history": [
-          {
-            "heightInches": 71,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 185,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2025,
-            "school": "Notre Dame",
-            "position": "WR",
-            "statistics": {
-              "receptions": 49,
-              "receivingYards": 640,
-              "receivingTouchdowns": 4,
-              "rushingTouchdowns": 0,
-              "carries": 1,
-              "passingYards": 40,
-              "interceptions": 0,
-              "rushingYards": -8,
-              "passingTouchdowns": 0,
-              "completions": 1,
-              "attempts": 1
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          },
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "WR",
-            "statistics": {
-              "rushingYards": 28,
-              "receivingTouchdowns": 8,
-              "carries": 1,
-              "receivingYards": 836,
-              "rushingTouchdowns": 0,
-              "receptions": 62
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:brauntae-johnson",
@@ -2108,36 +812,10 @@
           "heightInches": 74,
           "weightPounds": 200
         },
-        "history": [
-          {
-            "heightInches": 74,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          },
-          {
-            "weightPounds": 200,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:28.816Z",
-            "event": "CFBD roster 2025"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:smith-snowden",
@@ -2161,53 +839,10 @@
           "heightInches": 70,
           "weightPounds": 188
         },
-        "history": [
-          {
-            "heightInches": 70,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 188,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "Michigan",
-            "position": "CB",
-            "statistics": {
-              "soloTackles": 30,
-              "tacklesForLoss": 4,
-              "sacks": 2,
-              "tackles": 41,
-              "passesDefended": 3
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:jyaire-hill",
@@ -2231,53 +866,10 @@
           "heightInches": 74,
           "weightPounds": 190
         },
-        "history": [
-          {
-            "heightInches": 74,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 190,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "Michigan",
-            "position": "CB",
-            "statistics": {
-              "tacklesForLoss": 2,
-              "tackles": 53,
-              "sacks": 0,
-              "soloTackles": 39,
-              "passesDefended": 7
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:mason-curtis",
@@ -2301,53 +893,10 @@
           "heightInches": 76,
           "weightPounds": 215
         },
-        "history": [
-          {
-            "heightInches": 76,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 215,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "Michigan",
-            "position": "S",
-            "statistics": {
-              "sacks": 0,
-              "tacklesForLoss": 0,
-              "soloTackles": 9,
-              "passesDefended": 2,
-              "tackles": 18
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:jake-guarnera",
@@ -2371,36 +920,10 @@
           "heightInches": 75,
           "weightPounds": 315
         },
-        "history": [
-          {
-            "heightInches": 75,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 315,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:jordan-marshall",
@@ -2424,54 +947,10 @@
           "heightInches": 70,
           "weightPounds": 220
         },
-        "history": [
-          {
-            "heightInches": 70,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 220,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "Michigan",
-            "position": "RB",
-            "statistics": {
-              "receivingTouchdowns": 0,
-              "carries": 93,
-              "rushingTouchdowns": 5,
-              "rushingYards": 346,
-              "receptions": 6,
-              "receivingYards": 43
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:andrew-sprague",
@@ -2495,36 +974,10 @@
           "heightInches": 79,
           "weightPounds": 310
         },
-        "history": [
-          {
-            "heightInches": 79,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 310,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:blake-frazier",
@@ -2548,36 +1001,10 @@
           "heightInches": 78,
           "weightPounds": 302
         },
-        "history": [
-          {
-            "heightInches": 78,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 302,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:john-henry-daley",
@@ -2601,53 +1028,10 @@
           "heightInches": 77,
           "weightPounds": 252
         },
-        "history": [
-          {
-            "heightInches": 77,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 252,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:41.107Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "Michigan",
-            "position": "EDGE",
-            "statistics": {
-              "passesDefended": 1,
-              "tackles": 38,
-              "sacks": 7.5,
-              "soloTackles": 16,
-              "tacklesForLoss": 11
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:dj-mckinney",
@@ -2671,36 +1055,10 @@
           "heightInches": 73,
           "weightPounds": 190
         },
-        "history": [
-          {
-            "heightInches": 73,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:18.765Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 190,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:18.765Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     },
     {
       "playerRef": "app-prospect:2027:francis-brewu",
@@ -2724,53 +1082,10 @@
           "heightInches": 73,
           "weightPounds": 285
         },
-        "history": [
-          {
-            "heightInches": 73,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:18.765Z",
-            "event": "CFBD roster 2026"
-          },
-          {
-            "weightPounds": 285,
-            "sourceId": "COLLEGE_FOOTBALL_DATA",
-            "sourceClassification": "THIRD_PARTY_REPORTED",
-            "observedAt": "2026-11-29T04:15:18.765Z",
-            "event": "CFBD roster 2026"
-          }
-        ],
+        "history": [],
         "conflict": false
       },
-      "cfbdProduction": {
-        "seasons": [
-          {
-            "season": 2026,
-            "school": "Notre Dame",
-            "position": "DL",
-            "statistics": {
-              "tacklesForLoss": 3,
-              "passesDefended": 0,
-              "tackles": 19,
-              "soloTackles": 10,
-              "sacks": 2
-            },
-            "sourceRefs": [
-              "https://collegefootballdata.com/"
-            ],
-            "sourceClassification": "THIRD_PARTY_REPORTED"
-          }
-        ],
-        "source": "CollegeFootballData",
-        "evaluationAuthorized": false
-      },
-      "sources": [
-        {
-          "publisher": "CollegeFootballData",
-          "url": "https://collegefootballdata.com/",
-          "classification": "THIRD_PARTY_REPORTED"
-        }
-      ]
+      "sources": []
     }
   ]
 }
