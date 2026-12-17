@@ -60,7 +60,8 @@ jobs:
         if: steps.schedule_gate.outputs.run == 'true'
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          # Full ref: a tag shares the default branch's name, so a bare name is ambiguous.
+          ref: refs/heads/${{ github.event.repository.default_branch }}
 
       - name: Configure Node.js
         if: steps.schedule_gate.outputs.run == 'true'
@@ -96,7 +97,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$FILE" "$JSON"
           git commit -m "chore(draft-order): publish validated weekly projection"
-          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          # Full ref: a bare branch name also matches the tag of the same name and the push is refused.
+          git push origin "HEAD:refs/heads/${{ github.event.repository.default_branch }}"
 
       - name: Upload failure evidence
         if: failure()
