@@ -3,10 +3,9 @@ const CACHE_KEY = "lbht-live-wire-last-known-good-v1";
 const EXCLUDED_SOURCE = /(?:walterfootball|walter football|charlie campbell)/i;
 const ALLOWED_CATEGORIES = new Set(["NFL", "COLLEGE", "PROSPECTS", "RUMORS"]);
 const ALLOWED_STATUSES = new Set(["OFFICIALLY_CONFIRMED", "CREDIBLY_REPORTED", "RUMOR", "ANALYSIS_OPINION"]);
-export const DEFAULT_LIVE_WIRE_SOURCES = Object.freeze([
-  { endpoint: "https://site.api.espn.com/apis/site/v2/sports/football/nfl/news", category: "NFL", publisher: "ESPN" },
-  { endpoint: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/news", category: "COLLEGE", publisher: "ESPN" }
-]);
+// FIE permitted sources (2026-12-17): the browser never calls a news provider directly. Stories
+// come only from the LBHT server's /live-wire route (GDELT news index, headline and link only).
+export const DEFAULT_LIVE_WIRE_SOURCES = Object.freeze([]);
 export const LIVE_WIRE_REFRESH_MS = 5 * 60 * 1000;
 const text = (value, maximum = 500) => typeof value === "string" ? value.trim().slice(0, maximum) : "";
 
