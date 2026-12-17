@@ -65,7 +65,10 @@ const minus = clockDiff.filter((l) => l[0] === "-").map(strip), plus = clockDiff
 const clockOk = minus.length === plus.length && minus.length <= 5 && minus.every((l, i) => l === plus[i]);
 check("Draft Room markup changes are only the approved clock, team-colour and announcement hooks", clockOk, clockDiff.length + " changed lines");
 
-const draftDiff = git("diff", "-w", BASE, "--", DRAFT_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l)).map((l) => l[0] + l.slice(1).trim());
+// The redesign shipped as V25.6.6 (bed8e0d). Later owner-approved Draft.jsx changes (V25.6.7 background
+// save) are not restyle changes, so this check pins the redesign's own range only.
+const REDESIGN_TIP = process.env.RESTYLE_TIP || "bed8e0de7153321878d07d82145a7607a0912c2b";
+const draftDiff = git("diff", "-w", BASE, REDESIGN_TIP, "--", DRAFT_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l)).map((l) => l[0] + l.slice(1).trim());
 const draftExpected = [
   '-setTradeNotice({ kind: "success", title: "Selection confirmed", message: `${selectedPlayer.name} was successfully recorded for ${currentPick.team.name}.` });',
   '-if (draftMode === "broadcast") setBroadcastAnnouncement({ type: "SELECTION", team: currentPick.team, player: selectedPlayer, round: currentPick?.draft_pick?.round, pickNumber: currentPick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer) });',

@@ -963,7 +963,10 @@ setPlayers(draftablePlayers);
         const allPicked = picks.length > 0 && picks.every(p => p.player);
         if (draftIncompleteOnOpenRef.current === null && picks.length > 0) draftIncompleteOnOpenRef.current = !allPicked;
         if (allPicked) {
-            navigate(`/results/${draftId}`, { state: { justCompleted: draftIncompleteOnOpenRef.current === true } });
+            // V25.6.7: Results reads the saved draft, so background CPU saves finish first.
+            const toResults = () => navigate(`/results/${draftId}`, { state: { justCompleted: draftIncompleteOnOpenRef.current === true } });
+            if (!cpuSavesPending()) toResults();
+            else settleCpuSaves().then((saved) => { if (saved) toResults(); });
         }
     }, [picks, draftId])
 
@@ -1225,6 +1228,8 @@ setPlayers(draftablePlayers);
 
         // Select player for current pick
         try {
+            // V25.6.7: earlier CPU picks still being saved in the background are saved first.
+            if (cpuSavesPending() && !(await settleCpuSaves())) return;
             // BETA-13 K: the selection lock can never outlive a bounded request.
             await withDeadline(lbhtApi.put(`/mock_draft_picks/${currentPick.id}`, {
                 player_id: selectedPlayer.id
@@ -1530,9 +1535,128 @@ setPlayers(draftablePlayers);
       return candidates[0] || null;
     };
 
+    // V25.6.7 (owner-approved 2026-12-17): at Very Fast and in Express a CPU pick is shown at once and
+    // saved in the background, so the next pick does not wait for the server. Up to
+    // BACKGROUND_SAVE_CONCURRENCY saves run at once (the server locks each pick row, refuses a second
+    // prospect for a made pick and a prospect already taken, so order of arrival does not matter), and
+    // the draft is never more than BACKGROUND_SAVE_MAX_AHEAD picks ahead of the saved draft. Your own
+    // picks, Undo, trades, Restart and Results wait until every earlier pick is saved. A failed save
+    // stops the draft once the other saves settle: if every failure is a confirmed refusal, the picks
+    // that were not saved are put back (the next pick is always the first empty one); any uncertain
+    // outcome locks the draft until it is reloaded, as before. Every other speed and mode saves each
+    // pick before moving on, exactly as before.
+    const BACKGROUND_SAVE_MAX_AHEAD = 8;
+    const BACKGROUND_SAVE_CONCURRENCY = 4;
+    const createCpuSaveQueue = () => ({ entries: [], inFlight: 0, waiters: [], failed: false, settled: null });
+    const cpuSaveQueueRef = useRef(null);
+    if (!cpuSaveQueueRef.current) cpuSaveQueueRef.current = createCpuSaveQueue();
+    const usesBackgroundCpuSave = () =>
+      draftMode === "express" || (draftMode === "standard" && Number(autoPickDelay) === STANDARD_SPEED_DELAYS.veryFast);
+    const unsavedCpuSaves = (queue) => queue.entries.filter((entry) => entry.status === "queued" || entry.status === "sending");
+    const cpuSavesPending = () => cpuSaveQueueRef.current.failed || unsavedCpuSaves(cpuSaveQueueRef.current).length > 0;
+    // Resolves true once every queued pick is saved, false if a save failed.
+    const settleCpuSaves = async () => {
+      const queue = cpuSaveQueueRef.current;
+      for (let open = unsavedCpuSaves(queue); open.length; open = unsavedCpuSaves(queue)) {
+        await Promise.all(open.map((entry) => entry.done));
+      }
+      if (queue.settled) await queue.settled;
+      return !queue.failed && queue === cpuSaveQueueRef.current;
+    };
+    const handleCpuSaveFailure = (queue) => {
+      setPaused(true);
+      pausedRef.current = true;
+      const failures = queue.entries.filter((entry) => entry.status === "failed");
+      const isNotAuthorized = (err) => err?.response?.status === 422
+        && /not authorized/i.test(String(err?.response?.data?.detail || ""));
+      runtimeDiagnostics.record("CPU_BACKGROUND_SAVE_FAILED", { pickIds: failures.map((entry) => entry.pickId), statuses: failures.map((entry) => entry.err?.response?.status ?? null) });
+      if (failures.some((entry) => isStaleDraftConflict(entry.err))) {
+        draftRecoveryRequiredRef.current = true;
+        setTradeNotice(STALE_DRAFT_NOTICE);
+        return;
+      }
+      if (failures.some((entry) => !isConfirmedSelectionRejection(entry.err))) {
+        // A save may have reached the server: the saved draft decides, as for any uncertain pick.
+        draftRecoveryRequiredRef.current = true;
+        setTradeNotice({
+          kind: "rejected",
+          title: "CPU selection not saved",
+          message: "We couldn't confirm whether a pick was saved. The draft is paused. Reload the draft and check your saved picks before continuing.",
+          persistent: true
+        });
+        return;
+      }
+      // Confirmed refusals only: the refused picks and those never sent were not saved. Put them back.
+      const unsaved = queue.entries.filter((entry) => entry.status !== "saved");
+      const unsavedIds = new Set(unsaved.map((entry) => entry.pickId));
+      const refused = new Set(failures.filter((entry) => isNotAuthorized(entry.err)).map((entry) => entry.player?.id));
+      const returned = unsaved.map((entry) => entry.player).filter((player) => player && !refused.has(player.id));
+      setPicks((prevPicks) => prevPicks.map((item) => (unsavedIds.has(item.id) ? { ...item, player: null } : item)));
+      setPlayers((prevPlayers) => [...prevPlayers.filter((player) => !returned.some((back) => back.id === player.id)), ...returned].sort((a, b) => a.rank - b.rank));
+      cpuSaveQueueRef.current = createCpuSaveQueue();
+      const removed = failures.find((entry) => isNotAuthorized(entry.err))?.player;
+      setTradeNotice({
+        kind: "rejected",
+        title: "CPU selection not saved",
+        message: removed
+          ? `${removed.name || "A prospect"} isn't available in this draft and was removed from the board. The draft is paused. Press Resume to continue.`
+          : "The server refused a CPU pick, so no player was selected for it. The draft is paused. Press Resume to try again."
+      });
+    };
+    const enqueueCpuSave = (pick, player) => {
+      const queue = cpuSaveQueueRef.current;
+      const entry = { pickId: pick.id, player, status: "queued", err: null, done: null };
+      queue.entries.push(entry);
+      entry.done = (async () => {
+        while (queue.inFlight >= BACKGROUND_SAVE_CONCURRENCY) await new Promise((resolve) => queue.waiters.push(resolve));
+        if (queue.failed || queue !== cpuSaveQueueRef.current) {
+          entry.status = "skipped";
+          queue.waiters.shift()?.();
+          return false;
+        }
+        queue.inFlight += 1;
+        entry.status = "sending";
+        try {
+          await withDeadline(lbhtApi.put(`/mock_draft_picks/${pick.id}`, { player_id: player.id }), MANUAL_SELECTION_TIMEOUT_MS, "CPU selection");
+          entry.status = "saved";
+          return true;
+        } catch (err) {
+          console.error("Failed to save CPU selection: ", err);
+          entry.status = "failed";
+          entry.err = err;
+          if (!queue.failed) {
+            queue.failed = true;
+            // Decide once every save already sent has settled, so saved and unsaved picks are known.
+            queue.settled = (async () => {
+              await Promise.resolve();
+              for (let open = queue.entries.filter((item) => item.status === "sending"); open.length; open = queue.entries.filter((item) => item.status === "sending")) {
+                await Promise.all(open.map((item) => item.done));
+              }
+              handleCpuSaveFailure(queue);
+            })();
+          }
+          return false;
+        } finally {
+          queue.inFlight -= 1;
+          queue.waiters.shift()?.();
+        }
+      })();
+    };
+    // Leaving with picks still being saved: the browser asks first (the saved draft stays consistent either way).
+    useEffect(() => {
+      const warn = (event) => {
+        if (unsavedCpuSaves(cpuSaveQueueRef.current).length === 0) return;
+        event.preventDefault();
+        event.returnValue = "";
+      };
+      window.addEventListener("beforeunload", warn);
+      return () => window.removeEventListener("beforeunload", warn);
+    }, []);
+
     const handleAutoSelectPlayer = async (pick) => {
         if (
             !pick ||
+            cpuSaveQueueRef.current.failed ||
             pick.player ||
             draftRecoveryRequiredRef.current ||
             draftRecoveryRef.current ||
@@ -1584,7 +1708,15 @@ setPlayers(draftablePlayers);
           return;
         }
 
+        const backgroundSave = usesBackgroundCpuSave();
         try {
+        if (backgroundSave) {
+            const queue = cpuSaveQueueRef.current;
+            for (let open = unsavedCpuSaves(queue); open.length >= BACKGROUND_SAVE_MAX_AHEAD && !queue.failed; open = unsavedCpuSaves(queue)) {
+                await open[0].done;
+            }
+            if (queue.failed || queue !== cpuSaveQueueRef.current) return;
+        }
 
         const decisionTeamPicks = picks.filter((entry) => entry?.team?.id === pick?.team?.id);
         const { resolveSportsDraftDecision } = await import(
@@ -1649,7 +1781,8 @@ setPlayers(draftablePlayers);
                 return;
             }
 
-            try {
+            if (backgroundSave) enqueueCpuSave(pick, selectedPlayer);
+            else try {
                 await lbhtApi.put(`/mock_draft_picks/${pick.id}`, {
                     player_id: selectedPlayer.id
                 });
@@ -1796,6 +1929,8 @@ setPlayers(draftablePlayers);
         clearTimeout(timeoutRef.current);
 
         try {
+            // V25.6.7: Undo acts on the saved draft, so background CPU saves finish first.
+            if (cpuSavesPending() && !(await settleCpuSaves())) throw new Error("Earlier CPU picks were not saved.");
             await lbhtApi.put(
                 `/mock_draft_picks/${latestCompleted.id}`,
                 { player_id: null }
@@ -2220,6 +2355,8 @@ const picksDataFromIds = (pickIds) =>
     };
 
     const submitTradeNow = async (autonomousProposal = null) => {
+      // V25.6.7: a trade moves saved picks, so background CPU saves finish first.
+      if (cpuSavesPending() && !(await settleCpuSaves())) return false;
       const autonomous = Boolean(
         autonomousProposal?.seller &&
         autonomousProposal?.buyer
@@ -2611,6 +2748,9 @@ const picksDataFromIds = (pickIds) =>
       clearTimeout(timeoutRef.current);
 
       try {
+        // V25.6.7: background CPU saves settle before the restart; the restarted draft starts a fresh queue.
+        await settleCpuSaves();
+        cpuSaveQueueRef.current = createCpuSaveQueue();
         const transactionUid = window.crypto?.randomUUID?.() || `restart-${draftId}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
         let restartResponse;
         try {
@@ -2863,6 +3003,13 @@ const picksDataFromIds = (pickIds) =>
           minGapPicks: offerAnnouncementMinGap(draftMode),
         });
         announcementWaitingRef.current = choice.waiting > 0;
+        // V25.6.7 (owner-approved 2026-12-17): no offer popup before the first selection is made, so a new
+        // draft opens on the draft itself. A popup that would have been raised now waits (nothing is marked
+        // announced) and is reconsidered, by the same rules, once the first pick is in.
+        if (choice.offer && !picks.some((pick) => pick.player)) {
+          announcementWaitingRef.current = true;
+          return;
+        }
         if (choice.offer) {
           const covered = incomingTradeOffers.filter((offer) => !announced.has(incomingOfferFamily(offer)) && !dismissedIncomingOfferIds.has(offer.id));
           try { window.sessionStorage.setItem(storageKey, JSON.stringify([...announced, ...covered.map((offer) => offer.id), ...covered.map(incomingOfferFamily)].slice(-400))); } catch { /* storage unavailable */ }

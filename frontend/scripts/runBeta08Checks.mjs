@@ -154,7 +154,8 @@ check("Shared recap: same board-rank source and trade evidence as the owner's Re
 check("Shared recap: new snapshot key, no owner-session note", results4.includes("shared-v2:${shareToken}") && results4.includes('const basis = shared ? "SHARED_RECAP"'));
 check("Shared recap: falls back to pick movement when the bundle has no trade list", results4.includes("setTradeHistoryAvailable(Array.isArray(bundle.trades));") && read("src/components/p28/P28DraftRecap.jsx").includes("historyAvailable: tradeHistoryAvailable"));
 const d4 = read("src/pages/Draft.jsx");
-check("Concurrency: a stale tab stops and asks to reload (CPU and manual picks)", (d4.match(/if \(isStaleDraftConflict\(err\)\)/g) || []).length === 2 && d4.includes("draftRecoveryRequiredRef.current = true;\n                  setTradeNotice(STALE_DRAFT_NOTICE);"));
+// V25.6.7: the third stale-tab branch is the background CPU save (Very Fast, Express).
+check("Concurrency: a stale tab stops and asks to reload (CPU, background CPU and manual picks)", (d4.match(/if \(isStaleDraftConflict\(err\)\)/g) || []).length === 2 && d4.includes("draftRecoveryRequiredRef.current = true;\n                  setTradeNotice(STALE_DRAFT_NOTICE);") && d4.includes("if (failures.some((entry) => isStaleDraftConflict(entry.err))) {\n        draftRecoveryRequiredRef.current = true;\n        setTradeNotice(STALE_DRAFT_NOTICE);\n        return;\n      }"));
 const crud = readFileSync(resolve(root, "../backend/apps/crud.py"), "utf8").replace(/\r\n/g, "\n");
 check("Concurrency: backend locks the pick row and refuses to overwrite a made pick", crud.includes(".filter(models.MockDraftPick.id == mock_draft_pick_id)\n        .with_for_update()") && crud.includes('detail="Pick already made; reload the saved draft"'));
 
