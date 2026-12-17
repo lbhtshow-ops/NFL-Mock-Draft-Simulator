@@ -1,0 +1,42 @@
+{
+  "version": "FIE-PROSPECT-STATUS-1.0.0",
+  "draftYear": 2027,
+  "checkedThrough": "2026-12-17",
+  "rules": "Facts only, restated in LBHT's words. A record is applied only when confirmation is CONFIRMED: the player, school or agent on record, or two independent outlets. Links are references; no article text is stored.",
+  "records": [
+    {
+      "applicationProspectRef": "app-prospect:2027:dante-moore",
+      "name": "Dante Moore",
+      "school": "Oregon",
+      "position": "QB",
+      "status": "RETURNING_TO_SCHOOL",
+      "confirmation": "CONFIRMED",
+      "basis": "Player announcement, confirmed by his agent; reported independently by several outlets.",
+      "announcedOn": "2026-12-14",
+      "recordedOn": "2026-12-17",
+      "approvedBy": "owner (2026-12-17)",
+      "sources": [
+        { "role": "PRIMARY", "publisher": "KATU", "url": "https://katu.com/sports/ducks-dante-moore-says-hes-coming-back-to-oregon-next-year" },
+        { "role": "CORROBORATION", "publisher": "KPTV", "url": "https://www.kptv.com/2026/12/15/report-ducks-qb-dante-moore-return-2027-season/" },
+        { "role": "CORROBORATION", "publisher": "TSN", "url": "https://www.tsn.ca/ncaa/article/qb-moore-returning-to-oregon-for-2027-season-n1-50784427/" }
+      ]
+    },
+    {
+      "applicationProspectRef": "app-prospect:2027:lanorris-sellers",
+      "name": "LaNorris Sellers",
+      "school": "South Carolina",
+      "position": "QB",
+      "status": "RETURNING_TO_SCHOOL",
+      "confirmation": "CONFIRMED",
+      "basis": "Reported by several outlets on 2026-12-14 and 2026-12-15, and confirmed by the owner. No player or school statement found yet; the weekly check looks for one.",
+      "announcedOn": "2026-12-14",
+      "recordedOn": "2026-12-17",
+      "approvedBy": "owner (2026-12-17)",
+      "sources": [
+        { "role": "CORROBORATION", "publisher": "WRDW", "url": "https://www.wrdw.com/2026/12/15/lanorris-sellers-returning-south-carolina-final-season/" },
+        { "role": "CORROBORATION", "publisher": "FOX Carolina", "url": "https://www.foxcarolina.com/2026/12/14/report-qb-lanorris-sellers-return-south-carolina/" },
+        { "role": "CORROBORATION", "publisher": "Live 5 News", "url": "https://www.live5news.com/2026/12/14/report-lanorris-sellers-returning-south-carolina-another-season/" }
+      ]
+    }
+  ]
+}

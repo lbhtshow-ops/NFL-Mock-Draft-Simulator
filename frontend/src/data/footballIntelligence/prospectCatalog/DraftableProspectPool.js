@@ -5,6 +5,7 @@ import { verifyApplicationProspect } from "../verification/ProspectVerificationE
 import { resolveApplicationProspectResolution } from "./ApplicationProspectCatalog.js";
 import { APPLICATION_PROSPECT_RESOLUTION_STATUS } from "./UnifiedApplicationProspectResolver.js";
 import { applyProspectPositionDesignation } from "./ProspectPositionDesignations.js";
+import { getProspectStatusUpdate, isExcludedFromDraftPool } from "../prospectStatus/ProspectStatusUpdates.js";
 
 export const DRAFTABLE_PROSPECT_POOL_CONTRACT = "DraftableProspectPool";
 export const DRAFTABLE_PROSPECT_POOL_VERSION = "MDS-5B.7A-1.0.0";
@@ -82,6 +83,21 @@ export function resolveDraftableProspectPolicy(player, { draftYear = 2027 } = {}
   const resolution = resolveApplicationProspectResolution(resolutionInput);
 
   if (resolution.status !== APPLICATION_PROSPECT_RESOLUTION_STATUS.RESOLVED || !resolution.prospect) {
+    // FIE prospect status: a confirmed return to school or withdrawal removes the prospect even
+    // when the catalog identity is unresolved (matched on name and school).
+    const unresolvedUpdate = getProspectStatusUpdate({ name: player.name, school: player.school || player.college });
+    if (unresolvedUpdate && isExcludedFromDraftPool(unresolvedUpdate.status)) {
+      return Object.freeze({
+        contract: DRAFTABLE_PROSPECT_POOL_CONTRACT,
+        contractVersion: DRAFTABLE_PROSPECT_POOL_VERSION,
+        included: false,
+        reason: `PROSPECT_STATUS_${unresolvedUpdate.status}`,
+        applicationProspectRef: null,
+        eligibilityStatus: unresolvedUpdate.status,
+        statusUpdate: unresolvedUpdate,
+        player,
+      });
+    }
     // 5B.7A intentionally preserves UNKNOWN/unresolved records until the full
     // 2027 class audit. Only a verified negative may remove a runtime prospect.
     return Object.freeze({
@@ -99,16 +115,21 @@ export function resolveDraftableProspectPolicy(player, { draftYear = 2027 } = {}
 
   const entry = resolution.prospect;
   const applicationProspectRef = entry.applicationProspectRef;
-  const eligibility = getProspectDraftEligibility(applicationProspectRef);
+  const baseEligibility = getProspectDraftEligibility(applicationProspectRef);
+  const statusUpdate = getProspectStatusUpdate({ applicationProspectRef, name: player.name, school: player.school || player.college });
+  const eligibility = statusUpdate ? { ...baseEligibility, status: statusUpdate.status } : baseEligibility;
   const effectiveIdentity = verifiedIdentityFor(entry);
   const effectivePlayer = withPositionDesignation(applyIdentityToRuntimePlayer(player, applicationProspectRef, effectiveIdentity));
-  const knownIneligible = eligibility.status === PROSPECT_DRAFT_ELIGIBILITY_STATUS.NOT_ELIGIBLE;
+  const knownIneligible = isExcludedFromDraftPool(eligibility.status);
 
   return Object.freeze({
     contract: DRAFTABLE_PROSPECT_POOL_CONTRACT,
     contractVersion: DRAFTABLE_PROSPECT_POOL_VERSION,
     included: !knownIneligible,
-    reason: knownIneligible ? "KNOWN_NOT_ELIGIBLE_FOR_DRAFT_CLASS" : "DRAFTABLE_RUNTIME_RECORD_RETAINED",
+    reason: !knownIneligible ? "DRAFTABLE_RUNTIME_RECORD_RETAINED"
+      : eligibility.status === PROSPECT_DRAFT_ELIGIBILITY_STATUS.NOT_ELIGIBLE ? "KNOWN_NOT_ELIGIBLE_FOR_DRAFT_CLASS"
+      : `PROSPECT_STATUS_${eligibility.status}`,
+    statusUpdate: statusUpdate || null,
     applicationProspectRef,
     eligibilityStatus: eligibility.status,
     earliestDraftYear: eligibility.earliestDraftYear ?? null,
