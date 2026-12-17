@@ -50,7 +50,7 @@ const FEATURE_LINES = [
   'tradedPickIds = null',
   '<P28TurnVibration pickId={currentPick?.id} userTurn={userTurn} muted={soundsMuted} />',
 ];
-const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === CLOCK_FILE || f === DRAFT_FILE || f === ALERT_FILE || f === ONDECK_FILE || [FLASH_FILE, CUES_FILE, VIBRATION_FILE, REPLAY_FILE, RECAP_FILE].includes(f) || f === "frontend/scripts/runRestyleGuardChecks.mjs" || /^docs\/design-directions\//.test(f);
+const allowed = (f) => /\.css$/.test(f) || f === "frontend/src/main.jsx" || f === CLOCK_FILE || f === DRAFT_FILE || f === ALERT_FILE || f === ONDECK_FILE || [FLASH_FILE, CUES_FILE, VIBRATION_FILE, REPLAY_FILE, RECAP_FILE].includes(f) || f === "frontend/scripts/runRestyleGuardChecks.mjs" || f === "frontend/scripts/runBeta08Checks.mjs" /* pins the 2026-12-17 pause fix */ || /^docs\/design-directions\//.test(f);
 const other = changed.filter((f) => !allowed(f));
 check("only stylesheets, main.jsx imports and this check changed", other.length === 0, other.join(", "));
 
@@ -73,6 +73,16 @@ const draftExpected = [
   '+// the notice keeps the old effect of replacing any earlier notice.',
   '+setTradeNotice(null);',
   '+setBroadcastAnnouncement({ type: "SELECTION", team: currentPick.team, player: selectedPlayer, round: currentPick?.draft_pick?.round, pickNumber: currentPick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer) });',
+  // Owner-approved fix (2026-12-17): resuming marks the draft running at once, so an offer popup
+  // raised in the same tick no longer leaves the draft stuck on "Simulation paused".
+  '-if (pauseHoldsRef.current.size === 0) setPaused(false);',
+  '-if (pauseHoldsRef.current.size === 0) setPaused(false);',
+  '+// Owner-approved fix (2026-12-17): mark the draft running at once, as acquirePauseHold marks it',
+  '+// paused at once. Otherwise an offer popup raised in the same tick reads the stale paused flag,',
+  '+// records "already paused", and closing it never resumes the draft ("Simulation paused" stall).',
+  '+if (pauseHoldsRef.current.size === 0) { pausedRef.current = false; setPaused(false); }',
+  '+pausedRef.current = false; // see the completed-trade resume: a hold acquired in the same tick must see a running draft',
+  '+if (pauseHoldsRef.current.size === 0) { pausedRef.current = false; setPaused(false); } // same-tick hold sees a running draft',
 ];
 const alertAdded = ALERT_LINES.filter((line) => clockDiff.some((l) => l[0] === "+" && l.slice(1).trim() === line)).length;
 check("Still on the board alert is added once, with only its import and render line", alertAdded === 0 || alertAdded === ALERT_LINES.length);
@@ -90,7 +100,7 @@ const recapDiff = git("diff", "-w", BASE, "--", RECAP_FILE).split("\n").filter((
 const recapMinus = recapDiff.filter((l) => l[0] === "-").map((l) => l.slice(1));
 const recapPlus = recapDiff.filter((l) => l[0] === "+").map((l) => l.slice(1)).filter((l) => l !== 'import P28DraftReplay from "./P28DraftReplay.jsx";').map((l) => l.replace("<P28DraftReplay picks={picks} />", ""));
 check("Results change is only the Replay Draft button", recapDiff.length === 0 || (recapDiff.length === 3 && recapMinus.length === 1 && recapPlus.length === 1 && recapMinus[0] === recapPlus[0]), recapDiff.join(" | ").slice(0, 300));
-check("Draft.jsx change is only the approved user pick announcement", draftDiff.length === 0 || (draftDiff.length === draftExpected.length && [...draftDiff].sort().every((l, i) => l === [...draftExpected].sort()[i])), draftDiff.join(" | ").slice(0, 400));
+check("Draft.jsx changes are only the approved user pick announcement and pause fix", draftDiff.length === 0 || (draftDiff.length === draftExpected.length && [...draftDiff].sort().every((l, i) => l === [...draftExpected].sort()[i])), draftDiff.join(" | ").slice(0, 400));
 
 const src = (p) => fs.readFileSync(p, "utf8");
 const ops = src("frontend/src/components/p28/P28DraftOperationsCenter.jsx");

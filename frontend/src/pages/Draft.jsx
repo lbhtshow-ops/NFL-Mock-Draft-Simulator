@@ -2511,7 +2511,10 @@ const picksDataFromIds = (pickIds) =>
         // popup, behind an open dialog, or one the user had paused before opening the
         // Trade Center.
         if (pausedForTradeSave && (autonomous ? !blockingUiRef.current : tradeCenterResumeRef.current)) {
-          if (pauseHoldsRef.current.size === 0) setPaused(false);
+          // Owner-approved fix (2026-12-17): mark the draft running at once, as acquirePauseHold marks it
+          // paused at once. Otherwise an offer popup raised in the same tick reads the stale paused flag,
+          // records "already paused", and closing it never resumes the draft ("Simulation paused" stall).
+          if (pauseHoldsRef.current.size === 0) { pausedRef.current = false; setPaused(false); }
           else pauseHoldSessionRef.current = { resume: true }; // the remaining hold resumes it
         }
 
@@ -2926,6 +2929,7 @@ const picksDataFromIds = (pickIds) =>
         window.setTimeout(() => resumeHeldDraft(attempt + 1), 250);
         return;
       }
+      pausedRef.current = false; // see the completed-trade resume: a hold acquired in the same tick must see a running draft
       setPaused(false);
     }
     // Release: the last owner resumes only when the holds paused a running draft.
@@ -3284,7 +3288,7 @@ const picksDataFromIds = (pickIds) =>
               // opened, and never while the tour or an offer popup holds the pause.
               blockingUiRef.current = false;
               if (tradeCenterResumeRef.current) {
-                if (pauseHoldsRef.current.size === 0) setPaused(false);
+                if (pauseHoldsRef.current.size === 0) { pausedRef.current = false; setPaused(false); } // same-tick hold sees a running draft
                 else pauseHoldSessionRef.current = { resume: true }; // the remaining hold resumes it
               }
             }}
