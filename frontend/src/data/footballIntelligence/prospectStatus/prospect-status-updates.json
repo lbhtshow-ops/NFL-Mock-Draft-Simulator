@@ -16,9 +16,21 @@
       "recordedOn": "2026-12-17",
       "approvedBy": "owner (2026-12-17)",
       "sources": [
-        { "role": "PRIMARY", "publisher": "KATU", "url": "https://katu.com/sports/ducks-dante-moore-says-hes-coming-back-to-oregon-next-year" },
-        { "role": "CORROBORATION", "publisher": "KPTV", "url": "https://www.kptv.com/2026/12/15/report-ducks-qb-dante-moore-return-2027-season/" },
-        { "role": "CORROBORATION", "publisher": "TSN", "url": "https://www.tsn.ca/ncaa/article/qb-moore-returning-to-oregon-for-2027-season-n1-50784427/" }
+        {
+          "role": "PRIMARY",
+          "publisher": "KATU",
+          "url": "https://katu.com/sports/ducks-dante-moore-says-hes-coming-back-to-oregon-next-year"
+        },
+        {
+          "role": "CORROBORATION",
+          "publisher": "KPTV",
+          "url": "https://www.kptv.com/2026/12/15/report-ducks-qb-dante-moore-return-2027-season/"
+        },
+        {
+          "role": "CORROBORATION",
+          "publisher": "TSN",
+          "url": "https://www.tsn.ca/ncaa/article/qb-moore-returning-to-oregon-for-2027-season-n1-50784427/"
+        }
       ]
     },
     {
@@ -33,9 +45,50 @@
       "recordedOn": "2026-12-17",
       "approvedBy": "owner (2026-12-17)",
       "sources": [
-        { "role": "CORROBORATION", "publisher": "WRDW", "url": "https://www.wrdw.com/2026/12/15/lanorris-sellers-returning-south-carolina-final-season/" },
-        { "role": "CORROBORATION", "publisher": "FOX Carolina", "url": "https://www.foxcarolina.com/2026/12/14/report-qb-lanorris-sellers-return-south-carolina/" },
-        { "role": "CORROBORATION", "publisher": "Live 5 News", "url": "https://www.live5news.com/2026/12/14/report-lanorris-sellers-returning-south-carolina-another-season/" }
+        {
+          "role": "CORROBORATION",
+          "publisher": "WRDW",
+          "url": "https://www.wrdw.com/2026/12/15/lanorris-sellers-returning-south-carolina-final-season/"
+        },
+        {
+          "role": "CORROBORATION",
+          "publisher": "FOX Carolina",
+          "url": "https://www.foxcarolina.com/2026/12/14/report-qb-lanorris-sellers-return-south-carolina/"
+        },
+        {
+          "role": "CORROBORATION",
+          "publisher": "Live 5 News",
+          "url": "https://www.live5news.com/2026/12/14/report-lanorris-sellers-returning-south-carolina-another-season/"
+        }
+      ]
+    },
+    {
+      "applicationProspectRef": null,
+      "name": "Julian Sayin",
+      "school": "Ohio State",
+      "position": "QB",
+      "status": "RETURNING_TO_SCHOOL",
+      "confirmation": "CONFIRMED",
+      "basis": "Reported in 3 independent reports (4 outlets); found by the weekly check. Pending owner review.",
+      "announcedOn": "2026-12-13",
+      "recordedOn": "2026-12-17",
+      "approvedBy": "pending owner review",
+      "sources": [
+        {
+          "role": "CORROBORATION",
+          "publisher": "WHIO",
+          "url": "https://www.whio.com/news/local/julian-sayin-agrees-return-ohio-state-2027-season/VASPEZWNBNATJCNUCJYW6NJHPE/"
+        },
+        {
+          "role": "CORROBORATION",
+          "publisher": "The Morning Journal",
+          "url": "https://www.morningjournal.com/2026/12/13/quarterback-julian-sayin-will-return-to-ohio-state/"
+        },
+        {
+          "role": "CORROBORATION",
+          "publisher": "Land-Grant Holy Land",
+          "url": "https://www.landgrantholyland.com/post/C87tj6EpCky8"
+        }
       ]
     }
   ]
