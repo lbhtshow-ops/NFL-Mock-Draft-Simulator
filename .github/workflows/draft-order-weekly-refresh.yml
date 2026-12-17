@@ -22,6 +22,11 @@ on:
 permissions:
   contents: write
 
+env:
+  RELEASE_BRANCH: release/mds-beta09-private-beta
+  VERCEL_PROJECT: prj_2LWut1ZCA9zA1BejhsxablgiQCEa
+  VERCEL_CLI: "68.2.0"
+
 concurrency:
   group: draft-order-weekly-refresh
   cancel-in-progress: false
@@ -99,6 +104,95 @@ jobs:
           git commit -m "chore(draft-order): publish validated weekly projection"
           # Full ref: a bare branch name also matches the tag of the same name and the push is refused.
           git push origin "HEAD:refs/heads/${{ github.event.repository.default_branch }}"
+
+      # The live site (draft.lbhtshow.com) is built from the release branch, not the
+      # default branch. Bring the same two validated files to it, and nothing else.
+      - name: Publish to the live site's release branch
+        id: release
+        if: steps.schedule_gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.publish == true)
+        shell: bash
+        working-directory: .
+        run: |
+          set -euo pipefail
+          D=frontend/src/data/footballIntelligence/nfl/draftOrder
+          R="$RUNNER_TEMP/release"
+          git fetch --no-tags --depth=1 origin "+refs/heads/$RELEASE_BRANCH:refs/remotes/origin/release-target"
+          git worktree add --detach "$R" refs/remotes/origin/release-target
+          cp "$D/CurrentDynamicDraftOrderSnapshot.js" "$D/CurrentDynamicDraftOrderSnapshot.json" "$R/$D/"
+          cd "$R"
+          if git diff --quiet; then
+            echo "The live release branch already has this draft order; nothing to deploy."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed="$(git diff --name-only | sort | tr '\n' ' ')"
+          expected="$D/CurrentDynamicDraftOrderSnapshot.js $D/CurrentDynamicDraftOrderSnapshot.json "
+          if [[ "$changed" != "$expected" ]]; then echo "Refusing: unexpected changes: $changed"; exit 1; fi
+          (cd frontend && node scripts/validateDraftOrderSnapshot.mjs)
+          label="$(node -e 'console.log(require(process.argv[1]).freshness.label)' "$R/$D/CurrentDynamicDraftOrderSnapshot.json")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/CurrentDynamicDraftOrderSnapshot.js" "$D/CurrentDynamicDraftOrderSnapshot.json"
+          git commit -m "chore(draft-order): publish $label to the live release"
+          # Fast-forward only (never forced); a moved release branch makes this push fail safely.
+          git push origin "HEAD:refs/heads/$RELEASE_BRANCH"
+          {
+            echo "changed=true"
+            echo "commit=$(git rev-parse HEAD)"
+            echo "label=$label"
+          } >> "$GITHUB_OUTPUT"
+
+      # Deploys exactly the frontend/ tree of the release commit, as the guarded
+      # local tool does. Needs the VERCEL_TOKEN repository secret; without it the
+      # release branch is updated and the deploy is left for a manual release.
+      - name: Deploy the live site
+        id: deploy
+        if: steps.release.outputs.changed == 'true'
+        shell: bash
+        working-directory: .
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          COMMIT: ${{ steps.release.outputs.commit }}
+          LABEL: ${{ steps.release.outputs.label }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${VERCEL_TOKEN:-}" ]]; then
+            echo "::warning::VERCEL_TOKEN is not set. The release branch has the $LABEL order ($COMMIT) but the live site was not deployed."
+            echo "deployed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          account="$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT" | jq -r .accountId)"
+          if [[ "$account" != team_* ]]; then echo "Refusing: project lookup did not return the team account"; exit 1; fi
+          STAGE="$RUNNER_TEMP/stage"
+          mkdir -p "$STAGE"
+          git -C "$RUNNER_TEMP/release" archive --format=tar "$COMMIT" frontend | tar -x -C "$STAGE"
+          cd "$STAGE"
+          VERCEL_ORG_ID="$account" VERCEL_PROJECT_ID="$VERCEL_PROJECT" npx --yes "vercel@$VERCEL_CLI" deploy --prod --yes \
+            --token "$VERCEL_TOKEN" \
+            --meta "lbhtCommit=$COMMIT" --meta "lbhtBranch=$RELEASE_BRANCH" --meta "lbhtManifest=weekly-draft-order" > "$RUNNER_TEMP/deployment-url.txt"
+          echo "Deployed: $(tail -n 1 "$RUNNER_TEMP/deployment-url.txt")"
+          echo "deployed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Confirm the live site shows the new order
+        if: steps.deploy.outputs.deployed == 'true'
+        shell: bash
+        working-directory: .
+        env:
+          LABEL: ${{ steps.release.outputs.label }}
+        run: |
+          set -uo pipefail
+          site="https://draft.lbhtshow.com"
+          for attempt in $(seq 1 20); do
+            entry="$(curl -fsS "$site/" | grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' | head -n 1)"
+            chunk="$(curl -fsS "$site$entry" | grep -oE 'CurrentDynamicDraftOrderSnapshot-[A-Za-z0-9_-]+\.js' | head -n 1)"
+            if [[ -n "$chunk" ]] && curl -fsS "$site/assets/$chunk" | grep -qF "$LABEL"; then
+              echo "Live site shows \"$LABEL\" ($entry, $chunk)."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The live site does not show \"$LABEL\" after five minutes. Previous deployment is the rollback (Vercel: Promote to Production)."
+          exit 1
 
       - name: Upload failure evidence
         if: failure()
