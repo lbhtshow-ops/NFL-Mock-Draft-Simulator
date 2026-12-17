@@ -5,7 +5,8 @@
 // reduced motion.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-const BASE = process.env.RESTYLE_BASE || "aff23143f40f005c48b768efa651ebad35464cca";
+// Base: the live release the redesign ships on top of (V25.6.5, f045e7a; was V25.6.3 aff2314).
+const BASE = process.env.RESTYLE_BASE || "f045e7ab202cb0023346e135f8d8cb302232ce14";
 const git = (...a) => execFileSync("git", a, { encoding: "utf8" });
 const root = git("rev-parse", "--show-toplevel").trim();
 process.chdir(root);
@@ -73,16 +74,6 @@ const draftExpected = [
   '+// the notice keeps the old effect of replacing any earlier notice.',
   '+setTradeNotice(null);',
   '+setBroadcastAnnouncement({ type: "SELECTION", team: currentPick.team, player: selectedPlayer, round: currentPick?.draft_pick?.round, pickNumber: currentPick?.draft_pick?.pick_number, evaluation: getProspectDecisionDisplay(selectedPlayer) });',
-  // Owner-approved fix (2026-12-17): resuming marks the draft running at once, so an offer popup
-  // raised in the same tick no longer leaves the draft stuck on "Simulation paused".
-  '-if (pauseHoldsRef.current.size === 0) setPaused(false);',
-  '-if (pauseHoldsRef.current.size === 0) setPaused(false);',
-  '+// Owner-approved fix (2026-12-17): mark the draft running at once, as acquirePauseHold marks it',
-  '+// paused at once. Otherwise an offer popup raised in the same tick reads the stale paused flag,',
-  '+// records "already paused", and closing it never resumes the draft ("Simulation paused" stall).',
-  '+if (pauseHoldsRef.current.size === 0) { pausedRef.current = false; setPaused(false); }',
-  '+pausedRef.current = false; // see the completed-trade resume: a hold acquired in the same tick must see a running draft',
-  '+if (pauseHoldsRef.current.size === 0) { pausedRef.current = false; setPaused(false); } // same-tick hold sees a running draft',
 ];
 const alertAdded = ALERT_LINES.filter((line) => clockDiff.some((l) => l[0] === "+" && l.slice(1).trim() === line)).length;
 check("Still on the board alert is added once, with only its import and render line", alertAdded === 0 || alertAdded === ALERT_LINES.length);
