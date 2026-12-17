@@ -1367,3 +1367,109 @@ html body .p28-replay > footer button.is-stop { background: var(--bc-gold); bord
   border-radius: 0;
   background: linear-gradient(90deg, var(--bc-blue), var(--bc-blue-hot));
 }
+
+/* ======================= Incoming trade offer popup (owner request, 2026-12-16) =======================
+   Look only. The popup is drawn into <body>, outside the app root, so these rules
+   start from html body. Its place on screen (low and centred, above the phone's
+   bottom bar), its entrance, its buttons and its wording are unchanged.
+   Broadcast "incoming call" graphic: gold slanted label, a gold rail, condensed
+   italic headline, and the offer terms on a white strip like the lower third. */
+html body .p28-broadcast-announcement.is-trade_offer {
+  padding: 0 0 18px;
+  border: 0;
+  border-left: 8px solid var(--bc-gold);
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--bc-panel), var(--bc-night));
+  box-shadow: 0 0 0 1px rgba(245, 181, 68, 0.35);
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.6));
+  text-align: left;
+  overflow: hidden;
+}
+html body .p28-broadcast-announcement.is-trade_offer > span {
+  display: inline-block;
+  margin: 0;
+  padding: 8px 30px 8px 18px;
+  background: var(--bc-gold);
+  color: var(--bc-gold-ink);
+  font-family: var(--bc-font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  font-synthesis: weight style;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+html body .p28-broadcast-announcement.is-trade_offer .p28-trade-offer-team {
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 14px 56px 10px 20px;
+}
+html body .p28-broadcast-announcement.is-trade_offer h2 {
+  margin: 0;
+  font-family: var(--bc-font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-synthesis: weight style;
+}
+/* The offer terms read like an on-screen graphic strip. */
+html body .p28-broadcast-announcement.is-trade_offer > p {
+  margin: 0;
+  padding: 10px 20px;
+  background: #f3f6fb;
+  color: #08111e;
+  font-family: var(--bc-font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+html body .p28-broadcast-announcement.is-trade_offer > small {
+  display: block;
+  margin: 10px 20px 0;
+  color: var(--bc-muted-2, #c5d2e3);
+}
+html body .p28-broadcast-announcement.is-trade_offer > small:not(.p28-trade-offer-tip) {
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bc-gold);
+}
+html body .p28-broadcast-announcement.is-trade_offer .p28-trade-offer-tip { margin-top: 6px; color: #bfe0ff; }
+html body .p28-broadcast-announcement.is-trade_offer .p28-trade-offer-actions {
+  justify-content: flex-start;
+  margin: 14px 20px 0;
+}
+html body .p28-broadcast-announcement.is-trade_offer .p28-trade-offer-actions button {
+  border-radius: 0;
+  border-color: var(--bc-line);
+  background: var(--bc-panel-2);
+  font-family: var(--bc-font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html body .p28-broadcast-announcement.is-trade_offer .p28-trade-offer-actions button.is-primary {
+  border-color: var(--bc-gold);
+  background: var(--bc-gold);
+  color: var(--bc-gold-ink);
+}
+html body .p28-broadcast-announcement.is-trade_offer > button {
+  top: 6px;
+  right: 8px;
+  border-radius: 0;
+  border-color: var(--bc-line);
+  background: rgba(0, 0, 0, 0.35);
+}
+html body .p28-broadcast-announcement.is-trade_offer :is(button):focus-visible { outline: 2px solid var(--bc-gold); outline-offset: 2px; }
+@media (max-width: 760px) {
+  html body .p28-broadcast-announcement.is-trade_offer { padding: 0 0 14px; }
+  html body .p28-broadcast-announcement.is-trade_offer .p28-trade-offer-team { padding: 12px 48px 8px 14px; gap: 10px; }
+  html body .p28-broadcast-announcement.is-trade_offer > p { padding: 9px 14px; font-size: 1rem; }
+  html body .p28-broadcast-announcement.is-trade_offer > small { margin-inline: 14px; }
+  html body .p28-broadcast-announcement.is-trade_offer .p28-trade-offer-actions { margin: 12px 14px 0; gap: 8px; }
+  html body .p28-broadcast-announcement.is-trade_offer .p28-trade-offer-actions button { flex: 1 1 0; padding-inline: 6px; font-size: 0.92rem; letter-spacing: 0.04em; white-space: nowrap; }
+}
