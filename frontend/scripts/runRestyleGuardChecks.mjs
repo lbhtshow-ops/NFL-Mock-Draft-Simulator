@@ -10,7 +10,10 @@ const BASE = process.env.RESTYLE_BASE || "f045e7ab202cb0023346e135f8d8cb302232ce
 const git = (...a) => execFileSync("git", a, { encoding: "utf8" });
 const root = git("rev-parse", "--show-toplevel").trim();
 process.chdir(root);
-const changed = [...new Set([...git("diff", "--name-only", BASE).split("\n"), ...git("ls-files", "--others", "--exclude-standard").split("\n")])].filter(Boolean);
+// The redesign is measured over its own commits (BASE..REDESIGN_TIP), so later releases built on
+// top of it (V25.6.7 speed, FIE permitted sources) do not count as redesign changes.
+const REDESIGN_TIP = process.env.RESTYLE_TIP || "bed8e0de7153321878d07d82145a7607a0912c2b";
+const changed = [...new Set([...git("diff", "--name-only", BASE, REDESIGN_TIP).split("\n")])].filter(Boolean);
 const results = [];
 const check = (name, ok, detail = "") => results.push({ name, ok, detail });
 
@@ -67,7 +70,6 @@ check("Draft Room markup changes are only the approved clock, team-colour and an
 
 // The redesign shipped as V25.6.6 (bed8e0d). Later owner-approved Draft.jsx changes (V25.6.7 background
 // save) are not restyle changes, so this check pins the redesign's own range only.
-const REDESIGN_TIP = process.env.RESTYLE_TIP || "bed8e0de7153321878d07d82145a7607a0912c2b";
 const draftDiff = git("diff", "-w", BASE, REDESIGN_TIP, "--", DRAFT_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l)).map((l) => l[0] + l.slice(1).trim());
 const draftExpected = [
   '-setTradeNotice({ kind: "success", title: "Selection confirmed", message: `${selectedPlayer.name} was successfully recorded for ${currentPick.team.name}.` });',
