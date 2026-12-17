@@ -3,10 +3,12 @@ import { buildDraftCapitalIndex, draftCapitalOwnership, draftCapitalPositionLabe
 import { resolveSportsTeamIntelligence } from "../../data/sportsIntelligence/SportsIntelligenceEngine.js";
 import { describeTeamSystem } from "../../engines/prospectIntelligence/ProspectSchemeFitSynthesis.js";
 import "../../styles/p28-war-room-workspace.css";
+import P28TeamTendencies from "./P28TeamTendencies.jsx";
+import P28TeamDepthChart from "./P28TeamDepthChart.jsx";
 
 const TABS = [
   ["overview", "Overview"], ["needs", "Needs"], ["drafted", "Drafted"],
-  ["identity", "Identity"], ["frontoffice", "Front Office"], ["capital", "Draft Capital"], ["queue", "Draft Queue"],
+  ["identity", "Identity"], ["frontoffice", "Front Office"], ["depth", "Depth Chart"], ["tendencies", "Tendencies"], ["capital", "Draft Capital"], ["queue", "Draft Queue"],
 ];
 
 function normalizedPeople(frontOffice) {
@@ -200,6 +202,8 @@ export default function P28TeamWarRoomWorkspace({ team, teams, onTeamChange, myT
     {view === "drafted" ? <section className="p28-organization"><div><span>DRAFT RESULTS</span><h3>Drafted Players</h3></div>{drafted.length ? <div className="p28-capital-list">{drafted.map((pick) => <article key={pick.id}><strong>{pick.player?.name}</strong><span>{pick.player?.position} · {pick.player?.college || pick.player?.school || "School unavailable"}</span><small>{draftCapitalPositionLabel(pick, capitalIndex)}</small></article>)}</div> : <p>This team has not made a selection yet.</p>}</section> : null}
     {view === "identity" ? <section className="p28-organization"><div><span>FOOTBALL IDENTITY</span><h3>Team Identity</h3></div><DataList rows={identity} empty="Team identity information is not available yet." /></section> : null}
     {view === "frontoffice" ? <><section className="p28-organization"><div><span>LEADERSHIP</span><h3>Front Office Leadership</h3></div><DataList rows={personnel} empty="Front office information is not available yet." /><small>{intelligence?.frontOffice?.freshness?.asOf ? `Verified ${intelligence.frontOffice.freshness.asOf}` : "Last updated: unavailable"}</small></section><section className="p28-organization"><div><span>PERSONNEL DIRECTORY</span><h3>Football operations & coaching staff</h3></div><DataList rows={directory.map(({ role, name }) => [role, name])} empty="No additional staff information is available." /></section></> : null}
+    {view === "depth" ? <P28TeamDepthChart team={team} /> : null}
+    {view === "tendencies" ? <P28TeamTendencies team={team} /> : null}
     {view === "capital" ? <div className="p28-draft-capital"><section className="p28-capital-summary">{capitalSummary.map(([label, count]) => <div key={label}><span>{label}</span><strong>{count}</strong></div>)}</section><section className="p28-organization"><div><span>CURRENT OWNERSHIP</span><h3>Draft Picks</h3></div><CapitalList picks={teamPicks} team={team} capitalIndex={capitalIndex} teamName={teamName} /></section>{tradedAway.length ? <section className="p28-organization"><div><span>TRADED AWAY</span><h3>Traded Picks</h3></div><div className="p28-capital-list">{sortDraftCapital(tradedAway, capitalIndex).map((pick) => <article key={pick.id}><strong>{draftCapitalPositionLabel(pick, capitalIndex, { withYear: true })}</strong><span>Current owner: {pick?.team?.name || "Unknown"}</span><small>{pick?.player ? `Selected ${pick.player.name}` : "Available"}</small></article>)}</div></section> : null}</div> : null}
     {view === "queue" ? <section className="p28-organization"><div><span>YOUR PROSPECTS</span><h3>Draft Queue</h3></div>{queuedPlayers.length ? <div className="p28-capital-list">{queuedPlayers.map((player, index) => <article key={player.id}><strong>{index + 1}. {player.name}</strong><span>{player.position} · {player.school || player.college || "School unavailable"}</span><small>{player.drafted ? "Drafted" : "Available"}</small></article>)}</div> : <p>No prospects are queued for this team. Add and reorder players from the Draft Queue beside the Big Board.</p>}</section> : null}
   </div>;

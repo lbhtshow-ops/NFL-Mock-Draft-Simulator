@@ -1,0 +1,7 @@
+{
+ "contract": "LBHT_NFL_DEPTH_CHARTS",
+ "version": 1,
+ "source": null,
+ "note": "Filled by the licensed depth-chart importer once a source is chosen. Each team: { asOf, positions: [{ position, players: [names in depth order] }] }.",
+ "teams": {}
+}

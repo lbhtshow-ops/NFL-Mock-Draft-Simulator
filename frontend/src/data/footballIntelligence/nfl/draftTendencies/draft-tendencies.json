@@ -1,0 +1,6167 @@
+{
+ "contract": "LBHT_NFL_DRAFT_TENDENCIES",
+ "version": 1,
+ "builtOn": "2026-12-17",
+ "years": {
+  "first": 2016,
+  "last": 2026,
+  "recent": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ]
+ },
+ "source": {
+  "name": "Wikipedia yearly NFL draft pages",
+  "license": "CC BY-SA 4.0",
+  "url": "https://en.wikipedia.org/wiki/NFL_draft",
+  "use": "Facts only: year, round, pick, team, position and whether the pick was acquired from another team."
+ },
+ "method": "Counts and shares computed by LBHT from draft results. 'Acquired picks' are picks the team received from another team. Shares are percentages of the team's picks in that window.",
+ "pagePickCounts": [
+  {
+   "year": 2016,
+   "picks": 253
+  },
+  {
+   "year": 2017,
+   "picks": 252
+  },
+  {
+   "year": 2018,
+   "picks": 256
+  },
+  {
+   "year": 2019,
+   "picks": 254
+  },
+  {
+   "year": 2020,
+   "picks": 255
+  },
+  {
+   "year": 2021,
+   "picks": 259
+  },
+  {
+   "year": 2022,
+   "picks": 262
+  },
+  {
+   "year": 2023,
+   "picks": 258
+  },
+  {
+   "year": 2024,
+   "picks": 255
+  },
+  {
+   "year": 2025,
+   "picks": 256
+  },
+  {
+   "year": 2026,
+   "picks": 257
+  }
+ ],
+ "league": {
+  "all": {
+   "drafts": 11,
+   "picks": 2817,
+   "picksPerDraft": 256.1,
+   "firstRoundPicks": 348,
+   "draftsWithoutFirstRoundPick": 0,
+   "acquiredPicks": 1444,
+   "acquiredFirstRoundPicks": 136,
+   "firstRoundQuarterbacks": 35,
+   "positionMix": {
+    "QB": 127,
+    "RB": 239,
+    "WR": 356,
+    "TE": 161,
+    "OT": 238,
+    "IOL": 243,
+    "DL": 245,
+    "EDGE": 254,
+    "LB": 326,
+    "CB": 356,
+    "S": 217,
+    "ST": 51
+   },
+   "topPositions": {
+    "round1": [
+     {
+      "group": "OT",
+      "picks": 53,
+      "share": 15.2
+     },
+     {
+      "group": "EDGE",
+      "picks": 48,
+      "share": 13.8
+     },
+     {
+      "group": "WR",
+      "picks": 47,
+      "share": 13.5
+     },
+     {
+      "group": "CB",
+      "picks": 41,
+      "share": 11.8
+     }
+    ],
+    "rounds1to3": [
+     {
+      "group": "WR",
+      "picks": 153,
+      "share": 13.6
+     },
+     {
+      "group": "CB",
+      "picks": 144,
+      "share": 12.8
+     },
+     {
+      "group": "LB",
+      "picks": 128,
+      "share": 11.4
+     },
+     {
+      "group": "EDGE",
+      "picks": 124,
+      "share": 11
+     }
+    ],
+    "rounds4to7": [
+     {
+      "group": "CB",
+      "picks": 212,
+      "share": 12.5
+     },
+     {
+      "group": "WR",
+      "picks": 203,
+      "share": 12
+     },
+     {
+      "group": "LB",
+      "picks": 198,
+      "share": 11.7
+     },
+     {
+      "group": "RB",
+      "picks": 171,
+      "share": 10.1
+     }
+    ]
+   },
+   "premiumPositionShareRounds1to2": 56.6,
+   "offenseShareRounds1to3": 48.6
+  }
+ },
+ "teams": {
+  "ARI": {
+   "all": {
+    "drafts": 11,
+    "picks": 86,
+    "picksPerDraft": 7.8,
+    "firstRoundPicks": 11,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 32,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 2,
+    "positionMix": {
+     "QB": 4,
+     "RB": 6,
+     "WR": 10,
+     "TE": 3,
+     "OT": 8,
+     "IOL": 11,
+     "DL": 6,
+     "EDGE": 8,
+     "LB": 9,
+     "CB": 14,
+     "S": 7,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 27.3
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 9.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 16.7
+      },
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 16.7
+      },
+      {
+       "group": "EDGE",
+       "picks": 5,
+       "share": 13.9
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 11.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "IOL",
+       "picks": 8,
+       "share": 16
+      },
+      {
+       "group": "CB",
+       "picks": 8,
+       "share": 16
+      },
+      {
+       "group": "OT",
+       "picks": 6,
+       "share": 12
+      },
+      {
+       "group": "S",
+       "picks": 6,
+       "share": 12
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 52.4,
+    "offenseShareRounds1to3": 50
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 43,
+    "picksPerDraft": 8.6,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 18,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 2,
+     "RB": 3,
+     "WR": 4,
+     "TE": 2,
+     "OT": 3,
+     "IOL": 6,
+     "DL": 3,
+     "EDGE": 5,
+     "LB": 5,
+     "CB": 8,
+     "S": 2,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "DL",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 20
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 20
+      },
+      {
+       "group": "RB",
+       "picks": 2,
+       "share": 10
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 10
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 17.4
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 17.4
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 17.4
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 8.7
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 50,
+    "offenseShareRounds1to3": 50
+   }
+  },
+  "ATL": {
+   "all": {
+    "drafts": 11,
+    "picks": 73,
+    "picksPerDraft": 6.6,
+    "firstRoundPicks": 12,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 29,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 2,
+     "RB": 6,
+     "WR": 8,
+     "TE": 4,
+     "OT": 4,
+     "IOL": 8,
+     "DL": 5,
+     "EDGE": 9,
+     "LB": 10,
+     "CB": 9,
+     "S": 7,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 8.3
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 8.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 6,
+       "share": 18.8
+      },
+      {
+       "group": "LB",
+       "picks": 5,
+       "share": 15.6
+      },
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 9.4
+      },
+      {
+       "group": "IOL",
+       "picks": 3,
+       "share": 9.4
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 14.6
+      },
+      {
+       "group": "RB",
+       "picks": 5,
+       "share": 12.2
+      },
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 12.2
+      },
+      {
+       "group": "IOL",
+       "picks": 5,
+       "share": 12.2
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 52.4,
+    "offenseShareRounds1to3": 40.6
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 33,
+    "picksPerDraft": 6.6,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 14,
+    "acquiredFirstRoundPicks": 1,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 2,
+     "RB": 3,
+     "WR": 3,
+     "TE": 1,
+     "OT": 2,
+     "IOL": 3,
+     "DL": 4,
+     "EDGE": 4,
+     "LB": 6,
+     "CB": 2,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 25
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 12.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "DL",
+       "picks": 3,
+       "share": 17.6
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 17.6
+      },
+      {
+       "group": "RB",
+       "picks": 2,
+       "share": 11.8
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 11.8
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 50,
+    "offenseShareRounds1to3": 37.5
+   }
+  },
+  "BAL": {
+   "all": {
+    "drafts": 11,
+    "picks": 104,
+    "picksPerDraft": 9.5,
+    "firstRoundPicks": 14,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 44,
+    "acquiredFirstRoundPicks": 5,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 3,
+     "RB": 7,
+     "WR": 15,
+     "TE": 6,
+     "OT": 10,
+     "IOL": 12,
+     "DL": 7,
+     "EDGE": 8,
+     "LB": 12,
+     "CB": 15,
+     "S": 6,
+     "ST": 3
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 21.4
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 14.3
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 14.3
+      },
+      {
+       "group": "S",
+       "picks": 2,
+       "share": 14.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "LB",
+       "picks": 9,
+       "share": 23.1
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 15.4
+      },
+      {
+       "group": "EDGE",
+       "picks": 5,
+       "share": 12.8
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 10.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 12,
+       "share": 18.5
+      },
+      {
+       "group": "WR",
+       "picks": 9,
+       "share": 13.8
+      },
+      {
+       "group": "IOL",
+       "picks": 8,
+       "share": 12.3
+      },
+      {
+       "group": "RB",
+       "picks": 6,
+       "share": 9.2
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 42.9,
+    "offenseShareRounds1to3": 46.2
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 48,
+    "picksPerDraft": 9.6,
+    "firstRoundPicks": 6,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 15,
+    "acquiredFirstRoundPicks": 1,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 1,
+     "RB": 3,
+     "WR": 5,
+     "TE": 4,
+     "OT": 5,
+     "IOL": 6,
+     "DL": 3,
+     "EDGE": 1,
+     "LB": 6,
+     "CB": 8,
+     "S": 3,
+     "ST": 3
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 33.3
+      },
+      {
+       "group": "S",
+       "picks": 2,
+       "share": 33.3
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 16.7
+      },
+      {
+       "group": "CB",
+       "picks": 1,
+       "share": 16.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 26.7
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 13.3
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 13.3
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 13.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 7,
+       "share": 21.2
+      },
+      {
+       "group": "TE",
+       "picks": 4,
+       "share": 12.1
+      },
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 12.1
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 9.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 30,
+    "offenseShareRounds1to3": 40
+   }
+  },
+  "BUF": {
+   "all": {
+    "drafts": 11,
+    "picks": 87,
+    "picksPerDraft": 7.9,
+    "firstRoundPicks": 9,
+    "draftsWithoutFirstRoundPick": 3,
+    "acquiredPicks": 56,
+    "acquiredFirstRoundPicks": 5,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 4,
+     "RB": 5,
+     "WR": 12,
+     "TE": 4,
+     "OT": 8,
+     "IOL": 7,
+     "DL": 7,
+     "EDGE": 8,
+     "LB": 10,
+     "CB": 16,
+     "S": 3,
+     "ST": 3
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 33.3
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 22.2
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 11.1
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 11.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 6,
+       "share": 18.8
+      },
+      {
+       "group": "DL",
+       "picks": 5,
+       "share": 15.6
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 12.5
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 12.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 12,
+       "share": 21.8
+      },
+      {
+       "group": "WR",
+       "picks": 10,
+       "share": 18.2
+      },
+      {
+       "group": "OT",
+       "picks": 6,
+       "share": 10.9
+      },
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 10.9
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 59.1,
+    "offenseShareRounds1to3": 37.5
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 43,
+    "picksPerDraft": 8.6,
+    "firstRoundPicks": 3,
+    "draftsWithoutFirstRoundPick": 2,
+    "acquiredPicks": 33,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 0,
+     "RB": 2,
+     "WR": 5,
+     "TE": 2,
+     "OT": 5,
+     "IOL": 4,
+     "DL": 4,
+     "EDGE": 3,
+     "LB": 5,
+     "CB": 9,
+     "S": 2,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 66.7
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 33.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 21.4
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 14.3
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 14.3
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 14.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 20.7
+      },
+      {
+       "group": "OT",
+       "picks": 5,
+       "share": 17.2
+      },
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 13.8
+      },
+      {
+       "group": "IOL",
+       "picks": 3,
+       "share": 10.3
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 50,
+    "offenseShareRounds1to3": 28.6
+   }
+  },
+  "CAR": {
+   "all": {
+    "drafts": 11,
+    "picks": 78,
+    "picksPerDraft": 7.1,
+    "firstRoundPicks": 11,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 46,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 3,
+     "RB": 6,
+     "WR": 10,
+     "TE": 5,
+     "OT": 5,
+     "IOL": 5,
+     "DL": 9,
+     "EDGE": 7,
+     "LB": 8,
+     "CB": 13,
+     "S": 5,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 27.3
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 9.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 7,
+       "share": 20.6
+      },
+      {
+       "group": "EDGE",
+       "picks": 5,
+       "share": 14.7
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 14.7
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 11.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 8,
+       "share": 18.2
+      },
+      {
+       "group": "DL",
+       "picks": 6,
+       "share": 13.6
+      },
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 13.6
+      },
+      {
+       "group": "RB",
+       "picks": 4,
+       "share": 9.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 69.6,
+    "offenseShareRounds1to3": 52.9
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 33,
+    "picksPerDraft": 6.6,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 25,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 2,
+     "RB": 2,
+     "WR": 5,
+     "TE": 2,
+     "OT": 2,
+     "IOL": 3,
+     "DL": 3,
+     "EDGE": 3,
+     "LB": 5,
+     "CB": 3,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 40
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 40
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 28.6
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 14.3
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 14.3
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 14.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "IOL",
+       "picks": 3,
+       "share": 15.8
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 15.8
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 15.8
+      },
+      {
+       "group": "S",
+       "picks": 3,
+       "share": 15.8
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 77.8,
+    "offenseShareRounds1to3": 64.3
+   }
+  },
+  "CHI": {
+   "all": {
+    "drafts": 11,
+    "picks": 80,
+    "picksPerDraft": 7.3,
+    "firstRoundPicks": 8,
+    "draftsWithoutFirstRoundPick": 4,
+    "acquiredPicks": 52,
+    "acquiredFirstRoundPicks": 4,
+    "firstRoundQuarterbacks": 2,
+    "positionMix": {
+     "QB": 2,
+     "RB": 8,
+     "WR": 11,
+     "TE": 4,
+     "OT": 9,
+     "IOL": 7,
+     "DL": 8,
+     "EDGE": 3,
+     "LB": 8,
+     "CB": 12,
+     "S": 6,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 25
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 25
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 12.5
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 12.5
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 16.7
+      },
+      {
+       "group": "TE",
+       "picks": 4,
+       "share": 13.3
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 13.3
+      },
+      {
+       "group": "DL",
+       "picks": 4,
+       "share": 13.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 9,
+       "share": 18
+      },
+      {
+       "group": "RB",
+       "picks": 7,
+       "share": 14
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 12
+      },
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 12
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 47.8,
+    "offenseShareRounds1to3": 63.3
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 41,
+    "picksPerDraft": 8.2,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 29,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 1,
+     "RB": 3,
+     "WR": 5,
+     "TE": 2,
+     "OT": 6,
+     "IOL": 3,
+     "DL": 5,
+     "EDGE": 2,
+     "LB": 3,
+     "CB": 6,
+     "S": 3,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 22.2
+      },
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 16.7
+      },
+      {
+       "group": "DL",
+       "picks": 3,
+       "share": 16.7
+      },
+      {
+       "group": "TE",
+       "picks": 2,
+       "share": 11.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 17.4
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 13
+      },
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 13
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 13
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 53.8,
+    "offenseShareRounds1to3": 61.1
+   }
+  },
+  "CIN": {
+   "all": {
+    "drafts": 11,
+    "picks": 93,
+    "picksPerDraft": 8.5,
+    "firstRoundPicks": 10,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 26,
+    "acquiredFirstRoundPicks": 1,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 3,
+     "RB": 7,
+     "WR": 11,
+     "TE": 5,
+     "OT": 6,
+     "IOL": 11,
+     "DL": 8,
+     "EDGE": 13,
+     "LB": 10,
+     "CB": 10,
+     "S": 6,
+     "ST": 3
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 20
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 20
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 10
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 6,
+       "share": 17.6
+      },
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 14.7
+      },
+      {
+       "group": "LB",
+       "picks": 5,
+       "share": 14.7
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 11.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "IOL",
+       "picks": 9,
+       "share": 15.3
+      },
+      {
+       "group": "EDGE",
+       "picks": 7,
+       "share": 11.9
+      },
+      {
+       "group": "RB",
+       "picks": 6,
+       "share": 10.2
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 10.2
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 66.7,
+    "offenseShareRounds1to3": 38.2
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 37,
+    "picksPerDraft": 7.4,
+    "firstRoundPicks": 4,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 8,
+    "acquiredFirstRoundPicks": 0,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 0,
+     "RB": 2,
+     "WR": 4,
+     "TE": 3,
+     "OT": 2,
+     "IOL": 5,
+     "DL": 4,
+     "EDGE": 5,
+     "LB": 2,
+     "CB": 5,
+     "S": 4,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 50
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "S",
+       "picks": 1,
+       "share": 25
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "DL",
+       "picks": 3,
+       "share": 20
+      },
+      {
+       "group": "EDGE",
+       "picks": 3,
+       "share": 20
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 20
+      },
+      {
+       "group": "S",
+       "picks": 2,
+       "share": 13.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 18.2
+      },
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 13.6
+      },
+      {
+       "group": "TE",
+       "picks": 3,
+       "share": 13.6
+      },
+      {
+       "group": "RB",
+       "picks": 2,
+       "share": 9.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 66.7,
+    "offenseShareRounds1to3": 20
+   }
+  },
+  "CLE": {
+   "all": {
+    "drafts": 11,
+    "picks": 94,
+    "picksPerDraft": 8.5,
+    "firstRoundPicks": 11,
+    "draftsWithoutFirstRoundPick": 4,
+    "acquiredPicks": 60,
+    "acquiredFirstRoundPicks": 7,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 7,
+     "RB": 6,
+     "WR": 14,
+     "TE": 6,
+     "OT": 10,
+     "IOL": 5,
+     "DL": 9,
+     "EDGE": 7,
+     "LB": 11,
+     "CB": 10,
+     "S": 6,
+     "ST": 3
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 9.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 14.6
+      },
+      {
+       "group": "OT",
+       "picks": 5,
+       "share": 12.2
+      },
+      {
+       "group": "DL",
+       "picks": 5,
+       "share": 12.2
+      },
+      {
+       "group": "EDGE",
+       "picks": 5,
+       "share": 12.2
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 8,
+       "share": 15.1
+      },
+      {
+       "group": "LB",
+       "picks": 7,
+       "share": 13.2
+      },
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 11.3
+      },
+      {
+       "group": "OT",
+       "picks": 5,
+       "share": 9.4
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 56.5,
+    "offenseShareRounds1to3": 48.8
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 39,
+    "picksPerDraft": 7.8,
+    "firstRoundPicks": 3,
+    "draftsWithoutFirstRoundPick": 3,
+    "acquiredPicks": 26,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 4,
+     "RB": 3,
+     "WR": 6,
+     "TE": 3,
+     "OT": 3,
+     "IOL": 4,
+     "DL": 5,
+     "EDGE": 3,
+     "LB": 3,
+     "CB": 3,
+     "S": 1,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 33.3
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 33.3
+      },
+      {
+       "group": "DL",
+       "picks": 1,
+       "share": 33.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 23.5
+      },
+      {
+       "group": "DL",
+       "picks": 3,
+       "share": 17.6
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 11.8
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 5.9
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "QB",
+       "picks": 3,
+       "share": 13.6
+      },
+      {
+       "group": "IOL",
+       "picks": 3,
+       "share": 13.6
+      },
+      {
+       "group": "RB",
+       "picks": 2,
+       "share": 9.1
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 9.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 37.5,
+    "offenseShareRounds1to3": 58.8
+   }
+  },
+  "DAL": {
+   "all": {
+    "drafts": 11,
+    "picks": 94,
+    "picksPerDraft": 8.5,
+    "firstRoundPicks": 11,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 29,
+    "acquiredFirstRoundPicks": 4,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 3,
+     "RB": 8,
+     "WR": 10,
+     "TE": 4,
+     "OT": 8,
+     "IOL": 6,
+     "DL": 13,
+     "EDGE": 12,
+     "LB": 11,
+     "CB": 15,
+     "S": 4,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 9.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 6,
+       "share": 17.1
+      },
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 17.1
+      },
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 17.1
+      },
+      {
+       "group": "DL",
+       "picks": 5,
+       "share": 14.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 9,
+       "share": 15.3
+      },
+      {
+       "group": "DL",
+       "picks": 8,
+       "share": 13.6
+      },
+      {
+       "group": "RB",
+       "picks": 7,
+       "share": 11.9
+      },
+      {
+       "group": "WR",
+       "picks": 7,
+       "share": 11.9
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 52.4,
+    "offenseShareRounds1to3": 31.4
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 41,
+    "picksPerDraft": 8.2,
+    "firstRoundPicks": 6,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 17,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 0,
+     "RB": 3,
+     "WR": 4,
+     "TE": 2,
+     "OT": 7,
+     "IOL": 2,
+     "DL": 6,
+     "EDGE": 5,
+     "LB": 6,
+     "CB": 5,
+     "S": 1,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 33.3
+      },
+      {
+       "group": "IOL",
+       "picks": 1,
+       "share": 16.7
+      },
+      {
+       "group": "DL",
+       "picks": 1,
+       "share": 16.7
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 16.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 25
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 12.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "OT",
+       "picks": 5,
+       "share": 20
+      },
+      {
+       "group": "DL",
+       "picks": 5,
+       "share": 20
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 16
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 12
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 60,
+    "offenseShareRounds1to3": 37.5
+   }
+  },
+  "DEN": {
+   "all": {
+    "drafts": 11,
+    "picks": 87,
+    "picksPerDraft": 7.9,
+    "firstRoundPicks": 8,
+    "draftsWithoutFirstRoundPick": 3,
+    "acquiredPicks": 49,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 2,
+    "positionMix": {
+     "QB": 4,
+     "RB": 9,
+     "WR": 14,
+     "TE": 8,
+     "OT": 3,
+     "IOL": 8,
+     "DL": 6,
+     "EDGE": 6,
+     "LB": 10,
+     "CB": 10,
+     "S": 7,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 25
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 25
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 12.5
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 12.5
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 16.7
+      },
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 16.7
+      },
+      {
+       "group": "DL",
+       "picks": 4,
+       "share": 11.1
+      },
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 11.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 8,
+       "share": 15.7
+      },
+      {
+       "group": "LB",
+       "picks": 7,
+       "share": 13.7
+      },
+      {
+       "group": "RB",
+       "picks": 6,
+       "share": 11.8
+      },
+      {
+       "group": "TE",
+       "picks": 6,
+       "share": 11.8
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 72.2,
+    "offenseShareRounds1to3": 50
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 35,
+    "picksPerDraft": 7,
+    "firstRoundPicks": 2,
+    "draftsWithoutFirstRoundPick": 3,
+    "acquiredPicks": 24,
+    "acquiredFirstRoundPicks": 0,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 1,
+     "RB": 3,
+     "WR": 5,
+     "TE": 4,
+     "OT": 1,
+     "IOL": 3,
+     "DL": 3,
+     "EDGE": 2,
+     "LB": 4,
+     "CB": 5,
+     "S": 3,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 50
+      },
+      {
+       "group": "CB",
+       "picks": 1,
+       "share": 50
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 16.7
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 13
+      },
+      {
+       "group": "TE",
+       "picks": 3,
+       "share": 13
+      },
+      {
+       "group": "IOL",
+       "picks": 3,
+       "share": 13
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 13
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 60,
+    "offenseShareRounds1to3": 41.7
+   }
+  },
+  "DET": {
+   "all": {
+    "drafts": 11,
+    "picks": 86,
+    "picksPerDraft": 7.8,
+    "firstRoundPicks": 13,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 45,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 3,
+     "RB": 9,
+     "WR": 9,
+     "TE": 5,
+     "OT": 6,
+     "IOL": 8,
+     "DL": 9,
+     "EDGE": 11,
+     "LB": 10,
+     "CB": 9,
+     "S": 6,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 23.1
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 7.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "DL",
+       "picks": 5,
+       "share": 13.5
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 13.5
+      },
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 10.8
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 10.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "EDGE",
+       "picks": 8,
+       "share": 16.3
+      },
+      {
+       "group": "RB",
+       "picks": 6,
+       "share": 12.2
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 12.2
+      },
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 12.2
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 44,
+    "offenseShareRounds1to3": 43.2
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 36,
+    "picksPerDraft": 7.2,
+    "firstRoundPicks": 7,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 24,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 1,
+     "RB": 2,
+     "WR": 5,
+     "TE": 2,
+     "OT": 3,
+     "IOL": 3,
+     "DL": 4,
+     "EDGE": 5,
+     "LB": 4,
+     "CB": 4,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 14.3
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 14.3
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 14.3
+      },
+      {
+       "group": "DL",
+       "picks": 1,
+       "share": 14.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 3,
+       "share": 17.6
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 11.8
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 11.8
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 11.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 15.8
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 15.8
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 10.5
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 10.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 53.8,
+    "offenseShareRounds1to3": 41.2
+   }
+  },
+  "GB": {
+   "all": {
+    "drafts": 11,
+    "picks": 103,
+    "picksPerDraft": 9.4,
+    "firstRoundPicks": 11,
+    "draftsWithoutFirstRoundPick": 2,
+    "acquiredPicks": 39,
+    "acquiredFirstRoundPicks": 5,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 3,
+     "RB": 8,
+     "WR": 15,
+     "TE": 4,
+     "OT": 7,
+     "IOL": 13,
+     "DL": 10,
+     "EDGE": 7,
+     "LB": 13,
+     "CB": 11,
+     "S": 8,
+     "ST": 4
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 9.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 16.2
+      },
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 13.5
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 13.5
+      },
+      {
+       "group": "TE",
+       "picks": 4,
+       "share": 10.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 10,
+       "share": 15.2
+      },
+      {
+       "group": "IOL",
+       "picks": 10,
+       "share": 15.2
+      },
+      {
+       "group": "LB",
+       "picks": 7,
+       "share": 10.6
+      },
+      {
+       "group": "RB",
+       "picks": 6,
+       "share": 9.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 52,
+    "offenseShareRounds1to3": 48.6
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 49,
+    "picksPerDraft": 9.8,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 21,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 2,
+     "RB": 2,
+     "WR": 8,
+     "TE": 2,
+     "OT": 4,
+     "IOL": 5,
+     "DL": 6,
+     "EDGE": 4,
+     "LB": 4,
+     "CB": 5,
+     "S": 5,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "DL",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 22.2
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 16.7
+      },
+      {
+       "group": "TE",
+       "picks": 2,
+       "share": 11.1
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 11.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 12.9
+      },
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 12.9
+      },
+      {
+       "group": "DL",
+       "picks": 4,
+       "share": 12.9
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 12.9
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 58.3,
+    "offenseShareRounds1to3": 55.6
+   }
+  },
+  "HOU": {
+   "all": {
+    "drafts": 11,
+    "picks": 82,
+    "picksPerDraft": 7.5,
+    "firstRoundPicks": 8,
+    "draftsWithoutFirstRoundPick": 5,
+    "acquiredPicks": 52,
+    "acquiredFirstRoundPicks": 5,
+    "firstRoundQuarterbacks": 2,
+    "positionMix": {
+     "QB": 4,
+     "RB": 6,
+     "WR": 11,
+     "TE": 8,
+     "OT": 8,
+     "IOL": 7,
+     "DL": 8,
+     "EDGE": 4,
+     "LB": 10,
+     "CB": 8,
+     "S": 7,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 25
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 25
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 12.5
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 12.5
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 7,
+       "share": 19.4
+      },
+      {
+       "group": "OT",
+       "picks": 5,
+       "share": 13.9
+      },
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 11.1
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 11.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "DL",
+       "picks": 6,
+       "share": 13
+      },
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 13
+      },
+      {
+       "group": "RB",
+       "picks": 5,
+       "share": 10.9
+      },
+      {
+       "group": "TE",
+       "picks": 5,
+       "share": 10.9
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 54.5,
+    "offenseShareRounds1to3": 63.9
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 44,
+    "picksPerDraft": 8.8,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 2,
+    "acquiredPicks": 38,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 2,
+     "RB": 3,
+     "WR": 6,
+     "TE": 4,
+     "OT": 3,
+     "IOL": 5,
+     "DL": 4,
+     "EDGE": 2,
+     "LB": 6,
+     "CB": 3,
+     "S": 5,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 40
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "LB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "CB",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 21.1
+      },
+      {
+       "group": "IOL",
+       "picks": 3,
+       "share": 15.8
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 15.8
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 10.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 16
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 12
+      },
+      {
+       "group": "TE",
+       "picks": 3,
+       "share": 12
+      },
+      {
+       "group": "DL",
+       "picks": 3,
+       "share": 12
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 50,
+    "offenseShareRounds1to3": 57.9
+   }
+  },
+  "IND": {
+   "all": {
+    "drafts": 11,
+    "picks": 98,
+    "picksPerDraft": 8.9,
+    "firstRoundPicks": 7,
+    "draftsWithoutFirstRoundPick": 4,
+    "acquiredPicks": 52,
+    "acquiredFirstRoundPicks": 1,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 4,
+     "RB": 7,
+     "WR": 11,
+     "TE": 5,
+     "OT": 8,
+     "IOL": 10,
+     "DL": 8,
+     "EDGE": 10,
+     "LB": 13,
+     "CB": 10,
+     "S": 12,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 28.6
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 28.6
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 14.3
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 14.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 7,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 14.3
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 14.3
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 11.4
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "LB",
+       "picks": 9,
+       "share": 14.3
+      },
+      {
+       "group": "DL",
+       "picks": 8,
+       "share": 12.7
+      },
+      {
+       "group": "S",
+       "picks": 8,
+       "share": 12.7
+      },
+      {
+       "group": "IOL",
+       "picks": 7,
+       "share": 11.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 62.5,
+    "offenseShareRounds1to3": 42.9
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 45,
+    "picksPerDraft": 9,
+    "firstRoundPicks": 3,
+    "draftsWithoutFirstRoundPick": 2,
+    "acquiredPicks": 24,
+    "acquiredFirstRoundPicks": 0,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 2,
+     "RB": 3,
+     "WR": 5,
+     "TE": 4,
+     "OT": 5,
+     "IOL": 2,
+     "DL": 5,
+     "EDGE": 4,
+     "LB": 3,
+     "CB": 5,
+     "S": 7,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 33.3
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 33.3
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 33.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 20
+      },
+      {
+       "group": "TE",
+       "picks": 2,
+       "share": 13.3
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 13.3
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 13.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "DL",
+       "picks": 5,
+       "share": 16.7
+      },
+      {
+       "group": "S",
+       "picks": 5,
+       "share": 16.7
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 10
+      },
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 10
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 75,
+    "offenseShareRounds1to3": 53.3
+   }
+  },
+  "JAX": {
+   "all": {
+    "drafts": 11,
+    "picks": 97,
+    "picksPerDraft": 8.8,
+    "firstRoundPicks": 13,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 49,
+    "acquiredFirstRoundPicks": 6,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 5,
+     "RB": 10,
+     "WR": 9,
+     "TE": 6,
+     "OT": 8,
+     "IOL": 4,
+     "DL": 9,
+     "EDGE": 11,
+     "LB": 13,
+     "CB": 13,
+     "S": 7,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 23.1
+      },
+      {
+       "group": "RB",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 15.4
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 15.4
+      },
+      {
+       "group": "LB",
+       "picks": 5,
+       "share": 12.8
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 10.3
+      },
+      {
+       "group": "DL",
+       "picks": 4,
+       "share": 10.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "LB",
+       "picks": 8,
+       "share": 13.8
+      },
+      {
+       "group": "RB",
+       "picks": 7,
+       "share": 12.1
+      },
+      {
+       "group": "EDGE",
+       "picks": 7,
+       "share": 12.1
+      },
+      {
+       "group": "CB",
+       "picks": 7,
+       "share": 12.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 60.9,
+    "offenseShareRounds1to3": 43.6
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 48,
+    "picksPerDraft": 9.6,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 30,
+    "acquiredFirstRoundPicks": 4,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 0,
+     "RB": 6,
+     "WR": 4,
+     "TE": 3,
+     "OT": 3,
+     "IOL": 4,
+     "DL": 4,
+     "EDGE": 5,
+     "LB": 7,
+     "CB": 7,
+     "S": 4,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "LB",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "IOL",
+       "picks": 3,
+       "share": 17.6
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 17.6
+      },
+      {
+       "group": "TE",
+       "picks": 2,
+       "share": 11.8
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 11.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "RB",
+       "picks": 5,
+       "share": 16.1
+      },
+      {
+       "group": "LB",
+       "picks": 5,
+       "share": 16.1
+      },
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 12.9
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 12.9
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 50,
+    "offenseShareRounds1to3": 47.1
+   }
+  },
+  "KC": {
+   "all": {
+    "drafts": 11,
+    "picks": 77,
+    "picksPerDraft": 7,
+    "firstRoundPicks": 9,
+    "draftsWithoutFirstRoundPick": 4,
+    "acquiredPicks": 47,
+    "acquiredFirstRoundPicks": 6,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 3,
+     "RB": 6,
+     "WR": 10,
+     "TE": 2,
+     "OT": 5,
+     "IOL": 6,
+     "DL": 7,
+     "EDGE": 8,
+     "LB": 8,
+     "CB": 14,
+     "S": 8,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 22.2
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 22.2
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 11.1
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 11.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 6,
+       "share": 18.2
+      },
+      {
+       "group": "DL",
+       "picks": 5,
+       "share": 15.2
+      },
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 12.1
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 12.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 10,
+       "share": 22.7
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 13.6
+      },
+      {
+       "group": "S",
+       "picks": 6,
+       "share": 13.6
+      },
+      {
+       "group": "IOL",
+       "picks": 5,
+       "share": 11.4
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 60.9,
+    "offenseShareRounds1to3": 36.4
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 38,
+    "picksPerDraft": 7.6,
+    "firstRoundPicks": 7,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 23,
+    "acquiredFirstRoundPicks": 5,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 1,
+     "RB": 3,
+     "WR": 5,
+     "TE": 1,
+     "OT": 4,
+     "IOL": 2,
+     "DL": 3,
+     "EDGE": 4,
+     "LB": 3,
+     "CB": 8,
+     "S": 4,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 28.6
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 28.6
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 14.3
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 14.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 23.5
+      },
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 17.6
+      },
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 17.6
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 17.6
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 23.8
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 14.3
+      },
+      {
+       "group": "S",
+       "picks": 3,
+       "share": 14.3
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 9.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 76.9,
+    "offenseShareRounds1to3": 35.3
+   }
+  },
+  "LAC": {
+   "all": {
+    "drafts": 11,
+    "picks": 85,
+    "picksPerDraft": 7.7,
+    "firstRoundPicks": 12,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 14,
+    "acquiredFirstRoundPicks": 1,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 3,
+     "RB": 8,
+     "WR": 13,
+     "TE": 3,
+     "OT": 7,
+     "IOL": 11,
+     "DL": 8,
+     "EDGE": 3,
+     "LB": 12,
+     "CB": 7,
+     "S": 9,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 8.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 19.4
+      },
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 16.1
+      },
+      {
+       "group": "IOL",
+       "picks": 5,
+       "share": 16.1
+      },
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 9.7
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 8,
+       "share": 14.8
+      },
+      {
+       "group": "RB",
+       "picks": 7,
+       "share": 13
+      },
+      {
+       "group": "IOL",
+       "picks": 6,
+       "share": 11.1
+      },
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 11.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 42.9,
+    "offenseShareRounds1to3": 54.8
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 41,
+    "picksPerDraft": 8.2,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 11,
+    "acquiredFirstRoundPicks": 0,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 1,
+     "RB": 4,
+     "WR": 8,
+     "TE": 1,
+     "OT": 3,
+     "IOL": 6,
+     "DL": 5,
+     "EDGE": 0,
+     "LB": 5,
+     "CB": 5,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "IOL",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 30.8
+      },
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 23.1
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 7.7
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 17.9
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 17.9
+      },
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 14.3
+      },
+      {
+       "group": "DL",
+       "picks": 4,
+       "share": 14.3
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 44.4,
+    "offenseShareRounds1to3": 53.8
+   }
+  },
+  "LAR": {
+   "all": {
+    "drafts": 11,
+    "picks": 93,
+    "picksPerDraft": 8.5,
+    "firstRoundPicks": 3,
+    "draftsWithoutFirstRoundPick": 8,
+    "acquiredPicks": 56,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 2,
+    "positionMix": {
+     "QB": 3,
+     "RB": 9,
+     "WR": 12,
+     "TE": 7,
+     "OT": 7,
+     "IOL": 6,
+     "DL": 9,
+     "EDGE": 10,
+     "LB": 13,
+     "CB": 5,
+     "S": 9,
+     "ST": 3
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 66.7
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 33.3
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "S",
+       "picks": 4,
+       "share": 14.3
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 10.7
+      },
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 10.7
+      },
+      {
+       "group": "TE",
+       "picks": 3,
+       "share": 10.7
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "LB",
+       "picks": 11,
+       "share": 16.9
+      },
+      {
+       "group": "WR",
+       "picks": 9,
+       "share": 13.8
+      },
+      {
+       "group": "DL",
+       "picks": 7,
+       "share": 10.8
+      },
+      {
+       "group": "EDGE",
+       "picks": 7,
+       "share": 10.8
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 41.7,
+    "offenseShareRounds1to3": 57.1
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 42,
+    "picksPerDraft": 8.4,
+    "firstRoundPicks": 2,
+    "draftsWithoutFirstRoundPick": 3,
+    "acquiredPicks": 21,
+    "acquiredFirstRoundPicks": 1,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 2,
+     "RB": 4,
+     "WR": 4,
+     "TE": 3,
+     "OT": 3,
+     "IOL": 4,
+     "DL": 5,
+     "EDGE": 6,
+     "LB": 2,
+     "CB": 3,
+     "S": 4,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 50
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 50
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 3,
+       "share": 23.1
+      },
+      {
+       "group": "TE",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 15.4
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 13.8
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 10.3
+      },
+      {
+       "group": "DL",
+       "picks": 3,
+       "share": 10.3
+      },
+      {
+       "group": "EDGE",
+       "picks": 3,
+       "share": 10.3
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 33.3,
+    "offenseShareRounds1to3": 53.8
+   }
+  },
+  "LV": {
+   "all": {
+    "drafts": 11,
+    "picks": 92,
+    "picksPerDraft": 8.4,
+    "firstRoundPicks": 13,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 55,
+    "acquiredFirstRoundPicks": 4,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 4,
+     "RB": 9,
+     "WR": 9,
+     "TE": 3,
+     "OT": 8,
+     "IOL": 7,
+     "DL": 11,
+     "EDGE": 9,
+     "LB": 8,
+     "CB": 13,
+     "S": 10,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "RB",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 15.4
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 7,
+       "share": 17.5
+      },
+      {
+       "group": "OT",
+       "picks": 5,
+       "share": 12.5
+      },
+      {
+       "group": "S",
+       "picks": 5,
+       "share": 12.5
+      },
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 10
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 9,
+       "share": 17.3
+      },
+      {
+       "group": "DL",
+       "picks": 8,
+       "share": 15.4
+      },
+      {
+       "group": "RB",
+       "picks": 6,
+       "share": 11.5
+      },
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 11.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 50,
+    "offenseShareRounds1to3": 47.5
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 44,
+    "picksPerDraft": 8.8,
+    "firstRoundPicks": 4,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 26,
+    "acquiredFirstRoundPicks": 0,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 3,
+     "RB": 5,
+     "WR": 5,
+     "TE": 2,
+     "OT": 3,
+     "IOL": 4,
+     "DL": 7,
+     "EDGE": 2,
+     "LB": 3,
+     "CB": 6,
+     "S": 4,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 25
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 23.5
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 11.8
+      },
+      {
+       "group": "TE",
+       "picks": 2,
+       "share": 11.8
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 11.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "DL",
+       "picks": 6,
+       "share": 22.2
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 18.5
+      },
+      {
+       "group": "RB",
+       "picks": 4,
+       "share": 14.8
+      },
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 11.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 37.5,
+    "offenseShareRounds1to3": 70.6
+   }
+  },
+  "MIA": {
+   "all": {
+    "drafts": 11,
+    "picks": 83,
+    "picksPerDraft": 7.5,
+    "firstRoundPicks": 13,
+    "draftsWithoutFirstRoundPick": 2,
+    "acquiredPicks": 48,
+    "acquiredFirstRoundPicks": 6,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 4,
+     "RB": 9,
+     "WR": 10,
+     "TE": 7,
+     "OT": 8,
+     "IOL": 6,
+     "DL": 7,
+     "EDGE": 8,
+     "LB": 8,
+     "CB": 7,
+     "S": 7,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 23.1
+      },
+      {
+       "group": "EDGE",
+       "picks": 3,
+       "share": 23.1
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 15.4
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "OT",
+       "picks": 5,
+       "share": 13.9
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 13.9
+      },
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 11.1
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 11.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "RB",
+       "picks": 7,
+       "share": 14.9
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 12.8
+      },
+      {
+       "group": "EDGE",
+       "picks": 5,
+       "share": 10.6
+      },
+      {
+       "group": "TE",
+       "picks": 4,
+       "share": 8.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 58.3,
+    "offenseShareRounds1to3": 50
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 36,
+    "picksPerDraft": 7.2,
+    "firstRoundPicks": 4,
+    "draftsWithoutFirstRoundPick": 2,
+    "acquiredPicks": 20,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 2,
+     "RB": 3,
+     "WR": 6,
+     "TE": 3,
+     "OT": 3,
+     "IOL": 2,
+     "DL": 3,
+     "EDGE": 4,
+     "LB": 4,
+     "CB": 3,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "DL",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "CB",
+       "picks": 1,
+       "share": 25
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 15.4
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 17.4
+      },
+      {
+       "group": "EDGE",
+       "picks": 3,
+       "share": 13
+      },
+      {
+       "group": "S",
+       "picks": 3,
+       "share": 13
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 8.7
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 62.5,
+    "offenseShareRounds1to3": 53.8
+   }
+  },
+  "MIN": {
+   "all": {
+    "drafts": 11,
+    "picks": 101,
+    "picksPerDraft": 9.2,
+    "firstRoundPicks": 11,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 67,
+    "acquiredFirstRoundPicks": 5,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 3,
+     "RB": 7,
+     "WR": 12,
+     "TE": 7,
+     "OT": 8,
+     "IOL": 12,
+     "DL": 7,
+     "EDGE": 11,
+     "LB": 12,
+     "CB": 12,
+     "S": 7,
+     "ST": 3
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 27.3
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 18.2
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 18.8
+      },
+      {
+       "group": "IOL",
+       "picks": 5,
+       "share": 15.6
+      },
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 12.5
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 12.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "LB",
+       "picks": 9,
+       "share": 13
+      },
+      {
+       "group": "WR",
+       "picks": 8,
+       "share": 11.6
+      },
+      {
+       "group": "EDGE",
+       "picks": 8,
+       "share": 11.6
+      },
+      {
+       "group": "IOL",
+       "picks": 7,
+       "share": 10.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 63.2,
+    "offenseShareRounds1to3": 53.1
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 36,
+    "picksPerDraft": 7.2,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 28,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 1,
+     "RB": 4,
+     "WR": 3,
+     "TE": 2,
+     "OT": 3,
+     "IOL": 4,
+     "DL": 3,
+     "EDGE": 4,
+     "LB": 3,
+     "CB": 5,
+     "S": 3,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 40
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "IOL",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "S",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 14.3
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 14.3
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 14.3
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 14.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "RB",
+       "picks": 4,
+       "share": 18.2
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 13.6
+      },
+      {
+       "group": "TE",
+       "picks": 2,
+       "share": 9.1
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 9.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 50,
+    "offenseShareRounds1to3": 35.7
+   }
+  },
+  "NE": {
+   "all": {
+    "drafts": 11,
+    "picks": 99,
+    "picksPerDraft": 9,
+    "firstRoundPicks": 9,
+    "draftsWithoutFirstRoundPick": 3,
+    "acquiredPicks": 63,
+    "acquiredFirstRoundPicks": 4,
+    "firstRoundQuarterbacks": 2,
+    "positionMix": {
+     "QB": 8,
+     "RB": 7,
+     "WR": 11,
+     "TE": 5,
+     "OT": 11,
+     "IOL": 13,
+     "DL": 4,
+     "EDGE": 9,
+     "LB": 10,
+     "CB": 12,
+     "S": 3,
+     "ST": 5
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 33.3
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 22.2
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 11.1
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 11.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "OT",
+       "picks": 6,
+       "share": 15.8
+      },
+      {
+       "group": "EDGE",
+       "picks": 5,
+       "share": 13.2
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 13.2
+      },
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 10.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "IOL",
+       "picks": 10,
+       "share": 16.4
+      },
+      {
+       "group": "WR",
+       "picks": 7,
+       "share": 11.5
+      },
+      {
+       "group": "LB",
+       "picks": 7,
+       "share": 11.5
+      },
+      {
+       "group": "CB",
+       "picks": 7,
+       "share": 11.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 70,
+    "offenseShareRounds1to3": 57.9
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 49,
+    "picksPerDraft": 9.8,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 29,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 4,
+     "RB": 4,
+     "WR": 6,
+     "TE": 2,
+     "OT": 5,
+     "IOL": 8,
+     "DL": 1,
+     "EDGE": 5,
+     "LB": 2,
+     "CB": 7,
+     "S": 1,
+     "ST": 3
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 40
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "IOL",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "CB",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 12.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "IOL",
+       "picks": 6,
+       "share": 18.2
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 15.2
+      },
+      {
+       "group": "QB",
+       "picks": 3,
+       "share": 9.1
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 9.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 80,
+    "offenseShareRounds1to3": 68.8
+   }
+  },
+  "NO": {
+   "all": {
+    "drafts": 11,
+    "picks": 70,
+    "picksPerDraft": 6.4,
+    "firstRoundPicks": 12,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 33,
+    "acquiredFirstRoundPicks": 5,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 5,
+     "RB": 5,
+     "WR": 9,
+     "TE": 4,
+     "OT": 8,
+     "IOL": 4,
+     "DL": 7,
+     "EDGE": 5,
+     "LB": 8,
+     "CB": 7,
+     "S": 8,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 33.3
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 16.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 12.1
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 12.1
+      },
+      {
+       "group": "DL",
+       "picks": 4,
+       "share": 12.1
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 12.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 13.5
+      },
+      {
+       "group": "S",
+       "picks": 5,
+       "share": 13.5
+      },
+      {
+       "group": "QB",
+       "picks": 4,
+       "share": 10.8
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 10.8
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 63.6,
+    "offenseShareRounds1to3": 45.5
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 36,
+    "picksPerDraft": 7.2,
+    "firstRoundPicks": 6,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 17,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 3,
+     "RB": 2,
+     "WR": 6,
+     "TE": 2,
+     "OT": 5,
+     "IOL": 1,
+     "DL": 5,
+     "EDGE": 2,
+     "LB": 3,
+     "CB": 4,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 50
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 33.3
+      },
+      {
+       "group": "DL",
+       "picks": 1,
+       "share": 16.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 20
+      },
+      {
+       "group": "DL",
+       "picks": 3,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 13.3
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 13.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 19
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 14.3
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 9.5
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 9.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 81.8,
+    "offenseShareRounds1to3": 53.3
+   }
+  },
+  "NYG": {
+   "all": {
+    "drafts": 11,
+    "picks": 82,
+    "picksPerDraft": 7.5,
+    "firstRoundPicks": 16,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 32,
+    "acquiredFirstRoundPicks": 7,
+    "firstRoundQuarterbacks": 2,
+    "positionMix": {
+     "QB": 4,
+     "RB": 7,
+     "WR": 7,
+     "TE": 5,
+     "OT": 6,
+     "IOL": 7,
+     "DL": 9,
+     "EDGE": 6,
+     "LB": 12,
+     "CB": 14,
+     "S": 5,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 12.5
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "CB",
+       "picks": 7,
+       "share": 18.4
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 15.8
+      },
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 10.5
+      },
+      {
+       "group": "DL",
+       "picks": 4,
+       "share": 10.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "LB",
+       "picks": 10,
+       "share": 22.7
+      },
+      {
+       "group": "CB",
+       "picks": 7,
+       "share": 15.9
+      },
+      {
+       "group": "RB",
+       "picks": 6,
+       "share": 13.6
+      },
+      {
+       "group": "DL",
+       "picks": 5,
+       "share": 11.4
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 60,
+    "offenseShareRounds1to3": 47.4
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 38,
+    "picksPerDraft": 7.6,
+    "firstRoundPicks": 8,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 19,
+    "acquiredFirstRoundPicks": 4,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 1,
+     "RB": 3,
+     "WR": 4,
+     "TE": 3,
+     "OT": 2,
+     "IOL": 5,
+     "DL": 4,
+     "EDGE": 2,
+     "LB": 5,
+     "CB": 6,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 25
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 12.5
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 12.5
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 12.5
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 22.2
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 22.2
+      },
+      {
+       "group": "IOL",
+       "picks": 3,
+       "share": 16.7
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 11.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 20
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 15
+      },
+      {
+       "group": "TE",
+       "picks": 3,
+       "share": 15
+      },
+      {
+       "group": "DL",
+       "picks": 3,
+       "share": 15
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 66.7,
+    "offenseShareRounds1to3": 50
+   }
+  },
+  "NYJ": {
+   "all": {
+    "drafts": 11,
+    "picks": 82,
+    "picksPerDraft": 7.5,
+    "firstRoundPicks": 16,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 48,
+    "acquiredFirstRoundPicks": 8,
+    "firstRoundQuarterbacks": 2,
+    "positionMix": {
+     "QB": 6,
+     "RB": 8,
+     "WR": 9,
+     "TE": 7,
+     "OT": 8,
+     "IOL": 3,
+     "DL": 5,
+     "EDGE": 6,
+     "LB": 7,
+     "CB": 13,
+     "S": 8,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 12.5
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 17.6
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 11.8
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 11.8
+      },
+      {
+       "group": "QB",
+       "picks": 3,
+       "share": 8.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 10,
+       "share": 20.8
+      },
+      {
+       "group": "RB",
+       "picks": 7,
+       "share": 14.6
+      },
+      {
+       "group": "S",
+       "picks": 5,
+       "share": 10.4
+      },
+      {
+       "group": "TE",
+       "picks": 4,
+       "share": 8.3
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 58.3,
+    "offenseShareRounds1to3": 55.9
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 35,
+    "picksPerDraft": 7,
+    "firstRoundPicks": 9,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 25,
+    "acquiredFirstRoundPicks": 6,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 2,
+     "RB": 4,
+     "WR": 4,
+     "TE": 4,
+     "OT": 4,
+     "IOL": 2,
+     "DL": 1,
+     "EDGE": 4,
+     "LB": 3,
+     "CB": 5,
+     "S": 2,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 22.2
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 22.2
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 22.2
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 11.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "TE",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 12.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 15.8
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 10.5
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 10.5
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 10.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 61.5,
+    "offenseShareRounds1to3": 62.5
+   }
+  },
+  "PHI": {
+   "all": {
+    "drafts": 11,
+    "picks": 84,
+    "picksPerDraft": 7.6,
+    "firstRoundPicks": 11,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 57,
+    "acquiredFirstRoundPicks": 8,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 6,
+     "RB": 5,
+     "WR": 10,
+     "TE": 3,
+     "OT": 9,
+     "IOL": 8,
+     "DL": 7,
+     "EDGE": 11,
+     "LB": 9,
+     "CB": 9,
+     "S": 7,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 27.3
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 9.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 13.3
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 13.3
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 13.3
+      },
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 10
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "EDGE",
+       "picks": 9,
+       "share": 16.7
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 11.1
+      },
+      {
+       "group": "OT",
+       "picks": 6,
+       "share": 11.1
+      },
+      {
+       "group": "IOL",
+       "picks": 5,
+       "share": 9.3
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 52.4,
+    "offenseShareRounds1to3": 50
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 39,
+    "picksPerDraft": 7.8,
+    "firstRoundPicks": 6,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 30,
+    "acquiredFirstRoundPicks": 4,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 3,
+     "RB": 1,
+     "WR": 3,
+     "TE": 2,
+     "OT": 4,
+     "IOL": 5,
+     "DL": 4,
+     "EDGE": 5,
+     "LB": 5,
+     "CB": 4,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 33.3
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 33.3
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 16.7
+      },
+      {
+       "group": "CB",
+       "picks": 1,
+       "share": 16.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 13.3
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 13.3
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 13.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 16.7
+      },
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 16.7
+      },
+      {
+       "group": "QB",
+       "picks": 3,
+       "share": 12.5
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 8.3
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 30,
+    "offenseShareRounds1to3": 33.3
+   }
+  },
+  "PIT": {
+   "all": {
+    "drafts": 11,
+    "picks": 84,
+    "picksPerDraft": 7.6,
+    "firstRoundPicks": 10,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 35,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 6,
+     "RB": 7,
+     "WR": 10,
+     "TE": 5,
+     "OT": 8,
+     "IOL": 5,
+     "DL": 10,
+     "EDGE": 5,
+     "LB": 11,
+     "CB": 10,
+     "S": 5,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 30
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 20
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 10
+      },
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 10
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 7,
+       "share": 18.9
+      },
+      {
+       "group": "OT",
+       "picks": 5,
+       "share": 13.5
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 13.5
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 10.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "DL",
+       "picks": 7,
+       "share": 14.9
+      },
+      {
+       "group": "LB",
+       "picks": 7,
+       "share": 14.9
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 10.6
+      },
+      {
+       "group": "RB",
+       "picks": 4,
+       "share": 8.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 55,
+    "offenseShareRounds1to3": 59.5
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 38,
+    "picksPerDraft": 7.6,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 21,
+    "acquiredFirstRoundPicks": 1,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 4,
+     "RB": 2,
+     "WR": 5,
+     "TE": 3,
+     "OT": 4,
+     "IOL": 3,
+     "DL": 5,
+     "EDGE": 2,
+     "LB": 4,
+     "CB": 5,
+     "S": 1,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 60
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "DL",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 22.2
+      },
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 16.7
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 11.1
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 11.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "DL",
+       "picks": 3,
+       "share": 15
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 15
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 15
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 10
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 70,
+    "offenseShareRounds1to3": 66.7
+   }
+  },
+  "SEA": {
+   "all": {
+    "drafts": 11,
+    "picks": 98,
+    "picksPerDraft": 8.9,
+    "firstRoundPicks": 10,
+    "draftsWithoutFirstRoundPick": 2,
+    "acquiredPicks": 62,
+    "acquiredFirstRoundPicks": 5,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 2,
+     "RB": 13,
+     "WR": 14,
+     "TE": 6,
+     "OT": 9,
+     "IOL": 10,
+     "DL": 9,
+     "EDGE": 7,
+     "LB": 7,
+     "CB": 10,
+     "S": 9,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "RB",
+       "picks": 2,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 10
+      },
+      {
+       "group": "IOL",
+       "picks": 1,
+       "share": 10
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "RB",
+       "picks": 5,
+       "share": 13.2
+      },
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 10.5
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 10.5
+      },
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 10.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 10,
+       "share": 16.7
+      },
+      {
+       "group": "RB",
+       "picks": 8,
+       "share": 13.3
+      },
+      {
+       "group": "CB",
+       "picks": 7,
+       "share": 11.7
+      },
+      {
+       "group": "IOL",
+       "picks": 6,
+       "share": 10
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 37.5,
+    "offenseShareRounds1to3": 52.6
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 46,
+    "picksPerDraft": 9.2,
+    "firstRoundPicks": 6,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 27,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 1,
+     "RB": 6,
+     "WR": 6,
+     "TE": 2,
+     "OT": 4,
+     "IOL": 6,
+     "DL": 4,
+     "EDGE": 3,
+     "LB": 2,
+     "CB": 8,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "RB",
+       "picks": 1,
+       "share": 16.7
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 16.7
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 16.7
+      },
+      {
+       "group": "IOL",
+       "picks": 1,
+       "share": 16.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 17.6
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 11.8
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 11.8
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 11.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 20.7
+      },
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 17.2
+      },
+      {
+       "group": "IOL",
+       "picks": 4,
+       "share": 13.8
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 10.3
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 30.8,
+    "offenseShareRounds1to3": 58.8
+   }
+  },
+  "SF": {
+   "all": {
+    "drafts": 11,
+    "picks": 96,
+    "picksPerDraft": 8.7,
+    "firstRoundPicks": 11,
+    "draftsWithoutFirstRoundPick": 3,
+    "acquiredPicks": 47,
+    "acquiredFirstRoundPicks": 6,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 5,
+     "RB": 8,
+     "WR": 15,
+     "TE": 5,
+     "OT": 9,
+     "IOL": 6,
+     "DL": 7,
+     "EDGE": 8,
+     "LB": 10,
+     "CB": 15,
+     "S": 6,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 36.4
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 18.2
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 9.1
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 9.1
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 7,
+       "share": 19.4
+      },
+      {
+       "group": "EDGE",
+       "picks": 5,
+       "share": 13.9
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 13.9
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 11.1
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "CB",
+       "picks": 10,
+       "share": 16.7
+      },
+      {
+       "group": "WR",
+       "picks": 8,
+       "share": 13.3
+      },
+      {
+       "group": "OT",
+       "picks": 8,
+       "share": 13.3
+      },
+      {
+       "group": "LB",
+       "picks": 6,
+       "share": 10
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 72.2,
+    "offenseShareRounds1to3": 47.2
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 45,
+    "picksPerDraft": 9,
+    "firstRoundPicks": 2,
+    "draftsWithoutFirstRoundPick": 3,
+    "acquiredPicks": 15,
+    "acquiredFirstRoundPicks": 0,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 2,
+     "RB": 4,
+     "WR": 7,
+     "TE": 2,
+     "OT": 4,
+     "IOL": 3,
+     "DL": 4,
+     "EDGE": 2,
+     "LB": 7,
+     "CB": 6,
+     "S": 3,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 50
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 50
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "RB",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 12.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "LB",
+       "picks": 5,
+       "share": 17.2
+      },
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 13.8
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 13.8
+      },
+      {
+       "group": "CB",
+       "picks": 4,
+       "share": 13.8
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 83.3,
+    "offenseShareRounds1to3": 43.8
+   }
+  },
+  "TB": {
+   "all": {
+    "drafts": 11,
+    "picks": 79,
+    "picksPerDraft": 7.2,
+    "firstRoundPicks": 10,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 33,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 1,
+     "RB": 7,
+     "WR": 10,
+     "TE": 6,
+     "OT": 5,
+     "IOL": 4,
+     "DL": 6,
+     "EDGE": 9,
+     "LB": 11,
+     "CB": 12,
+     "S": 5,
+     "ST": 2
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 20
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 10
+      },
+      {
+       "group": "TE",
+       "picks": 1,
+       "share": 10
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "CB",
+       "picks": 7,
+       "share": 18.4
+      },
+      {
+       "group": "EDGE",
+       "picks": 6,
+       "share": 15.8
+      },
+      {
+       "group": "WR",
+       "picks": 4,
+       "share": 10.5
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 10.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "LB",
+       "picks": 8,
+       "share": 19.5
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 14.6
+      },
+      {
+       "group": "TE",
+       "picks": 5,
+       "share": 12.2
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 12.2
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 56,
+    "offenseShareRounds1to3": 39.5
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 36,
+    "picksPerDraft": 7.2,
+    "firstRoundPicks": 4,
+    "draftsWithoutFirstRoundPick": 1,
+    "acquiredPicks": 13,
+    "acquiredFirstRoundPicks": 0,
+    "firstRoundQuarterbacks": 0,
+    "positionMix": {
+     "QB": 0,
+     "RB": 2,
+     "WR": 5,
+     "TE": 5,
+     "OT": 1,
+     "IOL": 4,
+     "DL": 2,
+     "EDGE": 6,
+     "LB": 4,
+     "CB": 5,
+     "S": 1,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "IOL",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "DL",
+       "picks": 1,
+       "share": 25
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 25
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 25
+      },
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 12.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "TE",
+       "picks": 5,
+       "share": 25
+      },
+      {
+       "group": "LB",
+       "picks": 3,
+       "share": 15
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 15
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 10
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 60,
+    "offenseShareRounds1to3": 43.8
+   }
+  },
+  "TEN": {
+   "all": {
+    "drafts": 11,
+    "picks": 82,
+    "picksPerDraft": 7.5,
+    "firstRoundPicks": 13,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 49,
+    "acquiredFirstRoundPicks": 5,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 5,
+     "RB": 7,
+     "WR": 13,
+     "TE": 5,
+     "OT": 8,
+     "IOL": 6,
+     "DL": 5,
+     "EDGE": 4,
+     "LB": 12,
+     "CB": 11,
+     "S": 6,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 30.8
+      },
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 23.1
+      },
+      {
+       "group": "CB",
+       "picks": 2,
+       "share": 15.4
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 7.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "OT",
+       "picks": 6,
+       "share": 16.7
+      },
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 13.9
+      },
+      {
+       "group": "LB",
+       "picks": 5,
+       "share": 13.9
+      },
+      {
+       "group": "CB",
+       "picks": 5,
+       "share": 13.9
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 8,
+       "share": 17.4
+      },
+      {
+       "group": "LB",
+       "picks": 7,
+       "share": 15.2
+      },
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 13
+      },
+      {
+       "group": "IOL",
+       "picks": 5,
+       "share": 10.9
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 68,
+    "offenseShareRounds1to3": 52.8
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 39,
+    "picksPerDraft": 7.8,
+    "firstRoundPicks": 6,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 25,
+    "acquiredFirstRoundPicks": 2,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 3,
+     "RB": 4,
+     "WR": 7,
+     "TE": 4,
+     "OT": 4,
+     "IOL": 3,
+     "DL": 2,
+     "EDGE": 3,
+     "LB": 3,
+     "CB": 3,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 33.3
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 33.3
+      },
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 16.7
+      },
+      {
+       "group": "EDGE",
+       "picks": 1,
+       "share": 16.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "QB",
+       "picks": 3,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 3,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 13.3
+      },
+      {
+       "group": "EDGE",
+       "picks": 2,
+       "share": 13.3
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "WR",
+       "picks": 5,
+       "share": 20.8
+      },
+      {
+       "group": "TE",
+       "picks": 4,
+       "share": 16.7
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 12.5
+      },
+      {
+       "group": "IOL",
+       "picks": 3,
+       "share": 12.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 81.8,
+    "offenseShareRounds1to3": 60
+   }
+  },
+  "WAS": {
+   "all": {
+    "drafts": 11,
+    "picks": 88,
+    "picksPerDraft": 8,
+    "firstRoundPicks": 12,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 38,
+    "acquiredFirstRoundPicks": 3,
+    "firstRoundQuarterbacks": 2,
+    "positionMix": {
+     "QB": 5,
+     "RB": 9,
+     "WR": 12,
+     "TE": 4,
+     "OT": 6,
+     "IOL": 7,
+     "DL": 5,
+     "EDGE": 11,
+     "LB": 10,
+     "CB": 10,
+     "S": 8,
+     "ST": 1
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "EDGE",
+       "picks": 3,
+       "share": 25
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "WR",
+       "picks": 2,
+       "share": 16.7
+      },
+      {
+       "group": "LB",
+       "picks": 2,
+       "share": 16.7
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 17.6
+      },
+      {
+       "group": "CB",
+       "picks": 6,
+       "share": 17.6
+      },
+      {
+       "group": "OT",
+       "picks": 4,
+       "share": 11.8
+      },
+      {
+       "group": "LB",
+       "picks": 4,
+       "share": 11.8
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "EDGE",
+       "picks": 8,
+       "share": 14.8
+      },
+      {
+       "group": "S",
+       "picks": 7,
+       "share": 13
+      },
+      {
+       "group": "RB",
+       "picks": 6,
+       "share": 11.1
+      },
+      {
+       "group": "WR",
+       "picks": 6,
+       "share": 11.1
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 54.5,
+    "offenseShareRounds1to3": 50
+   },
+   "recent": {
+    "drafts": 5,
+    "picks": 35,
+    "picksPerDraft": 7,
+    "firstRoundPicks": 5,
+    "draftsWithoutFirstRoundPick": 0,
+    "acquiredPicks": 12,
+    "acquiredFirstRoundPicks": 1,
+    "firstRoundQuarterbacks": 1,
+    "positionMix": {
+     "QB": 3,
+     "RB": 4,
+     "WR": 4,
+     "TE": 2,
+     "OT": 3,
+     "IOL": 3,
+     "DL": 2,
+     "EDGE": 4,
+     "LB": 3,
+     "CB": 4,
+     "S": 3,
+     "ST": 0
+    },
+    "topPositions": {
+     "round1": [
+      {
+       "group": "QB",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "WR",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "OT",
+       "picks": 1,
+       "share": 20
+      },
+      {
+       "group": "LB",
+       "picks": 1,
+       "share": 20
+      }
+     ],
+     "rounds1to3": [
+      {
+       "group": "WR",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "CB",
+       "picks": 3,
+       "share": 18.8
+      },
+      {
+       "group": "OT",
+       "picks": 2,
+       "share": 12.5
+      },
+      {
+       "group": "DL",
+       "picks": 2,
+       "share": 12.5
+      }
+     ],
+     "rounds4to7": [
+      {
+       "group": "EDGE",
+       "picks": 4,
+       "share": 21.1
+      },
+      {
+       "group": "RB",
+       "picks": 3,
+       "share": 15.8
+      },
+      {
+       "group": "QB",
+       "picks": 2,
+       "share": 10.5
+      },
+      {
+       "group": "IOL",
+       "picks": 2,
+       "share": 10.5
+      }
+     ]
+    },
+    "premiumPositionShareRounds1to2": 54.5,
+    "offenseShareRounds1to3": 56.3
+   }
+  }
+ }
+}
