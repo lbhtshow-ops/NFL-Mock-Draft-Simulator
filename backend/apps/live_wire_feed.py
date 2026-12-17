@@ -9,6 +9,10 @@ per refresh window; between refreshes, and when the index is busy, the last good
 from __future__ import annotations
 
 import hashlib
+import html
+import io
+import re
+import zipfile
 import json
 import threading
 import time
@@ -81,14 +85,85 @@ def normalize_gdelt_articles(payload: dict, category: str) -> list[dict]:
     return items
 
 
-def _fetch_uncached(reader, prospect_index, pause) -> dict:
-    items = []
-    seen_ids: set[str] = set()
-    seen_headlines: set[str] = set()
+# Fallback when the search index is busy: GDELT's public 15-minute GKG files (same provider and
+# terms). Only page titles, outlets, times and links of football stories are kept, in memory.
+GKG_URL = "https://data.gdeltproject.org/gdeltv2/{slot}.gkg.csv.zip"
+GKG_FILES_PER_REFRESH = 4          # one hour of files per refresh
+GKG_KEEP_HOURS = 48
+_FOOTBALL = re.compile(r"\b(nfl|college football|quarterback|linebacker|cornerback|wide receiver|running back|tight end|edge rusher|heisman|senior bowl|nfl combine|scouting combine|pro day|mock draft|nfl draft|draft prospect|bowl game|cfp|transfer portal)\b", re.I)
+_PROSPECT_TERMS = re.compile(r"\b(draft|prospect|declar\w*|return(s|ing)? (to|for)|departure|opt(s|ing)? out|senior bowl|nfl combine|scouting combine|pro day|transfer portal|heisman|all-america\w*)\b", re.I)
+GKG_FILES_COLD_START = 8            # two hours on the first refresh after a restart
+_gkg_rows: dict[str, list] = {}
+
+
+def _read_bytes(url: str, timeout: float = 60.0) -> bytes:
+    request = Request(url, headers={"User-Agent": USER_AGENT})
+    with urlopen(request, timeout=timeout) as response:
+        return response.read()
+
+
+def _gkg_slots(now_ts: float, count: int) -> list[str]:
+    newest = int((now_ts - 20 * 60) // 900) * 900
+    return [datetime.fromtimestamp(newest - i * 900, tz=timezone.utc).strftime("%Y%m%d%H%M%S") for i in range(count)]
+
+
+def _gkg_football_rows(slot: str, fetch_bytes) -> list:
+    if slot in _gkg_rows:
+        return _gkg_rows[slot]
+    archive = zipfile.ZipFile(io.BytesIO(fetch_bytes(GKG_URL.format(slot=slot))))
+    text = archive.read(archive.namelist()[0]).decode("utf-8", "replace")
+    rows = []
+    for line in text.split("\n"):
+        cols = line.split("\t")
+        if len(cols) < 27:
+            continue
+        title_match = re.search(r"<PAGE_TITLE>([^<]*)", cols[26])
+        title = html.unescape(title_match.group(1)).strip() if title_match else ""
+        if title and _FOOTBALL.search(title):
+            rows.append({"seendate": f"{cols[1][:8]}T{cols[1][8:14]}Z", "domain": cols[3], "url": cols[4], "title": title, "language": "English"})
+    _gkg_rows[slot] = rows
+    return rows
+
+
+def _gkg_payloads(now_ts: float, fetch_bytes) -> list[tuple[str, dict]]:
+    for slot in _gkg_slots(now_ts, GKG_FILES_PER_REFRESH if _gkg_rows else GKG_FILES_COLD_START):
+        try:
+            _gkg_football_rows(slot, fetch_bytes)
+        except Exception:
+            continue
+    keep = set(_gkg_slots(now_ts, GKG_KEEP_HOURS * 4))
+    for slot in [slot for slot in _gkg_rows if slot not in keep]:
+        _gkg_rows.pop(slot, None)
+    rows = [row for slot in sorted(_gkg_rows, reverse=True) for row in _gkg_rows[slot]]
+    return [
+        ("PROSPECTS", {"articles": [row for row in rows if _PROSPECT_TERMS.search(row["title"])]}),
+        ("NFL", {"articles": [row for row in rows if not _PROSPECT_TERMS.search(row["title"])]}),
+    ]
+
+
+def _search_payloads(reader, pause) -> list[tuple[str, dict]]:
+    payloads = []
     for position, (category, query) in enumerate(QUERIES):
         if position:
             pause(6)  # the index asks for at most one request every five seconds
-        for item in normalize_gdelt_articles(reader(_query_url(query)), category):
+        payloads.append((category, reader(_query_url(query))))
+    return payloads
+
+
+def _fetch_uncached(reader, prospect_index, pause, fetch_bytes=None, now_ts=None) -> dict:
+    items = []
+    seen_ids: set[str] = set()
+    seen_headlines: set[str] = set()
+    try:
+        payloads = _search_payloads(reader, pause)
+        mode = "GDELT news index"
+    except Exception:
+        if fetch_bytes is None:
+            raise
+        payloads = _gkg_payloads(time.time() if now_ts is None else now_ts, fetch_bytes)
+        mode = "GDELT 15-minute files"
+    for category, payload in payloads:
+        for item in normalize_gdelt_articles(payload, category):
             headline_key = item["headline"].lower()
             if item["canonicalStoryId"] in seen_ids or headline_key in seen_headlines:
                 continue
@@ -100,7 +175,7 @@ def _fetch_uncached(reader, prospect_index, pause) -> dict:
     items.sort(key=lambda item: item["publishedAt"], reverse=True)
     return {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "publisher": "GDELT news index",
+        "publisher": mode,
         "attribution": "Story index: The GDELT Project (gdeltproject.org). Headlines link to each outlet.",
         "sources": [GDELT_DOC_API],
         "items": items[:80],
@@ -108,12 +183,13 @@ def _fetch_uncached(reader, prospect_index, pause) -> dict:
 
 
 def reset_cache() -> None:
+    _gkg_rows.clear()
     with _cache_lock:
         _cache["at"] = 0.0
         _cache["payload"] = None
 
 
-def fetch_live_wire_feed(reader=_read_json, prospect_index=None, now=None, pause=time.sleep) -> dict:
+def fetch_live_wire_feed(reader=_read_json, prospect_index=None, now=None, pause=time.sleep, fetch_bytes=_read_bytes) -> dict:
     """Serve the cached result within the refresh window; refresh otherwise; on failure keep the last good result."""
     current = time.time() if now is None else now
     with _cache_lock:
@@ -121,7 +197,7 @@ def fetch_live_wire_feed(reader=_read_json, prospect_index=None, now=None, pause
         if cached and current - _cache["at"] < REFRESH_SECONDS:
             return cached
     try:
-        payload = _fetch_uncached(reader, prospect_index, pause)
+        payload = _fetch_uncached(reader, prospect_index, pause, fetch_bytes, current)
     except Exception:
         if cached:
             return {**cached, "stale": True}
