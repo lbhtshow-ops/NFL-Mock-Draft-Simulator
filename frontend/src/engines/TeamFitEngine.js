@@ -5,6 +5,7 @@ import { getNeedMultiplier } from "./TeamNeeds";
 import { getCurrentNeedMultiplier, getCurrentTeamPositionContext } from "./TeamContextEngine";
 import { getTierMultiplier } from "./PlayerTiers";
 import { getDerivedPositionNeed } from "./DerivedTeamNeedsEngine";
+import { getPublicTeamNeed } from "./PublicTeamNeeds";
 import { resolveP28CurrentTeamContext } from "../data/footballIntelligence/nfl/teamContext/P28CurrentTeamContext.js";
 import { resolveNflFranchiseCode } from "../utils/nflTeamAbbreviations.js";
 
@@ -60,19 +61,23 @@ export function resolveQuarterbackDraftNeed(quarterback, team) {
 // every club).
 const SINGLE_SLOT_POSITIONS = new Set(["K", "P", "LS"]);
 
-function combineNeedSignals({ position, needMultiplier, currentNeedMultiplier, currentTeamContext, team }) {
+function combineNeedSignals({ position, needMultiplier, needSource, derivedNeedScore, currentNeedMultiplier, currentTeamContext, team }) {
   const need = Number.isFinite(needMultiplier) ? needMultiplier : 1;
+  // Public team needs (starters, injuries, age, rookie contracts, production) are the newest
+  // evidence; when present they replace the older static need rating instead of competing with it.
+  const publicNeed = needSource === "publicTeamNeeds";
   const current = Number.isFinite(currentNeedMultiplier) ? currentNeedMultiplier : 1;
   const qbContext = String(position).toUpperCase() === "QB"
     && Number.isFinite(currentTeamContext?.quarterback?.draftNeedMultiplier);
   if (qbContext) {
-    const draftNeed = resolveQuarterbackDraftNeed(currentTeamContext.quarterback, team);
+    const draftNeed = resolveQuarterbackDraftNeed(currentTeamContext.quarterback, publicNeed ? { ...team, qb: derivedNeedScore } : team);
     if (draftNeed) return { combinedNeedMultiplier: draftNeed.multiplier, combinedNeedSource: `quarterbackDraftNeed:${draftNeed.basis}` };
     return { combinedNeedMultiplier: current, combinedNeedSource: "currentQuarterbackContext" };
   }
   if (SINGLE_SLOT_POSITIONS.has(String(position).toUpperCase())) {
     return { combinedNeedMultiplier: Math.min(1, Math.max(need, current)), combinedNeedSource: "singleSlotPosition" };
   }
+  if (publicNeed) return { combinedNeedMultiplier: need, combinedNeedSource: "publicTeamNeeds" };
   return current >= need
     ? { combinedNeedMultiplier: current, combinedNeedSource: "currentTeamContext" }
     : { combinedNeedMultiplier: need, combinedNeedSource: "rosterNeed" };
@@ -100,7 +105,21 @@ function convertNeedScoreToMultiplier(needScore) {
   return 1 + (needScore - 5) * 0.08;
 }
 
+// Public needs span 1-10 and average about 4 (most position groups are settled). Centered at 3.5
+// with 0.05 per step, a typical group is neutral and the range (0.88-1.33) stays near the earlier signals.
+const PUBLIC_NEED_CENTER = 3.5;
+const PUBLIC_NEED_STEP = 0.05;
+
 function getBestNeedMultiplier(position, teamAbbreviation) {
+  const publicNeed = getPublicTeamNeed(position, teamAbbreviation);
+  if (publicNeed) {
+    return {
+      needMultiplier: 1 + (publicNeed.need - PUBLIC_NEED_CENTER) * PUBLIC_NEED_STEP,
+      derivedNeedScore: publicNeed.need,
+      needSource: "publicTeamNeeds",
+      needReasons: publicNeed.reasons,
+    };
+  }
   const currentContext = resolveP28CurrentTeamContext(teamAbbreviation);
   const currentDepthNeed = currentContext?.positionNeeds?.[position]?.needScore;
   if (typeof currentDepthNeed === "number") {
@@ -170,6 +189,7 @@ function getSinglePositionTeamFit({
     needMultiplier,
     derivedNeedScore,
     needSource,
+    needReasons,
   } = getBestNeedMultiplier(needPosition, teamAbbreviation);
 
   const currentNeedMultiplier = getCurrentNeedMultiplier(
@@ -225,6 +245,8 @@ function getSinglePositionTeamFit({
   const { combinedNeedMultiplier, combinedNeedSource } = combineNeedSignals({
     position: needPosition,
     needMultiplier,
+    needSource,
+    derivedNeedScore,
     currentNeedMultiplier,
     currentTeamContext,
     team,
@@ -239,6 +261,7 @@ function getSinglePositionTeamFit({
     needMultiplier,
     derivedNeedScore,
     needSource,
+    needReasons: needReasons || null,
 
     currentNeedMultiplier,
     currentTeamContext,
