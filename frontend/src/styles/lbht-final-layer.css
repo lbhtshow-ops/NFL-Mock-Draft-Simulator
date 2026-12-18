@@ -755,3 +755,38 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
 #root .p28-setup .p28-speed-row.p28-offer-row > button { height: auto !important; line-height: 1.15; white-space: normal; padding-top: 6px; padding-bottom: 6px; }
 /* BETA-10: in-draft incoming-offer preference fills the rest of the Volume row in the mobile controls grid (no effect in the desktop flex row) */
 #root .p28-sim-controls > select.p28-offer-preference { grid-column: span 2; min-width: 0; }
+
+/* Big Board "Good fits" filter: a full-width toggle under the search, position and sort controls,
+   and a one-line fit reason under each prospect while it is on. */
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle,
+#root .p28-doc.p35-r5 .p28-board-pane > .p28-board-tools:not([style]) > .p28-good-fits-toggle {
+  grid-column: 1 / -1;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid rgba(135,169,205,.3);
+  border-radius: 5px;
+  background: #142537;
+  color: #eaf2fa;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active {
+  border-color: var(--p28-gold, #f5b544);
+  background: color-mix(in srgb, var(--p28-gold, #f5b544) 18%, #142537);
+  color: #fff;
+}
+#root .p28-doc .p28-board-list .p29-prospect-name .p28-fit-reason {
+  display: block;
+  margin-top: 2px;
+  color: var(--p28-gold, #f5b544);
+  font-size: .72rem;
+  font-style: normal;
+  line-height: 1.3;
+  white-space: normal;
+}

@@ -3,6 +3,8 @@ import * as P32React from "react";
 import P29WorkspaceErrorBoundary from "./P29WorkspaceErrorBoundary.jsx";
 import { resolveSchoolLogo } from "../../data/schools/schoolLogos.js";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { rankGoodFits, nextOpenPick } from "../../engines/TeamGoodFits.js";
+import { pickCurrentTeamId } from "../../utils/draftCapitalOrdering.js";
 import { resolveDraftWireItems } from "../../data/sportsIntelligence/draft/DraftWireEngine.js";
 import { LIVE_WIRE_REFRESH_MS, loadLiveWireFeed } from "../../data/sportsIntelligence/draft/LiveWireFeedAdapter.js";
 import { P28_MARKET_BOARD_SOURCES, compareByMarketBoard, marketRankLabel, resolveCompositeMarketProfile } from "../../data/footballIntelligence/market/CompositeBigBoard.js";
@@ -42,6 +44,7 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
   const [boardPageSize,setBoardPageSize]=useState(25);
   const [boardPage,setBoardPage]=useState(1);
   const [boardSort,setBoardSort]=useState("market");
+  const [goodFitsOnly,setGoodFitsOnly]=useState(false);
   const [showUnavailableQueue,setShowUnavailableQueue]=useState(false);
   const [teamId,setTeamId]=useState(null);
   const [queuesByTeam,setQueuesByTeam]=useState(()=>{try{const key=`p28-draft-queue:${draft?.id}`;const stored=JSON.parse(window.localStorage.getItem(key)||window.sessionStorage.getItem(key)||"{}");return Array.isArray(stored)?{__legacy:stored}:stored;}catch{return{};}});
@@ -72,14 +75,20 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
   const tradedPickIds=useTradedPickFlash(picks,draftMode,userControlledTeams);
   const accent=TEAM_ACCENTS[team?.name]||TEAM_ACCENTS[currentTeam?.name]||"#3d91e8";
   const available=useMemo(()=>[...filteredPlayers].sort(compareByMarketBoard),[filteredPlayers]);
-  // Good Fits looks at every undrafted prospect, not just the board's current filter or search.
-  const undraftedPlayers=useMemo(()=>{const taken=new Set(picks.filter(pick=>pick?.player).map(pick=>String(pick.player.id??pick.player_id)));return allPlayers.filter(player=>!taken.has(String(player.id)));},[allPlayers,picks]);
   const overallMarketRanks=useMemo(()=>buildBoardRankMap(allPlayers,picks),[allPlayers,picks]);
   const displayMarketRank=player=>overallMarketRanks.get(String(player.id))??"—";
-  const boardPageCount=Math.max(1,Math.ceil(available.length/boardPageSize));
+  // Good fits: the board narrows to the best-fitting available prospects for your team (the team on
+  // the clock when it is your pick), ordered by fit at that team's next pick. Filters and search still apply.
+  const fitTeam=(userTurn&&(teams.find(item=>String(item.id)===String(currentPick?.team?.id))||currentPick?.team))||team;
+  const fitPick=useMemo(()=>fitTeam?nextOpenPick(picks.filter(pick=>String(pickCurrentTeamId(pick))===String(fitTeam.id))):null,[picks,fitTeam]);
+  const goodFits=useMemo(()=>goodFitsOnly?rankGoodFits({team:fitTeam,players:available,rankOf:player=>overallMarketRanks.get(String(player.id)),pick:fitPick}):[],[goodFitsOnly,fitTeam,available,overallMarketRanks,fitPick]);
+  const fitReasons=useMemo(()=>new Map(goodFits.map(fit=>[String(fit.player.id),fit.reasons[0]])),[goodFits]);
+  const boardCount=goodFitsOnly?goodFits.length:available.length;
+  const boardPageCount=Math.max(1,Math.ceil(boardCount/boardPageSize));
   const effectiveBoardPage=Math.min(boardPage,boardPageCount);
   const boardStart=(effectiveBoardPage-1)*boardPageSize;
   const sortedBoardPlayers=useMemo(()=>{
+    if(goodFitsOnly)return goodFits.map(fit=>fit.player);
     const result=[...available];
     const rank=player=>overallMarketRanks.get(String(player.id))??Number.MAX_SAFE_INTEGER;
     const profile=player=>resolveCompositeMarketProfile(player);
@@ -114,9 +123,9 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
       return order||rank(a)-rank(b);
     });
     return result;
-  },[available,overallMarketRanks,boardSort]);
+  },[available,overallMarketRanks,boardSort,goodFitsOnly,goodFits]);
   const visibleBoardPlayers=sortedBoardPlayers.slice(boardStart,boardStart+boardPageSize);
-  useEffect(()=>setBoardPage(1),[searchQuery,positionFilter?.value,boardPageSize,boardSort]);
+  useEffect(()=>setBoardPage(1),[searchQuery,positionFilter?.value,boardPageSize,boardSort,goodFitsOnly]);
   // Page changes return to the top of the prospect list (the list scroller on desktop,
   // the page itself on phones, below the sticky selection bar).
   const boardPageScrollRef=useRef(false);
@@ -252,7 +261,7 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
     
     <option value="range">Closest ranking consensus</option>
   </select>
-</div></div>
+</div><button type="button" className={`p28-good-fits-toggle${goodFitsOnly?" is-active":""}`} aria-pressed={goodFitsOnly} title={fitTeam?`Show the best-fitting available prospects for the ${fitTeam.name}${fitPick?.draft_pick?.pick_number?` at pick ${fitPick.draft_pick.pick_number}`:""}`:"Choose a team to see good fits"} disabled={!fitTeam} onClick={()=>setGoodFitsOnly(value=>!value)}>{goodFitsOnly?"✓ ":""}Good fits{fitTeam?` · ${fitTeam.name}`:""}</button></div>
 <div ref={boardScrollRef} className="p28-board-list" tabIndex={0} onScroll={event=>{scrollPositionsRef.current.board=event.currentTarget.scrollTop;}}>
   <div className="p28-board-head">
     <span>RK</span>
@@ -267,11 +276,11 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
       ? <img className="p29-board-school-logo" src={resolveSchoolLogo(player.school||player.college)} alt="" loading="lazy" onError={event=>{event.currentTarget.hidden=true;}}/>
       : <span className="p29-school-logo-fallback">{String(player.school||player.college||"?").slice(0,2).toUpperCase()}</span>}
   </span>
-  <span className="p29-prospect-name"><strong>{player.name}</strong><small>{player.school||player.college||"School unavailable"}</small></span></span><span className="p28-range">{range}</span><span className="p28-row-actions"><button type="button" aria-pressed={comparison.some(item=>item.id===player.id)} onClick={e=>{e.stopPropagation();toggleComparison(player);}}>{comparison.some(item=>item.id===player.id)?"Compare ✓":"Compare"}</button><button type="button" aria-label={`${teamQueue.includes(player.id)?"Remove":"Add"} ${player.name} ${teamQueue.includes(player.id)?"from":"to"} queue`} onClick={e=>{e.stopPropagation();toggleQueue(player);}}>{teamQueue.includes(player.id)?"Queued":"Queue"}</button><button type="button" className="is-draft" disabled={!canDraft} onClick={e=>{e.stopPropagation();choose(player);}}>Draft</button></span></article>;})}</div>
+  <span className="p29-prospect-name"><strong>{player.name}</strong><small>{player.school||player.college||"School unavailable"}</small>{goodFitsOnly&&fitReasons.get(String(player.id))?<em className="p28-fit-reason">{fitReasons.get(String(player.id))}</em>:null}</span></span><span className="p28-range">{range}</span><span className="p28-row-actions"><button type="button" aria-pressed={comparison.some(item=>item.id===player.id)} onClick={e=>{e.stopPropagation();toggleComparison(player);}}>{comparison.some(item=>item.id===player.id)?"Compare ✓":"Compare"}</button><button type="button" aria-label={`${teamQueue.includes(player.id)?"Remove":"Add"} ${player.name} ${teamQueue.includes(player.id)?"from":"to"} queue`} onClick={e=>{e.stopPropagation();toggleQueue(player);}}>{teamQueue.includes(player.id)?"Queued":"Queue"}</button><button type="button" className="is-draft" disabled={!canDraft} onClick={e=>{e.stopPropagation();choose(player);}}>Draft</button></span></article>;})}</div>
         {/* BETA-07E: own pager class (the shared row-action class hid Previous on phones). */}
         <nav className="p28-board-pager" aria-label="Big Board pages">
           <div className="p28-board-pager__summary">
-            <small>{available.length?`${boardStart+1}–${Math.min(boardStart+boardPageSize,available.length)} of ${available.length}`:"No matching prospects"}</small>
+            <small>{boardCount?`${boardStart+1}–${Math.min(boardStart+boardPageSize,boardCount)} of ${boardCount}${goodFitsOnly?" good fits":""}`:"No matching prospects"}</small>
             <label>
               <span>Per page</span>
               <select aria-label="Prospects per page" value={boardPageSize} onChange={event=>setBoardPageSize(Number(event.target.value))}>
@@ -300,7 +309,7 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
         <div ref={workspaceScrollRef} className="p28-workspace-content" tabIndex={0} onScroll={event=>{scrollPositionsRef.current[activeTab]=event.currentTarget.scrollTop;}}>
           {activeTab==="intel"?(selectedPlayer?<Suspense fallback={<div className="p28-empty-state" role="status"><span>PROSPECT INTELLIGENCE</span><h2>Loading scouting report…</h2></div>}><P29WorkspaceErrorBoundary workspace="Prospect Intelligence" key={`prospect:${selectedPlayer?.id || ""}`}><P28ProspectIntelligenceLoader marketRank={displayMarketRank(selectedPlayer)} marketProfile={resolveCompositeMarketProfile(selectedPlayer)} player={selectedPlayer} team={team} currentPick={currentPick} queued={teamQueue.includes(selectedPlayer.id)} onToggleQueue={()=>toggleQueue(selectedPlayer)} onClose={()=>{setMobileView("board");}} hasPrevious={sortedBoardPlayers.findIndex(player=>player.id===selectedPlayer.id)>0} hasNext={sortedBoardPlayers.findIndex(player=>player.id===selectedPlayer.id)<sortedBoardPlayers.length-1} onPrevious={()=>onPreviewPlayer(sortedBoardPlayers[sortedBoardPlayers.findIndex(player=>player.id===selectedPlayer.id)-1])} onNext={()=>onPreviewPlayer(sortedBoardPlayers[sortedBoardPlayers.findIndex(player=>player.id===selectedPlayer.id)+1])}/></P29WorkspaceErrorBoundary></Suspense>:<div className="p28-empty-state"><span>PROSPECT INTELLIGENCE</span><h2>Select a prospect from the board.</h2><p>Explore scouting reports, player strengths and team fit.</p></div>):null}
           {activeTab==="compare"?<ProspectComparisonWorkspace prospects={comparison} candidates={sortedBoardPlayers} teamContext={team} rankOf={displayMarketRank} onReplace={(current,replacement)=>setComparison(previous=>previous.map(item=>item.id===current.id?replacement:item))} onRemove={toggleComparison} onQueue={toggleQueue} onDraft={choose} canDraft={canDraft}/>:null}
-          {activeTab==="war"?<Suspense fallback={<div className="p28-empty-state" role="status"><span>TEAM WAR ROOM</span><h2>Loading team information…</h2></div>}><P29WorkspaceErrorBoundary workspace="Team War Room" key={`war:${team?.id || ""}`}><P28TeamWarRoomWorkspace team={team} teams={teams} onTeamChange={setTeamId} myTeams={myTeams} onMyTeam={id=>setTeamId(id)} view={warRoomView} onViewChange={setWarRoomView} teamPicks={Array.isArray(teamPicks)?teamPicks:[]} allPicks={picks} queuedPlayers={queuedPlayers} availablePlayers={undraftedPlayers} rankOf={player=>overallMarketRanks.get(String(player.id))} onSelectPlayer={inspect} /></P29WorkspaceErrorBoundary></Suspense>:null}
+          {activeTab==="war"?<Suspense fallback={<div className="p28-empty-state" role="status"><span>TEAM WAR ROOM</span><h2>Loading team information…</h2></div>}><P29WorkspaceErrorBoundary workspace="Team War Room" key={`war:${team?.id || ""}`}><P28TeamWarRoomWorkspace team={team} teams={teams} onTeamChange={setTeamId} myTeams={myTeams} onMyTeam={id=>setTeamId(id)} view={warRoomView} onViewChange={setWarRoomView} teamPicks={Array.isArray(teamPicks)?teamPicks:[]} allPicks={picks} queuedPlayers={queuedPlayers} /></P29WorkspaceErrorBoundary></Suspense>:null}
           {activeTab==="trade"?<div className="p28-trade-panel" data-tour="trade-center"><span>TRADE CENTER</span><h2>Build a move without losing the board.</h2><p>Keep the Big Board in view while you build and send trade offers.</p><button type="button" className="p28-button p28-button--gold" onClick={onTrade}>Open trade negotiation</button><div><strong>Current pick</strong><span>{currentTeam?.name||"Pending"} · {pickNumber(currentPick)||"—"}</span></div><div><strong>Queued prospects</strong><span>{teamQueue.length}</span></div></div>:null}
         </div>
       </section>
