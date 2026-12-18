@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from . import models
 
 MAX_PAYLOAD_BYTES = 512 * 1024
+MEMBER_BROWSER_ORIGINAL = "MEMBER_BROWSER_ORIGINAL"
 MAX_TRADE_INPUTS_BYTES = 64 * 1024
 VERSION_PATTERN = re.compile(r"^LBHT-DRAFT-EVALUATION-[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Z]+)?$")
 # Only engine versions the application has actually shipped (mirrors frontend PRESERVED_VERSIONS). 1.0.0 is the
@@ -130,6 +131,7 @@ def _response(row, replayed: bool):
         "evaluations": json.loads(row.payload_json),
         "payload_sha256": row.payload_sha256,
         "created_at": row.created_at.isoformat() if row.created_at else None,
+        "provenance": row.provenance,
         "replayed": replayed,
     }
 
@@ -154,11 +156,13 @@ def save_snapshot(db: Session, mock_draft_id: int, payload: dict, identity):
     if fingerprint != "|".join(sorted(":".join(_identity(row)) for row in rows)):
         raise HTTPException(status_code=409, detail="Selections changed; evaluation not saved")
     verify_evaluations(payload["evaluations"], version, rows)
-    keys = dict(mock_draft_id=mock_draft_id, selection_fingerprint_sha256=_sha(fingerprint), trade_inputs_sha256=_sha(trade_inputs))
+    # V25.7: a member's browser grade is one provenance among several; first write wins within it.
+    keys = dict(mock_draft_id=mock_draft_id, selection_fingerprint_sha256=_sha(fingerprint), trade_inputs_sha256=_sha(trade_inputs),
+                provenance=MEMBER_BROWSER_ORIGINAL)
     existing = db.query(models.DraftEvaluationSnapshot).filter_by(**keys).first()
     if existing is not None:
         return _response(existing, replayed=True)  # first write wins; the stored grade is authoritative
-    row = models.DraftEvaluationSnapshot(**keys, evaluation_version=version, payload_json=body, payload_sha256=_sha(body), created_by=getattr(identity, "user_id", None))
+    row = models.DraftEvaluationSnapshot(**keys, evaluation_version=version, methodology_version=version, payload_json=body, payload_sha256=_sha(body), created_by=getattr(identity, "user_id", None))
     db.add(row)
     try:
         db.commit()

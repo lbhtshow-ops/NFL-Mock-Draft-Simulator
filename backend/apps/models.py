@@ -4,7 +4,7 @@ Defines SQLAlchemy ORM model structures for players, teams, draft picks, mock dr
 
 
 # Import necessary packages and modules
-from sqlalchemy import Column, Integer, String, ForeignKey, ARRAY, Boolean, Text, UniqueConstraint, DateTime, func, text
+from sqlalchemy import Column, Integer, String, ForeignKey, ARRAY, Boolean, Text, UniqueConstraint, DateTime, func, text, Index, LargeBinary
 from sqlalchemy.orm import relationship, deferred
 from sqlalchemy.types import TypeDecorator
 from ..database import Base
@@ -99,6 +99,8 @@ class MockDraft(Base):
     # BETA-13: simulation variation epoch. 0 for every new and existing session (keys unchanged);
     # incremented only by a committed Restart transaction.
     variation_epoch = Column(Integer, nullable=False, default=0, server_default=text("0"))
+    # V25.7: set once by the server in the transaction that saves the final pick; never sent by a client.
+    completed_at = Column(DateTime(timezone=True), nullable=True)
 
     mock_draft_picks = relationship("MockDraftPick", back_populates="mock_draft")
 
@@ -116,9 +118,20 @@ class DraftResultShare(Base):
 
 # V25.5: insert-only completed-draft evaluation snapshots (migration e3a9c5d7f1b8). The first stored evaluation for a
 # draft's exact selections and trade inputs is shown on every device and is never recalculated by a newer model.
+_SNAPSHOT_IDENTITY = ("mock_draft_id", "selection_fingerprint_sha256", "trade_inputs_sha256")
+
+
 class DraftEvaluationSnapshot(Base):
     __tablename__ = "draft_evaluation_snapshots"
-    __table_args__ = (UniqueConstraint("mock_draft_id", "selection_fingerprint_sha256", "trade_inputs_sha256", name="uq_draft_evaluation_snapshot_inputs"),)
+    # V25.7 (migration c4e6a8f0b2d7): first write wins per provenance, enforced by partial unique indexes.
+    __table_args__ = (
+        Index("uq_draft_evaluation_snapshots_server_verified", *_SNAPSHOT_IDENTITY, unique=True,
+              postgresql_where=text("provenance = 'SERVER_VERIFIED'"), sqlite_where=text("provenance = 'SERVER_VERIFIED'")),
+        Index("uq_draft_evaluation_snapshots_member_browser_original", *_SNAPSHOT_IDENTITY, unique=True,
+              postgresql_where=text("provenance = 'MEMBER_BROWSER_ORIGINAL'"), sqlite_where=text("provenance = 'MEMBER_BROWSER_ORIGINAL'")),
+        Index("uq_draft_evaluation_snapshots_current_model_request", *_SNAPSHOT_IDENTITY, "methodology_version", unique=True,
+              postgresql_where=text("provenance = 'CURRENT_MODEL_REQUEST'"), sqlite_where=text("provenance = 'CURRENT_MODEL_REQUEST'")),
+    )
     id = Column(Integer, primary_key=True)
     mock_draft_id = Column(Integer, ForeignKey("mock_drafts.id", ondelete="CASCADE"), nullable=False, index=True)
     evaluation_version = Column(String(80), nullable=False)
@@ -128,6 +141,58 @@ class DraftEvaluationSnapshot(Base):
     payload_sha256 = Column(String(64), nullable=False)
     created_by = Column(String(80), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    provenance = Column(String(32), nullable=False, default="MEMBER_BROWSER_ORIGINAL", server_default="MEMBER_BROWSER_ORIGINAL")
+    methodology_version = Column(String(80), nullable=False)
+    evaluator_sha256 = Column(String(64), nullable=True)
+    inputs_id = Column(Integer, ForeignKey("draft_evaluation_inputs.id", ondelete="SET NULL"), nullable=True)
+    team_context_version = Column(String(80), nullable=True)
+
+
+class EvaluationActivation(Base):
+    """V25.7: written once by the owner's activation step, never by a deploy."""
+    __tablename__ = "evaluation_activations"
+    id = Column(Integer, primary_key=True)
+    name = Column(String(40), nullable=False, unique=True)
+    activated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    activated_by = Column(String(80), nullable=False)
+
+
+class EvaluationInventorySet(Base):
+    """V25.7: player inventory used for board ranks, gzip JSON keyed by SHA-256 of the uncompressed bytes. Insert-only."""
+    __tablename__ = "evaluation_inventory_sets"
+    sha256 = Column(String(64), primary_key=True)
+    rows_gzip = Column(LargeBinary, nullable=False)
+    row_count = Column(Integer, nullable=False)
+    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class DraftEvaluationInput(Base):
+    """V25.7: a completed draft as captured at completion, plus its durable grading job."""
+    __tablename__ = "draft_evaluation_inputs"
+    __table_args__ = (
+        UniqueConstraint("mock_draft_id", "identity_sha256", "job_kind", "methodology_version", name="uq_draft_evaluation_inputs_job"),
+        Index("ix_draft_evaluation_inputs_queue", "job_state", "next_attempt_at"),
+    )
+    id = Column(Integer, primary_key=True)
+    mock_draft_id = Column(Integer, ForeignKey("mock_drafts.id", ondelete="CASCADE"), nullable=False, index=True)
+    identity_sha256 = Column(String(64), nullable=False)
+    selection_fingerprint_sha256 = Column(String(64), nullable=False)
+    trade_inputs_sha256 = Column(String(64), nullable=False)
+    job_kind = Column(String(24), nullable=False)
+    methodology_version = Column(String(80), nullable=False)
+    record_gzip = deferred(Column(LargeBinary, nullable=False))
+    record_sha256 = Column(String(64), nullable=False)
+    inventory_sha256 = Column(String(64), ForeignKey("evaluation_inventory_sets.sha256"), nullable=False)
+    evaluator_sha256 = Column(String(64), nullable=False)
+    team_context_version = Column(String(80), nullable=False)
+    captured_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    job_state = Column(String(12), nullable=False, default="PENDING", server_default="PENDING")
+    attempts = Column(Integer, nullable=False, default=0, server_default=text("0"))
+    next_attempt_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    lease_owner = Column(String(80), nullable=True)
+    lease_expires_at = Column(DateTime(timezone=True), nullable=True)
+    last_error_code = Column(String(60), nullable=True)
+    finished_at = Column(DateTime(timezone=True), nullable=True)
 
 
 # Define ORM model for MockDraftPick
