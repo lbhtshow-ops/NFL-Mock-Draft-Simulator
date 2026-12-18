@@ -810,3 +810,18 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
 @media (max-width: 720px) {
   .p28-recap-grade .p28-recap-grade__summary { grid-template-columns: 1fr; }
 }
+
+/* Drafted tab beside Draft Queue (owner request 2026-12-18): three board tabs; drafted rows have no reorder controls. */
+#root .p28-doc .p28-board-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#root .p28-doc .p28-board-pane .p28-queue-list > .p28-drafted-entry { grid-template-areas: "priority identity status" "priority identity actions"; }
+@media (max-width: 760px) {
+  #root .p28-doc .p28-board-pane .p28-queue-list > .p28-drafted-entry { grid-template-areas: "priority identity status" "priority identity actions"; }
+  #root .p28-doc .p28-drafted-entry > .p28-row-actions { display: flex; width: auto; justify-self: end; }
+}
+@container (max-width: 520px) {
+  #root .p28-doc .p28-board-pane .p28-queue-list > .p28-drafted-entry { grid-template-areas: "priority identity status" "priority identity actions"; }
+  #root .p28-doc .p28-drafted-entry > .p28-row-actions { display: flex; width: auto; justify-self: end; }
+}
+@media (max-width: 390px) {
+  #root .p28-doc .p28-board-pane .p28-queue-list > .p28-drafted-entry { grid-template-columns: 24px minmax(0, 1fr) auto; grid-template-areas: "priority identity identity" "priority status actions"; }
+}
