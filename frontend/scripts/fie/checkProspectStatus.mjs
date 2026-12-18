@@ -19,7 +19,7 @@ const DAYS = Number(value("--days", 7));
 const REPORT = value("--report", null);
 const PLAYERS_URL = process.env.PLAYERS_URL || "https://lbht-mds-api.onrender.com/players/by_year/?year=2027";
 const STATUS_FILE = "src/data/footballIntelligence/prospectStatus/prospect-status-updates.json";
-const EXCLUDED = /(^|\.)(walterfootball\.com|espn\.com|espn\.go\.com)$/i;
+const EXCLUDED = /(^|\.)(walterfootball\.com|outkick\.com|barstoolsports\.com)$/i; // owner decision 2026-12-17
 
 const QUERIES = [
   '("return to school" OR "returning to" OR "will return" OR "coming back" OR "bypass the draft" OR "forgo the draft" OR "skip the draft") (football OR quarterback OR draft)',

@@ -24,7 +24,8 @@ GDELT_DOC_API = "https://api.gdeltproject.org/api/v2/doc/doc"
 USER_AGENT = "research-client/0.1"
 REFRESH_SECONDS = 15 * 60
 # Outlets never shown (prohibited or withheld sources).
-EXCLUDED_DOMAINS = ("walterfootball.com", "espn.com", "espn.go.com")
+# Owner decision 2026-12-17: any outlet except these.
+EXCLUDED_DOMAINS = ("walterfootball.com", "outkick.com", "barstoolsports.com")
 QUERIES = (
     ("PROSPECTS", '("nfl draft" OR "draft prospect" OR "declares for the draft" OR "return to school" OR "senior bowl") sourcelang:english'),
     ("NFL", '("nfl" (trade OR signs OR released OR "injured reserve" OR "head coach" OR "general manager")) sourcelang:english'),

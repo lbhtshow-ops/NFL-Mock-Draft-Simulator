@@ -23,7 +23,7 @@ payload = {"articles": [
     {"title": "Notre Dame's Bryce Young records two sacks", "url": "https://example.com/2", "seendate": "20261201T000000Z", "domain": "example.com", "language": "English"},
     {"title": "Ohio State's Caleb Downs leaves with an injury", "url": "https://example.com/3", "seendate": "20261201T000000Z", "domain": "example.com", "language": "English"},
     {"title": "John Smith of Iowa declares for the draft", "url": "https://example.com/4", "seendate": "20261201T000000Z", "domain": "example.com", "language": "English"},
-    {"title": "Excluded outlet story", "url": "https://www.espn.com/5", "seendate": "20261201T000000Z", "domain": "espn.com", "language": "English"},
+    {"title": "Excluded outlet story", "url": "https://www.outkick.com/5", "seendate": "20261201T000000Z", "domain": "outkick.com", "language": "English"},
 ]}
 items = associate(normalize_gdelt_articles(payload, "COLLEGE"), index)
 by = {i["href"].rsplit("/", 1)[-1]: i for i in items}
