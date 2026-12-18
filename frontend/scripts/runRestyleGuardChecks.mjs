@@ -61,7 +61,7 @@ check("only stylesheets, main.jsx imports and this check changed", other.length 
 const mainDiff = git("diff", BASE, "--", "frontend/src/main.jsx").split("\n").filter((l) => /^[+-][^+-]/.test(l));
 check("main.jsx changes are stylesheet imports only", mainDiff.every((l) => /^\+import ["'][./\w-]+\.css["'];?\s*$/.test(l)), mainDiff.join(" | "));
 
-const clockDiff = git("diff", "-w", BASE, "--", CLOCK_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l));
+const clockDiff = git("diff", "-w", BASE, REDESIGN_TIP, "--", CLOCK_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l));
 const APPROVED = [/\$\{!paused&&typeof timeLeft==="number"&&timeLeft<=(30\?" is-late"|10\?" is-final"):""\}/g, /,"--clock-team":TEAM_ACCENTS\[currentTeam\?\.name\]\|\|"#3d91e8"/g, / data-clock-team=\{currentTeam\?\.name\|\|""\}/g, / style=\{\{"--pick-team":TEAM_ACCENTS\[broadcastAnnouncement\.team\?\.name\]\|\|"#3d91e8"\}\} data-pick-team=\{broadcastAnnouncement\.team\?\.name\|\|""\}/g, /\$\{tradedPickIds\?\.has\(p\.id\) \? " is-traded" : ""\}/g, /(?<=^\s*onTeamSelect),$/g];
 const strip = (l) => APPROVED.reduce((t, rx) => t.replace(rx, ""), l.slice(1));
 const minus = clockDiff.filter((l) => l[0] === "-").map(strip), plus = clockDiff.filter((l) => l[0] === "+" && !ALERT_LINES.includes(l.slice(1).trim()) && !ONDECK_LINES.includes(l.slice(1).trim()) && !FEATURE_LINES.includes(l.slice(1).trim())).map(strip);

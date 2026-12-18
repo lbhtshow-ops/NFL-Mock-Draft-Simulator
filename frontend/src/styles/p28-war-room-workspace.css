@@ -61,3 +61,9 @@
 .p28-dc-unit h4 small { font-size: 0.66rem; letter-spacing: 0.06em; color: var(--muted, #9fb3c8); }
 .p28-depth-note a { color: var(--bc-blue-hot, #5fb0ff); font-weight: 700; white-space: nowrap; }
 @media (max-width: 760px) { .p28-dc-player strong { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; } }
+
+/* Good Fits tab */
+.p28-good-fits > p { margin: 0 0 10px; color: var(--p28-muted, #a9b0bd); font-size: 13px; }
+.p28-good-fits ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.4; }
+.p28-good-fits__name { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.p28-good-fits__name:hover, .p28-good-fits__name:focus-visible { text-decoration: underline; }

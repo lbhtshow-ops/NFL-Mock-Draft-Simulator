@@ -5,9 +5,10 @@ import { describeTeamSystem } from "../../engines/prospectIntelligence/ProspectS
 import "../../styles/p28-war-room-workspace.css";
 import P28TeamTendencies from "./P28TeamTendencies.jsx";
 import P28TeamDepthChart from "./P28TeamDepthChart.jsx";
+import P28TeamGoodFits from "./P28TeamGoodFits.jsx";
 
 const TABS = [
-  ["overview", "Overview"], ["needs", "Needs"], ["drafted", "Drafted"],
+  ["overview", "Overview"], ["needs", "Needs"], ["fits", "Good Fits"], ["drafted", "Drafted"],
   ["identity", "Identity"], ["frontoffice", "Front Office"], ["depth", "Depth Chart"], ["tendencies", "Tendencies"], ["capital", "Draft Capital"], ["queue", "Draft Queue"],
 ];
 
@@ -160,7 +161,7 @@ function MyTeamControl({ team, myTeams = [], onMyTeam }) {
   return <div className="p28-my-team" role="group" aria-label="My Teams" data-tour="my-team"><span>My Teams</span>{myTeams.map((mine) => { const active = String(mine.id) === String(team?.id); return <button type="button" key={mine.id} className={active ? "is-active" : ""} aria-pressed={active} onClick={() => onMyTeam(mine.id)}>{mine.name}</button>; })}</div>;
 }
 
-export default function P28TeamWarRoomWorkspace({ team, teams, onTeamChange, myTeams = [], onMyTeam, view: controlledView, onViewChange, teamPicks = [], allPicks = [], queuedPlayers = [] }) {
+export default function P28TeamWarRoomWorkspace({ team, teams, onTeamChange, myTeams = [], onMyTeam, view: controlledView, onViewChange, teamPicks = [], allPicks = [], queuedPlayers = [], availablePlayers = [], rankOf = null, onSelectPlayer = null }) {
   // The selected subtab lives in the Draft Operations Center when provided, so it
   // survives team changes and workspace switches.
   const [localView, setLocalView] = useState("overview");
@@ -202,6 +203,7 @@ export default function P28TeamWarRoomWorkspace({ team, teams, onTeamChange, myT
     {view === "drafted" ? <section className="p28-organization"><div><span>DRAFT RESULTS</span><h3>Drafted Players</h3></div>{drafted.length ? <div className="p28-capital-list">{drafted.map((pick) => <article key={pick.id}><strong>{pick.player?.name}</strong><span>{pick.player?.position} · {pick.player?.college || pick.player?.school || "School unavailable"}</span><small>{draftCapitalPositionLabel(pick, capitalIndex)}</small></article>)}</div> : <p>This team has not made a selection yet.</p>}</section> : null}
     {view === "identity" ? <section className="p28-organization"><div><span>FOOTBALL IDENTITY</span><h3>Team Identity</h3></div><DataList rows={identity} empty="Team identity information is not available yet." /></section> : null}
     {view === "frontoffice" ? <><section className="p28-organization"><div><span>LEADERSHIP</span><h3>Front Office Leadership</h3></div><DataList rows={personnel} empty="Front office information is not available yet." /><small>{intelligence?.frontOffice?.freshness?.asOf ? `Verified ${intelligence.frontOffice.freshness.asOf}` : "Last updated: unavailable"}</small></section><section className="p28-organization"><div><span>PERSONNEL DIRECTORY</span><h3>Football operations & coaching staff</h3></div><DataList rows={directory.map(({ role, name }) => [role, name])} empty="No additional staff information is available." /></section></> : null}
+    {view === "fits" ? <P28TeamGoodFits team={team} teamPicks={teamPicks} players={availablePlayers} rankOf={rankOf} onSelectPlayer={onSelectPlayer} /> : null}
     {view === "depth" ? <P28TeamDepthChart team={team} /> : null}
     {view === "tendencies" ? <P28TeamTendencies team={team} /> : null}
     {view === "capital" ? <div className="p28-draft-capital"><section className="p28-capital-summary">{capitalSummary.map(([label, count]) => <div key={label}><span>{label}</span><strong>{count}</strong></div>)}</section><section className="p28-organization"><div><span>CURRENT OWNERSHIP</span><h3>Draft Picks</h3></div><CapitalList picks={teamPicks} team={team} capitalIndex={capitalIndex} teamName={teamName} /></section>{tradedAway.length ? <section className="p28-organization"><div><span>TRADED AWAY</span><h3>Traded Picks</h3></div><div className="p28-capital-list">{sortDraftCapital(tradedAway, capitalIndex).map((pick) => <article key={pick.id}><strong>{draftCapitalPositionLabel(pick, capitalIndex, { withYear: true })}</strong><span>Current owner: {pick?.team?.name || "Unknown"}</span><small>{pick?.player ? `Selected ${pick.player.name}` : "Available"}</small></article>)}</div></section> : null}</div> : null}

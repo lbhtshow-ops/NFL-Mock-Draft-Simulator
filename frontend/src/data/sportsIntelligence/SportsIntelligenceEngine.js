@@ -1,4 +1,5 @@
 import { buildProspectIntelligence } from "../../engines/ProspectIntelligenceEngine.js";
+import { getPublicTeamNeed } from "../../engines/PublicTeamNeeds.js";
 import {
   readFIER1GCanonicalRelationships,
 } from "../../engines/decisionRecommendation/FIER1GCanonicalSourceBridge.js";
@@ -234,6 +235,19 @@ export function resolveSportsTeamIntelligence(team) {
   ]);
 
   const rows = POSITION_ORDER.map((position) => {
+    // Public team needs (starters, injuries, age, rookie contracts, production) are the newest evidence.
+    const publicNeed = getPublicTeamNeed(position, abbreviation);
+    if (publicNeed) {
+      return {
+        position,
+        score: publicNeed.need * 10,
+        label: needLabel(publicNeed.need * 10),
+        source: "PUBLIC_TEAM_NEEDS",
+        reason: publicNeed.reasons[0] || "No major concerns at this position",
+        reasons: publicNeed.reasons,
+        horizon: "CURRENT",
+      };
+    }
     const raw = rosterNeeds?.needs?.[position];
     const score = Number.isFinite(raw)
       ? Math.round(raw <= 10 ? raw * 10 : raw)
