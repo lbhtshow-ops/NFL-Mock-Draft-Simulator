@@ -132,7 +132,7 @@ const wireBad = restyleRules.filter(({ sel, body }) => sel.split(",").map((x) =>
   return false;
 })).map(({ sel }) => sel.replace(/\s+/g, " "));
 check("Draft Wire ticker motion, size and visibility are untouched by the restyle", wireBad.length === 0, wireBad.join(" | "));
-const wireSrc = git("diff", BASE, "--", "frontend/src/components/p28/P28DraftWire.jsx", "frontend/src/styles/p28-draft-wire.css");
+const wireSrc = git("diff", BASE, REDESIGN_TIP, "--", "frontend/src/components/p28/P28DraftWire.jsx", "frontend/src/styles/p28-draft-wire.css");
 check("Draft Wire component and its own stylesheet are unchanged", wireSrc.trim() === "");
 const share = added.filter(({ d }) => /p28-share-card/.test(d.split("\n").filter((l) => !/:not\(/.test(l) && !/^\+?\s*(\/\*|\*)/.test(l)).join("\n"))).map(({ f }) => f);
 check("share images are not restyled", share.length === 0, share.join(", "));
