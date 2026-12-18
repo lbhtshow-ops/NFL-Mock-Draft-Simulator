@@ -54,10 +54,38 @@ def _published(seendate) -> str | None:
         return None
 
 
+_TITLE_SUFFIX = re.compile(r"\s+(?:-|\u2013|\u2014|\||\ufffd)\s+((?:(?!\s(?:-|\u2013|\u2014|\||\ufffd)\s).){2,45})$")
+_COLLEGE = re.compile(r"\b(ncaa|college|cfp|college football playoff|bowl|transfer portal|heisman|sec|big ten|big 12|acc|pac-12|fcs|fbs)\b", re.I)
+_NFL_SIGNAL = re.compile(r"\b(nfl|super bowl|pro bowl)\b", re.I)
+
+
+def clean_headline(title: str) -> str:
+    """Collapse spaces, repair a mis-decoded dash and drop a trailing " - Outlet Name" suffix."""
+    text = " ".join(str(title or "").split())
+    match = _TITLE_SUFFIX.search(text)
+    words = match.group(1).split() if match else []
+    looks_like_outlet = bool(words) and all(w[:1].isupper() or w[:1].isdigit() or w.lower() in {"of", "the", "and", "&", "on", "at"} for w in words)
+    if match and looks_like_outlet and len(text) - len(match.group(0)) >= 25:
+        text = text[: match.start()].rstrip()
+    return text.replace("\ufffd", "\u2013").strip()
+
+
+def headline_key(headline: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", headline.lower()).strip()
+
+
+def classify(headline: str, default: str) -> str:
+    if any(term in headline.lower() for term in _DRAFT_TERMS):
+        return "PROSPECTS"
+    if _COLLEGE.search(headline) and not _NFL_SIGNAL.search(headline):
+        return "COLLEGE"
+    return default
+
+
 def normalize_gdelt_articles(payload: dict, category: str) -> list[dict]:
     items = []
     for article in (payload or {}).get("articles", []) or []:
-        headline = " ".join(str(article.get("title") or "").split())
+        headline = clean_headline(article.get("title"))
         href = str(article.get("url") or "").strip()
         published = _published(article.get("seendate"))
         domain = str(article.get("domain") or urlparse(href).hostname or "").lower().removeprefix("www.")
@@ -65,10 +93,12 @@ def normalize_gdelt_articles(payload: dict, category: str) -> list[dict]:
             continue
         if any(domain == blocked or domain.endswith(f".{blocked}") for blocked in EXCLUDED_DOMAINS):
             continue
+        if _NOT_FOOTBALL.search(re.sub(r"[-_.]", " ", domain)) or _NOT_FOOTBALL.search(headline):
+            continue
         if str(article.get("language") or "English").lower() != "english":
             continue
         story_id = href.split("#", 1)[0].split("?", 1)[0].rstrip("/").lower()
-        item_category = "PROSPECTS" if any(term in headline.lower() for term in _DRAFT_TERMS) else category
+        item_category = classify(headline, category)
         items.append({
             "id": f"wire-{hashlib.sha1(story_id.encode()).hexdigest()[:16]}",
             "canonicalStoryId": story_id,
@@ -92,6 +122,7 @@ GKG_URL = "https://data.gdeltproject.org/gdeltv2/{slot}.gkg.csv.zip"
 GKG_FILES_PER_REFRESH = 4          # one hour of files per refresh
 GKG_KEEP_HOURS = 48
 _FOOTBALL = re.compile(r"\b(nfl|college football|quarterback|linebacker|cornerback|wide receiver|running back|tight end|edge rusher|heisman|senior bowl|nfl combine|scouting combine|pro day|mock draft|nfl draft|draft prospect|bowl game|cfp|transfer portal)\b", re.I)
+_NOT_FOOTBALL = re.compile(r"\b(financial|planner|planners|advisor|advisors|wealth|retirement|investor|fintech)\b", re.I)
 _PROSPECT_TERMS = re.compile(r"\b(draft|prospect|declar\w*|return(s|ing)? (to|for)|departure|opt(s|ing)? out|senior bowl|nfl combine|scouting combine|pro day|transfer portal|heisman|all-america\w*)\b", re.I)
 GKG_FILES_COLD_START = 8            # two hours on the first refresh after a restart
 _gkg_rows: dict[str, list] = {}
@@ -120,7 +151,7 @@ def _gkg_football_rows(slot: str, fetch_bytes) -> list:
             continue
         title_match = re.search(r"<PAGE_TITLE>([^<]*)", cols[26])
         title = html.unescape(title_match.group(1)).strip() if title_match else ""
-        if title and _FOOTBALL.search(title):
+        if title and _FOOTBALL.search(title) and not _NOT_FOOTBALL.search(title):
             rows.append({"seendate": f"{cols[1][:8]}T{cols[1][8:14]}Z", "domain": cols[3], "url": cols[4], "title": title, "language": "English"})
     _gkg_rows[slot] = rows
     return rows
@@ -165,11 +196,11 @@ def _fetch_uncached(reader, prospect_index, pause, fetch_bytes=None, now_ts=None
         mode = "GDELT 15-minute files"
     for category, payload in payloads:
         for item in normalize_gdelt_articles(payload, category):
-            headline_key = item["headline"].lower()
-            if item["canonicalStoryId"] in seen_ids or headline_key in seen_headlines:
+            key = headline_key(item["headline"])
+            if item["canonicalStoryId"] in seen_ids or key in seen_headlines:
                 continue
             seen_ids.add(item["canonicalStoryId"])
-            seen_headlines.add(headline_key)
+            seen_headlines.add(key)
             items.append(item)
     from .prospect_news import associate
     associate(items, prospect_index or {})
