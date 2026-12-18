@@ -1,6 +1,7 @@
 // src/engines/TeamFitEngine.js
 
-import { getPositionValue } from "./PositionValues";
+import { getStandingPositionValue } from "./PositionValues";
+import { getMarketOrdinal } from "../data/footballIntelligence/market/MarketOrdering.js";
 import { getNeedMultiplier } from "./TeamNeeds";
 import { getCurrentNeedMultiplier, getCurrentTeamPositionContext } from "./TeamContextEngine";
 import { getTierMultiplier } from "./PlayerTiers";
@@ -183,7 +184,8 @@ function getSinglePositionTeamFit({
   const position = evaluatedPlayer?.position || "UNKNOWN";
   const needPosition = needPositionFor(position);
 
-  const positionValue = getPositionValue(position);
+  const boardRank = getMarketOrdinal(evaluatedPlayer);
+  const positionValue = getStandingPositionValue(position, { boardRank: Number.isFinite(boardRank) ? boardRank : null, round: getPickRound(pick) });
 
   const {
     needMultiplier,
