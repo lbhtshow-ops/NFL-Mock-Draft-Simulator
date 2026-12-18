@@ -22,28 +22,43 @@ const shortDate = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return Numb
 const RESERVE_TYPE = { R01: "Injured reserve", R48: "IR · designated to return", R04: "PUP list" };
 const reserveType = (row) => (row.status === "RES" ? RESERVE_TYPE[row.status_detail] || "Reserve list" : null);
 
+// Each club's official depth chart page (same path on every club site).
+const TEAM_SITE = { ARI: "azcardinals.com", ATL: "atlantafalcons.com", BAL: "baltimoreravens.com", BUF: "buffalobills.com", CAR: "panthers.com", CHI: "chicagobears.com", CIN: "bengals.com", CLE: "clevelandbrowns.com", DAL: "dallascowboys.com", DEN: "denverbroncos.com", DET: "detroitlions.com", GB: "packers.com", HOU: "houstontexans.com", IND: "colts.com", JAX: "jaguars.com", KC: "chiefs.com", LV: "raiders.com", LAC: "chargers.com", LA: "therams.com", MIA: "miamidolphins.com", MIN: "vikings.com", NE: "patriots.com", NO: "neworleanssaints.com", NYG: "giants.com", NYJ: "newyorkjets.com", PHI: "philadelphiaeagles.com", PIT: "steelers.com", SF: "49ers.com", SEA: "seahawks.com", TB: "buccaneers.com", TEN: "tennesseetitans.com", WAS: "commanders.com" };
+const DATA_CODE = { LAR: "LA" }; // nflverse files use LA for the Rams
+const slotTitle = (name) => String(name || "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+
+function DepthSlot({ slot, rosterById }) {
+  const players = slot.players.filter((player) => { const row = player.id ? rosterById.get(player.id) : null; return !row || row.status === "ACT"; });
+  if (!players.length) return null;
+  return <div className="p28-dc-row">
+    <div className="p28-dc-pos"><b>{slot.abbreviation}</b><small>{slotTitle(slot.name)}</small></div>
+    <ol className="p28-dc-order">{players.map((player, index) => {
+      const row = player.id ? rosterById.get(player.id) : null;
+      return <li key={`${player.id || player.name}-${index}`} className={`p28-dc-player${index === 0 ? " is-starter" : ""}`}>
+        <span className="p28-dc-rank">{index + 1}</span>
+        <strong>{player.name}</strong>
+        {row ? <small>{experience(row.years_exp)}</small> : null}
+      </li>;
+    })}</ol>
+  </div>;
+}
+
 function Player({ row, showPosition = false }) {
   const detail = [showPosition ? row.position : null, reserveType(row), experience(row.years_exp)].filter(Boolean).join(" · ");
   return <li className="p28-dc-player"><strong>{row.player_name}</strong>{detail ? <small>{detail}</small> : null}</li>;
 }
 
 export default function P28TeamDepthChart({ team }) {
-  const code = teamAbbreviation(team);
-  const licensed = code ? depthCharts.teams?.[code] : null;
+  const appCode = teamAbbreviation(team);
+  const code = appCode ? DATA_CODE[appCode] || appCode : null;
+  const depth = code ? depthCharts.teams?.[code] : null;
+  const rosterById = useMemo(() => new Map(generatedRoster.filter((row) => row.team === code).map((row) => [row.player_id, row])), [code]);
   const roster = useMemo(() => (code ? generatedRoster.filter((row) => row.team === code) : []), [code]);
   const weekOf = useMemo(() => Math.max(0, ...roster.map((row) => Number(row.rosterWeek) || 0)) || null, [roster]);
   const asOf = useMemo(() => roster.reduce((latest, row) => (row.lastUpdated > latest ? row.lastUpdated : latest), ""), [roster]);
 
-  if (licensed?.positions?.length) {
-    return <section className="p28-organization p28-depth-chart">
-      <div><span>DEPTH CHART</span><h3>{team?.name} Depth Chart</h3></div>
-      <dl>{licensed.positions.map((position) => <div key={position.position}><dt>{position.position}</dt><dd>{position.players.map((player, index) => `${index + 1}. ${player}`).join("   ")}</dd></div>)}</dl>
-      <small className="p28-tendency-source">Source: {depthCharts.source?.name} · as of {licensed.asOf}</small>
-    </section>;
-  }
-
   const active = roster.filter((row) => row.status === "ACT");
-  if (!active.length) {
+  if (!active.length && !depth?.units?.length) {
     return <section className="p28-organization"><div><span>DEPTH CHART</span><h3>Depth Chart</h3></div><p>Roster information is not available for this team yet.</p></section>;
   }
   const injured = (row) => ["R01", "R48"].includes(row.status_detail);
@@ -52,23 +67,31 @@ export default function P28TeamDepthChart({ team }) {
 
   return <>
     <section className="p28-organization p28-depth-chart">
-      <div><span>DEPTH CHART</span><h3>{team?.name} Roster by Position</h3></div>
+      <div><span>DEPTH CHART</span><h3>{team?.name} {depth?.units?.length ? "Depth Chart" : "Roster by Position"}</h3></div>
       <div className="p28-dc-counts">
         <span><b>{active.length}</b>Active</span>
         <span><b>{reserve.length}</b>Reserve / IR</span>
         <span><b>{practice.length}</b>Practice squad</span>
       </div>
+      {depth?.units?.length ? <>
+        {depth.units.map((unit) => <div key={unit.unit} className="p28-dc-unit">
+          <h4>{unit.unit}{unit.formation && unit.formation !== unit.unit ? <small> · {unit.formation}</small> : null}</h4>
+          {unit.slots.map((slot, index) => <DepthSlot key={`${slot.abbreviation}-${index}`} slot={slot} rosterById={rosterById} />)}
+        </div>)}
+        <p className="p28-depth-note">Depth order: nflverse, updated {shortDate(String(depth.asOf).slice(0, 10))}. Players on reserve lists are left out of the order.{TEAM_SITE[code] ? <> <a href={`https://www.${TEAM_SITE[code]}/team/depth-chart`} target="_blank" rel="noopener noreferrer">Official {team?.name} depth chart ↗</a></> : null}</p>
+      </> : <>
       {UNITS.map(([unit, groups]) => <div key={unit} className="p28-dc-unit">
-        <h4>{unit}</h4>
-        {groups.map(([group, label]) => {
-          const players = active.filter((row) => groupOf(row) === group).sort(byExperience);
-          return players.length ? <div key={group} className="p28-dc-row">
-            <div className="p28-dc-pos"><b>{group}</b><small>{label}</small></div>
-            <ol>{players.map((row) => <Player key={row.player_id} row={row} />)}</ol>
-          </div> : null;
-        })}
-      </div>)}
-      <p className="p28-depth-note">Players are listed by years in the NFL, not by depth order. True depth order arrives when a licensed depth-chart source is connected.</p>
+          <h4>{unit}</h4>
+          {groups.map(([group, label]) => {
+            const players = active.filter((row) => groupOf(row) === group).sort(byExperience);
+            return players.length ? <div key={group} className="p28-dc-row">
+              <div className="p28-dc-pos"><b>{group}</b><small>{label}</small></div>
+              <ol>{players.map((row) => <Player key={row.player_id} row={row} />)}</ol>
+            </div> : null;
+          })}
+        </div>)}
+        <p className="p28-depth-note">Depth order is not available for this team yet, so players are listed by years in the NFL.</p>
+      </>}
     </section>
 
     <section className="p28-organization p28-dc-reserve">

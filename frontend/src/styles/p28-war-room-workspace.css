@@ -52,3 +52,12 @@
   .p28-dc-pos { display: flex; align-items: baseline; gap: 8px; }
   .p28-dc-row ol, .p28-dc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Depth order: numbered cards, starter highlighted. */
+.p28-dc-order .p28-dc-player { grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
+.p28-dc-order .p28-dc-player strong, .p28-dc-order .p28-dc-player small { grid-column: 2; }
+.p28-dc-rank { grid-row: 1 / span 2; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); font-size: 0.68rem; font-weight: 800; color: var(--muted, #9fb3c8); }
+.p28-dc-order .p28-dc-player.is-starter { border-left-color: var(--bc-gold, #f5b544); background: #1a2c40; }
+.p28-dc-order .is-starter .p28-dc-rank { background: var(--bc-gold, #f5b544); color: #0a1626; }
+.p28-dc-unit h4 small { font-size: 0.66rem; letter-spacing: 0.06em; color: var(--muted, #9fb3c8); }
+.p28-depth-note a { color: var(--bc-blue-hot, #5fb0ff); font-weight: 700; white-space: nowrap; }
+@media (max-width: 760px) { .p28-dc-player strong { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; } }
