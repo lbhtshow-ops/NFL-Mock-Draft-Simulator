@@ -1,0 +1,19 @@
+{
+  "note": "Public boards LBHT reads once per refresh. Pages are saved privately (D:/LBHT/FIE-private/boards-*/raw); only LBHT's derived median/best/worst/count is shipped. Excluded: sites whose terms bar extracting rankings (Sticktothemodel, Scouting Grade, Football Scout 365, NFL Mock Draft Database), sites that refuse automated visits (Draft Countdown), fantasy boards, partial boards and boards older than the cutoff.",
+  "cutoff": "2026-09-01",
+  "sources": [
+    {"id": "cbs-renner200", "outlet": "CBS Sports", "analyst": "Mike Renner", "kind": "analyst", "published": "2026-12-09", "url": "https://www.cbssports.com/nfl/draft/news/mike-renner-2027-nfl-draft-big-board-top-200-prospects-bowl-season/", "parse": "numbered"},
+    {"id": "ourlads-value", "outlet": "Ourlads", "analyst": "Ourlads staff", "kind": "analyst", "published": "2026-12-16", "url": "https://www.ourlads.com/ncaa-football-nfl-prospect-rankings-by-position/", "parse": "numbered"},
+    {"id": "tankathon", "outlet": "Tankathon", "analyst": "Tankathon", "kind": "analyst", "published": "2026-12-17", "url": "https://www.tankathon.com/nfl/big_board", "parse": "order"},
+    {"id": "drafttek", "outlet": "Drafttek", "analyst": "Drafttek staff", "kind": "analyst", "published": "2026-12-03", "url": "https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp", "parse": "order"},
+    {"id": "pfn", "outlet": "Pro Football Network", "analyst": "PFN staff", "kind": "analyst", "published": "2026-11-17", "url": "https://www.profootballnetwork.com/nfl-draft-hq/big-board", "parse": "order"},
+    {"id": "russo", "outlet": "Substack", "analyst": "Anthony Russo", "kind": "analyst", "published": "2026-11-19", "url": "https://anthonyrusso97.substack.com/p/2027-nfl-draft-top-100-big-board", "parse": "order", "start": "official top 100"},
+    {"id": "draftmadness", "outlet": "Draft Madness", "analyst": "Draft Madness", "kind": "analyst", "published": "2026-11-04", "url": "https://draftmadness.substack.com/p/2027-nfl-draft-top-100-big-board", "parse": "order", "startLast": "2027 nfl draft top 100 big board"},
+    {"id": "si-top75", "outlet": "Sports Illustrated", "analyst": "Gilberto Manzano", "kind": "analyst", "published": "2026-10-08", "url": "https://www.si.com/nfl/top-75-nfl-draft-prospects-2027-pass-rushers-qbs-dominate-list", "parse": "numbered"},
+    {"id": "yahoo-top100", "outlet": "Athlon Sports (Yahoo)", "analyst": "Luke Easterling", "kind": "analyst", "published": "2026-09-30", "url": "https://sports.yahoo.com/articles/2027-nfl-draft-rankings-top-235414564.html", "parse": "order", "startLast": "top 100 big board"},
+    {"id": "bigboardcc", "outlet": "bigboard.cc", "analyst": "consensus", "kind": "consensus", "published": "2026-12-17", "url": "https://bigboard.cc/", "parse": "numbered"},
+    {"id": "bigboardgg", "outlet": "The Big Board", "analyst": "consensus", "kind": "consensus", "published": "2026-12-14", "url": "https://www.thebigboard.gg/prospects/2027", "parse": "order"},
+    {"id": "draftroom", "outlet": "The Draft Room", "analyst": "consensus (26 sources)", "kind": "consensus", "published": "2026-12-15", "url": "https://www.thedraftroom.app/2027-nfl-draft-big-board", "parse": "order"},
+    {"id": "nfldraftmock", "outlet": "NFLDraftMock", "analyst": "consensus", "kind": "consensus", "published": "2026-12-17", "url": "https://nfldraftmock.com/2027/big-board/", "parse": "order", "start": "the top 300"}
+  ]
+}
