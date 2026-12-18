@@ -1,6 +1,6 @@
 # V25.7 final design: server-stored draft grades
 
-**Status:** draft for owner review, 2026-12-18. Nothing here is built, migrated, deployed or activated.
+**Status:** revision 2, 2026-12-18. The owner approved the architecture and decisions D1–D5 (§11) and asked for four clarifications before implementation approval. They are answered in §5 (jobs survive restarts), §5.4 (memory protection), §8.1 (rollback never regrades) and §3.1 (weekly updates). Nothing here is built, migrated, deployed or activated.
 
 **Builds on:**
 - `docs/v256-release/EVALUATION_PERSISTENCE_ARCHITECTURE.md`, approved in principle 2026-12-14. Its §6 owner requirements are binding.
@@ -45,10 +45,25 @@
 
 **Re-running a grade later:** load the named evaluator file, the inventory set and the draft inputs, then run. The result must equal the stored grade byte for byte. An automated test does this for a fixed set of drafts.
 
-**Weekly data refresh:** consensus-board and team-needs updates change the evaluator file.
-- The weekly workflow rebuilds it and commits a new bundle file.
-- The backend serves the newest file for new completions.
-- Grades already stored keep naming the file they were made with.
+### 3.1 Weekly intelligence updates (owner clarification 4)
+
+New rankings and team needs reach grading with no extra manual work, and historical grades can't be touched.
+
+**1. Built automatically.** The existing weekly workflow (`fie-weekly-data-update.yml`) already refreshes data and opens one pull request that the owner merges. It gains four steps in the same run:
+- Rebuild the team-needs table and the evaluator file from the refreshed data.
+- Run the golden test: the new file must give the same grade as the browser code for a fixed set of drafts, and its team-needs table must match the browser for all 32 teams.
+- Write the new file as `backend/evaluator/bundles/evaluator-<model>-<sha12>.mjs.gz` (about 80 KB compressed) and point `backend/evaluator/current.json` at it. That pointer lists the file's SHA-256, model version, consensus-board date and team-needs week.
+- Add a line to the pull request summary: "Grading data updated: board dated X, team needs through week Y."
+
+**2. No new manual step.** Merging the weekly pull request, which the owner already does, is the only action. The data goes live with the normal release.
+
+**3. If a check fails,** the workflow publishes no new evaluator file and says so in the pull request. Grading keeps using the last good file, so nothing breaks and nothing needs fixing by hand.
+
+**4. Old files are never edited or deleted.** A repository check rejects any change that edits or removes an existing bundle file. Every stored grade and every waiting job names its exact file by SHA, so a draft finished last month is graded, or re-checked, with last month's data. That holds even if the job runs after a new deploy.
+
+**5. Storage:** about 80 KB a week, or roughly 4 MB a year, in the repository.
+
+The backend loads a bundle file only after checking its SHA-256 against the name recorded for the draft.
 
 ## 4. Database changes (one additive migration, existing rows unaffected)
 
@@ -65,7 +80,9 @@
 
 **New `draft_evaluation_inputs`**
 - Columns: `id`, `mock_draft_id` (deleted with the draft), `identity_sha256` (the server-derived identity of selections, epoch, controlled teams and current trades), `record_gzip`, `inventory_sha256`, `evaluator_sha256`, `team_context_version` and `captured_at`.
-- Unique on (`mock_draft_id`, `identity_sha256`).
+- Unique on (`mock_draft_id`, `identity_sha256`, `job_kind`, `methodology_version`). A completed draft has one ORIGINAL row; a later current-model request adds its own row, with inputs captured when it is requested.
+- Also holds the durable grading job: `job_kind` (`ORIGINAL` or `CURRENT_MODEL_REQUEST`), `job_state`, `attempts`, `next_attempt_at`, `lease_owner`, `lease_expires_at` and `last_error_code`.
+- Index on (`job_state`, `next_attempt_at`) (§5.2).
 
 **`draft_evaluation_snapshots` (existing, 0 rows): new columns**
 - `provenance`: `SERVER_VERIFIED`, `MEMBER_BROWSER_ORIGINAL` or `CURRENT_MODEL_REQUEST`.
@@ -73,7 +90,7 @@
 - `evaluator_sha256`.
 - `inputs_id`, pointing to `draft_evaluation_inputs`.
 - `team_context_version`.
-- `status`: `READY` or `FAILED`, plus `attempts` and `last_error_code`.
+- (Job state lives on `draft_evaluation_inputs`; see below.)
 
 **Uniqueness (first write wins, enforced by PostgreSQL)**
 - One `SERVER_VERIFIED` grade per (draft, identity).
@@ -85,26 +102,75 @@
 
 ## 5. How a grade is made
 
+### 5.1 At completion (the member never waits)
 1. **The final pick is saved (existing request).** In the same transaction, the server:
    - sets `completed_at`;
    - captures the draft record and the inventory set;
-   - writes `draft_evaluation_inputs`.
+   - writes `draft_evaluation_inputs` with job state `PENDING`.
 
-   No grading happens yet, so the response returns as fast as today plus one insert (target: under 150 ms added, 95th percentile, measured in Auto mode before and after; §6.4).
-2. **After the response is sent,** a background task runs the evaluator in a separate process:
-   - input on stdin, result on stdout;
-   - **10-second timeout**, after which the process is killed;
-   - memory capped at 256 MB.
-
-   On success it stores a `SERVER_VERIFIED` grade. On failure it stores nothing partial: it records `FAILED`, an error code and the attempt count.
-3. **Retry:** the next Results view of an ungraded completed draft queues another attempt. Retries back off 1, 5, then 30 minutes, with at most 5 attempts. After that, Results says the grade isn't ready, and a draft can still be graded later.
-4. **Results page:**
+   The job and the draft are saved together, or neither is. No grading happens in the request, so the response returns as fast as today plus one insert (target: under 150 ms added, 95th percentile; decision D5).
+2. **The grading worker,** a background loop inside the backend process, picks up the job within seconds (§5.2).
+3. **Results page:**
    - **Grade stored:** shown as the LBHT grade.
-   - **Being made:** "Your grade is being prepared." The page re-checks every 3 seconds for up to 60 seconds.
+   - **Job waiting or running:** "Your grade is being prepared." The page re-checks every 3 seconds for up to 60 seconds, then says the grade will be ready shortly and that the member can come back later.
    - **Pre-activation draft:** the older-draft rules apply (§7).
-5. **Who can create a grade:**
-   - Only the trusted server process creates `SERVER_VERIFIED` grades. Clients never submit scores for them.
-   - Over HTTP, only the draft's owner may save a `MEMBER_BROWSER_ORIGINAL` or request a `CURRENT_MODEL_REQUEST`. Administrators can read but never write. This is the hardening patch's ownership rule.
+
+   Nothing on the page starts or restarts grading.
+
+### 5.2 Jobs survive restarts and deployments (owner clarification 1)
+The job list lives in PostgreSQL, not in the server's memory. A restart, deployment, crash or Render spin-down loses nothing.
+
+**Job columns on `draft_evaluation_inputs`**
+- `job_state`: `PENDING`, `RUNNING`, `READY` or `FAILED`.
+- `attempts`.
+- `next_attempt_at`.
+- `lease_owner` and `lease_expires_at`.
+- `last_error_code`.
+
+**Claiming a job**
+- The worker claims one job at a time: the oldest `PENDING` job whose `next_attempt_at` has passed, or any `RUNNING` job whose lease has expired.
+- It uses `SELECT … FOR UPDATE SKIP LOCKED`, so even two server instances can never grade the same job at once.
+- A claim sets a 60-second lease.
+
+**Finishing a job**
+- In one transaction, the worker:
+  - stores the `SERVER_VERIFIED` grade (insert, or nothing if one already exists);
+  - marks the job `READY`.
+- If the server dies mid-job, the lease expires and the job is picked up again. A grade is never half-written: it's either stored whole or not at all.
+
+**When the worker starts and checks for work**
+- On every server start, the worker resumes leftover jobs immediately. Members don't need to reopen anything.
+- While running, it checks for new work every 5 seconds.
+- If Render has put the service to sleep, waiting jobs resume the moment it wakes. Any request wakes it, including the existing keepalive.
+
+**Retries**
+- A failed attempt (crash, timeout, out of memory) stores nothing and records an error code.
+- The job retries after 1 minute, then 5, 30 and 120. After 5 failed attempts it's marked `FAILED`.
+- Results then says the grade isn't available yet. A `FAILED` job can be retried by redeploying a fix, or by the owner's maintenance command, without any member action.
+
+**Grading uses the data recorded at completion.** A job runs with the evaluator file and the inventory recorded at completion, even if it runs after a later weekly update (§3.1).
+
+### 5.3 Who can create a grade
+- Only the worker creates `SERVER_VERIFIED` grades. Clients never submit scores for them.
+- Over HTTP, only the draft's owner may save a `MEMBER_BROWSER_ORIGINAL` or request a `CURRENT_MODEL_REQUEST`. Administrators can read but never write. This is the hardening patch's ownership rule.
+- A current-model request goes through the same job queue.
+
+### 5.4 Protecting server memory (owner clarification 3)
+A burst of completions makes the queue longer. It never makes the server do more work at once.
+
+- **One grade at a time per server.** The worker processes jobs one after another, never in parallel. Each grade takes about 2 ms, so throughput is several hundred drafts a minute.
+- **One reused grader process.** It loads each evaluator file once (about 8 ms) and keeps at most two versions in memory. It restarts itself after 500 jobs, or after any timeout or error, so memory can't creep up.
+- **A hard memory cap for the grader.**
+  - Node's heap is limited to 128 MB (`--max-old-space-size=128`), and the process is killed if its total memory passes 192 MB.
+  - It measured 64 MB in testing.
+  - With option B (embedded V8), the same caps apply to the V8 isolate.
+- **A 10-second limit per grade.** After that the process is killed, the job is retried later and nothing is stored.
+- **Waiting for headroom.** Before each job, the worker reads the service's memory limit and current use from the container. If free memory is under 200 MB, it waits 15 seconds and checks again. The Render probe sets the final threshold.
+- **The completion request stays light.** It only compresses about 20 KB of draft data and writes one row.
+- **Load test.** 50 simulated drafts completing within 10 seconds must all be graded, with:
+  - the backend's memory staying under 75% of the Render limit;
+  - no failed completion requests;
+  - the 150 ms completion budget holding.
 
 ## 6. Running the grader on the server (§6.9; the choice is made only after the probe)
 
@@ -159,6 +225,23 @@
 - Shared Results read only the verified grade.
 - Model 2.2 in the browser stays, used only for the rules in §7 and the preview pages. It's identical to the server file, which the golden test proves.
 
+### 8.1 Rollback never regrades a draft (owner clarification 2)
+The server flag `EVALUATION_SERVER_GRADING=off` **only pauses the worker.** New jobs still queue, and they're graded when the flag is turned back on. Nothing else changes:
+
+- **Stored grades are always shown.** Reading stored grades never depends on the flag.
+- **The server tells the page which rules apply.** The Results page decides what to show from two facts the server sends for each draft:
+  - whether the draft was completed before or after activation (`completed_at` vs `activated_at`);
+  - whether a verified grade exists.
+
+  It never decides from the flag, a browser setting or the page's own clock.
+- **Drafts completed after activation are never graded in the browser,** whatever the flag says. Without a verified grade, the page shows "Your grade is being prepared" or "isn't available yet". It never shows a browser-made grade.
+- **Server unreachable:** the page shows a retry message and computes nothing.
+- **Removed, not switched off.** V25.7 deletes the browser path that grades post-activation drafts; it isn't hidden behind a setting. Turning the flag off can't bring it back.
+- **Rolling back the frontend.** Rolling the whole frontend back to V25.6 would bring back the old page, which grades in the browser. The backend can't block that page, because it reads the same draft endpoints the Draft Room uses. So:
+  - The release checklist forbids a frontend rollback to a pre-V25.7 version once the activation step has been taken. Problems are fixed forward, and the server flag covers grading problems.
+  - The V25.7 frontend goes live, and is checked, **before** activation (§10 steps 5–6). That way a frontend problem found at that stage can still be rolled back safely.
+  - Even then, a grade made by the old page would stay in that one browser. It could never be stored or shown as a verified LBHT grade, because only the worker creates those.
+
 ## 9. Tests and acceptance (adds to the eight criteria of 2026-12-14)
 
 1. **Golden comparison:** for a fixed set of saved drafts, the server file's grade equals the browser's byte for byte. The team-needs table also equals the browser's needs for all 32 teams.
@@ -175,27 +258,51 @@
    - shared links never show an unverified grade;
    - existing approved desktop and mobile layouts are preserved.
 8. **Migration rehearsal:** upgrade and downgrade on a disposable cluster, with the protected-table compare passing.
+9. **Jobs survive restarts (clarification 1):** on the disposable cluster:
+   - Stop the server between capture and grading, and in the middle of a job.
+   - On restart, every job finishes with exactly one grade, and no Results page has to be opened.
+   - Two workers running at once never grade the same job.
+10. **Memory under load (clarification 3):**
+    - 50 drafts complete within 10 seconds. All are graded, backend memory stays under 75% of the Render limit, and no completion request fails.
+    - A grader forced past its memory cap is killed, and the job retries.
+11. **Rollback never regrades (clarification 2):**
+    - With the flag off, post-activation drafts show their stored grade or "being prepared", and the browser grades nothing.
+    - With the server unreachable, nothing is graded either.
+    - The test also confirms the browser code has no path that grades a post-activation draft.
+12. **Weekly pipeline (clarification 4):**
+    - The workflow rebuilds the evaluator file and runs the golden test.
+    - A forced test failure publishes no file.
+    - The repository check rejects an edit to, or deletion of, an existing bundle file.
+    - A job captured before a weekly update is graded with the earlier file.
 
 ## 10. Order of work and approvals
 
 | Step | What | Needs |
 |---|---|---|
 | 1 | Approve this design (decisions D1–D5 below) | Owner |
-| 2 | Build locally:<br>- evaluator file and team-needs table<br>- migration<br>- background grading<br>- frontend labels<br>- all tests | Implementation authorization |
+| 2 | Build locally:<br>- evaluator file and team-needs table<br>- migration<br>- durable grading worker and job queue<br>- frontend labels<br>- all tests | Implementation authorization |
 | 3 | Render probe; choose A or B | Owner authorization for the probe |
 | 4 | Rehearse the migration and concurrency on a disposable PostgreSQL cluster | None beyond step 2 (local only) |
 | 5 | Backend deploy plus migration, then frontend deploy, with persistence still off | Owner authorization per production step |
 | 6 | Activation: the owner step writes the `evaluation_activations` row | Owner |
 | 7 | Model 2.3 release: new drafts graded with 2.3; opt-in 2.3 grade for older drafts | Separate authorization |
 
-**Rollback:** setting the server flag `EVALUATION_SERVER_GRADING=off` returns Results to today's browser behaviour. Stored grades are kept, and nothing is deleted.
+**Rollback:** setting the server flag `EVALUATION_SERVER_GRADING=off` pauses grading. Jobs keep queueing, stored grades keep showing, and no draft is ever regraded in the browser (§8.1). After activation, the frontend is fixed forward, never rolled back to a pre-V25.7 version.
 
-## 11. Decisions for the owner
+## 11. Owner decisions (recorded 2026-12-18)
 
-- **D1: Grader runtime.** Option A (Node, preferred) or B (embedded V8), chosen after the probe. Also how to run the probe: Render Shell, or a temporary owner-only diagnostic route.
-- **D2: Shared links.** Show the verified grade only (recommended), or also show unverified browser grades with the "not verified" label.
-- **D3: Which model V25.7 activates with.**
-  - Model 2.2, as planned. This keeps the golden-comparison criterion and leaves 2.3 for the next release (recommended).
-  - Or activate with model 2.3 directly for post-activation drafts. Members see better grades sooner, but the golden test then covers 2.3 only.
-- **D4: Retention.** Grade inputs are kept as long as the draft exists, as proposed. Alternatively, set a fixed limit such as 3 years.
-- **D5: Completion-time budget.** 150 ms added at the 95th percentile, as proposed, or another figure.
+| Decision | Owner's choice |
+|---|---|
+| D1: Grader runtime | Node.js (option A), pending the Render probe. Option B only if the probe shows Node can't run there. How the probe runs is still to be chosen. |
+| D2: Grades on shared links | Verified LBHT grades only |
+| D3: First model | Model 2.2, followed by model 2.3 in its own release |
+| D4: Retention | Grading inputs kept as long as the draft exists |
+| D5: Completion-time budget | 150 ms added at the 95th percentile |
+
+**Owner clarifications (answered in this revision):**
+- Jobs survive restarts and deployments without members reopening Results (§5.2).
+- Rollback never regrades a verified draft in the browser (§8.1).
+- Server memory is protected when many drafts complete at once (§5.4).
+- Weekly updates are automatic and never touch historical grades (§3.1).
+
+**Still open:** how the Render probe runs (Render Shell, or a temporary owner-only diagnostic route), and implementation authorization (§10 step 2).
