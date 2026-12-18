@@ -1,4 +1,5 @@
 import productionSnapshot from "../../footballIntelligence/prospectCatalog/generated/P27ProductionIntelligenceSnapshot.json" with { type: "json" };
+import { buildProspectFactSnapshot } from "../../../engines/prospectIntelligence/ProspectFactSnapshot.js";
 import evaluationSnapshot from "../../footballIntelligence/prospectCatalog/generated/P27EvaluationIntelligenceSnapshot.json" with { type: "json" };
 import operationalSnapshot from "../../footballIntelligence/prospectCatalog/generated/P27OperationalResearchSnapshot.json" with { type: "json" };
 import factualSnapshot from "../../footballIntelligence/prospectCatalog/generated/P34ProspectFactualIntelligenceSnapshot.json" with { type: "json" };
@@ -210,6 +211,11 @@ const factual = factualMatches.length === 1
   const team = teamContext ? { name: teamContext.name || teamContext.identity?.name || null, offense: teamContext.identity?.offensiveScheme || null, defense: teamContext.identity?.defensiveScheme || null, needs: teamContext.needs?.sorted || teamContext.needs || [] } : null;
   const schemeFit = synthesizeSchemeFit({ position, report: synthesis, careerRecord, measurements, projectedRole: synthesis?.projection || null, team });
   const lbhtEvaluation = evaluateProspectEvidence({ displayName, report: synthesis, schemeFit: schemeFit.available ? schemeFit : null, careerRecord, market });
+  // Prospects without enough scouting evidence get a plain-language snapshot from the facts held.
+  const factSnapshot = lbhtEvaluation?.available ? null : buildProspectFactSnapshot({
+    displayName, position, school: resolved?.identity?.program?.displayName || player?.school || player?.college || null,
+    classYear: factual?.biography?.classYear || null, measurements, production, careerRecord, market,
+  });
   const needRank = position ? needPositions.indexOf(String(position).toUpperCase()) : -1;
   return {
     contract: UNIFIED_PROSPECT_INTELLIGENCE_CONTRACT, contractVersion: UNIFIED_PROSPECT_INTELLIGENCE_VERSION,
@@ -223,6 +229,7 @@ const factual = factualMatches.length === 1
     teamFit: { needAlignment: needRank >= 0 ? (needRank === 0 ? "Primary roster need" : "Identified roster need") : "Not identified as a current priority need", schemeFit, roleAndScheme: mergeProspectEvidence(sports?.intelligence?.schemeFit?.value?.data, sports?.schemeFit?.value?.data, sports?.schemeFit, evaluation?.schemeFit) || {}, team: { name: teamContext?.name || teamContext?.identity?.name || null, offense: teamContext?.identity?.offensiveScheme || null, defense: teamContext?.identity?.defensiveScheme || null, philosophy: teamContext?.identity?.teamBuildingStyle || null }, recommendation: recommendation || null, numericalEvaluationAuthorized: Boolean(recommendation && Number.isFinite(recommendation.decisionScore)) },
     // Qualitative LBHT evidence synthesis; numerical grade authorization is unchanged.
     lbhtEvaluation,
+    factSnapshot: factSnapshot?.available ? factSnapshot : null,
     evaluation: { overallGrade: evaluation?.overallGradeAuthorized === true && finiteScore(evaluation.overallGrade) ? Number(evaluation.overallGrade) : null, overallGradeAuthorized: evaluation?.overallGradeAuthorized === true && finiteScore(evaluation.overallGrade), authorizedTraits: Object.keys(authorizedTraits), qualifiedTraitEvidence, decisionEligible: evaluation?.overallGradeAuthorized === true && finiteScore(evaluation.overallGrade), limitations: qualitative.limitations || [] },
     // BETA-06G-R1: official-bio career record (games, starts, earned honors), cited.
     careerRecord,

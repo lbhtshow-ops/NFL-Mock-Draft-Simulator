@@ -790,3 +790,6 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
   line-height: 1.3;
   white-space: normal;
 }
+
+/* Prospect Snapshot (facts-only report for prospects without scouting evidence) */
+.p29-prospect-snapshot .p29-snapshot-note { margin: 10px 0 0; font-size: .78rem; line-height: 1.4; opacity: .72; }

@@ -416,6 +416,7 @@ export default function DraftProspectIntelligenceWorkspace({ player, intelligenc
       scheme: unified.teamFit?.roleAndScheme || {},
       schemeFit: unified.teamFit?.schemeFit || null,
       lbhtEvaluation: unified.lbhtEvaluation?.available ? unified.lbhtEvaluation : null,
+      factSnapshot: unified.factSnapshot || null,
       teamFit: unified.teamFit,
       supportingScouting: {
         strengths: mergeScoutingText(
@@ -509,7 +510,7 @@ export default function DraftProspectIntelligenceWorkspace({ player, intelligenc
         </section>
       ) : null}
 
-      {lbht ? lbhtSection : null}
+      {lbhtSection}
 
       {!lbht && overviewSummary ? (
         <section className="p29-dossier-section">
@@ -614,6 +615,11 @@ export default function DraftProspectIntelligenceWorkspace({ player, intelligenc
     {asArray(lbht.concerns).length ? <><h4>Primary development areas</h4><Bullets items={lbht.concerns} /></> : null}
     {asArray(lbht.draftConsiderations).length ? <><h4>Draft considerations</h4><Bullets items={lbht.draftConsiderations} /></> : null}
     <button type="button" className="p29-report-link" onClick={() => setActiveTab("scouting")}>View full scouting report</button>
+  </section> : model.factSnapshot ? <section className="p29-dossier-section p29-lbht-evaluation p29-prospect-snapshot">
+    <h3>Prospect Snapshot</h3>
+    <p className="p29-scouting-copy">{model.factSnapshot.bottomLine}</p>
+    <Bullets items={model.factSnapshot.facts} />
+    <p className="p29-snapshot-note">{model.factSnapshot.disclosure}</p>
   </section> : null;
   // Attribution, method and evaluation limits live in one expandable references section.
   const methodNotes = [model.scouting?.basis?.note, lbht?.disclosure, model.schemeFit?.available ? "Scheme and team fit are based on the scouting traits in this report, not on film study of this team's scheme." : null].filter(Boolean);
