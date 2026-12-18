@@ -58,15 +58,6 @@ export const G2C_1C3_SOURCES = Object.freeze({
     acquiredAt: "2026-09-15",
     evidenceType: "REPUTABLE_SCOUTING_OR_ANALYSIS",
   }),
-  SEATON_SCOUTINGGRADE: Object.freeze({
-    sourceRef: "web:2026-09-10:scoutinggrade:jordan-seaton",
-    title: "Jordan Seaton Scouting Report & Draft Projection | 2027 OT",
-    publisher: "Scouting Grade",
-    url: "https://scoutinggrade.com/2027/players/jordan-seaton",
-    publishedAt: "2026-09-10",
-    acquiredAt: "2026-09-15",
-    evidenceType: "CHARTING_OR_FILM_OBSERVATION_WITH_METHOD",
-  }),
   SIMMONS_LWOS: Object.freeze({
     sourceRef: "web:2026-06-05:lastwordonsports:colin-simmons-early-scouting-report",
     title: "Colin Simmons Early Scouting Report",
@@ -115,10 +106,8 @@ export const G2C_1C3_EVIDENCE = Object.freeze([
   E("DJ Lagway","MOVEMENT_BOOT_PROFILE","DJ_SPARK","Scouting report identifies broken-structure creation, pocket escape and movement-pocket usage as part of his functional profile.","2024-2025 film synthesis",0.74,"Direct movement-profile scouting observation."),
   E("DJ Lagway","FIELD_AREA_THROWING_PROFILE","DJ_SPARK","Scouting report emphasizes arm strength and vertical/outside-structure downfield attack.","2024-2025 film synthesis",0.70,"Useful field-area evidence but not a complete field-area chart.","PARTIALLY_SUPPORTED"),
 
-  E("Jordan Seaton","PASS_SET_PROFILE","SEATON_SCOUTINGGRADE","Charted/scouting report describes controlled pass sets, range to protect the edge, recovery ability, and pass-blocking efficiency.","2025 charted sample",0.84,"Direct pass-set and pass-protection evidence."),
   E("Jordan Seaton","ANCHOR_POWER_PROTECTION_ROLE","SEATON_YAHOO","Scouting report describes an excellent anchor against bull rushes plus strong hands/grip, with some hand-placement inconsistency.","2024-2025 film synthesis",0.78,"Direct anchor/power-protection observation."),
   E("Jordan Seaton","SPACE_MOVEMENT_ROLE","SEATON_YAHOO","Scouting report describes elite movement in space and smooth climbing to the second level.","2024-2025 film synthesis",0.78,"Direct space-movement observation."),
-  E("Jordan Seaton","PROTECTION_ALIGNMENT_VERSATILITY","SEATON_SCOUTINGGRADE","Current evidence supports a true tackle/left-tackle runway but does not establish guard/right-tackle versatility.","2025 charted sample",0.72,"Supports tackle alignment while leaving broader versatility unresolved.","PARTIALLY_SUPPORTED"),
 
   E("Colin Simmons","ALIGNMENT_PROFILE","SIMMONS_LWOS","Film review reports predominant edge alignment plus Joker usage in the A/B gap.","2025 film sample",0.84,"Direct multi-alignment observation."),
   E("Colin Simmons","PASS_RUSH_ROLE","SIMMONS_LWOS","Film review describes edge rushing, inside counter, speed rush, speed-to-power attempts and pass-rush sequencing.","2025 film sample",0.84,"Direct pass-rush role observation."),

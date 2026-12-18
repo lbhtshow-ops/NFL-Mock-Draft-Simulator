@@ -86,15 +86,6 @@ export const P27_FIEE_SOURCES = freeze([
     sourceType: "PUBLIC_SCOUTING_REPORT",
     independenceGroup: "VIKINGS_WIRE",
   }),
-  source({
-    sourceRef: "source:p27fiee:dante:scouting-grade",
-    publisher: "Scouting Grade",
-    title: "Dante Moore Scouting Report | 2027 NFL Draft QB Rankings",
-    url: "https://scoutinggrade.com/2027/players/dante-moore",
-    publishedDate: "2026-06-01",
-    sourceType: "PUBLIC_SCOUTING_REPORT",
-    independenceGroup: "SCOUTING_GRADE",
-  }),
 ]);
 
 export const P27_FIEE_EVIDENCE_ARTIFACTS = freeze([
@@ -110,7 +101,6 @@ export const P27_FIEE_EVIDENCE_ARTIFACTS = freeze([
   evidence({evidenceId:"evidence:p27fiee:dante:accuracy:athlon",subjectRef:DANTE,sourceRef:"source:p27fiee:dante:athlon",trait:"accuracy",summary:"Report describes high-level ball placement, touch and accuracy from the pocket and on challenging throws.",polarity:"POSITIVE",strength:.72,confidence:.84,independenceGroup:"ATHLON_SPORTS"}),
   evidence({evidenceId:"evidence:p27fiee:dante:accuracy:vikings",subjectRef:DANTE,sourceRef:"source:p27fiee:dante:vikings-wire",trait:"accuracy",summary:"Report identifies accuracy to every level as a defining strength.",polarity:"POSITIVE",strength:.70,confidence:.82,independenceGroup:"VIKINGS_WIRE"}),
   evidence({evidenceId:"evidence:p27fiee:dante:decision:athlon",subjectRef:DANTE,sourceRef:"source:p27fiee:dante:athlon",trait:"decisionMaking",summary:"Report describes sound reads and avoidance of turnover-worthy decisions while noting some pressure-related disruption.",polarity:"POSITIVE",strength:.56,confidence:.80,independenceGroup:"ATHLON_SPORTS"}),
-  evidence({evidenceId:"evidence:p27fiee:dante:decision:scoutinggrade",subjectRef:DANTE,sourceRef:"source:p27fiee:dante:scouting-grade",trait:"decisionMaking",summary:"Charted profile reports a low turnover-worthy-play rate while flagging pressure response as a remaining review area.",polarity:"POSITIVE",strength:.50,confidence:.78,independenceGroup:"SCOUTING_GRADE"}),
   evidence({evidenceId:"evidence:p27fiee:dante:processing:athlon",subjectRef:DANTE,sourceRef:"source:p27fiee:dante:athlon",trait:"processing",summary:"Report describes recognition of defensive changes, composed post-snap reactions and sound progression work.",polarity:"POSITIVE",strength:.62,confidence:.82,independenceGroup:"ATHLON_SPORTS"}),
   evidence({evidenceId:"evidence:p27fiee:dante:processing:vikings",subjectRef:DANTE,sourceRef:"source:p27fiee:dante:vikings-wire",trait:"processing",summary:"Report highlights anticipation, passer vision and pocket composure as strengths.",polarity:"POSITIVE",strength:.58,confidence:.80,independenceGroup:"VIKINGS_WIRE"}),
   evidence({evidenceId:"evidence:p27fiee:dante:arm:athlon",subjectRef:DANTE,sourceRef:"source:p27fiee:dante:athlon",trait:"armStrength",summary:"Report considers Moore's arm strength NFL-adequate but below the elite physical tier.",polarity:"POSITIVE",strength:.38,confidence:.78,independenceGroup:"ATHLON_SPORTS"}),
