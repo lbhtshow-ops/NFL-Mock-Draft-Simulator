@@ -212,7 +212,7 @@ export function resolveSportsProspectIntelligence(player) {
   return result;
 }
 
-export function resolveSportsTeamIntelligence(team) {
+export function resolveSportsTeamIntelligence(team, { publicNeeds = true } = {}) {
   const abbreviation = teamAbbreviation(team);
   const governed = abbreviation ? resolveFootballIntelligence(abbreviation) : null;
   const teamContext = abbreviation ? getTeamContext(abbreviation) : null;
@@ -236,7 +236,7 @@ export function resolveSportsTeamIntelligence(team) {
 
   const rows = POSITION_ORDER.map((position) => {
     // Public team needs (starters, injuries, age, rookie contracts, production) are the newest evidence.
-    const publicNeed = getPublicTeamNeed(position, abbreviation);
+    const publicNeed = publicNeeds ? getPublicTeamNeed(position, abbreviation) : null;
     if (publicNeed) {
       return {
         position,
