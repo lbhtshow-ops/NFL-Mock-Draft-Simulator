@@ -1,0 +1,1671 @@
+{
+ "contract": "LBHT_GRADING_TEAM_NEEDS",
+ "model": "LBHT-DRAFT-EVALUATION-2.2.0",
+ "teamCount": 32,
+ "nameToCode": {
+  "49ers": "SF",
+  "Bears": "CHI",
+  "Bengals": "CIN",
+  "Bills": "BUF",
+  "Broncos": "DEN",
+  "Browns": "CLE",
+  "Buccaneers": "TB",
+  "Cardinals": "ARI",
+  "Chargers": "LAC",
+  "Chiefs": "KC",
+  "Colts": "IND",
+  "Commanders": "WAS",
+  "Cowboys": "DAL",
+  "Dolphins": "MIA",
+  "Eagles": "PHI",
+  "Falcons": "ATL",
+  "Giants": "NYG",
+  "Jaguars": "JAX",
+  "Jets": "NYJ",
+  "Lions": "DET",
+  "Packers": "GB",
+  "Panthers": "CAR",
+  "Patriots": "NE",
+  "Raiders": "LV",
+  "Rams": "LAR",
+  "Ravens": "BAL",
+  "Saints": "NO",
+  "Seahawks": "SEA",
+  "Steelers": "PIT",
+  "Texans": "HOU",
+  "Titans": "TEN",
+  "Vikings": "MIN"
+ },
+ "teams": {
+  "SF": {
+   "code": "SF",
+   "rows": [
+    {
+     "position": "OT",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "DT",
+     "score": 82,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 76,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "IOL",
+     "score": 70,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "CHI": {
+   "code": "CHI",
+   "rows": [
+    {
+     "position": "DT",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "EDGE",
+     "score": 82,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "IOL",
+     "score": 76,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "S",
+     "score": 68,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    }
+   ]
+  },
+  "CIN": {
+   "code": "CIN",
+   "rows": [
+    {
+     "position": "DT",
+     "score": 91,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "EDGE",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 80,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "BUF": {
+   "code": "BUF",
+   "rows": [
+    {
+     "position": "CB",
+     "score": 84,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 78,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "S",
+     "score": 72,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "DEN": {
+   "code": "DEN",
+   "rows": [
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 70,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "CLE": {
+   "code": "CLE",
+   "rows": [
+    {
+     "position": "OT",
+     "score": 85,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 72,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "LB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "TB": {
+   "code": "TB",
+   "rows": [
+    {
+     "position": "EDGE",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 74,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "IOL",
+     "score": 68,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    }
+   ]
+  },
+  "ARI": {
+   "code": "ARI",
+   "rows": [
+    {
+     "position": "OT",
+     "score": 96,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "EDGE",
+     "score": 91,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "CB",
+     "score": 82,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "LAC": {
+   "code": "LAC",
+   "rows": [
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 76,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 70,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "KC": {
+   "code": "KC",
+   "rows": [
+    {
+     "position": "OT",
+     "score": 84,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 72,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "CB",
+     "score": 66,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "IND": {
+   "code": "IND",
+   "rows": [
+    {
+     "position": "QB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 78,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "S",
+     "score": 72,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "WAS": {
+   "code": "WAS",
+   "rows": [
+    {
+     "position": "EDGE",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "OT",
+     "score": 80,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 74,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "DAL": {
+   "code": "DAL",
+   "rows": [
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 77,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "CB",
+     "score": 72,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "MIA": {
+   "code": "MIA",
+   "rows": [
+    {
+     "position": "IOL",
+     "score": 88,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "DT",
+     "score": 82,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "S",
+     "score": 76,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "OT",
+     "score": 70,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "PHI": {
+   "code": "PHI",
+   "rows": [
+    {
+     "position": "EDGE",
+     "score": 82,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 78,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "IOL",
+     "score": 72,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "ATL": {
+   "code": "ATL",
+   "rows": [
+    {
+     "position": "EDGE",
+     "score": 95,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "CB",
+     "score": 83,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "NYG": {
+   "code": "NYG",
+   "rows": [
+    {
+     "position": "CB",
+     "score": 84,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "IOL",
+     "score": 76,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "JAX": {
+   "code": "JAX",
+   "rows": [
+    {
+     "position": "CB",
+     "score": 88,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "DT",
+     "score": 84,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "IOL",
+     "score": 78,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "NYJ": {
+   "code": "NYJ",
+   "rows": [
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "S",
+     "score": 76,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "IOL",
+     "score": 70,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "DET": {
+   "code": "DET",
+   "rows": [
+    {
+     "position": "EDGE",
+     "score": 84,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 78,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "IOL",
+     "score": 72,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "GB": {
+   "code": "GB",
+   "rows": [
+    {
+     "position": "CB",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "EDGE",
+     "score": 80,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "IOL",
+     "score": 68,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "CAR": {
+   "code": "CAR",
+   "rows": [
+    {
+     "position": "EDGE",
+     "score": 94,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "CB",
+     "score": 82,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 75,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "NE": {
+   "code": "NE",
+   "rows": [
+    {
+     "position": "OT",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "EDGE",
+     "score": 78,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 70,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "LV": {
+   "code": "LV",
+   "rows": [
+    {
+     "position": "CB",
+     "score": 84,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "IOL",
+     "score": 70,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    }
+   ]
+  },
+  "LAR": {
+   "code": "LAR",
+   "rows": [
+    {
+     "position": "OT",
+     "score": 82,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "CB",
+     "score": 78,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "LB",
+     "score": 72,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 68,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    }
+   ]
+  },
+  "BAL": {
+   "code": "BAL",
+   "rows": [
+    {
+     "position": "IOL",
+     "score": 100,
+     "source": "MAINTAINED_TEAM_CONTEXT",
+     "reason": "Highest-priority need entering the draft context."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "EDGE",
+     "score": 80,
+     "source": "MAINTAINED_TEAM_CONTEXT",
+     "reason": "Ravens identity values pressure players and defensive depth."
+    },
+    {
+     "position": "DT",
+     "score": 80,
+     "source": "MAINTAINED_TEAM_CONTEXT",
+     "reason": "Rotational depth and future replacement planning matter."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "CB",
+     "score": 70,
+     "source": "MAINTAINED_TEAM_CONTEXT",
+     "reason": "Depth and matchup flexibility remain important."
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "OT",
+     "score": 53,
+     "source": "MAINTAINED_TEAM_CONTEXT",
+     "reason": "Long-term premium position planning."
+    },
+    {
+     "position": "S",
+     "score": 30,
+     "source": "MAINTAINED_TEAM_CONTEXT",
+     "reason": "Depth planning behind current strength."
+    }
+   ]
+  },
+  "NO": {
+   "code": "NO",
+   "rows": [
+    {
+     "position": "OT",
+     "score": 84,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 78,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    }
+   ]
+  },
+  "SEA": {
+   "code": "SEA",
+   "rows": [
+    {
+     "position": "IOL",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "EDGE",
+     "score": 74,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "PIT": {
+   "code": "PIT",
+   "rows": [
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 78,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "CB",
+     "score": 72,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "QB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  },
+  "HOU": {
+   "code": "HOU",
+   "rows": [
+    {
+     "position": "IOL",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 80,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "QB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "S",
+     "score": 68,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    }
+   ]
+  },
+  "TEN": {
+   "code": "TEN",
+   "rows": [
+    {
+     "position": "OT",
+     "score": 88,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "EDGE",
+     "score": 84,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "QB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "S",
+     "score": 70,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    }
+   ]
+  },
+  "MIN": {
+   "code": "MIN",
+   "rows": [
+    {
+     "position": "CB",
+     "score": 86,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "WR",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "TE",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "DT",
+     "score": 80,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "LB",
+     "score": 80,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "IOL",
+     "score": 74,
+     "source": "TRANSITIONAL_TEAM_CONTEXT",
+     "reason": null
+    },
+    {
+     "position": "RB",
+     "score": 70,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    },
+    {
+     "position": "QB",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
+    }
+   ]
+  }
+ }
+}
