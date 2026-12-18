@@ -92,7 +92,8 @@ const featureAdded = FEATURE_LINES.filter((line) => clockDiff.some((l) => l[0] =
 check("Trade flash and vibration are added once, with only their approved lines", featureAdded === 0 || featureAdded === FEATURE_LINES.length);
 const featureSrc = [FLASH_FILE, CUES_FILE, VIBRATION_FILE, REPLAY_FILE].map((f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "")).join("\n");
 check("Trade flash, cues and replay are display only (no API calls, storage or draft actions)", !/lbhtApi|fetch\(|axios|localStorage|sessionStorage|onSelectPlayer|setPicks|onTrade|onNewDraft|onShare|onExport/.test(featureSrc));
-const recapDiff = git("diff", "-w", BASE, "--", RECAP_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l)).map((l) => l[0] + l.slice(1).trim());
+// Scoped to the redesign's own commits (BASE..REDESIGN_TIP). The owner authorized a separate Results cleanup on 2026-12-18.
+const recapDiff = git("diff", "-w", BASE, REDESIGN_TIP, "--", RECAP_FILE).split("\n").filter((l) => /^[+-][^+-]/.test(l)).map((l) => l[0] + l.slice(1).trim());
 const recapMinus = recapDiff.filter((l) => l[0] === "-").map((l) => l.slice(1));
 const recapPlus = recapDiff.filter((l) => l[0] === "+").map((l) => l.slice(1)).filter((l) => l !== 'import P28DraftReplay from "./P28DraftReplay.jsx";').map((l) => l.replace("<P28DraftReplay picks={picks} />", ""));
 check("Results change is only the Replay Draft button", recapDiff.length === 0 || (recapDiff.length === 3 && recapMinus.length === 1 && recapPlus.length === 1 && recapMinus[0] === recapPlus[0]), recapDiff.join(" | ").slice(0, 300));

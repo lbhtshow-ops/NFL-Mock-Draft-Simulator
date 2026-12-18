@@ -793,3 +793,20 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
 
 /* Prospect Snapshot (facts-only report for prospects without scouting evidence) */
 .p29-prospect-snapshot .p29-snapshot-note { margin: 10px 0 0; font-size: .78rem; line-height: 1.4; opacity: .72; }
+
+/* Draft Results cleanup (2026-12-18): presentation only; grades and wording unchanged. */
+.p28-recap-grade .p28-recap-grade__summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 18px 0 6px; text-align: left; }
+.p28-recap-grade .p28-recap-grade__summary > div { padding: 12px 14px; border: 1px solid rgba(153, 184, 216, .16); border-radius: 10px; background: rgba(9, 20, 33, .55); text-align: left; }
+.p28-recap-grade .p28-recap-grade__summary dt { margin: 0 0 4px; font-size: .72rem; letter-spacing: .1em; color: #f5b544; text-align: left; }
+.p28-recap-grade .p28-recap-grade__summary dd { margin: 0; font-size: .95rem; line-height: 1.4; color: #eef4fa; text-align: left; }
+.p28-recap-grade .p28-recap-trades__count strong { font-size: 1.35rem; }
+.p28-recap-grade .p28-recap-method { margin-top: 8px; }
+.p28-recap-board > header > div { display: grid; gap: 4px; }
+.p28-recap-board .p28-recap-board__facts { margin: 0; color: #a7b6c7; font-size: .85rem; letter-spacing: .02em; }
+.p28-recap-class > header { align-items: flex-start; }
+.p28-recap-class > header > strong { white-space: nowrap; }
+.p28-recap-class > .p28-recap-coverage { margin: 0 0 14px; }
+.p28-recap-footer { justify-content: space-between; }
+@media (max-width: 720px) {
+  .p28-recap-grade .p28-recap-grade__summary { grid-template-columns: 1fr; }
+}

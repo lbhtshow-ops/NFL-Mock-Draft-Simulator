@@ -292,7 +292,7 @@ function GradeCard({ evaluation, tradeSummary }) {
         {evaluation.keyNeed ? <div><dt>Biggest Need Filled</dt><dd>{evaluation.keyNeed.pick.player.position} — {evaluation.keyNeed.pick.player.name}</dd></div> : null}
         {evaluation.strategy ? <div><dt>Draft Strategy</dt><dd>{evaluation.strategy}</dd></div> : null}
         {/* Only this team's own trades; league-wide ownership changes are reported separately. */}
-        {tradeSummary ? <TradeSummary summary={tradeSummary} assessment={tradeAssessment(evaluation.categories?.trades, tradeSummary.count === null ? "shared" : "member")} /> : <div><dt>Your Trades</dt><dd>{tradeAssessment(evaluation.categories?.trades).lines.join(" ")}</dd></div>}
+        {tradeSummary?.count === 0 && tradeAssessment(evaluation.categories?.trades, "member").state === "none" ? null : tradeSummary ? <TradeSummary summary={tradeSummary} assessment={tradeAssessment(evaluation.categories?.trades, tradeSummary.count === null ? "shared" : "member")} /> : <div><dt>Your Trades</dt><dd>{tradeAssessment(evaluation.categories?.trades).lines.join(" ")}</dd></div>}
         {(evaluation.reaches || []).length > 0 ? <div><dt>Potential Reaches</dt><dd>{evaluation.reaches.map((item) => `${item.pick.player.name} at No. ${number(item.pick)}`).join(", ")}</dd></div> : null}
       </dl>
       <GradeExplanation evaluation={evaluation} />
@@ -339,7 +339,6 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
     const haystack = `${pick.player?.name || ""} ${pick.player?.position || ""} ${pick.player?.college || ""} ${pick.team?.name || ""}`.toLowerCase();
     return haystack.includes(query.trim().toLowerCase());
   }), [picks, query, roundFilter, teamFilter]);
-  const positions = useMemo(() => Object.entries(teamPicks.reduce((map, pick) => ({ ...map, [pick.player?.position || "Other"]: (map[pick.player?.position || "Other"] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1]), [teamPicks]);
   const tradeCount = picks.filter((pick) => pick.original_team?.id && pick.original_team.id !== pick.team?.id).length;
   const primaryEvaluation = evaluations.find((item) => item.team?.id === primaryTeam?.id) || evaluations[0] || null;
   const controlledIds = useMemo(() => new Set(controlledTeams.map((item) => item.team?.id).filter((id) => id !== undefined && id !== null)), [controlledTeams]);
@@ -358,20 +357,15 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
 
     {evaluations.map((evaluation) => <GradeCard key={evaluation.team?.id || evaluation.team?.name} evaluation={evaluation} tradeSummary={evaluation.team?.id != null ? summarizeTeamTrades({ transactions, teamId: evaluation.team.id, draftYear: draft?.year, picks, historyAvailable: tradeHistoryAvailable }) : null} />)}
 
-    <section className="p28-recap-metrics" aria-label="Draft summary">
-      <article><span>Total selections</span><strong>{picks.length}</strong><small>{(() => { const count = new Set(picks.map((pick) => pick.team?.id).filter(Boolean)).size; return `${count} team${count === 1 ? "" : "s"} represented`; })()}</small></article>
-      <article><span>Your selections</span><strong>{teamPicks.length}</strong><small>{controlledTeams.length || 0} controlled team{controlledTeams.length === 1 ? "" : "s"}</small></article>
-      <article><span>Position mix</span><strong>{positions.length}</strong><small>{positions.slice(0, 3).map(([position, count]) => `${position} ${count}`).join(" · ") || "No controlled selections"}</small></article>
-      <article><span>League-wide pick trades</span><strong>{tradeCount}</strong><small>{tradeCount ? "Picks that changed teams across the league" : "No picks changed teams"}</small></article>
-    </section>
 
     {primaryTeam && <section className="p28-recap-class" data-tour="recap-class">
-      <header><div><span>Your draft class</span><h2>{primaryTeam.name} Draft Class</h2><p>{primaryEvaluation?.version === LEGACY_V1_VERSION ? "This draft was graded with LBHT's original model, which graded each pick on draft value, team need and roster building." : primaryEvaluation?.version && primaryEvaluation.version !== DRAFT_EVALUATION_VERSION ? `This draft was graded with ${gradeModelLabel(primaryEvaluation.version)}, an earlier version of LBHT's draft grading, and keeps its original method. See How this grade works.` : primaryEvaluation && !primaryEvaluation.version ? "The grading model for this draft wasn't recorded, so its method isn't described here. See How this grade works." : "Each pick is graded on draft value, team need and positional value, plus LBHT scouting on talent and fit wherever a complete scouting evaluation exists. Missing scouting is never guessed."}</p>{(() => {
+      <header><div><span>Your draft class</span><h2>{primaryTeam.name} Draft Class</h2><p>{primaryEvaluation?.version === LEGACY_V1_VERSION ? "This draft was graded with LBHT's original model, which graded each pick on draft value, team need and roster building." : primaryEvaluation?.version && primaryEvaluation.version !== DRAFT_EVALUATION_VERSION ? `This draft was graded with ${gradeModelLabel(primaryEvaluation.version)}, an earlier version of LBHT's draft grading, and keeps its original method. See How this grade works.` : primaryEvaluation && !primaryEvaluation.version ? "The grading model for this draft wasn't recorded, so its method isn't described here. See How this grade works." : "Each pick is graded on draft value, team need and positional value, plus LBHT scouting on talent and fit wherever a complete scouting evaluation exists. Missing scouting is never guessed."}</p></div><strong>{teamPicks.length} pick{teamPicks.length === 1 ? "" : "s"}</strong></header>
+      {(() => {
         // Only grades that carry factor detail (2.x); original-model (V1) grades never used scouting reports.
         const graded = (primaryEvaluation?.selections || []).filter((item) => item.factors);
         const scouted = graded.filter((item) => item.factors?.talent?.available).length;
         return graded.length && scouted < graded.length ? <p className="p28-recap-coverage"><strong>Scouting Coverage:</strong> {SCOUTING_COVERAGE_TEXT} {scouted ? `Complete LBHT scouting evaluations cover ${scouted} of your ${graded.length} picks.` : `None of your ${graded.length} pick${graded.length === 1 ? " has" : "s have"} a complete LBHT scouting evaluation yet.`}</p> : null;
-      })()}</div><strong>{teamPicks.length} pick{teamPicks.length === 1 ? "" : "s"}</strong></header>
+      })()}
       <div className="p28-recap-class__grid">{teamPicks.length ? teamPicks.map((pick) => {
         const ownership = draftCapitalOwnership(pick, primaryTeam?.id, (id) => String(pick.original_team?.id) === String(id) ? pick.original_team?.name : picks.find((item) => String(item.team?.id) === String(id))?.team?.name || null);
         const pickEvaluation = primaryEvaluation?.selections.find((item) => item.pick.id === pick.id);
@@ -387,7 +381,7 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
     </section>}
 
     <section className="p28-recap-board" data-tour="recap-results">
-      <header><div><h2>Full Draft Results</h2></div><details className="p28-recap-export-menu"><summary>Export Results</summary><div><button onClick={onExportCSV}>Download CSV</button><button onClick={onExportJSON}>Download JSON</button></div></details></header>
+      <header><div><h2>Full Draft Results</h2><p className="p28-recap-board__facts" aria-label="Draft summary">{(() => { const teamCount = new Set(picks.map((pick) => pick.team?.id).filter(Boolean)).size; return [`${picks.length} selection${picks.length === 1 ? "" : "s"}`, `${teamCount} team${teamCount === 1 ? "" : "s"}`, tradeCount ? `${tradeCount} pick${tradeCount === 1 ? "" : "s"} changed teams` : "No picks changed teams"].join(" · "); })()}</p></div><details className="p28-recap-export-menu"><summary>Export Results</summary><div><button onClick={onExportCSV}>Download CSV</button><button onClick={onExportJSON}>Download JSON</button></div></details></header>
       <div className="p28-recap-filters"><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search player, team, school or position" aria-label="Search draft results" /><select value={roundFilter} onChange={(event) => setRoundFilter(event.target.value)} aria-label="Filter by round"><option value="all">All rounds</option>{[1,2,3,4,5,6,7].map((value) => <option key={value} value={value}>Round {value}</option>)}</select><select value={teamFilter} onChange={(event) => setTeamFilter(event.target.value)} aria-label="Filter by team"><option value="all">All teams</option>{[...new Map(picks.map((pick) => [pick.team?.id, pick.team])).values()].filter(Boolean).sort((a,b) => a.name.localeCompare(b.name)).map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}</select></div>
       <div className="p28-recap-table" role="table" aria-label="Full draft results">
         <div className="p28-recap-table__head" role="row"><span>Pick</span><span>Team</span><span>Prospect</span><span>Pos</span><span>Board</span></div>
@@ -398,7 +392,7 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
       </div>
     </section>
     <div className="p28-share-card-stage"><ShareGraphic format="square" draft={draft} evaluation={primaryEvaluation} /><ShareGraphic format="landscape" draft={draft} evaluation={primaryEvaluation} /></div>
-    <footer className="p28-recap-footer"><Link to="/">Return to simulator</Link><button onClick={onNewDraft}>New Mock Draft</button><span>Independent simulator · Not affiliated with the NFL</span></footer>
+    <footer className="p28-recap-footer"><Link to="/">Return to simulator</Link><span>Independent simulator · Not affiliated with the NFL</span></footer>
     <LBHTTourPrompt open={showTourPrompt} title="Your draft is complete" body="Take a quick tour of your results: your draft grade, your class, the full draft and how to share it." onStart={startResultsTour} onSkip={() => endResultsTour("skipped")} />
     <LBHTGuidedTour open={tourPhase === "tour"} label="Draft Results tour" steps={DRAFT_RESULTS_STEPS} onFinish={() => endResultsTour("completed")} onClose={() => endResultsTour("skipped")} onSkip={() => endResultsTour("skipped")} />
   </main>;
