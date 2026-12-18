@@ -10,7 +10,9 @@ export const LIVE_WIRE_REFRESH_MS = 5 * 60 * 1000;
 const text = (value, maximum = 500) => typeof value === "string" ? value.trim().slice(0, maximum) : "";
 
 export function safeLiveWireUrl(value) {
-  try { const url = new URL(text(value, 2048)); return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password ? url.href : ""; }
+  // A same-origin path ("/api/live-wire", used by local test builds) resolves against the page origin.
+  const base = typeof window !== "undefined" && window.location?.origin && /^\/(?!\/)/.test(String(value || "")) ? window.location.origin : undefined;
+  try { const url = new URL(text(value, 2048), base); return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password ? url.href : ""; }
   catch { return ""; }
 }
 

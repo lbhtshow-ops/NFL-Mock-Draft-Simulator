@@ -1,0 +1,95 @@
+name: FIE Weekly Data Update
+
+# Weekly Football Intelligence Engine refresh, approved by the owner on 2026-12-17:
+#   1. Prospect status: declarations and returns to school found in GDELT news headlines (links only);
+#      returns confirmed by two independent reports are added to prospect-status-updates.json.
+#   2. NFL rosters: team, roster status and reserve type from the nflverse weekly roster file.
+#   3. NFL depth charts: latest nflverse depth-chart snapshot (displayed as depth order).
+# The results arrive as one pull request against the release branch. Nothing reaches the live site
+# until the owner merges the pull request and the release is deployed.
+#
+# GitHub runs schedules only from the repository's default branch, so the schedule starts once this
+# file is on the default branch and the scripts are on the release branch.
+
+on:
+  schedule:
+    - cron: "0 14 * * 3" # Wednesdays 14:00 UTC (after Tuesday roster moves)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days of news to check for prospect status"
+        required: false
+        default: "7"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: fie-weekly-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout release branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/mds-beta09-private-beta
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prospect status (declarations and returns)
+        shell: bash
+        env:
+          DAYS: ${{ inputs.days || '7' }}
+        run: |
+          [[ "$DAYS" =~ ^[0-9]{1,2}$ ]] || { echo "Invalid days: $DAYS"; exit 1; }
+          node scripts/fie/checkProspectStatus.mjs --days "$DAYS" --apply --report "$RUNNER_TEMP/report.md"
+
+      - name: NFL rosters and depth charts
+        shell: bash
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: |
+          rosters=$(node scripts/fie/refreshNFLRosterStatus.mjs)
+          depth=$(node scripts/fie/refreshNFLDepthCharts.mjs)
+          {
+            echo ""
+            echo "## NFL rosters and depth charts"
+            echo ""
+            echo "- Rosters: \`$rosters\`"
+            echo "- Depth charts: \`$depth\`"
+            echo ""
+            echo "Roster and depth data: nflverse (github.com/nflverse/nflverse-data)."
+          } >> "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open a pull request with the week's changes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files="src/data/footballIntelligence/prospectStatus/prospect-status-updates.json src/data/footballIntelligence/nfl/rosters/sources/generatedNFLVerseRosterSource.json src/data/footballIntelligence/nfl/depthCharts/depth-charts.json"
+          if git diff --quiet -- $files; then
+            echo "No data changes this week."; exit 0
+          fi
+          branch="fie/weekly-data-$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add $files
+          git commit -m "fie: weekly data update $(date -u +%Y-%m-%d)"
+          git push origin "$branch"
+          gh pr create --base release/mds-beta09-private-beta --head "$branch" \
+            --title "FIE weekly data update $(date -u +%Y-%m-%d)" \
+            --body-file "$RUNNER_TEMP/report.md"

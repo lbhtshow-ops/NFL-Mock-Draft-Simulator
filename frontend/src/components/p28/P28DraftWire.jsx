@@ -7,9 +7,13 @@ const categoryKey=item=>item?.type==="breaking"?"breaking":item?.advertisement?"
 const categoryClass=item=>`is-category-${String(categoryKey(item)).toLowerCase().replace(/[^a-z0-9]+/g,"-")}`;
 // V25.6.1 (Gate 7 W1): the ticker moves by a measured pixel offset instead of a CSS percentage animation. On iOS
 // Safari the composited translateX(-50%) animation of the very wide doubled track could keep a stale distance after
-// the headlines changed, or fail to draw, leaving the ticker blank. Same direction and speed (one headline set per
-// 80 s), same pause on hover, focus and the Pause button, and no motion with reduced motion (CSS scroll fallback).
+// the headlines changed, or fail to draw, leaving the ticker blank. Same direction and speed (about
+// 10.7 headline characters a second, which is one 12-headline live set per 80 s), same pause on hover, focus and the Pause button, and no motion with reduced motion (CSS scroll fallback).
 const TICKER_SECONDS_PER_SET=80;
+// The 80 s set was tuned on the live feed: 12 headlines, about 855 characters, so about 10.7 characters a second.
+// Timing by characters keeps that same reading speed when the feed's headlines are longer, shorter or fewer.
+const TICKER_CHARACTERS_PER_SECOND=855/TICKER_SECONDS_PER_SET;
+const secondsForSet=track=>{const chars=(track.textContent||"").replace(/\s+/g," ").trim().length/2;return chars>0?Math.max(20,chars/TICKER_CHARACTERS_PER_SECOND):TICKER_SECONDS_PER_SET;};
 function useTickerMotion(trackRef,paused){
   const pausedRef=useRef(paused);
   pausedRef.current=paused;
@@ -17,12 +21,13 @@ function useTickerMotion(trackRef,paused){
     const track=trackRef.current;
     if(!track||typeof window==="undefined"||typeof window.requestAnimationFrame!=="function")return undefined;
     const reduced=typeof window.matchMedia==="function"?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
-    let frame=0,last=null,offset=0;
+    let frame=0,last=null,offset=0,measuredWidth=-1,seconds=TICKER_SECONDS_PER_SET;
     const step=now=>{
       const setWidth=track.scrollWidth/2;
       if(reduced?.matches){if(track.style.transform)track.style.transform="";offset=0;}
       else if(setWidth>0){
-        if(last!==null&&!pausedRef.current&&!document.hidden)offset+=Math.min(now-last,100)/1000*setWidth/TICKER_SECONDS_PER_SET;
+        if(setWidth!==measuredWidth){measuredWidth=setWidth;seconds=secondsForSet(track);}
+        if(last!==null&&!pausedRef.current&&!document.hidden)offset+=Math.min(now-last,100)/1000*setWidth/seconds;
         offset%=setWidth;
         track.style.transform=`translateX(${-offset.toFixed(2)}px)`;
       }
