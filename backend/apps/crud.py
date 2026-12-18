@@ -522,6 +522,12 @@ def update_mock_draft_pick(db: Session, mock_draft_pick_id: int, mock_draft_pick
     if mock_draft_pick.original_team_id:
         db_mock_draft_pick.original_team_id = mock_draft_pick.original_team_id
 
+    # V25.7: the save that completes the draft also captures its grading inputs and queues the grading job (one
+    # transaction). Off unless EVALUATION_SERVER_CAPTURE=on; a capture failure never blocks the pick.
+    if player_supplied and mock_draft_pick.player_id is not None:
+        from .evaluation_capture import capture_if_completed
+        capture_if_completed(db, draft)
+
     db.commit()
     db.refresh(db_mock_draft_pick)
     return db_mock_draft_pick

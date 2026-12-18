@@ -31,6 +31,22 @@ from .apps.live_wire_feed import fetch_live_wire_feed, _read_json as _read_json_
 
 # Initialize FastAPI application
 app = FastAPI()
+
+# V25.7: background grading worker. It always starts but grades only while EVALUATION_SERVER_GRADING=on; on every
+# start it resumes any jobs left from before a restart or deployment (they live in PostgreSQL).
+from .apps.evaluation_worker import GradingWorker  # noqa: E402
+_grading_worker = GradingWorker(SessionLocal)
+
+
+@app.on_event("startup")
+def _start_grading_worker():
+    _grading_worker.start()
+
+
+@app.on_event("shutdown")
+def _stop_grading_worker():
+    _grading_worker.stop()
+
 # BETA-06F-E contributor self-service + admin designation/rejection. Registered first so
 # /admin/scouting/reports/{id}/reject is not captured by the generic transition route.
 from .apps.contributor_workflow import router as contributor_workflow_router
