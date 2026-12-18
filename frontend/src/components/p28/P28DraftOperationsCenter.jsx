@@ -263,7 +263,7 @@ export default function P28DraftOperationsCenter({apiURL="/api",draft,picks=[],f
     
     <option value="range">Closest ranking consensus</option>
   </select>
-</div><button type="button" className={`p28-good-fits-toggle${goodFitsOnly?" is-active":""}`} aria-pressed={goodFitsOnly} title={fitTeam?`Show the best-fitting available prospects for the ${fitTeam.name}${fitPick?.draft_pick?.pick_number?` at pick ${fitPick.draft_pick.pick_number}`:""}`:"Choose a team to see good fits"} disabled={!fitTeam} onClick={()=>setGoodFitsOnly(value=>!value)}>{goodFitsOnly?"✓ ":""}Good fits{fitTeam?` · ${fitTeam.name}`:""}</button></div>
+</div><button type="button" className={`p28-good-fits-toggle${goodFitsOnly?" is-active":""}`} aria-pressed={goodFitsOnly} title={fitTeam?`Show the best-fitting available prospects for the ${fitTeam.name}${fitPick?.draft_pick?.pick_number?` at pick ${fitPick.draft_pick.pick_number}`:""}`:"Choose a team to see good fits"} disabled={!fitTeam} onClick={()=>setGoodFitsOnly(value=>!value)}><span className="p28-good-fits-icon" aria-hidden="true">★</span><span className="p28-good-fits-label"><strong>Good fits</strong>{fitTeam?<small>Prospects who fit the {fitTeam.name}' needs</small>:<small>Choose a team to see good fits</small>}</span><span className="p28-good-fits-state" aria-hidden="true">{goodFitsOnly?"On":"Off"}</span></button></div>
 <div ref={boardScrollRef} className="p28-board-list" tabIndex={0} onScroll={event=>{scrollPositionsRef.current.board=event.currentTarget.scrollTop;}}>
   <div className="p28-board-head">
     <span>RK</span>
