@@ -1,5 +1,5 @@
 {
-  "note": "Public boards LBHT reads once per refresh. Pages are saved privately (D:/LBHT/FIE-private/boards-*/raw); only LBHT's derived median/best/worst/count is shipped. Excluded: sites whose terms bar extracting rankings (Sticktothemodel, Scouting Grade, Football Scout 365, NFL Mock Draft Database), sites that refuse automated visits (Draft Countdown), fantasy boards, partial boards and boards older than the cutoff.",
+  "note": "Public boards LBHT reads once per refresh. Pages are saved privately, outside the repository; only LBHT's derived median/best/worst/count is shipped. Excluded: sites whose terms bar extracting rankings (Sticktothemodel, Scouting Grade, Football Scout 365, NFL Mock Draft Database), sites that refuse automated visits (Draft Countdown), fantasy boards, partial boards and boards older than the cutoff.",
   "cutoff": "2026-09-01",
   "sources": [
     {"id": "cbs-renner200", "outlet": "CBS Sports", "analyst": "Mike Renner", "kind": "analyst", "published": "2026-12-09", "url": "https://www.cbssports.com/nfl/draft/news/mike-renner-2027-nfl-draft-big-board-top-200-prospects-bowl-season/", "parse": "numbered"},
