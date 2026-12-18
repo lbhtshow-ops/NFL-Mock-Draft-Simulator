@@ -24,3 +24,31 @@
 .p28-tendency-notes { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .p28-tendency-source { display: block; margin-top: 8px; opacity: 0.75; }
 .p28-depth-note { margin: 4px 0 10px; opacity: 0.8; }
+
+/* Depth Chart tab: roster laid out like a depth chart, plus reserve and practice squad lists. */
+.p28-dc-counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.p28-dc-counts span { display: flex; align-items: baseline; gap: 6px; padding: 7px 12px; border-radius: 7px; background: rgba(61, 145, 232, 0.12); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted, #9fb3c8); }
+.p28-dc-counts b { font-size: 1.05rem; color: #fff; letter-spacing: 0; }
+.p28-dc-unit { margin-top: 14px; }
+.p28-dc-unit h4 { margin: 0 0 6px; padding-bottom: 5px; border-bottom: 2px solid var(--bc-gold, #f5b544); font-family: var(--bc-font-display, inherit); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bc-gold, #f5b544); }
+.p28-dc-row { display: grid; grid-template-columns: 112px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.p28-dc-pos { display: grid; align-content: start; gap: 2px; }
+.p28-dc-pos b { font-family: var(--bc-font-display, inherit); font-size: 1rem; letter-spacing: 0.04em; color: #fff; }
+.p28-dc-pos small { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted, #9fb3c8); }
+.p28-dc-row ol, .p28-dc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.p28-dc-player { display: grid; gap: 1px; padding: 6px 9px; border-radius: 6px; background: #152537; border-left: 3px solid rgba(61, 145, 232, 0.7); min-width: 0; }
+.p28-dc-player strong { font-size: 0.8rem; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p28-dc-player small { font-size: 0.64rem; color: var(--muted, #9fb3c8); }
+.p28-dc-reserve .p28-dc-player { border-left-color: var(--bc-live, #d4332a); }
+.p28-dc-practice summary { display: flex; flex-direction: column; gap: 4px; cursor: pointer; list-style: none; }
+.p28-dc-practice summary::-webkit-details-marker { display: none; }
+.p28-dc-practice summary span { color: #83c4ff; font-size: 0.67rem; font-weight: 850; letter-spacing: 0.1em; }
+.p28-dc-practice summary b::after { content: "  +"; color: var(--bc-gold, #f5b544); }
+.p28-dc-practice[open] summary b::after { content: "  \2212"; }
+.p28-dc-practice[open] .p28-dc-list { margin-top: 10px; }
+.p28-dc-practice .p28-dc-player { border-left-color: rgba(255, 255, 255, 0.25); }
+@media (max-width: 760px) {
+  .p28-dc-row { grid-template-columns: 1fr; gap: 6px; }
+  .p28-dc-pos { display: flex; align-items: baseline; gap: 8px; }
+  .p28-dc-row ol, .p28-dc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
