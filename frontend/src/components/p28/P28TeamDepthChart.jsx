@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import generatedRoster from "../../data/footballIntelligence/nfl/rosters/sources/generatedNFLVerseRosterSource.json";
+import generatedRoster from "../../data/footballIntelligence/nfl/rosters/sources/generatedNFLVerseRosterSource.json" with { type: "json" };
 import { teamAbbreviation } from "../../data/footballIntelligence/nfl/teamAbbreviations.js";
-import depthCharts from "../../data/footballIntelligence/nfl/depthCharts/depth-charts.json";
+import depthCharts from "../../data/footballIntelligence/nfl/depthCharts/depth-charts.json" with { type: "json" };
 
 // Depth Chart tab. A licensed depth-chart source (depth-charts.json) shows true depth order. Until one
 // is connected the tab shows the roster laid out like a depth chart (offense, defense, special teams),
@@ -18,8 +18,12 @@ const ordinal = (n) => { const tens = n % 100; const suffix = tens >= 11 && tens
 const experience = (years) => { const n = Number(years); if (years === null || years === undefined || !Number.isFinite(n)) return ""; return n === 0 ? "Rookie" : `${ordinal(n + 1)} season`; };
 const shortDate = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); };
 
+// League reserve designations (status_detail). Unlisted codes are shown as a generic reserve list.
+const RESERVE_TYPE = { R01: "Injured reserve", R48: "IR · designated to return", R04: "PUP list" };
+const reserveType = (row) => (row.status === "RES" ? RESERVE_TYPE[row.status_detail] || "Reserve list" : null);
+
 function Player({ row, showPosition = false }) {
-  const detail = [showPosition ? row.position : null, experience(row.years_exp)].filter(Boolean).join(" · ");
+  const detail = [showPosition ? row.position : null, reserveType(row), experience(row.years_exp)].filter(Boolean).join(" · ");
   return <li className="p28-dc-player"><strong>{row.player_name}</strong>{detail ? <small>{detail}</small> : null}</li>;
 }
 
@@ -27,6 +31,7 @@ export default function P28TeamDepthChart({ team }) {
   const code = teamAbbreviation(team);
   const licensed = code ? depthCharts.teams?.[code] : null;
   const roster = useMemo(() => (code ? generatedRoster.filter((row) => row.team === code) : []), [code]);
+  const weekOf = useMemo(() => Math.max(0, ...roster.map((row) => Number(row.rosterWeek) || 0)) || null, [roster]);
   const asOf = useMemo(() => roster.reduce((latest, row) => (row.lastUpdated > latest ? row.lastUpdated : latest), ""), [roster]);
 
   if (licensed?.positions?.length) {
@@ -41,7 +46,8 @@ export default function P28TeamDepthChart({ team }) {
   if (!active.length) {
     return <section className="p28-organization"><div><span>DEPTH CHART</span><h3>Depth Chart</h3></div><p>Roster information is not available for this team yet.</p></section>;
   }
-  const reserve = roster.filter((row) => row.status === "RES").sort((a, b) => a.player_name.localeCompare(b.player_name));
+  const injured = (row) => ["R01", "R48"].includes(row.status_detail);
+  const reserve = roster.filter((row) => row.status === "RES").sort((a, b) => Number(injured(b)) - Number(injured(a)) || a.player_name.localeCompare(b.player_name));
   const practice = roster.filter((row) => row.status === "DEV").sort((a, b) => a.player_name.localeCompare(b.player_name));
 
   return <>
@@ -70,7 +76,7 @@ export default function P28TeamDepthChart({ team }) {
       {reserve.length
         ? <ol className="p28-dc-list">{reserve.map((row) => <Player key={row.player_id} row={row} showPosition />)}</ol>
         : <p>No players on reserve lists.</p>}
-      <small className="p28-tendency-source">Includes injured reserve and the league's other reserve lists. Roster status as of {asOf ? shortDate(asOf) : "unavailable"}.</small>
+      <small className="p28-tendency-source">Injured reserve first, then the league's other reserve lists. Rosters as of week {weekOf || "?"} ({asOf ? shortDate(asOf) : "date unavailable"}).</small>
     </section>
 
     {practice.length ? <details className="p28-organization p28-dc-practice">

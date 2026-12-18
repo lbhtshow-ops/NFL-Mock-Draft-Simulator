@@ -4,7 +4,7 @@
 // proposes and the owner approves. Each record carries its sources; a status is applied only
 // when it is CONFIRMED (an official source, or two independent outlets).
 import { PROSPECT_DRAFT_ELIGIBILITY_STATUS } from "../verification/EligibilityStatuses.js";
-import statusFile from "./prospect-status-updates.json";
+import statusFile from "./prospect-status-updates.json" with { type: "json" };
 
 export const PROSPECT_STATUS_UPDATES_VERSION = "FIE-PROSPECT-STATUS-1.0.0";
 

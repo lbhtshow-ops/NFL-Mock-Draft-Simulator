@@ -1,4 +1,4 @@
-import tendencies from "../../data/footballIntelligence/nfl/draftTendencies/draft-tendencies.json";
+import tendencies from "../../data/footballIntelligence/nfl/draftTendencies/draft-tendencies.json" with { type: "json" };
 import { teamAbbreviation } from "../../data/footballIntelligence/nfl/teamAbbreviations.js";
 
 const GROUP_LABEL = {
