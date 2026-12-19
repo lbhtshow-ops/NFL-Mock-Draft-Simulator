@@ -1,0 +1,100 @@
+# V25.7 release manifest
+
+This goes with [V25_7_RELEASE_PLAN.md](../V25_7_RELEASE_PLAN.md).
+- **Nothing here has been run against production.**
+- Each stage needs your approval before it starts.
+- Rehearsed end to end on a local copy of real test data (`backend/tests/test_v257_release_rehearsal.py`, 16/16): backup, migration, comparison.
+
+## What is released
+
+| | |
+|---|---|
+| Release candidate | Local branch `release/v25.7-rc1` (commit recorded at the end of this file). It contains the live release `4154f19`, so pushing it to `release/mds-beta09-private-beta` is a plain fast-forward. |
+| Database | `b7d41e9c2a60` → `c4e6a8f0b2d7` (additive) |
+| Render env, new | `EVALUATION_SERVER_CAPTURE`, `EVALUATION_SERVER_GRADING`. Both stay unset until stages B and C. |
+| Not released | Model 2.3, Package D, C1–C3, team-needs scores |
+
+## Setup on your PC (each time you open PowerShell for a database step)
+
+```powershell
+cd C:\Users\zeyga\NFL-Mock-Draft-Simulator-main\MDS-fie
+```
+
+```powershell
+$py = "C:\Users\zeyga\NFL-Mock-Draft-Simulator-main\NFL-Mock-Draft-Simulator-main\venv\Scripts\python.exe"
+```
+
+The backup and comparison scripts ask for the database address at a hidden prompt. Use the **direct** connection string (port **5432**), not the pooler (6543). The migration reads it from `DATABASE_URL`; set it hidden like this:
+
+```powershell
+$s = Read-Host "Production DATABASE_URL (port 5432)" -AsSecureString; $env:DATABASE_URL = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)); Remove-Variable s; Remove-Item Env:LBHT_LOCAL_DATABASE_MODE -ErrorAction SilentlyContinue
+```
+
+Afterwards clear it:
+
+```powershell
+Remove-Item Env:DATABASE_URL
+```
+
+## Stage A: database, backend and website (capture and grading off)
+
+| # | Who | Action | Expected |
+|---|---|---|---|
+| A1 | You | `& $py docs/v257/release/v257_verified_backup.py --out D:/LBHT/Backups/V25_7` | `"verified": true`, `"productionRevision": "b7d41e9c2a60"`, then "Backup verified". If it says members changed data while it ran, run it again. |
+| A2 | You | `& $py -m alembic upgrade c4e6a8f0b2d7`, then `& $py -m alembic current` | `Running upgrade b7d41e9c2a60 -> c4e6a8f0b2d7`, "protected from the Data API roles", and then `c4e6a8f0b2d7 (head)` |
+| A3 | You | Render → `lbht-mds-api` → Environment: make sure `EVALUATION_SERVER_CAPTURE` and `EVALUATION_SERVER_GRADING` are **not** there | Neither is listed |
+| A4 | Me, on your go-ahead | Push `release/v25.7-rc1` to `release/mds-beta09-private-beta` (fast-forward, never forced) | Render builds and goes live (if auto-deploy is off: Manual Deploy → latest commit) |
+| A5 | You | Vercel production deployment of the same commit, if Vercel didn't deploy it automatically from the push | Site loads |
+| A6 | You and me | Finish a test draft, open Results, open its shared link | Same as today: the grade appears and is saved. A shared link shows "Shared results" without a grade, or the verified grade once one exists. |
+
+Notes:
+- **A2 to A4:** the V25.6 backend keeps running on the new database. That's safe and tested: its saves still work.
+- **If the website goes live before the backend:** a Results page opened in those few minutes says the grade couldn't load and offers Retry. Nothing is graded wrongly or lost.
+
+**Roll back stage A:**
+1. Vercel → Deployments → the previous production deployment → **Promote to Production**.
+2. Render → Deploys → the `4154f19` deploy → **Rollback to this deploy**.
+3. The database can stay at `c4e6a8f0b2d7`, because V25.6 works on it. To remove it too, run `& $py -m alembic downgrade b7d41e9c2a60`. That works only while no server grades exist, so it does until stage C.
+
+## Stage B: capture on (a day or two)
+
+| # | Who | Action | Expected |
+|---|---|---|---|
+| B1 | You | Render → Environment → add `EVALUATION_SERVER_CAPTURE` = `on` → Save (the service restarts) | Deploy live |
+| B2 | You | After a few drafts are finished: `& $py docs/v257/release/v257_compare_grades.py` | "Capture requests: DONE n" (maybe SUPERSEDED for restarted drafts); "ORIGINAL PENDING: n"; no FAILED, no error codes |
+| B3 | You | Render → Logs: search `EVALUATION_CAPTURE` | Nothing |
+
+**Roll back stage B:** delete the variable. What was captured stays, unused.
+
+## Stage C: grading on, before activation (silent check)
+
+| # | Who | Action | Expected |
+|---|---|---|---|
+| C1 | You | Render → Environment → add `EVALUATION_SERVER_GRADING` = `on` → Save | Deploy live; the queued jobs are graded within minutes |
+| C2 | You | `& $py docs/v257/release/v257_compare_grades.py` (again after a day of use) | "different: 0", "Every compared grade is identical.", jobs READY. If anything differs, it says so and exits with an error: go to the rollback. |
+| C3 | You | Render → Metrics → Memory, during and after grading | Under about 384 MB (75% of 512 MB) |
+| C4 | You | Render → Logs: search `Grading job` and `Node.js was not found` | Nothing. If Node is not found, add `LBHT_NODE_PATH` = `/home/render/systemnodewrappers/node`. |
+
+**Roll back stage C:** set `EVALUATION_SERVER_GRADING` to `off`. Grading pauses; members are unaffected, because nothing is shown before activation.
+
+## Stage D: activation
+
+| # | Who | Action | Expected |
+|---|---|---|---|
+| D1 | You | Supabase → SQL editor: `INSERT INTO evaluation_activations (name, activated_by) VALUES ('V25.7', 'owner');` | 1 row |
+| D2 | You and me | Finish a new test draft and open Results; open an older draft's Results | New draft: "being prepared", then the LBHT grade within seconds. Older draft: its saved grade, with the earlier-draft label. |
+
+**After D1:**
+- Grading problems: set `EVALUATION_SERVER_GRADING=off`. Grading pauses and members see "being prepared".
+- Never promote a Vercel deployment older than V25.7.
+- Never delete the activation row.
+
+## Rehearsal record
+
+| Check | Result |
+|---|---|
+| Release rehearsal (backup, migration on real data, comparison) | 16/16 |
+| Queue and migration (includes "V25.6 backend saves after the migration" and the downgrade) | 31/31 |
+| End to end (capture, worker, reads, restart, shared links, current-model request) | 51/51 |
+| Load test (50 drafts within 10 s, normal and Render speed) | 14/14 |
+| Request gate, Results page, weekly grader, golden test, team needs, build | see the commit message of the candidate |
