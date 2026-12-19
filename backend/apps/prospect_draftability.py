@@ -59,6 +59,12 @@ class DraftabilityIndex:
     def __init__(self, inventory_rows=None):
         self.rows = list(runtime_inventory_rows() if inventory_rows is None else inventory_rows)
         self.refs = {row["application_prospect_ref"] for row in self.rows}
+        # A row can only match a player with the same reference (is_runtime_identity_authorized requires it), so
+        # each player is checked against the rows for its own reference instead of every row: same answer,
+        # one pass over the inventory instead of one per player.
+        self.rows_by_ref = {}
+        for row in self.rows:
+            self.rows_by_ref.setdefault(row["application_prospect_ref"], []).append(row)
 
     def evaluate(self, player):
         """Return (draftable, reason). Non-2027 years are not governed here."""
@@ -81,7 +87,7 @@ class DraftabilityIndex:
             "college": player.college,
             "year": player.year,
         }
-        matches = [row for row in self.rows if is_runtime_identity_authorized(row, identity)]
+        matches = [row for row in self.rows_by_ref.get(ref, ()) if is_runtime_identity_authorized(row, identity)]
         if len(matches) != 1:
             return False, "IDENTITY_NOT_AUTHORIZED"
         return True, "AUTHORIZED"

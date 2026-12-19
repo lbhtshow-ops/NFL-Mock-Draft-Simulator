@@ -1,0 +1,80 @@
+"""Request gate: keeps the API from locking up when many members use it at the same time.
+
+Why: the API answers most requests on a pool of worker threads (40) but has only 15 database connections. A request
+keeps its connection until its response has been prepared, and preparing the response needs a worker thread again.
+Under a burst, every thread can be taken by new requests waiting for a connection while every connection is held by
+requests waiting for a thread: nothing moves until the 30 s connection timeout fails them (load test 2026-12-18:
+25 members opening drafts within 3 s; 13 of 25 drafts never opened).
+
+The gate lets at most ``limit`` requests into the application at once, fewer than the database connections, so a
+request inside the gate never waits for a connection. Requests beyond the limit wait at the gate without holding a
+thread or a connection, in arrival order. A request that cannot get in within ``wait_seconds`` is answered 503
+before the application sees it, so nothing it asked for was done.
+
+Health checks pass straight through, so the hosting platform never restarts a busy (healthy) server.
+"""
+
+import asyncio
+import json
+import os
+
+DEFAULT_LIMIT = 12
+DEFAULT_WAIT_SECONDS = 20.0
+EXEMPT_PATHS = frozenset({"/health"})
+BUSY_DETAIL = "The simulator is busy right now. Please try again in a moment."
+
+
+def configured_limit(connection_capacity: int) -> int:
+    """LBHT_REQUEST_CONCURRENCY, default 12; must leave at least 2 connections for work outside requests."""
+    raw = os.getenv("LBHT_REQUEST_CONCURRENCY", "").strip()
+    limit = int(raw) if raw else DEFAULT_LIMIT
+    if not 1 <= limit <= connection_capacity - 2:
+        raise RuntimeError(f"LBHT_REQUEST_CONCURRENCY must be between 1 and {connection_capacity - 2} (database connections minus 2)")
+    return limit
+
+
+def configured_wait_seconds() -> float:
+    raw = os.getenv("LBHT_REQUEST_GATE_WAIT_SECONDS", "").strip()
+    wait = float(raw) if raw else DEFAULT_WAIT_SECONDS
+    if not 1 <= wait <= 120:
+        raise RuntimeError("LBHT_REQUEST_GATE_WAIT_SECONDS must be between 1 and 120")
+    return wait
+
+
+class RequestGate:
+    """Pure ASGI middleware (no buffering of request or response bodies)."""
+
+    def __init__(self, app, limit: int, wait_seconds: float):
+        self.app = app
+        self.limit = limit
+        self.wait_seconds = wait_seconds
+        self._gate = asyncio.Semaphore(limit)
+        self.inside = 0
+        self.peak_inside = 0
+        self.turned_away = 0
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope.get("path") in EXEMPT_PATHS:
+            await self.app(scope, receive, send)
+            return
+        try:
+            await asyncio.wait_for(self._gate.acquire(), self.wait_seconds)
+        except asyncio.TimeoutError:
+            self.turned_away += 1
+            await _busy(send)
+            return
+        self.inside += 1
+        self.peak_inside = max(self.peak_inside, self.inside)
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            self.inside -= 1
+            self._gate.release()
+
+
+async def _busy(send):
+    body = json.dumps({"detail": BUSY_DETAIL}).encode("utf-8")
+    await send({"type": "http.response.start", "status": 503, "headers": [
+        (b"content-type", b"application/json"), (b"content-length", str(len(body)).encode("ascii")),
+        (b"retry-after", b"5"), (b"cache-control", b"no-store")]})
+    await send({"type": "http.response.body", "body": body})

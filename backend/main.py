@@ -14,7 +14,7 @@ from .apps.runtime_bootstrap_diagnostics import (
     RUNTIME_BUILD_MARKER,
     collect_bootstrap_diagnostics,
 )
-from .database import SessionLocal, engine
+from .database import CONNECTION_CAPACITY, SessionLocal, engine
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.concurrency import run_in_threadpool
 import os
@@ -38,6 +38,15 @@ app.include_router(contributor_workflow_router)
 # Maintenance RC: contributor media uploads and administrator member search (routes do not overlap).
 from .apps.contributor_media import router as contributor_media_router
 app.include_router(contributor_media_router)
+
+# Request gate (see apps/request_gate.py): added before CORS so CORS stays the outer layer and a busy answer
+# still carries the CORS headers the browser needs to read it.
+from .apps.request_gate import RequestGate, configured_limit, configured_wait_seconds
+app.add_middleware(
+    RequestGate,
+    limit=configured_limit(CONNECTION_CAPACITY),
+    wait_seconds=configured_wait_seconds(),
+)
 
 # Set up CORS middleware to allow requests from frontend application.
 # BETA-09A: production sets LBHT_CORS_ORIGINS to the exact frontend origin
@@ -106,14 +115,19 @@ def shared_draft_results(share_token: str, db: Session = Depends(get_db)):
     return get_shared_results(db, share_token)
 
 
-@app.get("/live-wire")
-async def live_wire(db: Session = Depends(get_db)):
+def _live_wire_prospect_index(db: Session):
     # BETA-13 Package C: stories are linked to prospects only by full name plus school (prospect_news).
     from .apps.prospect_news import build_prospect_index
     try:
-        index = build_prospect_index(crud.annotate_draftability(crud.get_players(db=db, year=2027)))
+        return build_prospect_index(crud.annotate_draftability(crud.get_players(db=db, year=2027)))
     except Exception:
-        index = {}
+        return {}
+
+
+@app.get("/live-wire")
+async def live_wire(db: Session = Depends(get_db)):
+    # The database read runs on a worker thread, not on the server's event loop, so it never pauses other requests.
+    index = await run_in_threadpool(_live_wire_prospect_index, db)
     try:
         return await run_in_threadpool(fetch_live_wire_feed, _read_json_default, index)
     except Exception as error:
