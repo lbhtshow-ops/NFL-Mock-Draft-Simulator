@@ -235,7 +235,7 @@ first_try = finish_captures()
 evaluation_capture.store_inputs = real_store
 with engine.begin() as conn:
     retry = conn.execute(text("SELECT state, attempts, last_error_code, next_attempt_at > now() FROM evaluation_capture_requests WHERE mock_draft_id = :d"), {"d": plain[3]}).one()
-    conn.execute(text("UPDATE evaluation_capture_requests SET next_attempt_at = now() WHERE mock_draft_id = :d"), {"d": plain[3]})
+    conn.execute(text("UPDATE evaluation_capture_requests SET next_attempt_at = now() - interval '1 second' WHERE mock_draft_id = :d"), {"d": plain[3]})
 check("failed background capture: nothing stored, retried later", first_try == ["RETRY"] and tuple(retry) == ("PENDING", 1, "CAPTURE_ERROR", True), f"{first_try} {tuple(retry)}")
 check("the retry captures it", finish_captures() == ["CAPTURED"] and capture_requests(plain[3], "DONE") == 1 and inputs_count(plain[3]) == 1)
 

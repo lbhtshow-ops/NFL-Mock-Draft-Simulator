@@ -89,12 +89,19 @@ Notes:
 - Never promote a Vercel deployment older than V25.7.
 - Never delete the activation row.
 
-## Rehearsal record
+## Rehearsal record (release candidate, 2026-12-18)
 
 | Check | Result |
 |---|---|
 | Release rehearsal (backup, migration on real data, comparison) | 16/16 |
 | Queue and migration (includes "V25.6 backend saves after the migration" and the downgrade) | 31/31 |
-| End to end (capture, worker, reads, restart, shared links, current-model request) | 51/51 |
-| Load test (50 drafts within 10 s, normal and Render speed) | 14/14 |
-| Request gate, Results page, weekly grader, golden test, team needs, build | see the commit message of the candidate |
+| End to end (capture, worker, reads, restart, shared links, current-model request) | 51/51, three runs in a row |
+| Load test (50 drafts within 10 s) | 14/14; capture adds nothing measurable; memory 38% of 512 MB |
+| Request gate | 24/24 |
+| Results page | 38/38 |
+| Weekly grader rebuild | 14/14 |
+| Grader files (nothing edited or deleted since `4154f19`) | pass |
+| Team needs equal the browser (32 teams); golden test (32 drafts graded identically) | pass |
+| Website build | pass |
+| Backend suites | unchanged from the live release |
+| Website suites | same as the live release, except BETA-07E 75/82 vs 76/82 on the live copy. That difference comes from the live copy's file line endings, with no code change; it was known before V25.7. |
