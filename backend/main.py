@@ -27,6 +27,7 @@ from .apps.private_beta_authorization import require_private_beta_member
 from .apps.draft_access_authorization import draft_owner_for_creation, owned_drafts_query, require_child_access, require_draft_access
 from .apps.draft_result_sharing import create_result_share, get_shared_results, revoke_result_shares
 from .apps.draft_evaluation_snapshots import list_snapshots as list_evaluation_snapshots, save_snapshot as save_evaluation_snapshot
+from .apps.evaluation_reads import grade_view, request_current_model_grade, require_owner_of_earlier_draft
 from .apps.live_wire_feed import fetch_live_wire_feed, _read_json as _read_json_default
 
 # Initialize FastAPI application
@@ -597,13 +598,22 @@ def revoke_mock_draft_result_shares(mock_draft_id: int, db: Session = Depends(ge
 # V25.5: durable completed-draft evaluation snapshots (owner or authorized draft access only; first write wins).
 @app.get("/mock_drafts/{mock_draft_id}/evaluation-snapshot")
 def read_draft_evaluation_snapshots(mock_draft_id: int, db: Session = Depends(get_db), identity=Depends(require_private_beta_member)):
-    require_draft_access(db, mock_draft_id, identity)
-    return list_evaluation_snapshots(db, mock_draft_id)
+    draft = require_draft_access(db, mock_draft_id, identity)
+    # V25.7: "grading" tells the Results page which rules apply and carries the grade; "snapshots" keeps the
+    # V25.6 shape (browser-saved grades only) for a page that predates V25.7.
+    return {**list_evaluation_snapshots(db, mock_draft_id), "grading": grade_view(db, draft, identity)}
 
 @app.post("/mock_drafts/{mock_draft_id}/evaluation-snapshot")
 def write_draft_evaluation_snapshot(mock_draft_id: int, payload: dict, db: Session = Depends(get_db), identity=Depends(require_private_beta_member)):
-    require_draft_access(db, mock_draft_id, identity)
+    draft = require_draft_access(db, mock_draft_id, identity)
+    require_owner_of_earlier_draft(db, draft, identity)  # V25.7: owner only; drafts graded by LBHT take no browser grade
     return save_evaluation_snapshot(db, mock_draft_id, payload, identity)
+
+@app.post("/mock_drafts/{mock_draft_id}/evaluation-request")
+def request_draft_evaluation(mock_draft_id: int, db: Session = Depends(get_db), identity=Depends(require_private_beta_member)):
+    """V25.7: the owner of an earlier draft with no saved grade asks for a grade with the current model."""
+    draft = require_draft_access(db, mock_draft_id, identity)
+    return {"grading": request_current_model_grade(db, draft, identity)}
 
 @app.post("/mock_drafts/{mock_draft_id}/restart", response_model=schemas.MockDraftRestartResult)
 def restart_mock_draft(mock_draft_id: int, restart: schemas.MockDraftRestartCreate, db: Session = Depends(get_db), identity=Depends(require_private_beta_member)):

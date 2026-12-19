@@ -106,3 +106,6 @@
 .p28-recap-method .p28-recap-limitation{font-size:.94rem;color:#c4d0dc}
 .p28-recap-class .p28-pick-technical dl{display:grid;gap:6px}
 @media(max-width:650px){.p28-pick-reasons{grid-template-columns:1fr}.p28-pick-technical dl div{grid-template-columns:1fr}}
+/* V25.7: grade origin and status line on Results (sits between the header and the grade cards). */
+.p28-recap-grade-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;text-align:left;margin:14px 0 0;padding:10px 14px;border-left:3px solid #6f8bb8;border-radius:0 10px 10px 0;background:rgba(111,139,184,.08);color:#e6edf4 !important;font-size:1rem;line-height:1.5}
+.p28-recap-grade-note button{margin-left:auto}

@@ -530,8 +530,8 @@ def update_mock_draft_pick(db: Session, mock_draft_pick_id: int, mock_draft_pick
     if mock_draft_pick.original_team_id:
         db_mock_draft_pick.original_team_id = mock_draft_pick.original_team_id
 
-    # V25.7: the save that completes the draft also captures its grading inputs and queues the grading job (one
-    # transaction). Off unless EVALUATION_SERVER_CAPTURE=on; a capture failure never blocks the pick.
+    # V25.7: the save that completes the draft records completed_at and, when EVALUATION_SERVER_CAPTURE=on, captures
+    # its grading inputs and queues the grading job (one transaction). A capture failure never blocks the pick.
     if player_supplied and mock_draft_pick.player_id is not None:
         from .evaluation_capture import capture_if_completed
         capture_if_completed(db, draft)
@@ -739,8 +739,10 @@ def restart_mock_draft(db: Session, mock_draft_id: int, restart: schemas.MockDra
         transaction.participating_team_ids_json = json.dumps(sorted(participating))
         # BETA-13: fresh simulation variation, atomic with the restart (the draft row is locked FOR UPDATE).
         # Atomic SQL increment (no read-modify-write), so concurrent restarts never lose an increment.
+        # V25.7: completed_at describes the current run, so the next completion is judged against activation afresh.
         db.query(models.MockDraft).filter(models.MockDraft.id == mock_draft_id).update(
-            {models.MockDraft.variation_epoch: models.MockDraft.variation_epoch + 1}, synchronize_session=False)
+            {models.MockDraft.variation_epoch: models.MockDraft.variation_epoch + 1, models.MockDraft.completed_at: None},
+            synchronize_session=False)
         db.flush()
         new_epoch = db.query(models.MockDraft.variation_epoch).filter(models.MockDraft.id == mock_draft_id).scalar()
         db.commit()

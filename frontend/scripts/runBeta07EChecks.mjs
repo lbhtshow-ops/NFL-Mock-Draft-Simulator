@@ -50,7 +50,9 @@ check("B: collapsed details element kept", recap.includes('<details className="p
 check("B: technical persistence wording never rendered", !recap.includes("This saved draft predates") && !results07e.includes("server-persisted") && !/>[^<{]*server-persisted/.test(recap));
 check("B: stored legacy wording mapped to the plain limitation", recap.includes("/predates server-persisted grading|first-view evaluation/i.test(value)) return LEGACY_DRAFT_LIMITATION"));
 // BETA-08 closeout: same rule, now keyed on the stored evaluation basis (kept on recomputation).
-check("B: legacy limitation only for drafts not finished in this visit", results07e.includes('(justCompleted ? "COMPLETED_IN_SESSION" : "FIRST_VIEW_PRESERVED_SELECTIONS")') && results07e.includes('limitations: basis === "FIRST_VIEW_PRESERVED_SELECTIONS" ?') && read("src/pages/Draft.jsx").includes("state: { justCompleted: draftIncompleteOnOpenRef.current === true }"));
+// V25.7 (design §7): an earlier draft first viewed later is no longer graded at all ("original grade isn't available"),
+// so the legacy note is gone; only a draft finished in this visit is graded in the browser. Re-pinned.
+check("B: legacy limitation only for drafts not finished in this visit", results07e.includes('storedHistoricalBasis(draftId) || "COMPLETED_IN_SESSION"') && !results07e.includes("FIRST_VIEW_PRESERVED_SELECTIONS") && read("src/pages/Draft.jsx").includes("state: { justCompleted: draftIncompleteOnOpenRef.current === true }"));
 check("B: grading engine unchanged", sha("src/engines/draftEvaluation/CanonicalDraftEvaluationEngine.js") === "5c868f5b7f6ccbe320de93fc022ab700a1690b9228e13b7ae29417ac5c3e1c84");
 
 // ---------- C. Simulation Controls ----------

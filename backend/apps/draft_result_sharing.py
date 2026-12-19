@@ -60,7 +60,8 @@ def get_shared_results(db: Session, token: str):
             "draft_pick": {"id": selection.id, "pick_number": selection.pick_number, "round": selection.round, "year": selection.year, "current_team_id": selection.current_team_id, "original_team_id": selection.original_team_id},
         })
     controlled_ids = {entry.team_id for entry in controlled}
-    return {"draft": {"name": draft.name, "num_rounds": draft.num_rounds, "year": draft.year}, "picks": public_picks, "controlled_teams": [{"team": _team(teams[entry.team_id])} for entry in controlled], "trades": _shared_trades(db, share.mock_draft_id, controlled_ids), "read_only": True}
+    from .evaluation_reads import shared_grade  # V25.7: the grade made by LBHT's grader only (decision D2)
+    return {"draft": {"name": draft.name, "num_rounds": draft.num_rounds, "year": draft.year}, "picks": public_picks, "controlled_teams": [{"team": _team(teams[entry.team_id])} for entry in controlled], "trades": _shared_trades(db, share.mock_draft_id, controlled_ids), "grade": shared_grade(db, draft), "read_only": True}
 
 
 def _shared_trades(db: Session, draft_id: int, controlled_ids: set):

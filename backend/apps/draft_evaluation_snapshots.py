@@ -137,11 +137,13 @@ def _response(row, replayed: bool):
 
 
 def list_snapshots(db: Session, mock_draft_id: int):
-    """Snapshots for the draft's CURRENT completed selections (fingerprint computed server-side), one per trade-input set."""
+    """Browser-saved grades for the draft's CURRENT completed selections (fingerprint computed server-side), one per
+    trade-input set. V25.7: grades made by LBHT's grader are read through evaluation_reads.grade_view, never here."""
     rows = (
         db.query(models.DraftEvaluationSnapshot)
         .filter(
             models.DraftEvaluationSnapshot.mock_draft_id == mock_draft_id,
+            models.DraftEvaluationSnapshot.provenance == MEMBER_BROWSER_ORIGINAL,
             models.DraftEvaluationSnapshot.selection_fingerprint_sha256 == _sha(server_selection_fingerprint(db, mock_draft_id)),
         )
         .order_by(models.DraftEvaluationSnapshot.id)

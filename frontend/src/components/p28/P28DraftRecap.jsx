@@ -313,7 +313,7 @@ function ShareGraphic({ format, draft, evaluation }) {
 }
 
 // eslint-disable-next-line no-unused-vars -- onExportPNG is kept for the graphic export (not a primary action).
-export default function P28DraftRecap({ draft, picks = [], controlledTeams = [], evaluations = [], onNewDraft, onExportCSV, onExportJSON, onExportPNG, onShare, getBoardRank = () => "", shared = false, transactions = [], tradeHistoryAvailable = true }) {
+export default function P28DraftRecap({ draft, picks = [], controlledTeams = [], evaluations = [], onNewDraft, onExportCSV, onExportJSON, onExportPNG, onShare, getBoardRank = () => "", shared = false, transactions = [], tradeHistoryAvailable = true, gradeNotice = null }) {
   const resultsTour = useTutorial(TUTORIAL_IDS.DRAFT_RESULTS);
   const [tourPhase, setTourPhase] = useState(null);
   const [promptDismissed, setPromptDismissed] = useState(false);
@@ -355,6 +355,8 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
       <div className="p28-recap-actions" data-tour="recap-actions">{tourAvailable ? <button type="button" className="lbht-help-button" onClick={startResultsTour}>Help &amp; Tutorial</button> : null}<P28DraftReplay picks={picks} /><button onClick={onShare}>Share Draft</button><button className="is-primary" onClick={onNewDraft}>New Mock Draft</button></div>
     </section>
 
+    {/* V25.7: where this grade came from, or why there isn't one yet (text from ResultsGradePlan). */}
+    {gradeNotice ? <p className="p28-recap-grade-note" role="status" aria-live="polite" aria-busy={gradeNotice.busy ? "true" : undefined}><span>{gradeNotice.text}</span>{gradeNotice.detail ? <span> {gradeNotice.detail}</span> : null}{gradeNotice.action ? <button type="button" onClick={gradeNotice.action.onClick}>{gradeNotice.action.label}</button> : null}</p> : null}
     {evaluations.map((evaluation) => <GradeCard key={evaluation.team?.id || evaluation.team?.name} evaluation={evaluation} tradeSummary={evaluation.team?.id != null ? summarizeTeamTrades({ transactions, teamId: evaluation.team.id, draftYear: draft?.year, picks, historyAvailable: tradeHistoryAvailable }) : null} />)}
 
 

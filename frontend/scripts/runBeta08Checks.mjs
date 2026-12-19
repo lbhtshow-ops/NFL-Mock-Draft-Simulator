@@ -151,7 +151,9 @@ saveEvaluationSnapshot("new", fpPicks, [{ grade: "A" }], snaps, { tradeInputs: "
 check("Snapshot: reused only for the same trade inputs", loadEvaluationSnapshot("new", fpPicks, snaps, { tradeInputs: "t1-x" })?.[0]?.grade === "A" && loadEvaluationSnapshot("new", fpPicks, snaps, { tradeInputs: "none" }) === null);
 const results4 = read("src/pages/Results.jsx");
 check("Shared recap: same board-rank source and trade evidence as the owner's Results", (results4.match(/loadBoardRanks\(apiURL, (bundle\.draft|draftResponse\.data)\?\.year/g) || []).length === 2 && results4.includes('setTransactions(asArray(bundle.trades, "trades"));') && results4.includes("transactions: applicableTransactions"));
-check("Shared recap: new snapshot key, no owner-session note", results4.includes("shared-v2:${shareToken}") && results4.includes('const basis = shared ? "SHARED_RECAP"'));
+// V25.7 (decision D2): shared recaps show only the grade made by LBHT's grader and grade nothing in the browser, so
+// they keep no local copy and carry no owner-session note. Re-pinned.
+check("Shared recap: new snapshot key, no owner-session note", results4.includes("planSharedGrade(sharedGrade)") && !results4.includes("shared-v2:") && !results4.includes("SHARED_RECAP"));
 check("Shared recap: falls back to pick movement when the bundle has no trade list", results4.includes("setTradeHistoryAvailable(Array.isArray(bundle.trades));") && read("src/components/p28/P28DraftRecap.jsx").includes("historyAvailable: tradeHistoryAvailable"));
 const d4 = read("src/pages/Draft.jsx");
 // V25.6.7: the third stale-tab branch is the background CPU save (Very Fast, Express).

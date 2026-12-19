@@ -159,14 +159,19 @@ def completion_record(db: Session, draft) -> tuple[dict, list]:
     return record, inventory
 
 
-def _completion(db: Session, draft):
+def draft_record(db: Session, draft) -> dict:
+    """The draft as the Results page reads it from the API (no inventory)."""
     picks = [_dump(schemas.MockDraftPickBase, row) for row in crud.get_mock_draft_picks(db, draft.id, limit=300)]
-    record = {
+    return {
         "draft": _dump(schemas.MockDraftBase, draft),
         "picks": picks,
         "user_controlled_teams": [_dump(schemas.UserControlledTeamBase, row) for row in crud.get_user_controlled_teams(db, draft.id)],
         "transactions": [_dump(schemas.DraftTransactionBase, row) for row in crud.get_draft_transactions(db, draft.id)],
     }
+
+
+def _completion(db: Session, draft):
+    record = draft_record(db, draft)
     inventory, inventory_bytes, inventory_sha = _inventory(db, draft.year)
     return record, inventory, inventory_bytes, inventory_sha
 
@@ -207,19 +212,22 @@ def store_inputs(db: Session, draft, job_kind: str = "ORIGINAL", now: datetime |
 
 
 def capture_if_completed(db: Session, draft) -> dict | None:
-    """Called by the pick-save path before its commit. Returns the captured identity, or None."""
-    if not capture_enabled() or draft is None:
+    """Called by the pick-save path before its commit. Returns the captured identity, or None.
+
+    completed_at is recorded whether or not capture is on, so the Results page's rules (graded by LBHT, or an
+    earlier draft) never depend on the capture flag. Restarting a draft clears it (crud.restart_mock_draft)."""
+    if draft is None:
         return None
     db.flush()
     open_picks = db.query(func.count(models.MockDraftPick.id)).filter(
         models.MockDraftPick.mock_draft_id == draft.id, models.MockDraftPick.player_id.is_(None)).scalar()
-    made = db.query(func.count(models.MockDraftPick.id)).filter(
-        models.MockDraftPick.mock_draft_id == draft.id, models.MockDraftPick.player_id.isnot(None)).scalar()
-    if open_picks or not made:
+    if open_picks:
         return None
     now = datetime.now(timezone.utc)
     if draft.completed_at is None:
         draft.completed_at = now
+    if not capture_enabled():
+        return None
     savepoint = db.begin_nested()
     try:
         captured = store_inputs(db, draft, now=now)

@@ -8,6 +8,10 @@ Against a disposable local PostgreSQL server, using real local test drafts copie
   captured inputs (scripts/v257/browserGradeRecord.mjs), and the server's fingerprints must match the page's.
 Also: capture off by default, a failing capture never blocks the pick, bad bundle and fingerprint mismatches fail
 safely, a timed-out grade is retried, and the worker thread drains the queue.
+Then what the Results page and shared links read (design §7, §8.1): the rules follow completion time vs activation,
+a grade is "being prepared" or "isn't available yet" until stored, earlier drafts keep their browser grade, only the
+owner writes, a current-model request is graded through the queue and labelled separately, shared links carry the
+verified grade only, and restarting a draft clears its completion time.
 
 Usage: V257_REHEARSAL_SERVER_URL=postgresql+psycopg2://user@127.0.0.1:PORT/postgres V257_SOURCE_SQLITE=path.sqlite \
        python backend/tests/test_v257_server_grading_end_to_end.py
@@ -140,7 +144,7 @@ made = reopen(plain[0], 1)
 save_pick(plain[0], *made[0])
 check("capture off by default: final pick saved, no job queued", inputs_count() == 0)
 with engine.connect() as conn:
-    check("capture off: completed_at untouched", conn.execute(text("SELECT completed_at FROM mock_drafts WHERE id = :d"), {"d": plain[0]}).scalar() is None)
+    check("capture off: completion time still recorded (the page's rules never depend on the flag)", conn.execute(text("SELECT completed_at FROM mock_drafts WHERE id = :d"), {"d": plain[0]}).scalar() is not None)
 
 # ---- a failing capture never blocks the pick ----
 os.environ["EVALUATION_SERVER_CAPTURE"] = "on"
@@ -290,6 +294,146 @@ print(f"info: {len(rows)} drafts graded in {drained:.1f} s by the worker; grader
       f"completion save {1000 * sorted(timings)[len(timings) // 2]:.0f} ms median, {1000 * max(timings):.0f} ms max; "
       f"same save without capture {1000 * sorted(baseline)[len(baseline) // 2]:.0f} ms median")
 check("grader memory stayed under 192 MB", 0 < max_rss < 192 * 1048576, f"{max_rss}")
+
+# ---- what the Results page and shared links read ----
+from datetime import datetime, timedelta, timezone  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+from fastapi import HTTPException  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from backend.apps import draft_evaluation_snapshots, draft_result_sharing, evaluation_reads  # noqa: E402
+
+OWNER, ADMIN, OTHER = (str(uuid.UUID(int=n)) for n in (101, 102, 103))
+os.environ["LBHT_CONTENT_ADMIN_USER_IDS"] = ADMIN
+owner, admin_user, other = (SimpleNamespace(user_id=u) for u in (OWNER, ADMIN, OTHER))
+with engine.begin() as conn:
+    conn.execute(text(f"UPDATE mock_drafts SET owner_user_id = :o WHERE id IN ({ids})"), {"o": OWNER})
+    stamp = {r[0]: r[1] for r in conn.execute(text(f"SELECT id, completed_at FROM mock_drafts WHERE id IN ({ids})"))}
+
+
+def view(draft_id, who=owner):
+    db = Session()
+    try:
+        return evaluation_reads.grade_view(db, db.get(models.MockDraft, draft_id), who)
+    finally:
+        db.close()
+
+
+def sql(statement, **params):
+    with engine.begin() as conn:
+        return conn.execute(text(statement), params)
+
+
+lbht, earlier, waiting, failed = plain[2], plain[3], plain[4], plain[5]
+before = view(lbht)
+check("before activation every draft follows the earlier-draft rules", before["rules"] == "EARLIER_DRAFT" and all(view(d)["rules"] == "EARLIER_DRAFT" for d in chosen))
+sql("INSERT INTO evaluation_activations (name, activated_at, activated_by) VALUES ('V25.7', :t, 'test-owner')",
+    t=min(v for v in stamp.values() if v) - timedelta(seconds=1))
+sql("UPDATE mock_drafts SET completed_at = :t WHERE id = :d", t=datetime(2026, 1, 1, tzinfo=timezone.utc), d=earlier)
+after = view(lbht)
+verified_rows = sql("SELECT payload_json FROM draft_evaluation_snapshots WHERE mock_draft_id = :d AND provenance = 'SERVER_VERIFIED'", d=lbht).scalars().all()
+check("completed after activation: graded by LBHT, the stored grade is read back", after["rules"] == "GRADED_BY_LBHT" and after["status"] == "READY"
+      and len(verified_rows) == 1 and after["verified"]["evaluations"] == json.loads(verified_rows[0]))
+check("completed after activation: no browser grade can be saved and no current-model grade offered",
+      not after["can_save_original"] and not after["can_request_current_model"] and after["saved_original"] is None)
+sql("DELETE FROM draft_evaluation_snapshots WHERE mock_draft_id = :d", d=waiting)
+sql("UPDATE draft_evaluation_inputs SET job_state = 'PENDING' WHERE mock_draft_id = :d", d=waiting)
+check("grade not stored, job waiting: being prepared", view(waiting)["status"] == "PREPARING" and view(waiting)["verified"] is None)
+sql("UPDATE draft_evaluation_inputs SET job_state = 'RUNNING' WHERE mock_draft_id = :d", d=waiting)
+check("grade not stored, job running: being prepared", view(waiting)["status"] == "PREPARING")
+sql("DELETE FROM draft_evaluation_snapshots WHERE mock_draft_id = :d", d=failed)
+sql("UPDATE draft_evaluation_inputs SET job_state = 'FAILED' WHERE mock_draft_id = :d", d=failed)
+check("grade not stored, job failed: isn't available yet", view(failed)["status"] == "UNAVAILABLE")
+sql("DELETE FROM draft_evaluation_inputs WHERE mock_draft_id = :d", d=failed)
+check("grade not stored, nothing captured: isn't available yet", view(failed)["status"] == "UNAVAILABLE")
+os.environ["EVALUATION_SERVER_GRADING"] = "off"
+check("the grading flag never changes what is read", view(lbht) == after and view(waiting)["status"] == "PREPARING")
+
+sql("DELETE FROM draft_evaluation_snapshots WHERE mock_draft_id = :d", d=earlier)
+first = view(earlier)
+check("completed before activation: earlier-draft rules, no grade anywhere", first["rules"] == "EARLIER_DRAFT" and first["verified"] is None
+      and first["saved_original"] is None and first["current_model"] is None and first["can_save_original"])
+check("current-model grade not offered while grading is paused", not first["can_request_current_model"])
+os.environ["EVALUATION_SERVER_GRADING"] = "on"
+check("current-model grade offered to the owner only", view(earlier)["can_request_current_model"] and not view(earlier, admin_user)["can_request_current_model"])
+
+
+def refused(call, status):
+    db = Session()
+    try:
+        call(db)
+        return False
+    except HTTPException as error:
+        return error.status_code == status
+    finally:
+        db.rollback()
+        db.close()
+
+
+check("administrators read but never write", refused(lambda db: evaluation_reads.request_current_model_grade(db, db.get(models.MockDraft, earlier), admin_user), 403))
+check("a draft graded by LBHT refuses a browser grade", refused(lambda db: evaluation_reads.require_owner_of_earlier_draft(db, db.get(models.MockDraft, lbht), owner), 409))
+db = Session()
+requested = evaluation_reads.request_current_model_grade(db, db.get(models.MockDraft, earlier), owner)
+db.close()
+check("current-model request queued as its own job", requested["current_model_status"] == "PREPARING" and not requested["can_request_current_model"]
+      and sql("SELECT count(*) FROM draft_evaluation_inputs WHERE mock_draft_id = :d AND job_kind = 'CURRENT_MODEL_REQUEST'", d=earlier).scalar() == 1)
+worker = evaluation_worker.GradingWorker(Session)
+worker.start()
+deadline = time.time() + 120
+while time.time() < deadline and sql("SELECT count(*) FROM draft_evaluation_inputs WHERE job_state IN ('PENDING', 'RUNNING') AND mock_draft_id <> :w", w=waiting).scalar():
+    time.sleep(0.5)
+worker.stop()
+graded = view(earlier)
+check("current-model grade stored and labelled separately; the original grade stays unavailable", graded["current_model"] and graded["current_model"]["evaluations"]
+      and graded["verified"] is None and graded["saved_original"] is None)
+
+db = Session()
+draft = db.get(models.MockDraft, earlier)
+record = evaluation_capture.draft_record(db, draft)
+keys = evaluation_capture.identity_for(record)
+browser = json.loads(json.dumps(graded["current_model"]["evaluations"]))
+saved = draft_evaluation_snapshots.save_snapshot(db, earlier, {"evaluation_version": browser[0]["version"], "selection_fingerprint": keys["selection_fingerprint"],
+                                                               "trade_inputs": keys["trade_inputs"], "evaluations": browser}, owner)
+listed = draft_evaluation_snapshots.list_snapshots(db, earlier)["snapshots"]
+db.close()
+kept = view(earlier)
+check("earlier draft: the browser's grade is kept and read back as its own kind", not saved["replayed"] and kept["saved_original"]["evaluations"] == browser
+      and not kept["can_save_original"])
+check("the V25.6 list carries browser grades only", [row["provenance"] for row in listed] == ["MEMBER_BROWSER_ORIGINAL"])
+listed_lbht = Session()
+check("the V25.6 list never carries a grade made by LBHT", draft_evaluation_snapshots.list_snapshots(listed_lbht, lbht)["snapshots"] == [])
+listed_lbht.close()
+
+db = Session()
+check("shared link carries the grade made by LBHT", evaluation_reads.shared_grade(db, db.get(models.MockDraft, lbht))["verified"]["evaluations"] == after["verified"]["evaluations"])
+check("shared link never carries a browser or current-model grade", evaluation_reads.shared_grade(db, db.get(models.MockDraft, earlier))["verified"] is None)
+db.close()
+
+import backend.main as api  # noqa: E402
+from backend.apps.private_beta_authorization import require_private_beta_member  # noqa: E402
+client = TestClient(api.app)
+caller = {"who": owner}
+api.app.dependency_overrides[require_private_beta_member] = lambda: caller["who"]
+read = client.get(f"/mock_drafts/{lbht}/evaluation-snapshot").json()
+check("API read returns the grading view and keeps the V25.6 list", read.get("grading", {}).get("rules") == "GRADED_BY_LBHT" and read.get("snapshots") == [])
+caller["who"] = admin_user
+check("API: an administrator can read", client.get(f"/mock_drafts/{lbht}/evaluation-snapshot").status_code == 200)
+check("API: an administrator cannot save a browser grade", client.post(f"/mock_drafts/{earlier}/evaluation-snapshot", json={}).status_code == 403)
+check("API: an administrator cannot request a grade", client.post(f"/mock_drafts/{earlier}/evaluation-request").status_code == 403)
+caller["who"] = other
+check("API: another member cannot read", client.get(f"/mock_drafts/{lbht}/evaluation-snapshot").status_code == 404)
+caller["who"] = owner
+check("API: the owner cannot save a browser grade on a draft graded by LBHT", client.post(f"/mock_drafts/{lbht}/evaluation-snapshot", json={}).status_code == 409)
+api.app.dependency_overrides.clear()
+
+# The copied local drafts predate ownership baselines; record the current owners as the baseline so restart can run.
+sql("""INSERT INTO draft_ownership_baselines (mock_draft_id, asset_type, asset_ref, baseline_team_id, baseline_metadata_json)
+       SELECT mock_draft_id, 'SELECTION', CAST(id AS varchar), team_id, '{}' FROM mock_draft_picks WHERE mock_draft_id = :d
+       UNION ALL SELECT mock_draft_id, 'CAPITAL', asset_uid, current_team_id, '{}' FROM draft_capital_assets WHERE mock_draft_id = :d""", d=lbht)
+db = Session()
+result = crud.restart_mock_draft(db, lbht, schemas.MockDraftRestartCreate(transaction_uid=str(uuid.uuid4())))
+db.close()
+check("restarting a draft clears its completion time (the next run is judged afresh)", result["status"] == "RESTART_COMMITTED"
+      and sql("SELECT completed_at FROM mock_drafts WHERE id = :d", d=lbht).scalar() is None and view(lbht)["rules"] == "EARLIER_DRAFT")
 
 engine.dispose()
 with admin.connect() as conn:
