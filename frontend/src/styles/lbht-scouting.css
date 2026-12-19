@@ -188,7 +188,7 @@ a.lbht-help-button { text-decoration: none; font-family: inherit; font-size: .8r
 .p34-contributor-org img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; background: #fff; }
 .p34-contributor-identity .p34-contributor-date { color: #aab8c5; font-size: .95rem; }
 .p34-contributor-grade-badge { display: grid; justify-items: center; min-width: 110px; padding: 8px 12px; border: 1px solid #d8b66b; border-radius: 10px; background: #0b1622; text-align: center; }
-.p34-contributor-grade-badge small { color: #aab8c5; font-size: .78rem; }
+.p34-contributor-grade-badge small { color: #aab8c5; font-size: .8rem; }
 .p34-contributor-grade-badge strong { color: #e8d6ac; font-size: 1.35rem; line-height: 1.2; }
 .p34-contributor-grade-badge span { color: #aab8c5; font-size: .8rem; }
 .p34-contributor-identity em { color: #d8b66b; font-weight: 750; }
@@ -201,3 +201,29 @@ a.lbht-help-button { text-decoration: none; font-family: inherit; font-size: .8r
 .lbht-onboarding, .lbht-onboarding li, .lbht-onboarding li > div { text-align: left; }
 .lbht-onboarding button { min-height: 40px; padding: 8px 14px; }
 @media (max-width: 600px) { .lbht-onboarding li > div > button { width: 100%; } }
+
+/* Contributor scouting reports in the Prospect Intelligence design (owner request, 2026-12-19). The section and
+   its h3 take the shared .p29-dossier-section styles; these rules only fit the report contents to that design. */
+.lbht-contributor-reports { font-size: 1rem; line-height: 1.55; }
+.lbht-contributor-reports .lbht-contributor-note { margin: -4px 0 4px; color: #9fb0c0; font-size: .9rem; line-height: 1.5; }
+.lbht-contributor-report { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, .18); }
+.lbht-contributor-report .p34-contributor-identity { gap: 12px; }
+.lbht-contributor-report .p34-contributor-avatar { width: 56px; height: 56px; border-width: 2px; border-color: #f5b544; }
+.lbht-contributor-report .p34-contributor-avatar.is-initials { background: #13263f; color: #f5b544; font-size: 1.05rem; }
+.lbht-contributor-report .p34-contributor-identity__text > b { font-size: 1.1rem; color: #f1f5f9; }
+.lbht-contributor-report .p34-contributor-org img { border-radius: 2px; }
+.lbht-contributor-report .p34-contributor-grade-badge { min-width: 104px; padding: 8px 12px 9px; border: 1px solid #1d3150; border-top: 3px solid #3b8ef0; border-radius: 0; background: #0a1626; }
+.lbht-contributor-report .p34-contributor-grade-badge small { color: #aab8c5; font-family: "Saira Condensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lbht-contributor-report .p34-contributor-grade-badge strong { color: #f5b544; font-family: "Saira Condensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", sans-serif; font-size: 1.75rem; font-style: italic; font-weight: 800; line-height: 1.1; }
+.lbht-contributor-report .p34-contributor-grade-badge span { color: #aab8c5; font-size: .8rem; }
+.lbht-contributor-report .lbht-contributor-featured { padding: 3px 8px; border: 1px solid #f5b544; color: #f5b544; font-family: "Saira Condensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", sans-serif; font-size: .8rem; font-style: normal; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.lbht-contributor-report h4 { margin: 2px 0 0; color: #f1f5f9; font-family: "Saira Condensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", sans-serif; font-size: 1.2rem; font-style: italic; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+.lbht-contributor-report p { margin: 0; color: #d1dce6; line-height: 1.6; }
+.lbht-contributor-report .p34-contributor-grade { color: #9fb0c0; font-size: .88rem; }
+.lbht-contributor-report .p34-video { position: relative; padding-top: 56.25%; overflow: hidden; border-radius: 0; }
+.lbht-contributor-report .p34-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lbht-contributor-report details summary { display: flex; align-items: center; gap: 8px; min-height: 44px; color: #f5b544; cursor: pointer; font-family: "Saira Condensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", sans-serif; font-size: .95rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.lbht-contributor-report details section { margin-top: 10px; }
+.lbht-contributor-report details h5 { margin: 0 0 4px; color: #f1f5f9; font-family: "Saira Condensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.lbht-contributor-report details ul { margin: 10px 0 0; padding-left: 18px; }
+.lbht-contributor-report details a { color: #8cc8ff; }

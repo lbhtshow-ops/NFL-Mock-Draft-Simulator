@@ -2659,11 +2659,8 @@ const picksDataFromIds = (pickIds) =>
         // Broadcast. Standard, Express and Auto process them silently: no notice, no
         // sound, no overlay. Trade History and ownership are updated above in every mode.
         const announceTrade = draftMode === "broadcast" || !autonomous;
-        if (announceTrade) setTradeNotice({
-          kind: "success",
-          title: "Trade saved",
-          message: "The picks have changed hands."
-        });
+        // Owner decision (2026-12-19): no "Trade saved" pop-up. The announcement at the top of the page already
+        // reports the trade, and on mobile the pop-up covered other notices. Failures and rejections still use one.
         if (announceTrade) p32QueueAudio(
           tradeSoundRef.current,
           0,

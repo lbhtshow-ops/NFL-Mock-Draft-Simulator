@@ -17,8 +17,9 @@ check(block.length > 0, "post-commit block of submitTrade located");
 
 check(/const announceTrade = draftMode === "broadcast" \|\| !autonomous;/.test(block),
   "announceTrade = Broadcast, or a trade involving the user (not autonomous)");
-check(/if \(announceTrade\) setTradeNotice\(\{\s*kind: "success",\s*title: "Trade saved"/.test(block),
-  "'Trade saved' notice is gated by announceTrade");
+// Owner decision (2026-12-19): the "Trade saved" pop-up is gone; the top-of-page announcement reports the trade.
+check(!/title: "Trade saved"/.test(block) && !/setTradeNotice\(\{\s*kind: "success"/.test(block),
+  "no 'Trade saved' pop-up after a completed trade");
 check(/if \(announceTrade\) p32QueueAudio\(\s*tradeSoundRef\.current/.test(block),
   "trade-complete sound is gated by announceTrade");
 check(/if \(announceTrade\) setBroadcastAnnouncement\(\{ type: "TRADE_COMPLETED"/.test(block),

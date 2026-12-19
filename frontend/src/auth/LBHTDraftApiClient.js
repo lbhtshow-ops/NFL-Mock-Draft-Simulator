@@ -21,6 +21,11 @@ const ROUTES = [
   /^\/admin\/scouting\/(?:organizations|contributors|reports)$/,
   /^\/admin\/scouting\/contributors\/[0-9]+\/account$/,
   /^\/admin\/scouting\/contributors\/designations$/,
+  // Logo and analyst photo uploads, administrator member search. Keep aligned with DRAFT_ROUTES in
+  // LBHTApiRouter.js: a path the router sends here but this list lacks fails before any request is made.
+  /^\/admin\/scouting\/organizations\/[0-9]+\/logo$/,
+  /^\/admin\/scouting\/contributors\/[0-9]+\/avatar$/,
+  /^\/admin\/scouting\/members\/search$/,
   /^\/me\/scouting-roles$/,
   /^\/admin\/scouting\/reports\/[0-9]+(?:\/(?:publish|unpublish|archive|reject|evidence))?$/,
   /^\/admin\/scouting\/evidence\/[0-9]+\/(?:qualify|withdraw)$/,

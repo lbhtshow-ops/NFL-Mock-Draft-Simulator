@@ -18,7 +18,35 @@ async function prepare(file) {
   canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close?.();
-  return canvas.toDataURL("image/png");
+  // WebP keeps transparency and is far smaller than PNG; browsers without WebP encoding fall back to PNG.
+  let dataUrl = canvas.toDataURL("image/webp", 0.92);
+  if (!dataUrl.startsWith("data:image/webp")) dataUrl = canvas.toDataURL("image/png");
+  if (encodedBytes(dataUrl) > MAX_BYTES) throw new Error("Even after resizing, this image is over 5 MB. Try a smaller or simpler image.");
+  return dataUrl;
+}
+
+function encodedBytes(dataUrl) {
+  const comma = dataUrl.indexOf(",");
+  return Math.floor(((dataUrl.length - comma - 1) * 3) / 4);
+}
+
+// Say whether the problem is the image, the connection, the sign-in or the website, and that nothing was saved.
+export function describeImageProblem(problem, action = "save") {
+  const status = problem?.response?.status;
+  const detail = problem?.response?.data?.detail;
+  const nothing = action === "remove" ? "The image was not removed." : "Nothing was saved.";
+  if (status) {
+    if (status === 401) return `Your sign-in has expired. Sign in again, then retry. ${nothing}`;
+    if (status === 403) return `Your account isn't allowed to change images. ${nothing}`;
+    if (status === 413) return `The image is too large to send; use one 5 MB or smaller. ${nothing}`;
+    if (typeof detail === "string" && detail.trim()) return `${detail.trim().replace(/\.$/, "")}. ${nothing}`;
+    if (status >= 500) return `The server couldn't process the image right now (error ${status}). Try again in a few minutes. ${nothing}`;
+    return `The server refused the image (error ${status}). ${nothing}`;
+  }
+  if (problem?.request || problem?.code === "ERR_NETWORK" || problem?.code === "ECONNABORTED") {
+    return `The server couldn't be reached. Check your connection and try again. ${nothing}`;
+  }
+  return `The website couldn't send the image. This is a problem on our side, not with your image. ${nothing}`;
 }
 
 export default function ScoutingImageField({ label, url, shape = "logo", onUpload, onRemove, hint }) {
@@ -33,7 +61,7 @@ export default function ScoutingImageField({ label, url, shape = "logo", onUploa
     if (!file) return;
     try { setError(""); setPending(await prepare(file)); } catch (problem) { setPending(null); setError(problem.message || "That image could not be read."); }
   };
-  const run = async (work) => { setBusy(true); setError(""); try { await work(); setPending(null); } catch (problem) { setError(problem?.response?.data?.detail || problem.message || "Upload failed."); } finally { setBusy(false); } };
+  const run = async (work, action) => { setBusy(true); setError(""); try { await work(); setPending(null); } catch (problem) { setError(describeImageProblem(problem, action)); } finally { setBusy(false); } };
   const current = resolveLBHTMediaUrl(url);
   const shown = pending || current;
   return <div className={`lbht-image-field is-${shape}`}>
@@ -43,11 +71,11 @@ export default function ScoutingImageField({ label, url, shape = "logo", onUploa
       <div className="lbht-image-field__actions">
         {pending ? <>
           <p>Preview of the new image. It is saved only when you confirm.</p>
-          <button type="button" className="is-primary" disabled={busy} onClick={() => run(() => onUpload(pending))}>{busy ? "Saving…" : current ? "Replace image" : "Save image"}</button>
+          <button type="button" className="is-primary" disabled={busy} onClick={() => run(() => onUpload(pending), "save")}>{busy ? "Saving…" : current ? "Replace image" : "Save image"}</button>
           <button type="button" disabled={busy} onClick={() => setPending(null)}>Cancel</button>
         </> : <>
           <button type="button" onClick={() => input.current?.click()}>{current ? "Choose a new image" : "Upload image"}</button>
-          {current ? <button type="button" disabled={busy} onClick={() => run(onRemove)}>Remove</button> : null}
+          {current ? <button type="button" disabled={busy} onClick={() => run(onRemove, "remove")}>Remove</button> : null}
           <small>{hint || "PNG, JPEG or WebP, up to 5 MB."}</small>
         </>}
         <input ref={input} type="file" accept={ACCEPTED.join(",")} hidden onChange={choose} />

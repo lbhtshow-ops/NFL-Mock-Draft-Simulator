@@ -47,7 +47,8 @@ check(/<option value="show">Offers: Show<\/option>/.test(ops) && /onTradeOfferPr
 check(settings.resolveDraftSettings("g6", { draftMode: "standard", tradeOffers: "disabled" }, { getItem: () => null, setItem() {} }).tradeOffers === "disabled", "G1.6 the Draft Configuration preference is the initial preference");
 
 // G1.7 Other notifications are untouched; no mobile horizontal overflow.
-check(/title: "Trade saved"/.test(draft) && /title: "Trade not completed"/.test(draft) && /title: "Trade rejected"/.test(draft), "G1.7 trade confirmations, rejections and failures are unchanged");
+// Owner decision (2026-12-19): the "Trade saved" pop-up was removed; rejections and failures keep theirs.
+check(!/title: "Trade saved"/.test(draft) && /title: "Trade not completed"/.test(draft) && /title: "Trade rejected"/.test(draft), "G1.7 trade rejections and failures are unchanged; no 'Trade saved' pop-up");
 check(/\.p28-trade-offer-actions\{[^}]*flex-wrap:wrap/.test(activeCss), "G1.7 the action row wraps on narrow screens (no horizontal overflow)");
 
 // G2.1 The routine "Saving trade" notice is gone; a prolonged-save notice reuses the existing 15 s threshold.
