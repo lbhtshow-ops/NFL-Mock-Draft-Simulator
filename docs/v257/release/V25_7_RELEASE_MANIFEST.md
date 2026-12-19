@@ -9,7 +9,7 @@ This goes with [V25_7_RELEASE_PLAN.md](../V25_7_RELEASE_PLAN.md).
 
 | | |
 |---|---|
-| Release candidate | Local branch `release/v25.7-rc1` (commit recorded at the end of this file). It contains the live release `4154f19`, so pushing it to `release/mds-beta09-private-beta` is a plain fast-forward. |
+| Release candidate | Local branch `release/v25.7-rc1`. Its tip commit is confirmed with you before step A4. It contains the live release `4154f19`, so pushing it to `release/mds-beta09-private-beta` is a plain fast-forward. |
 | Database | `b7d41e9c2a60` → `c4e6a8f0b2d7` (additive) |
 | Render env, new | `EVALUATION_SERVER_CAPTURE`, `EVALUATION_SERVER_GRADING`. Both stay unset until stages B and C. |
 | Not released | Model 2.3, Package D, C1–C3, team-needs scores |
