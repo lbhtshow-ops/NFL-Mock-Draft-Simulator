@@ -28,6 +28,7 @@ AUTHORIZED_REVISIONS = {
     "c6e8a0b2d4f6",  # BETA-13: creates fie_prospect_fact_projections (RLS) only; no P28 table or constraint change
     "e3a9c5d7f1b8",  # V25.5: creates draft_evaluation_snapshots (RLS, FK to mock_drafts) only; no P28 table or constraint change
     "b7d41e9c2a60",  # Maintenance RC: creates scouting_media_assets (RLS) only; no P28 table or constraint change
+    "c4e6a8f0b2d7",  # V25.7: adds mock_drafts.completed_at (nullable) and grading tables (RLS) only; no P28 table or constraint change
 }
 AUTHORIZED_ARTIFACT_SHA256 = "4e389a9710e8bce6d1d608dfdc9d2297b79c9858fbd4072db2296049a24dfc52"
 TEAM_NAMES = {
