@@ -319,3 +319,21 @@ Measured on the owner's Windows machine against a disposable local PostgreSQL se
 | Grader past its memory cap | Killed; nothing stored; job retried and graded. |
 | Grader over its memory limit | Replaced after the job; grade kept. |
 | Weekly update (§3.1, test 12) | A job captured before an update is graded with the earlier grader, a later job with the new one. A forced check failure publishes nothing. Edits, deletions and misnamed grader files are rejected (`frontend/scripts/v257/runWeeklyGradingChecks.mjs`). |
+
+## 13. Render probe (2026-12-18, run by the owner in the Render Shell; read-only)
+
+| Item | Render | Local (§12) |
+|---|---|---|
+| Node | v24.24.0, provided by Render (`/home/render/systemnodewrappers/node`) | v24.21.0 |
+| Memory limit | 512 MB (cgroup v2) | — |
+| Memory in use at idle | 117 MB (peak since start 153 MB); 395 MB free | — |
+| CPU allowance | 0.5 CPU (`cpu.max` 50000/100000); 8 CPUs visible | 12 CPUs |
+| CPU benchmark | 91.4 ms | 20.7 ms (Render about 4.4 times slower) |
+| Node start-up | 62 ms | 54 ms |
+| Runaway Node process | Stopped on time | Stopped on time |
+| Node over a 32 MB heap cap | Stopped by the cap in 0.8 s; service unaffected (149 MB in use after) | Stopped |
+
+What this means for V25.7:
+- Server grading can run on the current service: Node is present, and the worker's limits (128 MB heap, 192 MB memory, 10 s timeout) work there.
+- Memory: about 117 MB idle plus about 80 MB grader is about 200 MB, under the 75% line (384 MB); the backend's own peak under load on Render is still to be measured.
+- Speed: scaled by 4.4, grading 50 drafts would take about 13 s instead of 3 s (well inside the 10 s grader timeout per draft). Capture's added time (34–49 ms locally) scales to roughly 150–215 ms, at or over the 150 ms budget (D5). Before deployment, capture should do less work in the request (see §14 when written).
