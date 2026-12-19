@@ -306,3 +306,16 @@ The server flag `EVALUATION_SERVER_GRADING=off` **only pauses the worker.** New 
 - Weekly updates are automatic and never touch historical grades (§3.1).
 
 **Still open:** how the Render probe runs (Render Shell, or a temporary owner-only diagnostic route), and implementation authorization (§10 step 2).
+
+## 12. Local results (2026-12-18, before the Render probe)
+
+Measured on the owner's Windows machine against a disposable local PostgreSQL server, with the real backend, request gate, grading worker and Node grader (`backend/tests/test_v257_completion_load.py`). Render's numbers come from the probe (§6); these are a guide only.
+
+| Test | Result |
+|---|---|
+| 50 final picks within 10 s (§5.4, test 10) | All 50 requests succeeded. Completion 95th percentile: 19–24 ms without capture, 52–67 ms with capture, so capture adds 34–49 ms (budget 150 ms). All 50 graded 2.5–3.3 s after the last pick. |
+| 50 final picks at the same instant (beyond the design's case) | All succeeded and all were graded within about 4 s. Completion 95th percentile 0.64–0.70 s without capture and 1.35–1.6 s with capture. Here time is set by how much one process can do: capture costs about 20 ms of processing per completed draft. |
+| Peak memory | 108 MB backend (including the test client) plus 81 MB grader: 189 MB, 37% of a 512 MB service. |
+| Grader past its memory cap | Killed; nothing stored; job retried and graded. |
+| Grader over its memory limit | Replaced after the job; grade kept. |
+| Weekly update (§3.1, test 12) | A job captured before an update is graded with the earlier grader, a later job with the new one. A forced check failure publishes nothing. Edits, deletions and misnamed grader files are rejected (`frontend/scripts/v257/runWeeklyGradingChecks.mjs`). |

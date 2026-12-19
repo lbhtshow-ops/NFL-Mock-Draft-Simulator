@@ -1,0 +1,32 @@
+name: Grader files are never edited
+
+# V25.7 (docs/v257/V25_7_FINAL_DESIGN.md section 3.1): stored grades and waiting grading jobs name their grader file
+# by SHA-256, so files in backend/evaluator/bundles may be added but never edited, renamed or deleted, and
+# current.json must point at an existing file with its exact SHA-256. Pull requests opened by the weekly workflow do
+# not trigger this check (GitHub does not start workflows from its own token); that workflow runs the same check
+# itself before opening its pull request.
+
+on:
+  pull_request:
+    paths:
+      - "backend/evaluator/**"
+
+permissions:
+  contents: read
+
+jobs:
+  grader-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check grader files
+        working-directory: frontend
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: node scripts/v257/checkGraderFiles.mjs --base "$BASE"

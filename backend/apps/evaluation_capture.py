@@ -20,7 +20,7 @@ from pathlib import Path
 
 import threading
 
-from sqlalchemy import func
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
@@ -132,30 +132,33 @@ _inventory_cache = {}
 _inventory_lock = threading.Lock()
 
 
-def _inventory(db: Session, year: int) -> tuple[list, bytes, str]:
+def _inventory(db: Session, year: int) -> tuple[list, bytes, str, bytes]:
     """GET /players/by_year/ for `year` (draftability annotated), cached per process by a fingerprint of the raw rows.
 
     The annotation depends only on the player rows (and code shipped with the release), so equal rows give an equal
-    inventory. Any change to any player row changes the fingerprint and rebuilds it.
+    inventory. Any change to any player row changes the fingerprint and rebuilds it. The fingerprint reads plain
+    column values (no ORM objects), and the compressed copy is kept with the cache entry, so a capture that hits the
+    cache costs one small query.
     """
-    rows = crud.get_players(db, year=year)
-    columns = [column.key for column in models.Player.__table__.columns]
-    key = hashlib.sha256(repr([[getattr(row, name) for name in columns] for row in rows]).encode("utf-8")).hexdigest()
+    table = models.Player.__table__
+    raw = db.execute(select(table).where(table.c.year == year).order_by(table.c.id)).all()
+    key = hashlib.sha256(repr([tuple(row) for row in raw]).encode("utf-8")).hexdigest()
     with _inventory_lock:
         cached = _inventory_cache.get(year)
         if cached and cached[0] == key:
-            return cached[1], cached[2], cached[3]
+            return cached[1:]
+    rows = crud.get_players(db, year=year)
     inventory = [_dump(schemas.PlayerBase, row) for row in annotate_draftability(rows)]
     data = _canonical(inventory)
-    entry = (key, inventory, data, _sha(data))
+    entry = (key, inventory, data, _sha(data), gzip.compress(data, mtime=0))
     with _inventory_lock:
         _inventory_cache[year] = entry
-    return entry[1], entry[2], entry[3]
+    return entry[1:]
 
 
 def completion_record(db: Session, draft) -> tuple[dict, list]:
     """What the Results page reads from the API for this draft, and the inventory it ranks against."""
-    record, inventory, _data, _sha256 = _completion(db, draft)
+    record, inventory, _data, _sha256, _gz = _completion(db, draft)
     return record, inventory
 
 
@@ -172,8 +175,8 @@ def draft_record(db: Session, draft) -> dict:
 
 def _completion(db: Session, draft):
     record = draft_record(db, draft)
-    inventory, inventory_bytes, inventory_sha = _inventory(db, draft.year)
-    return record, inventory, inventory_bytes, inventory_sha
+    inventory, inventory_bytes, inventory_sha, inventory_gz = _inventory(db, draft.year)
+    return record, inventory, inventory_bytes, inventory_sha, inventory_gz
 
 
 def identity_for(record: dict) -> dict:
@@ -194,10 +197,10 @@ def _insert(db: Session, model):
 def store_inputs(db: Session, draft, job_kind: str = "ORIGINAL", now: datetime | None = None) -> dict:
     """Capture the draft and queue a grading job (insert, or nothing if this identity already has one)."""
     current = current_evaluator()
-    record, inventory, inventory_bytes, inventory_sha = _completion(db, draft)
+    record, inventory, inventory_bytes, inventory_sha, inventory_gz = _completion(db, draft)
     keys = identity_for(record)
     db.execute(_insert(db, models.EvaluationInventorySet.__table__).values(
-        sha256=inventory_sha, rows_gzip=gzip.compress(inventory_bytes, mtime=0), row_count=len(inventory),
+        sha256=inventory_sha, rows_gzip=inventory_gz, row_count=len(inventory),
     ).on_conflict_do_nothing(index_elements=["sha256"]))
     record_bytes = _canonical(record)
     db.execute(_insert(db, models.DraftEvaluationInput.__table__).values(
