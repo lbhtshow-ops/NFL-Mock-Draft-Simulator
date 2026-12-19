@@ -43,8 +43,8 @@ Remove-Item Env:DATABASE_URL
 | A1 | You | `& $py docs/v257/release/v257_verified_backup.py --out D:/LBHT/Backups/V25_7` | `"verified": true`, `"productionRevision": "b7d41e9c2a60"`, then "Backup verified". If it says members changed data while it ran, run it again. |
 | A2 | You | `& $py -m alembic upgrade c4e6a8f0b2d7`, then `& $py -m alembic current` | `Running upgrade b7d41e9c2a60 -> c4e6a8f0b2d7`, "protected from the Data API roles", and then `c4e6a8f0b2d7 (head)` |
 | A3 | You | Render → `lbht-mds-api` → Environment: make sure `EVALUATION_SERVER_CAPTURE` and `EVALUATION_SERVER_GRADING` are **not** there | Neither is listed |
-| A4 | Me, on your go-ahead | Push `release/v25.7-rc1` to `release/mds-beta09-private-beta` (fast-forward, never forced) | Render builds and goes live (if auto-deploy is off: Manual Deploy → latest commit) |
-| A5 | You | Vercel production deployment of the same commit, if Vercel didn't deploy it automatically from the push | Site loads |
+| A4 | Me, on your go-ahead | Push `release/v25.7-rc1` to `release/mds-beta09-private-beta` (fast-forward, never forced) | Render does not deploy on its own: you click Manual Deploy → Deploy latest commit. Wait until it shows Live. |
+| A5 | Me, on your go-ahead | Vercel is not connected to Git: fast-forward the `MDS-release-beta09` copy, then run `frontend/scripts/Invoke-LbhtVercelFrontendRelease.ps1` (`-Mode Verify`, then `-Mode Deploy` with `-ConfirmationPhrase "DEPLOY lbht-mds <7 chars> TO PRODUCTION"`), then complete the compiled-bundle gate on draft.lbhtshow.com | All gates pass; exit 3 means only the bundle gate is left, and it is checked on the live domain |
 | A6 | You and me | Finish a test draft, open Results, open its shared link | Same as today: the grade appears and is saved. A shared link shows "Shared results" without a grade, or the verified grade once one exists. |
 
 Notes:
@@ -88,6 +88,17 @@ Notes:
 - Grading problems: set `EVALUATION_SERVER_GRADING=off`. Grading pauses and members see "being prepared".
 - Never promote a Vercel deployment older than V25.7.
 - Never delete the activation row.
+
+## Release day record (2026-12-18/19)
+
+- **A1:** backup verified. 28 tables, 122,180 rows, `D:\LBHT\Backups\V25_7\mds-production-20261219T031746Z.dump`, SHA-256 `0f84f224…`.
+- **A2:** migration `b7d41e9c2a60 -> c4e6a8f0b2d7` applied, and the tables are protected.
+- **Incident:** new 2027 drafts were refused after A2.
+  - Cause: the draft-capital start checks the database version against an approved list, and the new version wasn't on it.
+  - Fixed forward with `374c7d8`, which adds it to the list; deployed and confirmed.
+  - Lesson: test with draft-capital seeding on, as production has it.
+- **A4:** pushed `4154f19..4d5f556..374c7d8`; Render manual deploy of `374c7d8` is live.
+- **A5:** Vercel deployment of `374c7d8`: every gate passed, and the bundle gate was completed on the live domain.
 
 ## Rehearsal record (release candidate, 2026-12-18)
 
