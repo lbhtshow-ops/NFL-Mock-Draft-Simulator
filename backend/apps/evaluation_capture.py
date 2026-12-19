@@ -21,7 +21,6 @@ from pathlib import Path
 import threading
 
 from sqlalchemy import func
-from sqlalchemy.orm import selectinload
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
@@ -154,20 +153,6 @@ def _inventory(db: Session, year: int) -> tuple[list, bytes, str]:
     return entry[1], entry[2], entry[3]
 
 
-def _picks(db: Session, draft_id: int):
-    """crud.get_mock_draft_picks (same rows and order), loading each pick's relations in a few queries instead of one per pick."""
-    return (
-        db.query(models.MockDraftPick)
-        .join(models.DraftPick, models.MockDraftPick.draft_pick_id == models.DraftPick.id)
-        .filter(models.MockDraftPick.mock_draft_id == draft_id)
-        .options(selectinload(models.MockDraftPick.player), selectinload(models.MockDraftPick.team),
-                 selectinload(models.MockDraftPick.draft_pick), selectinload(models.MockDraftPick.original_team))
-        .order_by(models.DraftPick.pick_number.asc(), models.MockDraftPick.id.asc())
-        .limit(300)
-        .all()
-    )
-
-
 def completion_record(db: Session, draft) -> tuple[dict, list]:
     """What the Results page reads from the API for this draft, and the inventory it ranks against."""
     record, inventory, _data, _sha256 = _completion(db, draft)
@@ -175,7 +160,7 @@ def completion_record(db: Session, draft) -> tuple[dict, list]:
 
 
 def _completion(db: Session, draft):
-    picks = [_dump(schemas.MockDraftPickBase, row) for row in _picks(db, draft.id)]
+    picks = [_dump(schemas.MockDraftPickBase, row) for row in crud.get_mock_draft_picks(db, draft.id, limit=300)]
     record = {
         "draft": _dump(schemas.MockDraftBase, draft),
         "picks": picks,

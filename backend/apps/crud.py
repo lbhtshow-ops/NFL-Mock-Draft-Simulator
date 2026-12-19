@@ -6,7 +6,7 @@ import logging
 
 
 # Import necessary packages
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import text
 import hashlib
 import json
@@ -423,10 +423,18 @@ def get_mock_draft_pick(db: Session, mock_draft_pick_id: int):
 
 # Retrieve all mock draft picks for specified mock draft from database, with pagination support
 def get_mock_draft_picks(db: Session, mock_draft_id: int, skip: int = 0, limit: int = 300):
+    # Same rows and order; each pick's player, teams and slot are loaded in four batched queries instead of
+    # up to four queries per pick when the response is prepared.
     return (
         db.query(models.MockDraftPick)
         .join(models.DraftPick, models.MockDraftPick.draft_pick_id == models.DraftPick.id)
         .filter(models.MockDraftPick.mock_draft_id == mock_draft_id)
+        .options(
+            selectinload(models.MockDraftPick.player),
+            selectinload(models.MockDraftPick.team),
+            selectinload(models.MockDraftPick.draft_pick),
+            selectinload(models.MockDraftPick.original_team),
+        )
         .order_by(models.DraftPick.pick_number.asc(), models.MockDraftPick.id.asc())
         .offset(skip)
         .limit(limit)

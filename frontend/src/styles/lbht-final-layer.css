@@ -810,3 +810,57 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
 @media (max-width: 720px) {
   .p28-recap-grade .p28-recap-grade__summary { grid-template-columns: 1fr; }
 }
+
+/* Drafted tab beside Draft Queue (owner request 2026-12-18): three board tabs; drafted rows have no reorder controls. */
+#root .p28-doc .p28-board-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#root .p28-doc .p28-board-pane .p28-queue-list > .p28-drafted-entry { grid-template-areas: "priority identity status" "priority identity actions"; }
+@media (max-width: 760px) {
+  #root .p28-doc .p28-board-pane .p28-queue-list > .p28-drafted-entry { grid-template-areas: "priority identity status" "priority identity actions"; }
+  #root .p28-doc .p28-drafted-entry > .p28-row-actions { display: flex; width: auto; justify-self: end; }
+}
+@container (max-width: 520px) {
+  #root .p28-doc .p28-board-pane .p28-queue-list > .p28-drafted-entry { grid-template-areas: "priority identity status" "priority identity actions"; }
+  #root .p28-doc .p28-drafted-entry > .p28-row-actions { display: flex; width: auto; justify-self: end; }
+}
+@media (max-width: 390px) {
+  #root .p28-doc .p28-board-pane .p28-queue-list > .p28-drafted-entry { grid-template-columns: 24px minmax(0, 1fr) auto; grid-template-areas: "priority identity identity" "priority status actions"; }
+}
+
+/* Good fits stands out (owner request 2026-12-18): gold outline, star and On/Off marker; solid gold while on. */
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle,
+#root .p28-doc.p35-r5 .p28-board-pane > .p28-board-tools:not([style]) > .p28-good-fits-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px 6px 8px;
+  border: 1px solid var(--p28-gold, #f5b544);
+  border-left-width: 4px;
+  background: linear-gradient(90deg, rgba(245,181,68,.22), rgba(245,181,68,.06) 70%, #142537);
+  box-shadow: 0 0 0 1px rgba(245,181,68,.12), 0 4px 14px rgba(245,181,68,.12);
+  transition: background .15s ease, box-shadow .15s ease;
+}
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle:not(:disabled):hover { box-shadow: 0 0 0 1px rgba(245,181,68,.4), 0 4px 18px rgba(245,181,68,.25); }
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle:disabled,
+#root .p28-doc.p35-r5 .p28-board-pane > .p28-board-tools:not([style]) > .p28-good-fits-toggle:disabled { border-color: rgba(135,169,205,.3); background: #142537; box-shadow: none; opacity: .7; cursor: default; }
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle .p28-good-fits-icon {
+  flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--p28-gold, #f5b544); color: #171109; font-size: 15px; line-height: 1;
+}
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle .p28-good-fits-label { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle .p28-good-fits-label strong {
+  font-family: var(--bc-font-display, inherit); font-style: italic; font-weight: 900; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; color: #ffd98a;
+}
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle .p28-good-fits-label small {
+  font-size: 11.5px; font-weight: 600; color: #c9d6e3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle .p28-good-fits-state {
+  flex: 0 0 auto; min-width: 38px; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(245,181,68,.6);
+  color: #ffd98a; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-align: center; text-transform: uppercase;
+}
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active,
+#root .p28-doc.p35-r5 .p28-board-pane > .p28-board-tools:not([style]) > .p28-good-fits-toggle.is-active { background: var(--p28-gold, #f5b544); border-color: #ffd98a; color: #171109; }
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active .p28-good-fits-icon { background: #171109; color: var(--p28-gold, #f5b544); }
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active .p28-good-fits-label strong,
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active .p28-good-fits-label small { color: #171109; }
+#root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active .p28-good-fits-state { background: #171109; border-color: #171109; color: var(--p28-gold, #f5b544); }

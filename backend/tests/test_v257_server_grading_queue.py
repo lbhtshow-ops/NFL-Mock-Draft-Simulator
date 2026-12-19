@@ -7,6 +7,7 @@ import gzip
 import os
 import subprocess
 import sys
+import traceback
 import threading
 from datetime import datetime, timedelta, timezone
 
@@ -75,6 +76,7 @@ def seed_job(conn, draft_id, identity="a" * 64, kind="ORIGINAL", methodology="LB
         "inv": "f" * 64, "e": "e" * 64, "due": due}).scalar()
 
 
+completed = False
 try:
     # 1. Upgrade keeps an existing browser grade and gives it the right provenance.
     url = fresh_database("v257_migration")
@@ -270,7 +272,13 @@ try:
         check("new tables unreachable by anon and authenticated", exposed == 0)
     engine.dispose()
     drop_database("v257_supabase_roles")
+    completed = True
+except Exception:
+    traceback.print_exc()
 finally:
     passed = sum(1 for _, ok in results if ok)
-    print(f"V25.7 server grading queue and migration: {passed}/{len(results)} passed")
-    sys.exit(0 if results and passed == len(results) else 1)
+    if completed:
+        print(f"V25.7 server grading queue and migration: {passed}/{len(results)} passed")
+    else:
+        print(f"V25.7 server grading queue and migration: INCOMPLETE, stopped by an error after {len(results)} checks ({passed} passed)")
+    sys.exit(0 if completed and results and passed == len(results) else 1)

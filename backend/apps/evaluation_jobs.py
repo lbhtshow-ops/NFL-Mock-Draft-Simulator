@@ -132,14 +132,17 @@ def fail_job(db: Session, job, worker_id: str, error_code: str, now: datetime | 
     return state if held == 1 else None
 
 
-def retry_failed_jobs(db: Session, mock_draft_id: int | None = None) -> int:
-    """Owner maintenance: put FAILED jobs back in the queue (attempts reset). Stores no grade."""
+def retry_failed_jobs(db: Session, mock_draft_id: int | None = None, now: datetime | None = None) -> int:
+    """Owner maintenance: put FAILED jobs back in the queue (attempts reset). Stores no grade.
+
+    Due times use the application's clock, like capture, claim and fail (never the database's now()), so a
+    retried job is due at once even when the two clocks differ slightly."""
     result = db.execute(text(
         """
-        UPDATE draft_evaluation_inputs SET job_state = 'PENDING', attempts = 0, next_attempt_at = now(), finished_at = NULL
+        UPDATE draft_evaluation_inputs SET job_state = 'PENDING', attempts = 0, next_attempt_at = :now, finished_at = NULL
         WHERE job_state = 'FAILED' AND (CAST(:draft AS integer) IS NULL OR mock_draft_id = :draft)
         """
-    ), {"draft": mock_draft_id})
+    ), {"draft": mock_draft_id, "now": now or _now()})
     db.commit()
     return result.rowcount
 

@@ -47,10 +47,13 @@ if not LOCAL_DATABASE_MODE and "supabase" in DATABASE_URL:
     DATABASE_URL += "connect_timeout=10&application_name=nfl-mock-draft-simulator"
 
 # Set up database engine, session, and base class for models
+POOL_SIZE = 5
+MAX_OVERFLOW = 10
+CONNECTION_CAPACITY = POOL_SIZE + MAX_OVERFLOW  # the request gate (apps/request_gate.py) stays below this
 engine = create_engine(
     DATABASE_URL,
-    pool_size=5,
-    max_overflow=10,
+    pool_size=POOL_SIZE,
+    max_overflow=MAX_OVERFLOW,
     pool_pre_ping=True,
     pool_recycle=300,
     pool_timeout=30,
