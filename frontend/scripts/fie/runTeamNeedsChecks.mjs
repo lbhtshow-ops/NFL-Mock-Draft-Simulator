@@ -31,6 +31,14 @@ check("off-ball linebackers are told apart from edge rushers by coverage targets
 check("starters ranked by snap share in games played", /sort\(\(a, b\) => snapShare\(b\) - snapShare\(a\)/.test(builder));
 check("offense led by efficiency; other measures only soften it", /EFFICIENCY_LED/.test(builder) && /primary <= 0\.25 && blend > 0\.35/.test(builder));
 
+check("pass protection also uses sacks plus hits per dropback from play-by-play", /pbpLine/.test(builder) && /PBP\[season\]\.hitRate/.test(builder));
+check("run blocking also uses play-by-play line yards", /PBP\[season\]\.lineYards/.test(builder));
+check("time to throw adjusts the line's share of pressure (current quarterback first)", /slowThrow == null\) slowThrow = ttt/.test(builder) && /holds the ball longer than most/.test(builder));
+check("lineman penalties: top 10% with 7+ flags, proven non-aging linemen skipped", /flags >= 7 && rank >= 0\.9/.test(builder) && /!\(proven && !aging\)/.test(builder));
+const flagged = reasons.filter((text) => /has been flagged \d+ times/.test(text));
+check("penalty reasons are rare and never repeated", flagged.length <= 20 && new Set(flagged).size === flagged.length, String(flagged.length));
+check("a hybrid player is judged once (shared spots skipped)", /shared: placed\.has\(s\.id\)/.test(builder) && /if \(!r \|\| s\.shared\) continue;/.test(builder));
+
 // Good Fits wording.
 const goodFits = readFileSync(path.join(root, "src/engines/TeamGoodFits.js"), "utf8");
 check("Good Fits shows a moderate need's specific reason as a look ahead", /need >= 4 && specific\) reasons\.push\(`Looking ahead: \$\{specific\}`\)/.test(goodFits));
