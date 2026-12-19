@@ -39,6 +39,12 @@ const flagged = reasons.filter((text) => /has been flagged \d+ times/.test(text)
 check("penalty reasons are rare and never repeated", flagged.length <= 20 && new Set(flagged).size === flagged.length, String(flagged.length));
 check("a hybrid player is judged once (shared spots skipped)", /shared: placed\.has\(s\.id\)/.test(builder) && /if \(!r \|\| s\.shared\) continue;/.test(builder));
 
+check("lane run success: lineman spot from the depth chart, 40+ runs, league rate for that lane", /laneRecord/.test(builder) && /runs < 40/.test(builder) && /SPOT\.set\(p\.id, slot\.abbreviation\)/.test(builder));
+check("lane reasons need a clear outlier (z <= -1.65 and bottom 15%) and soften for recent early picks", /lane\.z <= -1\.65 && rank <= 0\.15/.test(builder) && /still developing\)" : ""\}`/.test(builder));
+check("with/without only when his absence matters (injured, aging, missing time, contract ending)", /absenceMatters \? withWithout/.test(builder) && /missed\.length < 3/.test(builder));
+const laneReasons = reasons.filter((text) => /^Runs off /.test(text));
+check("lane reasons are rare (at most 12 league-wide)", laneReasons.length <= 12, String(laneReasons.length));
+
 // Good Fits wording.
 const goodFits = readFileSync(path.join(root, "src/engines/TeamGoodFits.js"), "utf8");
 check("Good Fits shows a moderate need's specific reason as a look ahead", /need >= 4 && specific\) reasons\.push\(`Looking ahead: \$\{specific\}`\)/.test(goodFits));

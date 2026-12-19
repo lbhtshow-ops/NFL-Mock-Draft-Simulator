@@ -29,6 +29,7 @@ const FILES = {
   stats: `stats_player/stats_player_reg_${SEASON}.csv`,
   statsPrev: `stats_player/stats_player_reg_${SEASON - 1}.csv`,
   snaps: `snap_counts/snap_counts_${SEASON}.csv`,
+  snapsPrev: `snap_counts/snap_counts_${SEASON - 1}.csv`,
   defAdv: "pfr_advstats/advstats_season_def.csv",
   passAdv: "pfr_advstats/advstats_season_pass.csv",
   rushAdv: "pfr_advstats/advstats_season_rush.csv",
@@ -43,7 +44,7 @@ const FILES = {
 };
 
 // Play-by-play is large (about 370 columns), so only the columns used here are kept.
-const PBP_COLUMNS = ["season_type", "posteam", "qb_dropback", "sack", "qb_hit", "rush", "qb_scramble", "qb_kneel", "yards_gained", "two_point_attempt", "aborted_play", "penalty_team", "penalty_type", "penalty_player_id"];
+const PBP_COLUMNS = ["game_id", "run_location", "run_gap", "success", "season_type", "posteam", "qb_dropback", "sack", "qb_hit", "rush", "qb_scramble", "qb_kneel", "yards_gained", "two_point_attempt", "aborted_play", "penalty_team", "penalty_type", "penalty_player_id"];
 function splitCsvLine(line) {
   const out = []; let field = ""; let quoted = false;
   for (let i = 0; i < line.length; i += 1) {
@@ -94,8 +95,8 @@ async function load(key) {
   return parseCsv(await response.text());
 }
 
-const KEYS = ["roster", "picks", "stats", "statsPrev", "snaps", "defAdv", "passAdv", "rushAdv", "recAdv", "ngsPass", "ngsRec", "ngsRush", "injuries", "injuriesPrev"];
-const [rosterRows, pickRows, statRows, statPrevRows, snapRows, defAdvRows, passAdvRows, rushAdvRows, recAdvRows, ngsPassRows, ngsRecRows, ngsRushRows, injuryRows, injuryPrevRows] = await Promise.all(KEYS.map(load));
+const KEYS = ["roster", "picks", "stats", "statsPrev", "snaps", "snapsPrev", "defAdv", "passAdv", "rushAdv", "recAdv", "ngsPass", "ngsRec", "ngsRush", "injuries", "injuriesPrev"];
+const [rosterRows, pickRows, statRows, statPrevRows, snapRows, snapPrevRows, defAdvRows, passAdvRows, rushAdvRows, recAdvRows, ngsPassRows, ngsRecRows, ngsRushRows, injuryRows, injuryPrevRows] = await Promise.all(KEYS.map(load));
 const [pbpRows, pbpPrevRows] = await Promise.all(["pbp", "pbpPrev"].map(loadPbp));
 const depth = JSON.parse(readFileSync(DEPTH, "utf8"));
 
@@ -196,6 +197,84 @@ function timeToThrow(season) {
 }
 const TTT = { [SEASON]: timeToThrow(SEASON), [SEASON - 1]: timeToThrow(SEASON - 1) };
 const LINE = { [SEASON]: teamLine(SEASON), [SEASON - 1]: teamLine(SEASON - 1) };
+
+// Per-game offensive snap share by player (pfr id -> game id -> team and share), this season and last.
+function gameShares(rows) {
+  const byPlayer = new Map();
+  for (const s of rows) {
+    if (s.game_type && s.game_type !== "REG") continue;
+    const share = Number(s.offense_pct) || 0; if (share <= 0) continue;
+    if (!byPlayer.has(s.pfr_player_id)) byPlayer.set(s.pfr_player_id, new Map());
+    byPlayer.get(s.pfr_player_id).set(s.game_id, { team: s.team, share });
+  }
+  return byPlayer;
+}
+const SHARES = { [SEASON]: gameShares(snapRows), [SEASON - 1]: gameShares(snapPrevRows) };
+const weekOf = (gameId) => Number(String(gameId).split("_")[1]) || 0;
+
+// Per team and game: dropbacks, sacks plus hits, and designed runs by lane. Lanes follow play-by-play
+// run direction: off left tackle, left guard, the middle (center), right guard, right tackle.
+const LANES = ["LT", "LG", "C", "RG", "RT"];
+const LANE_TEXT = { LT: "left tackle", LG: "left guard", C: "the middle", RG: "right guard", RT: "right tackle" };
+function laneOf(r) {
+  if (r.run_location === "middle") return "C";
+  if (r.run_location !== "left" && r.run_location !== "right") return null;
+  if (r.run_gap === "tackle") return r.run_location === "left" ? "LT" : "RT";
+  if (r.run_gap === "guard") return r.run_location === "left" ? "LG" : "RG";
+  return null;
+}
+function gameLine(rows) {
+  const games = {}; const league = Object.fromEntries(LANES.map((l) => [l, { runs: 0, success: 0 }]));
+  for (const r of rows) {
+    if (r.season_type !== "REG" || !r.posteam || !r.game_id || r.two_point_attempt === "1" || r.aborted_play === "1") continue;
+    const team = (games[r.posteam] ||= new Map());
+    if (!team.has(r.game_id)) team.set(r.game_id, { dropbacks: 0, hits: 0, lanes: Object.fromEntries(LANES.map((l) => [l, { runs: 0, success: 0 }])) });
+    const g = team.get(r.game_id);
+    if (r.qb_dropback === "1") { g.dropbacks += 1; if (r.sack === "1" || r.qb_hit === "1") g.hits += 1; }
+    if (r.rush === "1" && r.qb_scramble !== "1" && r.qb_kneel !== "1") {
+      const lane = laneOf(r); if (!lane) continue;
+      const ok = r.success === "1" ? 1 : 0;
+      g.lanes[lane].runs += 1; g.lanes[lane].success += ok; league[lane].runs += 1; league[lane].success += ok;
+    }
+  }
+  return { games, league };
+}
+const GAMES = { [SEASON]: gameLine(pbpRows), [SEASON - 1]: gameLine(pbpPrevRows) };
+
+// Run success behind one lineman: runs through his lane in games he played most snaps for this team
+// (last season counts only if he played for the same team). Compared with the league rate for that lane.
+function laneRecord(r, spot, team) {
+  let runs = 0, success = 0, leagueRuns = 0, leagueSuccess = 0, seasons = 0;
+  for (const season of [SEASON, SEASON - 1]) {
+    const mine = SHARES[season].get(r.pfr_id); const teamGames = GAMES[season].games[team]; if (!mine || !teamGames) continue;
+    let used = false;
+    for (const [gameId, { team: t, share }] of mine) {
+      if (t !== team || share < 0.5) continue; const g = teamGames.get(gameId); if (!g) continue;
+      runs += g.lanes[spot].runs; success += g.lanes[spot].success; used = true;
+    }
+    if (used) { seasons += 1; leagueRuns += GAMES[season].league[spot].runs; leagueSuccess += GAMES[season].league[spot].success; }
+  }
+  if (runs < 40 || !leagueRuns) return null;
+  const rate = success / runs, base = leagueSuccess / leagueRuns;
+  return { runs, rate, base, seasons, z: (rate - base) / Math.sqrt((base * (1 - base)) / runs) };
+}
+
+// Protection with and without a lineman this season: games he did not play at all (after his first start
+// for the team) against games he played most snaps.
+function withWithout(r, team) {
+  const mine = SHARES[SEASON].get(r.pfr_id); const teamGames = GAMES[SEASON].games[team]; if (!mine || !teamGames) return null;
+  const played = [...mine].filter(([, v]) => v.team === team && v.share >= 0.5).map(([id]) => id);
+  if (played.length < 4) return null;
+  const first = Math.min(...played.map(weekOf));
+  const missed = [...teamGames.keys()].filter((id) => !mine.has(id) && weekOf(id) > first);
+  if (missed.length < 3) return null;
+  const sum = (ids) => ids.reduce((t, id) => { const g = teamGames.get(id); if (g) { t.dropbacks += g.dropbacks; t.hits += g.hits; } return t; }, { dropbacks: 0, hits: 0 });
+  const a = sum(played), b = sum(missed); if (a.dropbacks < 100 || b.dropbacks < 60) return null;
+  const withRate = a.hits / a.dropbacks, withoutRate = b.hits / b.dropbacks;
+  const pooled = (a.hits + b.hits) / (a.dropbacks + b.dropbacks);
+  const z = (withoutRate - withRate) / Math.sqrt(pooled * (1 - pooled) * (1 / a.dropbacks + 1 / b.dropbacks));
+  return { games: missed.length, withRate, withoutRate, z };
+}
 
 // Offensive-line penalties by player (this season): false starts, holding, illegal hands and blocks.
 const LINE_PENALTIES = new Set(["False Start", "Offensive Holding", "Illegal Use of Hands", "Illegal Block Above the Waist"]);
@@ -407,6 +486,15 @@ function productionPercentile(g, id, r) {
   return { pct: softened ? 0.4 : primary, seasons: primaries.length, softened };
 }
 
+// Each lineman's spot from the depth chart (the first line slot he is listed in).
+const SPOT = new Map();
+for (const chart of Object.values(depth.teams)) for (const unit of chart.units) for (const slot of unit.slots) {
+  if (!LANES.includes(slot.abbreviation)) continue;
+  for (const p of slot.players) if (!SPOT.has(p.id)) SPOT.set(p.id, slot.abbreviation);
+}
+const LANE_POOL = Object.entries(teams).flatMap(([team, t]) => [...t.starters.OT, ...t.starters.IOL].filter((s) => !s.shared)
+  .map((s) => { const r = roster.get(s.id); const spot = SPOT.get(s.id); return r && spot ? laneRecord(r, spot, team)?.z : null; })).filter((z) => z != null);
+
 // Penalty rates (flags per game) of every starting lineman, for comparison.
 const PENALTY_POOL = Object.values(teams).flatMap((t) => [...t.starters.OT, ...t.starters.IOL]).filter((s) => !s.shared)
   .map((s) => { const r = roster.get(s.id); return r ? (linePenalties.get(r.gsis_id) || 0) / (snapGames(r) || 1) : null; }).filter((x) => x != null);
@@ -449,6 +537,25 @@ for (const [team, { starters }] of Object.entries(teams)) {
         const flags = linePenalties.get(r.gsis_id) || 0; const games = snapGames(r) || 1;
         const rank = PENALTY_POOL.filter((x) => x < flags / games).length / PENALTY_POOL.length;
         if (flags >= 7 && rank >= 0.9) { concern += 0.5; say(0.9, `${r.full_name} has been flagged ${flags} times this season for false starts, holding or illegal blocks, among the most of NFL starting linemen`); }
+      }
+      if ((g === "OT" || g === "IOL") && SPOT.has(s.id)) {
+        // Run success through his lane: a hint about his run blocking (the tight end and back share it).
+        const spot = SPOT.get(s.id); const lane = LANE_POOL.length >= 40 ? laneRecord(r, spot, team) : null;
+        if (lane) {
+          const rank = LANE_POOL.filter((z) => z < lane.z).length / LANE_POOL.length;
+          const developing = Number(r.rookie_year) >= SEASON - 2 && (roundOf.get(r.gsis_id) || 9) <= 2;
+          if (lane.z <= -1.65 && rank <= 0.15 && !(proven && !aging)) {
+            concern += developing ? 0.35 : 0.75;
+            say(developing ? 0.6 : 1, `Runs off ${LANE_TEXT[spot]}, where ${r.full_name} lines up, succeeded on ${pct(lane.rate)} of carries ${lane.seasons === 2 ? "over the last two seasons" : "this season"}, against ${pct(lane.base)} across the NFL${developing ? " (a recent early-round pick still developing)" : ""}`);
+          } else if (lane.z >= 1.65 && rank >= 0.85) concern -= 0.5;
+        }
+        // When he is out now or may be soon, how the protection held up without him shows what is at stake.
+        const absenceMatters = s.injured || aging || missedNow >= 4 || (deal && deal.end === SEASON && !deal.option);
+        const ww = absenceMatters ? withWithout(r, team) : null;
+        if (ww && ww.withoutRate - ww.withRate >= 0.04 && ww.z >= 1.28) {
+          concern += 0.5;
+          say(0.85, `In the ${ww.games} games ${r.full_name} missed, the team's quarterbacks were sacked or hit on ${pct(ww.withoutRate)} of dropbacks, against ${pct(ww.withRate)} with him`);
+        }
       }
       const prod = productionPercentile(g, s.id, r);
       // A recent first- or second-round pick still has time to develop, and a proven player (All-Pro, or
