@@ -67,12 +67,16 @@ jobs:
         run: |
           rosters=$(node scripts/fie/refreshNFLRosterStatus.mjs)
           depth=$(node scripts/fie/refreshNFLDepthCharts.mjs)
+          # Team needs (CPU team fit, War Room, Good Fits) from the refreshed rosters and depth charts.
+          needs="not on this branch"
+          [ -f scripts/fie/refreshNFLTeamNeeds.mjs ] && needs=$(node scripts/fie/refreshNFLTeamNeeds.mjs)
           {
             echo ""
             echo "## NFL rosters and depth charts"
             echo ""
             echo "- Rosters: \`$rosters\`"
             echo "- Depth charts: \`$depth\`"
+            echo "- Team needs: \`$needs\`"
             echo ""
             echo "Roster and depth data: nflverse (github.com/nflverse/nflverse-data)."
           } >> "$RUNNER_TEMP/report.md"
@@ -97,6 +101,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           files="src/data/footballIntelligence/prospectStatus/prospect-status-updates.json src/data/footballIntelligence/nfl/rosters/sources/generatedNFLVerseRosterSource.json src/data/footballIntelligence/nfl/depthCharts/depth-charts.json"
+          [ -f src/data/footballIntelligence/nfl/teamNeeds/team-needs.json ] && files="$files src/data/footballIntelligence/nfl/teamNeeds/team-needs.json"
           # V25.7: grading data, when the release branch has it (a new grader file always comes with a current.json change).
           [ -f ../backend/evaluator/current.json ] && files="$files src/engines/draftEvaluation/generated/GradingTeamNeeds22.json ../backend/evaluator/current.json ../backend/evaluator/bundles"
           if git diff --quiet -- $files; then

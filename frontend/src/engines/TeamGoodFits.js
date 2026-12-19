@@ -14,7 +14,11 @@ export function nextOpenPick(teamPicks = []) {
 function reasonsFor(fit, rank, pickNumber) {
   const reasons = [];
   const need = Number(fit.derivedNeedScore);
-  if (need >= 6) reasons.push(fit.needSource === "publicTeamNeeds" && fit.needReasons?.[0] ? `Fills a need: ${fit.needReasons[0]}` : "Fills one of the team's bigger needs");
+  // The weekly team-needs data lists its strongest reason first (age, injury, contract, play quality, line play).
+  // A moderate need still shows its specific reason, worded as a look ahead rather than a pressing need.
+  const specific = fit.needSource === "publicTeamNeeds" && fit.needReasons?.[0] ? fit.needReasons[0] : null;
+  if (need >= 6) reasons.push(specific ? `Fills a need: ${specific}` : "Fills one of the team's bigger needs");
+  else if (need >= 4 && specific) reasons.push(`Looking ahead: ${specific}`);
   if (Number.isFinite(rank) && Number.isFinite(pickNumber) && rank + 5 < pickNumber) reasons.push(`Value: #${rank} on the consensus board, still available at pick ${pickNumber}`);
   if (fit.archetypeMultiplier > 1.01) reasons.push("Profile matches the team's scheme");
   if (fit.positionPreferenceMultiplier > 1.03) reasons.push("A position this front office tends to prioritize");
