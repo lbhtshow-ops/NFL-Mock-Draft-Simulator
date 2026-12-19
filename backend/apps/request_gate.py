@@ -17,6 +17,7 @@ Health checks pass straight through, so the hosting platform never restarts a bu
 import asyncio
 import json
 import os
+from collections import deque
 
 DEFAULT_LIMIT = 12
 DEFAULT_WAIT_SECONDS = 20.0
@@ -48,18 +49,55 @@ class RequestGate:
         self.app = app
         self.limit = limit
         self.wait_seconds = wait_seconds
-        self._gate = asyncio.Semaphore(limit)
+        # Own first-come-first-served queue (not asyncio.Semaphore + wait_for): a place is either handed to a waiter
+        # or returned to the free count, never lost, whatever the Python version and however a wait ends
+        # (time limit, client gone, both at the same instant).
+        self._free = limit
+        self._waiters = deque()
         self.inside = 0
         self.peak_inside = 0
         self.turned_away = 0
+
+    async def _enter(self) -> bool:
+        if self._free > 0 and not self._waiters:
+            self._free -= 1
+            return True
+        place = asyncio.get_running_loop().create_future()
+        self._waiters.append(place)
+        try:
+            await asyncio.wait_for(asyncio.shield(place), self.wait_seconds)
+            return True
+        except asyncio.TimeoutError:
+            if place.done() and not place.cancelled():
+                return True  # handed a place at the same instant the time ran out: take it
+            place.cancel()
+            return False
+        except BaseException:
+            if place.done() and not place.cancelled():
+                self._leave()  # handed a place, but the request is gone: pass it on
+            else:
+                place.cancel()
+            raise
+        finally:
+            if not place.done() or place.cancelled():
+                try:
+                    self._waiters.remove(place)
+                except ValueError:
+                    pass
+
+    def _leave(self) -> None:
+        while self._waiters:
+            place = self._waiters.popleft()
+            if not place.done():
+                place.set_result(True)
+                return
+        self._free += 1
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope.get("path") in EXEMPT_PATHS:
             await self.app(scope, receive, send)
             return
-        try:
-            await asyncio.wait_for(self._gate.acquire(), self.wait_seconds)
-        except asyncio.TimeoutError:
+        if not await self._enter():
             self.turned_away += 1
             await _busy(send)
             return
@@ -69,7 +107,7 @@ class RequestGate:
             await self.app(scope, receive, send)
         finally:
             self.inside -= 1
-            self._gate.release()
+            self._leave()
 
 
 async def _busy(send):

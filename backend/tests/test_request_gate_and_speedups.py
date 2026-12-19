@@ -93,6 +93,73 @@ async def run_gate():
 
 asyncio.run(run_gate())
 
+
+async def stress_gate():
+    """Thousands of requests with time limits about as long as the work, and clients that disappear while waiting
+    or while being served: afterwards every place is back, and the limit was never exceeded."""
+    import random
+    random.seed(7)
+    state = {"now": 0, "peak": 0}
+
+    async def app(scope, receive, send):
+        state["now"] += 1
+        state["peak"] = max(state["peak"], state["now"])
+        try:
+            await asyncio.sleep(random.uniform(0, 0.004))
+            await send({"type": "http.response.start", "status": 200, "headers": []})
+            await send({"type": "http.response.body", "body": b"ok"})
+        finally:
+            state["now"] -= 1
+
+    gate = RequestGate(app, limit=4, wait_seconds=0.004)
+    outcomes = {"served": 0, "busy": 0, "gone": 0}
+
+    async def one():
+        sent = []
+
+        async def send(message):
+            sent.append(message)
+        await gate({"type": "http", "path": "/x", "method": "GET"}, None, send)
+        outcomes["served" if sent[0]["status"] == 200 else "busy"] += 1
+
+    tasks = []
+    for _ in range(3000):
+        tasks.append(asyncio.create_task(one()))
+        if random.random() < 0.3:
+            await asyncio.sleep(0)
+        if random.random() < 0.15:
+            victim = random.choice(tasks)
+            victim.cancel()
+    finished = await asyncio.gather(*tasks, return_exceptions=True)
+    outcomes["gone"] = sum(1 for f in finished if isinstance(f, asyncio.CancelledError))
+    after = await asyncio.wait_for(_probe(gate), 1)
+    return state, gate, outcomes, after
+
+
+async def _probe(gate):
+    async def ok(scope, receive, send):
+        await send({"type": "http.response.start", "status": 200, "headers": []})
+    gate.app = ok
+    results = await asyncio.gather(*(_send_one(gate) for _ in range(gate.limit)))
+    return results
+
+
+async def _send_one(gate):
+    sent = []
+
+    async def send(message):
+        sent.append(message)
+    await gate({"type": "http", "path": "/x", "method": "GET"}, None, send)
+    return sent[0]["status"]
+
+
+state, gate, outcomes, after = asyncio.run(stress_gate())
+print(f"info: stress {outcomes}")
+check("gate stress: limit never exceeded", state["peak"] <= 4 and gate.peak_inside <= 4, f"{state['peak']}")
+check("gate stress: served, busy and disconnected requests all occurred", all(outcomes[k] > 0 for k in outcomes), f"{outcomes}")
+check("gate stress: every place returned (none lost)", gate._free == gate.limit and not gate._waiters and gate.inside == 0, f"free={gate._free} waiters={len(gate._waiters)}")
+check("gate stress: full capacity usable afterwards", after == [200] * gate.limit)
+
 for value, ok in [("", True), ("13", True), ("14", False), ("0", False)]:
     os.environ["LBHT_REQUEST_CONCURRENCY"] = value
     try:
