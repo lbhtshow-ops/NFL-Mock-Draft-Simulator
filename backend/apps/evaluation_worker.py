@@ -10,6 +10,12 @@ completion. Memory protection:
 
 Grading runs only while EVALUATION_SERVER_GRADING=on. Turning it off pauses the worker: jobs keep queueing, stored
 grades keep showing, and nothing is ever regraded in the browser (section 8.1).
+
+While EVALUATION_SERVER_CAPTURE=on the worker also finishes captures (evaluation_capture.finish_next_capture) before
+grading, whether or not grading is on, so the final pick's request only writes one small row.
+Members' requests go first (Render gives the service half a CPU, design section 13): before each capture or grade the
+worker waits until no request has been in the application for QUIET_SECONDS, for at most YIELD_MAX_SECONDS (so under
+constant traffic it still does one piece of work every few seconds), and the Node grader runs at lower CPU priority.
 """
 import gzip
 import hashlib
@@ -24,6 +30,8 @@ import time
 import uuid
 from pathlib import Path
 
+from . import evaluation_capture as capture
+from . import request_gate
 from . import evaluation_jobs as jobs
 
 log = logging.getLogger("lbht.evaluation_worker")
@@ -37,6 +45,8 @@ JOBS_PER_PROCESS = 500
 POLL_SECONDS = 5
 HEADROOM_BYTES = 200 * 1024 * 1024
 HEADROOM_WAIT_SECONDS = 15
+QUIET_SECONDS = 0.25
+YIELD_MAX_SECONDS = 5.0
 
 
 def grading_enabled() -> bool:
@@ -65,6 +75,23 @@ def free_memory_bytes() -> int | None:
     return None
 
 
+def _lower_priority(pid: int) -> None:
+    """Members' requests first: the grader runs at lower CPU priority (best effort)."""
+    try:
+        if hasattr(os, "setpriority"):
+            os.setpriority(os.PRIO_PROCESS, pid, 10)
+        elif os.name == "nt":
+            import ctypes
+            kernel32 = ctypes.windll.kernel32
+            kernel32.OpenProcess.restype = ctypes.c_void_p
+            handle = kernel32.OpenProcess(0x0200, False, pid)  # PROCESS_SET_INFORMATION
+            if handle:
+                kernel32.SetPriorityClass(ctypes.c_void_p(handle), 0x4000)  # BELOW_NORMAL_PRIORITY_CLASS
+                kernel32.CloseHandle(ctypes.c_void_p(handle))
+    except Exception:  # priority is an optimisation, never a reason to fail
+        log.debug("Could not lower grader priority", exc_info=True)
+
+
 class GraderError(Exception):
     def __init__(self, code: str):
         super().__init__(code)
@@ -85,6 +112,7 @@ class GraderProcess:
             [node_executable(), f"--max-old-space-size={HEAP_MB}", str(GRADER_SCRIPT)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", bufsize=1,
         )
+        _lower_priority(self.proc.pid)
         self.replies = queue.Queue()
         self.jobs = 0
         stream, replies = self.proc.stdout, self.replies
@@ -190,27 +218,39 @@ class GradingWorker:
 
     def stop(self):
         self.stop_event.set()
+        capture.WAKE.set()
         if self.thread is not None:
             self.thread.join(timeout=15)
         self.grader.stop()
 
+    def _step(self, work):
+        deadline = time.monotonic() + YIELD_MAX_SECONDS
+        while request_gate.recently_active(QUIET_SECONDS) and time.monotonic() < deadline and not self.stop_event.is_set():
+            self.stop_event.wait(0.05)
+        db = self.session_factory()
+        try:
+            return work(db)
+        except Exception:
+            log.exception("Grading worker loop error")
+            return None
+        finally:
+            db.close()
+
     def run(self):
         while not self.stop_event.is_set():
+            capture.WAKE.clear()
+            busy = False
+            if capture.capture_enabled():
+                busy = self._step(capture.finish_next_capture) is not None
+            wait = POLL_SECONDS
             if not grading_enabled():
                 self.grader.stop()
-                self.stop_event.wait(POLL_SECONDS)
-                continue
-            free = free_memory_bytes()
-            if free is not None and free < HEADROOM_BYTES:
-                self.stop_event.wait(HEADROOM_WAIT_SECONDS)
-                continue
-            db = self.session_factory()
-            try:
-                state = process_one(db, self.grader, self.worker_id)
-            except Exception:
-                log.exception("Grading worker loop error")
-                state = None
-            finally:
-                db.close()
-            if state is None:
-                self.stop_event.wait(POLL_SECONDS)  # nothing due: check again shortly; resumes leftovers on every start
+            elif not busy:  # finish waiting captures first, then grade
+                free = free_memory_bytes()
+                if free is not None and free < HEADROOM_BYTES:
+                    wait = HEADROOM_WAIT_SECONDS
+                else:
+                    busy = self._step(lambda db: process_one(db, self.grader, self.worker_id)) is not None
+            if not busy:
+                # nothing due: wait for a new capture or the next poll; resumes leftovers on every start
+                capture.WAKE.wait(wait)

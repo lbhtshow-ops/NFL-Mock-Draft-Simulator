@@ -4,6 +4,8 @@ Additive (docs/v257/V25_7_FINAL_DESIGN.md section 4). Existing rows keep their v
 - mock_drafts.completed_at (nullable; set by the server only, in the transaction that saves the final pick).
 - evaluation_activations: one row per activation, written only by the owner's activation step, never by a deploy.
 - evaluation_inventory_sets: the player inventory used for board ranks, gzip-compressed, keyed by SHA-256, insert-only.
+- evaluation_capture_requests: completed drafts waiting for the worker to capture them (the final pick's request only
+  writes this small row; the grader is fixed here, at completion).
 - draft_evaluation_inputs: the draft as captured at completion (gzip JSON) plus the durable grading job columns.
 - draft_evaluation_snapshots gains provenance, methodology_version, evaluator_sha256, inputs_id, team_context_version.
   Existing rows are browser-made grades, so provenance defaults to MEMBER_BROWSER_ORIGINAL and methodology_version is
@@ -29,8 +31,9 @@ depends_on = None
 
 log = logging.getLogger("alembic.runtime.migration")
 SNAPSHOTS = "draft_evaluation_snapshots"
-NEW_TABLES = ("evaluation_activations", "evaluation_inventory_sets", "draft_evaluation_inputs")
-SEQUENCES = ("evaluation_activations_id_seq", "draft_evaluation_inputs_id_seq")
+NEW_TABLES = ("evaluation_activations", "evaluation_inventory_sets", "evaluation_capture_requests", "draft_evaluation_inputs")
+SEQUENCES = ("evaluation_activations_id_seq", "evaluation_capture_requests_id_seq", "draft_evaluation_inputs_id_seq")
+CAPTURE_STATES = ("PENDING", "DONE", "SUPERSEDED", "FAILED")
 DATA_API_ROLES = ("anon", "authenticated")
 PROVENANCES = ("SERVER_VERIFIED", "MEMBER_BROWSER_ORIGINAL", "CURRENT_MODEL_REQUEST")
 JOB_KINDS = ("ORIGINAL", "CURRENT_MODEL_REQUEST")
@@ -67,6 +70,25 @@ def upgrade():
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
         sa.CheckConstraint("sha256 ~ '^[0-9a-f]{64}$'", name="ck_evaluation_inventory_sets_sha256"),
     )
+    op.create_table(
+        "evaluation_capture_requests",
+        sa.Column("id", sa.Integer(), primary_key=True),
+        sa.Column("mock_draft_id", sa.Integer(), sa.ForeignKey("mock_drafts.id", ondelete="CASCADE"), nullable=False),
+        sa.Column("completed_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("methodology_version", sa.String(80), nullable=False),
+        sa.Column("evaluator_sha256", sa.String(64), nullable=False),
+        sa.Column("team_context_version", sa.String(80), nullable=False),
+        sa.Column("state", sa.String(12), nullable=False, server_default="PENDING"),
+        sa.Column("attempts", sa.Integer(), nullable=False, server_default="0"),
+        sa.Column("next_attempt_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
+        sa.Column("requested_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
+        sa.Column("finished_at", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("last_error_code", sa.String(60), nullable=True),
+        sa.UniqueConstraint("mock_draft_id", "completed_at", name="uq_evaluation_capture_requests_completion"),
+        sa.CheckConstraint(_in("state", CAPTURE_STATES), name="ck_evaluation_capture_requests_state"),
+        sa.CheckConstraint("attempts >= 0", name="ck_evaluation_capture_requests_attempts"),
+    )
+    op.create_index("ix_evaluation_capture_requests_queue", "evaluation_capture_requests", ["state", "next_attempt_at"])
     op.create_table(
         "draft_evaluation_inputs",
         sa.Column("id", sa.Integer(), primary_key=True),
@@ -159,6 +181,8 @@ def downgrade():
         op.drop_column(SNAPSHOTS, column)
     op.drop_index("ix_draft_evaluation_inputs_queue", table_name="draft_evaluation_inputs")
     op.drop_table("draft_evaluation_inputs")
+    op.drop_index("ix_evaluation_capture_requests_queue", table_name="evaluation_capture_requests")
+    op.drop_table("evaluation_capture_requests")
     op.drop_table("evaluation_inventory_sets")
     op.drop_table("evaluation_activations")
     op.drop_column("mock_drafts", "completed_at")

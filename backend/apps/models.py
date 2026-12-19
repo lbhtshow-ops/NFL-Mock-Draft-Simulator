@@ -195,6 +195,30 @@ class DraftEvaluationInput(Base):
     finished_at = Column(DateTime(timezone=True), nullable=True)
 
 
+class EvaluationCaptureRequest(Base):
+    """V25.7: a completed draft waiting for the grading worker to capture its inputs.
+
+    The final pick's request only writes this row (fast); the worker captures the draft, queues the grading job and
+    marks the row DONE. The grader is fixed here, at completion. A draft restarted before then is SUPERSEDED."""
+    __tablename__ = "evaluation_capture_requests"
+    __table_args__ = (
+        UniqueConstraint("mock_draft_id", "completed_at", name="uq_evaluation_capture_requests_completion"),
+        Index("ix_evaluation_capture_requests_queue", "state", "next_attempt_at"),
+    )
+    id = Column(Integer, primary_key=True)
+    mock_draft_id = Column(Integer, ForeignKey("mock_drafts.id", ondelete="CASCADE"), nullable=False)
+    completed_at = Column(DateTime(timezone=True), nullable=False)
+    methodology_version = Column(String(80), nullable=False)
+    evaluator_sha256 = Column(String(64), nullable=False)
+    team_context_version = Column(String(80), nullable=False)
+    state = Column(String(12), nullable=False, default="PENDING", server_default="PENDING")
+    attempts = Column(Integer, nullable=False, default=0, server_default=text("0"))
+    next_attempt_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    requested_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    finished_at = Column(DateTime(timezone=True), nullable=True)
+    last_error_code = Column(String(60), nullable=True)
+
+
 # Define ORM model for MockDraftPick
 class MockDraftPick(Base):
     __tablename__ = "mock_draft_picks"

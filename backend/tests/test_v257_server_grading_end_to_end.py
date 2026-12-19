@@ -139,6 +139,22 @@ def inputs_count(draft_id=None):
         return conn.execute(text("SELECT count(*) FROM draft_evaluation_inputs WHERE (CAST(:d AS integer) IS NULL OR mock_draft_id = :d)"), {"d": draft_id}).scalar()
 
 
+def capture_requests(draft_id, state=None):
+    with engine.connect() as conn:
+        return conn.execute(text("SELECT count(*) FROM evaluation_capture_requests WHERE mock_draft_id = :d AND (CAST(:s AS text) IS NULL OR state = :s)"),
+                            {"d": draft_id, "s": state}).scalar()
+
+
+def finish_captures():
+    """What the worker does first on each pass: capture every waiting completed draft."""
+    db = Session()
+    results = []
+    while (result := evaluation_capture.finish_next_capture(db)) is not None:
+        results.append(result)
+    db.close()
+    return results
+
+
 # ---- capture is off unless switched on ----
 made = reopen(plain[0], 1)
 save_pick(plain[0], *made[0])
@@ -155,7 +171,7 @@ save_pick(plain[1], *made[0])
 evaluation_capture.current_evaluator = original
 with engine.connect() as conn:
     saved = conn.execute(text("SELECT player_id FROM mock_draft_picks WHERE id = :p"), {"p": made[0][0]}).scalar()
-check("failed capture: pick still saved, nothing captured", saved == made[0][1] and inputs_count(plain[1]) == 0)
+check("failed capture: pick still saved, nothing captured", saved == made[0][1] and inputs_count(plain[1]) == 0 and capture_requests(plain[1]) == 0)
 
 # ---- baseline: a final save with capture off (to measure what capture adds) ----
 baseline = []
@@ -180,6 +196,10 @@ for draft_id in plain:
     began = time.perf_counter()
     save_pick(draft_id, *made[-1])
     timings.append(time.perf_counter() - began)
+check("the final pick only records a capture request; nothing heavy happens in the request",
+      all(inputs_count(d) == 0 and capture_requests(d, "PENDING") == 1 for d in plain))
+finished = finish_captures()
+check("the worker captures each waiting draft", finished == ["CAPTURED"] * len(plain) and all(capture_requests(d, "DONE") == 1 for d in plain), f"{finished}")
 check("every completed plain draft queued one ORIGINAL job", all(inputs_count(d) == 1 for d in plain))
 with engine.connect() as conn:
     check("completed_at set on completion", conn.execute(text(f"SELECT count(*) FROM mock_drafts WHERE id IN ({','.join(map(str, plain))}) AND completed_at IS NOT NULL")).scalar() == len(plain))
@@ -190,7 +210,34 @@ check("drafts completed against one inventory share one inventory set", sets == 
 with engine.connect() as conn:
     last = conn.execute(text("SELECT p.id, p.player_id FROM mock_draft_picks p JOIN draft_picks d ON d.id = p.draft_pick_id WHERE p.mock_draft_id = :d ORDER BY d.pick_number DESC LIMIT 1"), {"d": plain[2]}).one()
 save_pick(plain[2], last.id, last.player_id)
-check("re-saving the final pick queues no second job", inputs_count(plain[2]) == 1)
+check("re-saving the final pick re-arms its capture request, and queues no second job",
+      capture_requests(plain[2]) == 1 and finish_captures() == ["CAPTURED"] and inputs_count(plain[2]) == 1)
+
+# ---- a draft restarted before the worker reaches it is not captured ----
+with engine.connect() as conn:
+    last = conn.execute(text("SELECT p.id, p.player_id FROM mock_draft_picks p JOIN draft_picks d ON d.id = p.draft_pick_id WHERE p.mock_draft_id = :d ORDER BY d.pick_number DESC LIMIT 1"), {"d": plain[0]}).one()
+    stamp0 = conn.execute(text("SELECT completed_at FROM mock_drafts WHERE id = :d"), {"d": plain[0]}).scalar()
+save_pick(plain[0], last.id, last.player_id)
+with engine.begin() as conn:
+    conn.execute(text("UPDATE mock_drafts SET completed_at = NULL WHERE id = :d"), {"d": plain[0]})  # as a restart does
+check("restarted before capture: superseded, nothing new captured", finish_captures() == ["SUPERSEDED"] and inputs_count(plain[0]) == 1
+      and capture_requests(plain[0], "SUPERSEDED") == 1)
+with engine.begin() as conn:
+    conn.execute(text("UPDATE mock_drafts SET completed_at = :t WHERE id = :d"), {"t": stamp0, "d": plain[0]})
+
+# ---- a failed background capture is retried later; the pick was saved long before ----
+with engine.connect() as conn:
+    last = conn.execute(text("SELECT p.id, p.player_id FROM mock_draft_picks p JOIN draft_picks d ON d.id = p.draft_pick_id WHERE p.mock_draft_id = :d ORDER BY d.pick_number DESC LIMIT 1"), {"d": plain[3]}).one()
+save_pick(plain[3], last.id, last.player_id)
+real_store = evaluation_capture.store_inputs
+evaluation_capture.store_inputs = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("simulated capture failure"))
+first_try = finish_captures()
+evaluation_capture.store_inputs = real_store
+with engine.begin() as conn:
+    retry = conn.execute(text("SELECT state, attempts, last_error_code, next_attempt_at > now() FROM evaluation_capture_requests WHERE mock_draft_id = :d"), {"d": plain[3]}).one()
+    conn.execute(text("UPDATE evaluation_capture_requests SET next_attempt_at = now() WHERE mock_draft_id = :d"), {"d": plain[3]})
+check("failed background capture: nothing stored, retried later", first_try == ["RETRY"] and tuple(retry) == ("PENDING", 1, "CAPTURE_ERROR", True), f"{first_try} {tuple(retry)}")
+check("the retry captures it", finish_captures() == ["CAPTURED"] and capture_requests(plain[3], "DONE") == 1 and inputs_count(plain[3]) == 1)
 
 # ---- traded drafts: a real trade, then the remaining picks ----
 traded_ok = 0
@@ -216,6 +263,7 @@ for draft_id in traded:
     for pick_id, player_id in made:
         save_pick(draft_id, pick_id, player_id)
 check("real trades made before completion", traded_ok == len(traded), f"{traded_ok}/{len(traded)}")
+finish_captures()
 with engine.connect() as conn:
     trade_fps = conn.execute(text(f"SELECT count(*) FROM draft_evaluation_inputs WHERE mock_draft_id IN ({','.join(map(str, traded))}) AND trade_inputs_sha256 <> encode(sha256('none'), 'hex')")).scalar()
 check("traded drafts carry a trade fingerprint", trade_fps == len(traded), f"{trade_fps}")
@@ -345,6 +393,9 @@ sql("UPDATE draft_evaluation_inputs SET job_state = 'FAILED' WHERE mock_draft_id
 check("grade not stored, job failed: isn't available yet", view(failed)["status"] == "UNAVAILABLE")
 sql("DELETE FROM draft_evaluation_inputs WHERE mock_draft_id = :d", d=failed)
 check("grade not stored, nothing captured: isn't available yet", view(failed)["status"] == "UNAVAILABLE")
+sql("UPDATE evaluation_capture_requests SET state = 'PENDING' WHERE mock_draft_id = :d", d=failed)
+check("completed moments ago, capture waiting: being prepared", view(failed)["status"] == "PREPARING")
+sql("UPDATE evaluation_capture_requests SET state = 'DONE' WHERE mock_draft_id = :d", d=failed)
 os.environ["EVALUATION_SERVER_GRADING"] = "off"
 check("the grading flag never changes what is read", view(lbht) == after and view(waiting)["status"] == "PREPARING")
 

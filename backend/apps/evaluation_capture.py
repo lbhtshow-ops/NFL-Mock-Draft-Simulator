@@ -1,12 +1,18 @@
-"""V25.7: capture a completed draft's grading inputs when its final pick is saved (V25_7_FINAL_DESIGN.md section 5.1).
+"""V25.7: capture a completed draft's grading inputs (V25_7_FINAL_DESIGN.md section 5.1).
 
-In the same transaction that saves the final pick, the server:
+In the transaction that saves the final pick, the server only:
 - sets mock_drafts.completed_at (once);
+- writes one small evaluation_capture_requests row that fixes the grader (current.json at that moment).
+That keeps the final pick fast on a small server (the Render probe measured half a CPU, section 13). Within moments the
+grading worker (finish_next_capture) does the rest, in the background:
 - stores the player inventory the Results page would read (evaluation_inventory_sets, shared, insert-only);
 - stores the draft exactly as the Results page would read it from the API (draft, picks, user_controlled_teams,
   transactions; serialized with the API's own response schemas) plus a PENDING grading job (draft_evaluation_inputs).
-No grading happens in the request. Capture runs inside a savepoint: if it fails, nothing of it is stored, the error is
-logged and the pick itself is still saved (a member is never blocked from finishing a draft).
+A completed draft cannot change except by a restart (which clears completed_at, so its request is SUPERSEDED) or by a
+pick saved again (which re-arms the same request), so the worker captures what the member finished with.
+The request-time write runs inside a savepoint: if it fails, nothing of it is stored, the error is logged and the pick
+itself is still saved (a member is never blocked from finishing a draft). A failed background capture is retried after
+1, 5, 30 and 120 minutes, then marked FAILED (the Results page says the grade isn't available).
 
 Off unless EVALUATION_SERVER_CAPTURE=on, so deploying this code changes nothing until the owner turns it on.
 """
@@ -15,12 +21,12 @@ import hashlib
 import json
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import threading
 
-from sqlalchemy import func, select
+from sqlalchemy import event, func, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
@@ -44,6 +50,19 @@ def current_evaluator() -> dict:
     if not bundle.is_file():
         raise FileNotFoundError(f"Evaluator bundle {current['file']} is missing")
     return current
+
+
+def pinned_evaluator(current: dict | None = None) -> dict:
+    """The grader a capture is fixed to: model, bundle SHA-256 and team-needs version."""
+    current = current or current_evaluator()
+    return {"methodology_version": current["model"], "evaluator_sha256": current["sha256"],
+            "team_context_version": f"team-needs:{current['teamNeedsSha256'][:12]}"}
+
+
+# Set when a capture request is committed, so the worker starts on it at once instead of at its next poll.
+WAKE = threading.Event()
+RETRY_MINUTES = (1, 5, 30, 120)
+MAX_ATTEMPTS = 5
 
 
 def _dump(schema, value):
@@ -194,9 +213,13 @@ def _insert(db: Session, model):
     return (pg_insert if db.bind.dialect.name == "postgresql" else sqlite_insert)(model)
 
 
-def store_inputs(db: Session, draft, job_kind: str = "ORIGINAL", now: datetime | None = None) -> dict:
-    """Capture the draft and queue a grading job (insert, or nothing if this identity already has one)."""
-    current = current_evaluator()
+def store_inputs(db: Session, draft, job_kind: str = "ORIGINAL", now: datetime | None = None,
+                 pinned: dict | None = None, captured_at: datetime | None = None) -> dict:
+    """Capture the draft and queue a grading job (insert, or nothing if this identity already has one).
+
+    pinned: the grader fixed when the draft was completed (default: the current one)."""
+    pinned = pinned or pinned_evaluator()
+    now = now or datetime.now(timezone.utc)
     record, inventory, inventory_bytes, inventory_sha, inventory_gz = _completion(db, draft)
     keys = identity_for(record)
     db.execute(_insert(db, models.EvaluationInventorySet.__table__).values(
@@ -206,37 +229,101 @@ def store_inputs(db: Session, draft, job_kind: str = "ORIGINAL", now: datetime |
     db.execute(_insert(db, models.DraftEvaluationInput.__table__).values(
         mock_draft_id=draft.id, identity_sha256=keys["identity_sha256"],
         selection_fingerprint_sha256=keys["selection_fingerprint_sha256"], trade_inputs_sha256=keys["trade_inputs_sha256"],
-        job_kind=job_kind, methodology_version=current["model"], record_gzip=gzip.compress(record_bytes, mtime=0),
-        record_sha256=_sha(record_bytes), inventory_sha256=inventory_sha, evaluator_sha256=current["sha256"],
-        team_context_version=f"team-needs:{current['teamNeedsSha256'][:12]}", job_state="PENDING", attempts=0,
-        next_attempt_at=now or datetime.now(timezone.utc), captured_at=now or datetime.now(timezone.utc),
+        job_kind=job_kind, methodology_version=pinned["methodology_version"], record_gzip=gzip.compress(record_bytes, mtime=0),
+        record_sha256=_sha(record_bytes), inventory_sha256=inventory_sha, evaluator_sha256=pinned["evaluator_sha256"],
+        team_context_version=pinned["team_context_version"], job_state="PENDING", attempts=0,
+        next_attempt_at=now, captured_at=captured_at or now,
     ).on_conflict_do_nothing(index_elements=["mock_draft_id", "identity_sha256", "job_kind", "methodology_version"]))
-    return {**keys, "inventory_sha256": inventory_sha, "evaluator_sha256": current["sha256"]}
+    return {**keys, "inventory_sha256": inventory_sha, "evaluator_sha256": pinned["evaluator_sha256"]}
 
 
-def capture_if_completed(db: Session, draft) -> dict | None:
-    """Called by the pick-save path before its commit. Returns the captured identity, or None.
+def _open_picks(db: Session, draft_id: int) -> int:
+    return db.query(func.count(models.MockDraftPick.id)).filter(
+        models.MockDraftPick.mock_draft_id == draft_id, models.MockDraftPick.player_id.is_(None)).scalar()
+
+
+def request_capture(db: Session, draft, now: datetime) -> None:
+    """The request-time part: one small row (or re-arm the existing one for this completion)."""
+    pinned = pinned_evaluator()
+    statement = _insert(db, models.EvaluationCaptureRequest.__table__).values(
+        mock_draft_id=draft.id, completed_at=draft.completed_at, state="PENDING", attempts=0,
+        next_attempt_at=now, requested_at=now, **pinned)
+    db.execute(statement.on_conflict_do_update(
+        index_elements=["mock_draft_id", "completed_at"],
+        set_={"state": "PENDING", "attempts": 0, "next_attempt_at": now, "requested_at": now, "finished_at": None, "last_error_code": None},
+    ))
+    event.listen(db, "after_commit", lambda _session: WAKE.set(), once=True)
+
+
+def finish_next_capture(db: Session, now: datetime | None = None) -> str | None:
+    """Worker side: capture one waiting completed draft. Returns CAPTURED, SUPERSEDED, RETRY or FAILED; None if none due.
+
+    PostgreSQL only (FOR UPDATE SKIP LOCKED), like the grading queue: two server instances never take the same row."""
+    now = now or datetime.now(timezone.utc)
+    row = db.execute(text(
+        """
+        SELECT id, mock_draft_id, completed_at, methodology_version, evaluator_sha256, team_context_version, attempts
+        FROM evaluation_capture_requests
+        WHERE state = 'PENDING' AND next_attempt_at <= :now
+        ORDER BY next_attempt_at, id
+        LIMIT 1
+        FOR UPDATE SKIP LOCKED
+        """
+    ), {"now": now}).first()
+    if row is None:
+        db.rollback()
+        return None
+    finish = "UPDATE evaluation_capture_requests SET state = :state, finished_at = :now, last_error_code = :code WHERE id = :id"
+    draft = db.get(models.MockDraft, row.mock_draft_id)
+    if draft is None or draft.completed_at != row.completed_at or _open_picks(db, draft.id):
+        db.execute(text(finish), {"state": "SUPERSEDED", "now": now, "code": None, "id": row.id})
+        db.commit()
+        return "SUPERSEDED"
+    pinned = {"methodology_version": row.methodology_version, "evaluator_sha256": row.evaluator_sha256,
+              "team_context_version": row.team_context_version}
+    savepoint = db.begin_nested()
+    try:
+        store_inputs(db, draft, now=now, pinned=pinned, captured_at=row.completed_at)
+        savepoint.commit()
+    except Exception:
+        savepoint.rollback()
+        log.exception("EVALUATION_CAPTURE_FAILED draft=%s", draft.id)
+        attempts = row.attempts + 1
+        if attempts >= MAX_ATTEMPTS:
+            db.execute(text("UPDATE evaluation_capture_requests SET state = 'FAILED', attempts = :attempts, finished_at = :now, last_error_code = 'CAPTURE_ERROR' WHERE id = :id"),
+                       {"attempts": attempts, "now": now, "id": row.id})
+            db.commit()
+            return "FAILED"
+        db.execute(text("UPDATE evaluation_capture_requests SET attempts = :attempts, next_attempt_at = :next, last_error_code = 'CAPTURE_ERROR' WHERE id = :id"),
+                   {"attempts": attempts, "next": now + timedelta(minutes=RETRY_MINUTES[attempts - 1]), "id": row.id})
+        db.commit()
+        return "RETRY"
+    db.execute(text(finish), {"state": "DONE", "now": now, "code": None, "id": row.id})
+    db.commit()
+    return "CAPTURED"
+
+
+def capture_if_completed(db: Session, draft) -> bool:
+    """Called by the pick-save path before its commit. Returns True when a capture request was written.
 
     completed_at is recorded whether or not capture is on, so the Results page's rules (graded by LBHT, or an
     earlier draft) never depend on the capture flag. Restarting a draft clears it (crud.restart_mock_draft)."""
     if draft is None:
-        return None
+        return False
     db.flush()
-    open_picks = db.query(func.count(models.MockDraftPick.id)).filter(
-        models.MockDraftPick.mock_draft_id == draft.id, models.MockDraftPick.player_id.is_(None)).scalar()
-    if open_picks:
-        return None
+    if _open_picks(db, draft.id):
+        return False
     now = datetime.now(timezone.utc)
     if draft.completed_at is None:
         draft.completed_at = now
     if not capture_enabled():
-        return None
+        return False
     savepoint = db.begin_nested()
     try:
-        captured = store_inputs(db, draft, now=now)
+        request_capture(db, draft, now)
         savepoint.commit()
-        return captured
+        return True
     except Exception:  # a capture failure must never stop the member's pick from saving
         savepoint.rollback()
-        log.exception("EVALUATION_CAPTURE_FAILED draft=%s", draft.id)
-        return None
+        log.exception("EVALUATION_CAPTURE_REQUEST_FAILED draft=%s", draft.id)
+        return False

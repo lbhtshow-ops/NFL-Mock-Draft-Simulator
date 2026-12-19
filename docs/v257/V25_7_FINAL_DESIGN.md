@@ -336,4 +336,30 @@ Measured on the owner's Windows machine against a disposable local PostgreSQL se
 What this means for V25.7:
 - Server grading can run on the current service: Node is present, and the worker's limits (128 MB heap, 192 MB memory, 10 s timeout) work there.
 - Memory: about 117 MB idle plus about 80 MB grader is about 200 MB, under the 75% line (384 MB); the backend's own peak under load on Render is still to be measured.
-- Speed: scaled by 4.4, grading 50 drafts would take about 13 s instead of 3 s (well inside the 10 s grader timeout per draft). Capture's added time (34–49 ms locally) scales to roughly 150–215 ms, at or over the 150 ms budget (D5). Before deployment, capture should do less work in the request (see §14 when written).
+- Speed: scaled by 4.4, grading 50 drafts would take about 13 s instead of 3 s (well inside the 10 s grader timeout per draft). Capture's added time (34–49 ms locally) scales to roughly 150–215 ms, at or over the 150 ms budget (D5). Before deployment, capture should do less work in the request (done: §14).
+
+## 14. Capture moved out of the final pick (2026-12-18, after the Render probe)
+
+Changes to §5.1 and §5.2, made because Render gives the service half a CPU (§13):
+- **Final pick:** the request now only sets `completed_at` and writes one small `evaluation_capture_requests` row. That row fixes the grader (model, grader file SHA-256, team-needs version) at completion.
+- **Worker, first step:** while `EVALUATION_SERVER_CAPTURE=on` (whether or not grading is on), the worker captures each waiting draft exactly as before (inventory, draft record, grading job), using the grader fixed at completion.
+  - A draft restarted before that point is marked SUPERSEDED and not captured.
+  - A pick saved again after completion re-arms the same row.
+  - A failed capture is retried after 1, 5, 30 and 120 minutes, then marked FAILED, and the Results page says the grade isn't available.
+  - While a row is waiting, the Results page says the grade is being prepared.
+- **Members first:**
+  - Before each capture or grade, the worker waits until no request has been in the application for 0.25 s, for at most 5 s. Under constant traffic it still does one piece of work every 5 s.
+  - The Node grader runs at lower CPU priority.
+  - The worker starts as soon as a capture row is committed; it doesn't wait for its 5 s poll.
+- The migration (`c4e6a8f0b2d7`, not yet applied anywhere) gains the `evaluation_capture_requests` table, with the same Data API protection as the other V25.7 tables.
+
+Load test after the change (`backend/tests/test_v257_completion_load.py`). The Render-speed runs use `V257_EMULATE_RENDER=1`, which caps the test process and the grader at the probe's CPU with a Windows job object. That cap is approximate: Windows applies it over long intervals, so short bursts run faster than on Render and sustained work is cut off in coarser steps.
+
+| 50 final picks | Added at the 95th percentile | All graded after the last pick |
+|---|---|---|
+| Within 10 s, this machine | none measurable (was 34–49 ms) | 2.5–5 s |
+| Within 10 s, Render speed | none measurable (−3 ms; 377 ms before members-first) | 7.5 s |
+| At the same instant, this machine | none measurable (was 0.7–0.9 s) | 2.5 s |
+| At the same instant, Render speed | 1.1 s, beside 3.0 s without capture (reported, not judged) | 7.3 s |
+
+Memory was unchanged: 187–191 MB for the backend and grader together, 37% of 512 MB.

@@ -17,6 +17,7 @@ Health checks pass straight through, so the hosting platform never restarts a bu
 import asyncio
 import json
 import os
+import time
 from collections import deque
 
 DEFAULT_LIMIT = 12
@@ -40,6 +41,15 @@ def configured_wait_seconds() -> float:
     if not 1 <= wait <= 120:
         raise RuntimeError("LBHT_REQUEST_GATE_WAIT_SECONDS must be between 1 and 120")
     return wait
+
+
+# Members' requests in the application right now, and when the last one finished (read by the V25.7 grading worker,
+# which waits for a quiet moment before background work; see evaluation_worker.yield_to_requests).
+_activity = {"inside": 0, "last": 0.0}
+
+
+def recently_active(window_seconds: float) -> bool:
+    return _activity["inside"] > 0 or time.monotonic() - _activity["last"] < window_seconds
 
 
 class RequestGate:
@@ -102,11 +112,14 @@ class RequestGate:
             await _busy(send)
             return
         self.inside += 1
+        _activity["inside"] += 1
         self.peak_inside = max(self.peak_inside, self.inside)
         try:
             await self.app(scope, receive, send)
         finally:
             self.inside -= 1
+            _activity["inside"] -= 1
+            _activity["last"] = time.monotonic()
             self._leave()
 
 

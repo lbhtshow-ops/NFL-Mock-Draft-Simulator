@@ -8,12 +8,15 @@ draft's final pick is saved over HTTP:
 Acceptance: every completion request succeeds; every captured draft is graded (one stored grade each); in the spread
 wave (the design's case) capture adds at most 150 ms at the 95th percentile (decision D5); the backend plus the grader
 stay under 75% of the service memory limit (V257_MEMORY_LIMIT_MB, default 512). The burst wave's added time is
-reported, not judged: 50 final picks in the same instant is beyond the design's case, and there the time is set by how
-much work one process can do (capture costs about 20 ms of processing per completed draft). This process also runs the test client, so its memory is an overestimate.
+reported, not judged: 50 final picks in the same instant is beyond the design's case. This process also runs the test
+client, so its memory is an overestimate.
+V257_EMULATE_RENDER=1 (Windows): before anything starts, this process and its children (the Node grader) are capped at
+the CPU the Render probe measured (half a CPU about 4.4 times slower than this machine, design §13), so the timings
+approximate Render's. The test client shares the cap, which makes both waves slower by the same amount.
 Then: a grader forced past its memory cap is killed, stores nothing and the job is graded on retry; with the memory
 limit forced to 0 the grader is replaced after every job and every grade is still stored; and a job captured before a
-weekly grader update is graded with the earlier grader while a later job uses the new one (design §3.1; the test
-grader file and current.json change are removed again).
+weekly grader update is graded with the earlier grader (even when the worker captures it after the update) while a
+later job uses the new one (design §3.1; the test grader file and current.json change are removed again).
 
 Usage: V257_REHEARSAL_SERVER_URL=postgresql+psycopg2://user@127.0.0.1:PORT/postgres V257_SOURCE_SQLITE=path.sqlite \
        python backend/tests/test_v257_completion_load.py
@@ -38,6 +41,41 @@ if not SERVER or not SOURCE:
     sys.exit(0)
 if make_url(SERVER).host not in {"127.0.0.1", "localhost", "::1"}:
     raise SystemExit("Refusing: V257_REHEARSAL_SERVER_URL must be a loopback host")
+RENDER_BENCH_MS, LOCAL_BENCH_MS = 91.4, 20.7  # design §13
+
+
+def emulate_render_cpu():
+    """Cap this process and its future children at the Render probe's CPU (Windows job object hard cap)."""
+    import ctypes
+    from ctypes import wintypes
+    kernel32 = ctypes.windll.kernel32
+    kernel32.CreateJobObjectW.restype = wintypes.HANDLE
+    kernel32.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+    kernel32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+
+    class CpuRate(ctypes.Structure):
+        _fields_ = [("ControlFlags", wintypes.DWORD), ("CpuRate", wintypes.DWORD)]
+
+    cores = LOCAL_BENCH_MS / RENDER_BENCH_MS  # share of one local CPU
+    rate = CpuRate(0x1 | 0x4, max(1, round(cores / os.cpu_count() * 10000)))  # ENABLE | HARD_CAP, in 1/100 of a percent
+    job = kernel32.CreateJobObjectW(None, None)
+    if not (job and kernel32.SetInformationJobObject(job, 15, ctypes.byref(rate), ctypes.sizeof(rate))
+            and kernel32.AssignProcessToJobObject(job, kernel32.GetCurrentProcess())):
+        raise SystemExit("Could not apply the CPU cap")
+    return cores
+
+
+if os.environ.get("V257_EMULATE_RENDER") == "1":
+    share = emulate_render_cpu()
+    import shutil as _shutil
+    bench = ("const t=process.hrtime.bigint();let s=0;for(let r=0;r<40;r++){const rows=[];for(let i=0;i<450;i++)rows.push({id:i,name:'player'+i,"
+             "position:['QB','WR','EDGE','CB'][i%4],rank:i+1,grade:(i*7919)%100,college:'school'+(i%90),notes:'x'.repeat(40)});"
+             "const back=JSON.parse(JSON.stringify(rows));back.sort((a,b)=>a.grade-b.grade||a.id-b.id);s+=back[0].id;}"
+             "console.log(Number(process.hrtime.bigint()-t)/1e6)")
+    node = os.environ.get("LBHT_NODE_PATH") or _shutil.which("node")
+    measured = min(float(subprocess.run([node, "-e", bench], capture_output=True, text=True).stdout) for _ in range(3))
+    print(f"info: Render emulation on: {share:.2f} of one local CPU; probe benchmark {measured:.0f} ms (Render {RENDER_BENCH_MS} ms)")
 LIMIT_MB = int(os.environ.get("V257_MEMORY_LIMIT_MB", "512"))
 WAVE, PORT, TEST_USER = 50, 8031, "00000000-0000-4000-8000-0000000010ad"
 DB_NAME = "v257_completion_load"
@@ -191,7 +229,8 @@ def p95(values):
 
 def queue_empty():
     with engine.connect() as conn:
-        return not conn.execute(text("SELECT count(*) FROM draft_evaluation_inputs WHERE job_state IN ('PENDING', 'RUNNING')")).scalar()
+        return not conn.execute(text("SELECT (SELECT count(*) FROM draft_evaluation_inputs WHERE job_state IN ('PENDING', 'RUNNING')) "
+                                     "+ (SELECT count(*) FROM evaluation_capture_requests WHERE state = 'PENDING')")).scalar()
 
 
 # ---- run the backend ----
@@ -233,7 +272,9 @@ with engine.connect() as conn:
         jobs = conn.execute(text("SELECT count(*) FROM draft_evaluation_inputs WHERE mock_draft_id = ANY(:d)"), {"d": drafts}).scalar()
         check(f"{name}: every completed draft queued one job and has one stored grade", stored == WAVE and jobs == WAVE, f"{jobs} jobs, {stored} grades")
     off_drafts = [d for name in ("spread-off", "burst-off") for _p, _player, d in waves[name]]
-    check("capture off: no job queued", conn.execute(text("SELECT count(*) FROM draft_evaluation_inputs WHERE mock_draft_id = ANY(:d)"), {"d": off_drafts}).scalar() == 0)
+    check("capture off: nothing requested or queued", conn.execute(text(
+        "SELECT (SELECT count(*) FROM draft_evaluation_inputs WHERE mock_draft_id = ANY(:d)) + (SELECT count(*) FROM evaluation_capture_requests WHERE mock_draft_id = ANY(:d))"),
+        {"d": off_drafts}).scalar() == 0)
 for shape in ("spread", "burst"):
     added = p95(timings[f"{shape}-on"]) - p95(timings[f"{shape}-off"])
     print(f"info: {shape}: completion p95 {1000 * p95(timings[shape + '-off']):.0f} ms without capture, {1000 * p95(timings[shape + '-on']):.0f} ms with capture "
@@ -249,16 +290,27 @@ check(f"backend plus grader stayed under 75% of {LIMIT_MB} MB", 0 < total < 0.75
 from sqlalchemy.orm import sessionmaker  # noqa: E402
 Session = sessionmaker(bind=engine)
 os.environ["EVALUATION_SERVER_CAPTURE"] = "on"
-from backend.apps import crud, schemas  # noqa: E402
+from backend.apps import crud, evaluation_capture, schemas  # noqa: E402
 
 
-def complete(finals):
+def finish_captures():
+    db = Session()
+    try:
+        while evaluation_capture.finish_next_capture(db) is not None:
+            pass
+    finally:
+        db.close()
+
+
+def complete(finals, finish=True):
     db = Session()
     try:
         for pick_id, player_id, _d in finals:
             crud.update_mock_draft_pick(db, pick_id, schemas.MockDraftPickUpdate(player_id=player_id))
     finally:
         db.close()
+    if finish:
+        finish_captures()
 
 
 capped = clone_wave(1)
@@ -299,7 +351,7 @@ current_file = evaluator_dir / "current.json"
 saved_current = current_file.read_bytes()
 earlier = json.loads(saved_current)
 captured_before = clone_wave(1)
-complete(captured_before)
+complete(captured_before, finish=False)  # completed now; the worker captures it only after the update below
 code = gzip.decompress((evaluator_dir / "bundles" / earlier["file"]).read_bytes()) + b"\n// weekly update test\n"
 later_sha = hashlib.sha256(code).hexdigest()
 later_file = evaluator_dir / "bundles" / f"evaluator-2.2.0-{later_sha[:12]}.mjs.gz"
@@ -307,7 +359,8 @@ try:
     later_file.write_bytes(gzip.compress(code, mtime=0))
     current_file.write_text(json.dumps({**earlier, "file": later_file.name, "sha256": later_sha}, indent=2) + "\n", encoding="utf-8")
     captured_after = clone_wave(1)
-    complete(captured_after)
+    complete(captured_after, finish=False)
+    finish_captures()
     db = Session()
     graded = [evaluation_worker.process_one(db, grader, "load-test") for _ in range(2)]
     used = dict(db.execute(text("SELECT mock_draft_id, evaluator_sha256 FROM draft_evaluation_snapshots WHERE mock_draft_id IN (:a, :b)"),

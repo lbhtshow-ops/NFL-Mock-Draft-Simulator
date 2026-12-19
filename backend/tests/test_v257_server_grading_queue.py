@@ -238,7 +238,7 @@ try:
     engine = create_engine(url)
     with engine.connect() as conn:
         tables = set(conn.execute(text("SELECT tablename FROM pg_tables WHERE schemaname = current_schema()")).scalars())
-        check("downgrade removed the V25.7 tables", not tables & {"evaluation_activations", "evaluation_inventory_sets", "draft_evaluation_inputs"})
+        check("downgrade removed the V25.7 tables", not tables & {"evaluation_activations", "evaluation_inventory_sets", "evaluation_capture_requests", "draft_evaluation_inputs"})
         check("downgrade restored the old uniqueness rule", conn.execute(text(
             "SELECT count(*) FROM pg_constraint WHERE conname = 'uq_draft_evaluation_snapshot_inputs'")).scalar() == 1)
     engine.dispose()
@@ -266,7 +266,7 @@ try:
     with engine.connect() as conn:
         exposed = conn.execute(text(
             """SELECT count(*) FROM pg_class c, unnest(ARRAY['anon','authenticated']) r
-               WHERE c.relname IN ('evaluation_activations','evaluation_inventory_sets','draft_evaluation_inputs')
+               WHERE c.relname IN ('evaluation_activations','evaluation_inventory_sets','evaluation_capture_requests','draft_evaluation_inputs')
                AND (NOT c.relrowsecurity OR has_table_privilege(r, c.oid, 'SELECT,INSERT,UPDATE,DELETE'))"""
         )).scalar()
         check("new tables unreachable by anon and authenticated", exposed == 0)

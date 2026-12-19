@@ -75,6 +75,9 @@ def _rows(db: Session, draft_id: int, keys: dict, provenance: str):
 
 
 def _job_state(db: Session, draft_id: int, identity: str, kind: str) -> str | None:
+    if kind == "ORIGINAL" and db.query(models.EvaluationCaptureRequest.id).filter(
+            models.EvaluationCaptureRequest.mock_draft_id == draft_id, models.EvaluationCaptureRequest.state == "PENDING").first():
+        return "PREPARING"  # completed moments ago; the worker is capturing it
     states = [row[0] for row in db.query(models.DraftEvaluationInput.job_state).filter(
         models.DraftEvaluationInput.mock_draft_id == draft_id, models.DraftEvaluationInput.identity_sha256 == identity,
         models.DraftEvaluationInput.job_kind == kind).all()]
