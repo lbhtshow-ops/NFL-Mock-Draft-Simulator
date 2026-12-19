@@ -100,6 +100,13 @@ Notes:
 - **A4:** pushed `4154f19..4d5f556..374c7d8`; Render manual deploy of `374c7d8` is live.
 - **A5:** Vercel deployment of `374c7d8`: every gate passed, and the bundle gate was completed on the live domain.
 
+## Website update `fcccd71` (2026-12-19, website only; no backend or database change)
+
+- Contents: image uploads work (scouting logo and avatar routes allowed) with clearer upload errors; no "Trade saved" pop-up; Contributor Scouting Reports restyled; team needs from play quality, line play, injuries, honors and per-lineman signals; Good Fits shows the specific need reason; the weekly data workflow rebuilds team needs. Grading is unaffected (grading team-needs table 32/32).
+- Pushed `374c7d8..fcccd71` to `release/mds-beta09-private-beta`. No Render deploy needed.
+- Vercel: verify passed, deployed with every gate passing; bundle gate completed on the live domain (backend host present, no `5q81`, sign-in project as expected, the one `sb_secret_` match is the Supabase library's key-type check, new reasons and upload messages present, "Trade saved" absent). Homepage loads with no console errors.
+- Evidence: `D:\LBHT\MDS Production Backups\R9C-vercel-20261219-150953`.
+
 ## Rehearsal record (release candidate, 2026-12-18)
 
 | Check | Result |
