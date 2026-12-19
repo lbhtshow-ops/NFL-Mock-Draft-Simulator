@@ -95,6 +95,17 @@ try:
         row = conn.execute(text("SELECT provenance, methodology_version, payload_json FROM draft_evaluation_snapshots")).one()
         check("existing grade kept as MEMBER_BROWSER_ORIGINAL 2.2.0", tuple(row) == ("MEMBER_BROWSER_ORIGINAL", "LBHT-DRAFT-EVALUATION-2.2.0", "[]"))
         check("completed_at added, null for existing drafts", conn.execute(text("SELECT completed_at FROM mock_drafts")).scalar() is None)
+    # The V25.6 backend stays live for a few minutes after the migration; its browser-grade save (no
+    # methodology_version, no provenance) must still work, and the row must carry its own version.
+    with engine.begin() as conn:
+        conn.execute(text(
+            """INSERT INTO draft_evaluation_snapshots (mock_draft_id, evaluation_version, selection_fingerprint_sha256,
+               trade_inputs_sha256, payload_json, payload_sha256) VALUES (:d, 'LBHT-DRAFT-EVALUATION-2.1.0-CANDIDATE', :s, :t, '[]', :p)"""
+        ), {"d": draft, "s": "4" * 64, "t": "5" * 64, "p": "6" * 64})
+    with engine.begin() as conn:
+        row = conn.execute(text("SELECT provenance, methodology_version FROM draft_evaluation_snapshots WHERE selection_fingerprint_sha256 = :s"), {"s": "4" * 64}).one()
+        check("V25.6 backend's save still works after the migration, with its own version", tuple(row) == ("MEMBER_BROWSER_ORIGINAL", "LBHT-DRAFT-EVALUATION-2.1.0-CANDIDATE"))
+        conn.execute(text("DELETE FROM draft_evaluation_snapshots WHERE selection_fingerprint_sha256 = :s"), {"s": "4" * 64})
 
     # 2. One grade per provenance: a server grade can sit beside the member's browser grade; duplicates are refused.
     with engine.connect() as conn:
@@ -239,6 +250,7 @@ try:
     with engine.connect() as conn:
         tables = set(conn.execute(text("SELECT tablename FROM pg_tables WHERE schemaname = current_schema()")).scalars())
         check("downgrade removed the V25.7 tables", not tables & {"evaluation_activations", "evaluation_inventory_sets", "evaluation_capture_requests", "draft_evaluation_inputs"})
+        check("downgrade removed the compatibility trigger", conn.execute(text("SELECT count(*) FROM pg_proc WHERE proname = 'lbht_fill_snapshot_methodology_version'")).scalar() == 0)
         check("downgrade restored the old uniqueness rule", conn.execute(text(
             "SELECT count(*) FROM pg_constraint WHERE conname = 'uq_draft_evaluation_snapshot_inputs'")).scalar() == 1)
     engine.dispose()

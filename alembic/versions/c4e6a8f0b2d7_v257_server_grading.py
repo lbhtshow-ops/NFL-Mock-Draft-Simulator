@@ -12,7 +12,11 @@ Additive (docs/v257/V25_7_FINAL_DESIGN.md section 4). Existing rows keep their v
   copied from evaluation_version. The single uniqueness rule (draft, selections, trades) becomes one partial unique
   index per provenance, so a server grade and a member's browser grade for the same draft can both be kept.
 
-On Supabase the three new tables get row-level security with no policies and no Data API privileges, verified in the
+Release order: the migration runs while the V25.6 backend is still live, and that backend saves browser grades without
+methodology_version. On PostgreSQL a BEFORE INSERT trigger fills a missing methodology_version from the row's own
+evaluation_version, so those saves keep working until the V25.7 backend (which always sets it) is live. Harmless after.
+
+On Supabase the new tables get row-level security with no policies and no Data API privileges, verified in the
 same transaction (as in e3a9c5d7f1b8); otherwise the upgrade rolls back.
 
 Downgrade drops the new tables, columns and indexes and restores the old uniqueness rule. It refuses (changing nothing)
@@ -31,6 +35,8 @@ depends_on = None
 
 log = logging.getLogger("alembic.runtime.migration")
 SNAPSHOTS = "draft_evaluation_snapshots"
+FILL_FUNCTION = "lbht_fill_snapshot_methodology_version"
+FILL_TRIGGER = "trg_draft_evaluation_snapshots_methodology_version"
 NEW_TABLES = ("evaluation_activations", "evaluation_inventory_sets", "evaluation_capture_requests", "draft_evaluation_inputs")
 SEQUENCES = ("evaluation_activations_id_seq", "evaluation_capture_requests_id_seq", "draft_evaluation_inputs_id_seq")
 CAPTURE_STATES = ("PENDING", "DONE", "SUPERSEDED", "FAILED")
@@ -141,6 +147,15 @@ def upgrade():
     bind = op.get_bind()
     if bind.dialect.name != "postgresql":
         return
+    op.execute(f"""
+        CREATE FUNCTION {FILL_FUNCTION}() RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $$
+        BEGIN
+          NEW.methodology_version := COALESCE(NEW.methodology_version, NEW.evaluation_version);
+          RETURN NEW;
+        END $$
+    """)
+    op.execute(f"REVOKE ALL ON FUNCTION {FILL_FUNCTION}() FROM PUBLIC")
+    op.execute(f"CREATE TRIGGER {FILL_TRIGGER} BEFORE INSERT ON {SNAPSHOTS} FOR EACH ROW EXECUTE FUNCTION {FILL_FUNCTION}()")
     roles = [r for (r,) in bind.execute(sa.text("SELECT rolname FROM pg_roles WHERE rolname::text = ANY(CAST(:r AS text[])) ORDER BY 1"), {"r": list(DATA_API_ROLES)})]
     if not roles:
         log.info("No Supabase Data API roles here; the V25.7 tables need no Data API protection.")
@@ -172,6 +187,9 @@ def downgrade():
         raise ServerGradingDowngradeRefused(
             f"{server_made} server-made or current-model grades exist. Downgrading would delete them; nothing was changed."
         )
+    if bind.dialect.name == "postgresql":
+        op.execute(f"DROP TRIGGER IF EXISTS {FILL_TRIGGER} ON {SNAPSHOTS}")
+        op.execute(f"DROP FUNCTION IF EXISTS {FILL_FUNCTION}()")
     for provenance in PROVENANCES:
         op.drop_index(f"uq_draft_evaluation_snapshots_{provenance.lower()}", table_name=SNAPSHOTS)
     op.create_unique_constraint("uq_draft_evaluation_snapshot_inputs", SNAPSHOTS, ["mock_draft_id", "selection_fingerprint_sha256", "trade_inputs_sha256"])
