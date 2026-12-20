@@ -107,6 +107,12 @@ Notes:
 - Vercel: verify passed, deployed with every gate passing; bundle gate completed on the live domain (backend host present, no `5q81`, sign-in project as expected, the one `sb_secret_` match is the Supabase library's key-type check, new reasons and upload messages present, "Trade saved" absent). Homepage loads with no console errors.
 - Evidence: `D:\LBHT\MDS Production Backups\R9C-vercel-20261219-150953`.
 
+## Consensus update `a0d2262` (2026-12-19, website and server grader file)
+
+- Contents: consensus board rebuilt from the 13 tracked public boards saved 2026-12-19 by the weekly prospect refresh. Grading reads the consensus, so the server grader was rebuilt with it: `evaluator-2.2.0-d9a5efcc88f9` (golden test 32/32; team-needs table 32/32). With the old grader the golden test failed 32/32, which is why both went together. Server grading stays off.
+- Pushed `fcccd71..a0d2262`. Render manual deploy of `a0d2262` by the owner, then Vercel: every gate passed; bundle gate on the live domain (backend host, no `5q81`, expected sign-in project, benign `sb_secret_` key-type check, new consensus values present). Homepage loads with no console errors.
+- Evidence: `D:\LBHT\MDS Production Backups\R9C-vercel-20261219-225656`.
+
 ## Rehearsal record (release candidate, 2026-12-18)
 
 | Check | Result |
