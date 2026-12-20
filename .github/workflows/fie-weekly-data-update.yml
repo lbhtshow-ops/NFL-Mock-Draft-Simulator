@@ -5,6 +5,10 @@ name: FIE Weekly Data Update
 #      returns confirmed by two independent reports are added to prospect-status-updates.json.
 #   2. NFL rosters: team, roster status and reserve type from the nflverse weekly roster file.
 #   3. NFL depth charts: latest nflverse depth-chart snapshot (displayed as depth order).
+#   4. V25.7 grading data: the team-needs table and the server grader are rebuilt from the refreshed data and
+#      checked (team needs equal the browser for all 32 teams; 32 full drafts graded identically to the browser).
+#      A failed check publishes no grader and grading keeps the last good one. Runs only once the release branch
+#      has the V25.7 scripts.
 # The results arrive as one pull request against the release branch. Nothing reaches the live site
 # until the owner merges the pull request and the release is deployed.
 #
@@ -63,16 +67,33 @@ jobs:
         run: |
           rosters=$(node scripts/fie/refreshNFLRosterStatus.mjs)
           depth=$(node scripts/fie/refreshNFLDepthCharts.mjs)
+          # Team needs (CPU team fit, War Room, Good Fits) from the refreshed rosters and depth charts.
+          needs="not on this branch"
+          [ -f scripts/fie/refreshNFLTeamNeeds.mjs ] && needs=$(node scripts/fie/refreshNFLTeamNeeds.mjs)
           {
             echo ""
             echo "## NFL rosters and depth charts"
             echo ""
             echo "- Rosters: \`$rosters\`"
             echo "- Depth charts: \`$depth\`"
+            echo "- Team needs: \`$needs\`"
             echo ""
             echo "Roster and depth data: nflverse (github.com/nflverse/nflverse-data)."
           } >> "$RUNNER_TEMP/report.md"
-          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install frontend dependencies for the grader build
+        if: hashFiles('frontend/scripts/v257/weeklyGradingUpdate.mjs') != ''
+        run: npm ci --no-audit --no-fund
+
+      - name: Grading data (team-needs table and server grader)
+        if: hashFiles('frontend/scripts/v257/weeklyGradingUpdate.mjs') != ''
+        shell: bash
+        run: |
+          { echo ""; node scripts/v257/weeklyGradingUpdate.mjs; } >> "$RUNNER_TEMP/report.md"
+
+      - name: Week summary
+        shell: bash
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open a pull request with the week's changes
         shell: bash
@@ -80,6 +101,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           files="src/data/footballIntelligence/prospectStatus/prospect-status-updates.json src/data/footballIntelligence/nfl/rosters/sources/generatedNFLVerseRosterSource.json src/data/footballIntelligence/nfl/depthCharts/depth-charts.json"
+          [ -f src/data/footballIntelligence/nfl/teamNeeds/team-needs.json ] && files="$files src/data/footballIntelligence/nfl/teamNeeds/team-needs.json"
+          # V25.7: grading data, when the release branch has it (a new grader file always comes with a current.json change).
+          [ -f ../backend/evaluator/current.json ] && files="$files src/engines/draftEvaluation/generated/GradingTeamNeeds22.json ../backend/evaluator/current.json ../backend/evaluator/bundles"
           if git diff --quiet -- $files; then
             echo "No data changes this week."; exit 0
           fi
