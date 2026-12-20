@@ -265,8 +265,13 @@
 @media (max-width: 760px) {
   #root .p28-mobile-dock { border-radius: 0; border-top: 3px solid var(--bc-blue); }
   #root .p28-mobile-dock button { border-radius: 0; font-family: var(--bc-font-display); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+  /* Uppercase labels with letter spacing are wider than the old ones: keep them centered in the button (narrow side padding, and centered even if a label overflows). */
+  #root .p28-mobile-dock button { display: flex; align-items: center; justify-content: center; text-align: center; padding-inline: 2px; }
   #root .p28-current-team strong { font-size: 1.5rem; }
   #root .p28-draft-clock strong { font-size: 2.2rem; }
+}
+@media (max-width: 359px) {
+  #root .p28-mobile-dock button { letter-spacing: 0.01em; }
 }
 
 /* ---------- Keyboard focus stays clearly visible on the new colours ---------- */
