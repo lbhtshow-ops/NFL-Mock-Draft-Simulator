@@ -1,9 +1,9 @@
 {
   "contract": "LBHT_SERVER_EVALUATOR_CURRENT_1",
   "model": "LBHT-DRAFT-EVALUATION-2.2.0",
-  "file": "evaluator-2.2.0-18b5cc05804d.mjs.gz",
-  "sha256": "18b5cc05804da8de591b22664fc9c0b56e1db033de376c52be5ffc2855ff10c5",
-  "bytes": 556365,
-  "gzipBytes": 94848,
+  "file": "evaluator-2.2.0-d9a5efcc88f9.mjs.gz",
+  "sha256": "d9a5efcc88f9e9567c54e2e53fa15070dd21379fd3edef7c87800292b89ba0e1",
+  "bytes": 556269,
+  "gzipBytes": 94821,
   "teamNeedsSha256": "cf939ecd732911932aae60a8cfdcc8a4245cbf904c32e4da10a09469d00dd2a9"
 }
