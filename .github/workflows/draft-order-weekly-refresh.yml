@@ -2,11 +2,11 @@ name: Weekly Draft Order Refresh
 
 on:
   # GitHub schedules are UTC-only. These paired triggers plus the Eastern
-  # offset guard below produce exactly one Tuesday 10:00 AM America/New_York
+  # offset guard below produce exactly one Tuesday 6:17 AM America/New_York
   # run in both daylight and standard time.
   schedule:
-    - cron: "0 14 * * 2"
-    - cron: "0 15 * * 2"
+    - cron: "17 10 * * 2"
+    - cron: "17 11 * * 2"
   workflow_dispatch:
     inputs:
       season:
@@ -52,9 +52,9 @@ jobs:
             run=true
           else
             eastern_offset="$(TZ=America/New_York date +%z)"
-            if [[ "$EVENT_SCHEDULE" == "0 14 * * 2" && "$eastern_offset" == "-0400" ]]; then
+            if [[ "$EVENT_SCHEDULE" == "17 10 * * 2" && "$eastern_offset" == "-0400" ]]; then
               run=true
-            elif [[ "$EVENT_SCHEDULE" == "0 15 * * 2" && "$eastern_offset" == "-0500" ]]; then
+            elif [[ "$EVENT_SCHEDULE" == "17 11 * * 2" && "$eastern_offset" == "-0500" ]]; then
               run=true
             fi
           fi
