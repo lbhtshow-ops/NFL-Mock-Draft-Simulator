@@ -65,8 +65,10 @@ check("old constant baseline disappears",()=>assert.equal(decisions.filter(x=>
  Math.abs(x.matchupEdge-4)<1e-12
 ).length,0));
 
-const chiCar=decisions.find(x=>x.awayTeamCode==="CHI"&&x.homeTeamCode==="CAR");
-check("away favorite is possible from matchup evidence",()=>{assert.equal(chiCar.favoriteCode,"CHI");assert.ok(chiCar.homeWinProbability<.5)});
+// Which road team is favored depends on the current season's data, so check
+// that the model can favor a road team at all rather than pinning one game.
+const awayFavorite=decisions.find(x=>x.favoriteCode===x.awayTeamCode);
+check("away favorite is possible from matchup evidence",()=>{assert.ok(awayFavorite,"no audited matchup favors the road team");assert.ok(awayFavorite.homeWinProbability<.5)});
 
 console.log("\nDIFFERENTIATED_DECISIONS");
 console.log(JSON.stringify(decisions.map(x=>({

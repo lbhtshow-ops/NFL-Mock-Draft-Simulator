@@ -16,10 +16,18 @@ import {
   getNFLAdvancedTeamMatchupEvidence,
 } from "../nfl/matchup/NFLAdvancedMatchupEvidenceRegistry.js";
 
+// Early in a season a team's few games say little, so the prior season stays
+// the source until the current one has at least this many games.
+const MIN_CURRENT_SEASON_GAMES = 4;
+
 function performanceEvidenceForTargetSeason(team, targetSeason) {
-  const current = getNFLTeamPerformanceEvidenceForSeason(
+  const currentCandidate = getNFLTeamPerformanceEvidenceForSeason(
     team, targetSeason, { phaseScope: "ALL" }
   );
+  const current =
+    Number(currentCandidate?.sample?.gamesPlayed) >= MIN_CURRENT_SEASON_GAMES
+      ? currentCandidate
+      : null;
   const record = current || getNFLTeamPerformanceEvidenceForSeason(
     team, targetSeason - 1, { phaseScope: "ALL" }
   );
@@ -33,6 +41,8 @@ function performanceEvidenceForTargetSeason(team, targetSeason) {
   return {
     sourceSeason: record.season,
     sourceMode: record.season === targetSeason ? "CURRENT_SEASON" : "PRIOR_SEASON",
+    sourceThroughWeek: record.throughWeek ?? null,
+    sourceGamesPlayed: record.sample?.gamesPlayed ?? null,
     offense: {
       epaPerPlay: record.offense?.epaPerPlay ?? null,
       successRate: record.offense?.successRate ?? null,

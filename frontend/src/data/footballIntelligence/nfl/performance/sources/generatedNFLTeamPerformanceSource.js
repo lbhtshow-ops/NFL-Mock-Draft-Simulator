@@ -5242,6 +5242,4518 @@ export const generatedNFLTeamPerformanceSource = [
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.csv.gz",
       "generatedAt": "2026-08-11T05:06:17.059Z"
     }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "ARI",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 884,
+      "defensivePlays": 852
+    },
+    "offense": {
+      "epaPerPlay": -0.06166182682209118,
+      "successRate": 0.4411764705882353,
+      "passEpaPerPlay": -0.07236450518823626,
+      "rushEpaPerPlay": -0.04540961152535246
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.0964218534781825,
+      "successRateAllowed": 0.45774647887323944,
+      "passEpaAllowedPerPlay": 0.20707354320115098,
+      "rushEpaAllowedPerPlay": -0.01846530762174177
+    },
+    "specialTeams": {
+      "plays": 381,
+      "epa": -22.24305789717662,
+      "epaPerPlay": -0.05838072938891501,
+      "fieldGoalPlays": 55,
+      "puntPlays": 106,
+      "kickoffPlays": 149,
+      "extraPointPlays": 71
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "offenseEpaPerPlay": -0.15186925944757135,
+      "defenseEpaAllowedPerPlay": 0.12594540952508923,
+      "netEpaPerPlay": -0.2778146689726606
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_ARI_LAC",
+          "week": 1,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_SEA_ARI",
+          "week": 2,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_ARI_SF",
+          "week": 3,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_ARI_NYG",
+          "week": 4,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_DET_ARI",
+          "week": 5,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_ARI_LA",
+          "week": 6,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_DEN_ARI",
+          "week": 7,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_ARI_DAL",
+          "week": 8,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_ARI_SEA",
+          "week": 9,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_LA_ARI",
+          "week": 10,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_ARI_KC",
+          "week": 11,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_WAS_ARI",
+          "week": 12,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_PHI_ARI",
+          "week": 13,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_NYJ_ARI",
+          "week": 15,
+          "opponent": "NYJ",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "ATL",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 840,
+      "defensivePlays": 871
+    },
+    "offense": {
+      "epaPerPlay": -0.06945010372822338,
+      "successRate": 0.42142857142857143,
+      "passEpaPerPlay": -0.13286705934574666,
+      "rushEpaPerPlay": 0.010332517855112345
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.03756652816222744,
+      "successRateAllowed": 0.46039035591274396,
+      "passEpaAllowedPerPlay": 0.09421349265386361,
+      "rushEpaAllowedPerPlay": -0.036660528757847546
+    },
+    "specialTeams": {
+      "plays": 360,
+      "epa": -17.21030257198435,
+      "epaPerPlay": -0.04780639603328986,
+      "fieldGoalPlays": 46,
+      "puntPlays": 112,
+      "kickoffPlays": 135,
+      "extraPointPlays": 67
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.1016733263258412,
+      "defenseEpaAllowedPerPlay": 0.07283619163897453,
+      "netEpaPerPlay": -0.17450951796481573
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_ATL_PIT",
+          "week": 1,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_CAR_ATL",
+          "week": 2,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_ATL_GB",
+          "week": 3,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_ATL_NO",
+          "week": 4,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_BAL_ATL",
+          "week": 5,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_CHI_ATL",
+          "week": 6,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_SF_ATL",
+          "week": 7,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_ATL_TB",
+          "week": 8,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_CIN_ATL",
+          "week": 9,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_KC_ATL",
+          "week": 10,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_ATL_MIN",
+          "week": 12,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_DET_ATL",
+          "week": 13,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_ATL_CLE",
+          "week": 14,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_ATL_WAS",
+          "week": 15,
+          "opponent": "WAS",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "BAL",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 827,
+      "defensivePlays": 899
+    },
+    "offense": {
+      "epaPerPlay": -0.010779201896806003,
+      "successRate": 0.44014510278113667,
+      "passEpaPerPlay": -0.007793658364213166,
+      "rushEpaPerPlay": -0.014430874765971933
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.019778493877911866,
+      "successRateAllowed": 0.4471635150166852,
+      "passEpaAllowedPerPlay": 0.053534130152313564,
+      "rushEpaAllowedPerPlay": -0.02348697901186696
+    },
+    "specialTeams": {
+      "plays": 404,
+      "epa": -13.922417544752676,
+      "epaPerPlay": -0.0344614295662195,
+      "fieldGoalPlays": 62,
+      "puntPlays": 126,
+      "kickoffPlays": 150,
+      "extraPointPlays": 66
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.03408578823676587,
+      "defenseEpaAllowedPerPlay": 0.011111908047745532,
+      "netEpaPerPlay": -0.0451976962845114
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_BAL_IND",
+          "week": 1,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_NO_BAL",
+          "week": 2,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_BAL_DAL",
+          "week": 3,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_TEN_BAL",
+          "week": 4,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_BAL_ATL",
+          "week": 5,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_BAL_CLE",
+          "week": 6,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_CIN_BAL",
+          "week": 7,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_BAL_BUF",
+          "week": 8,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_JAX_BAL",
+          "week": 9,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_LAC_BAL",
+          "week": 10,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_BAL_CAR",
+          "week": 11,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_BAL_HOU",
+          "week": 12,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_TB_BAL",
+          "week": 14,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_BAL_PIT",
+          "week": 15,
+          "opponent": "PIT",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "BUF",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 876,
+      "defensivePlays": 858
+    },
+    "offense": {
+      "epaPerPlay": 0.12556297782857523,
+      "successRate": 0.4885844748858447,
+      "passEpaPerPlay": 0.1431097249120733,
+      "rushEpaPerPlay": 0.10728000359472066
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.019520392288450688,
+      "successRateAllowed": 0.4592074592074592,
+      "passEpaAllowedPerPlay": 0.011306490615852201,
+      "rushEpaAllowedPerPlay": 0.03312546162232116
+    },
+    "specialTeams": {
+      "plays": 385,
+      "epa": 37.56105693050458,
+      "epaPerPlay": 0.09756118683247943,
+      "fieldGoalPlays": 61,
+      "puntPlays": 86,
+      "kickoffPlays": 162,
+      "extraPointPlays": 76
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.09454240084741941,
+      "defenseEpaAllowedPerPlay": 0.0725683279174395,
+      "netEpaPerPlay": 0.02197407292997991
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_BUF_HOU",
+          "week": 1,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_DET_BUF",
+          "week": 2,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_LAC_BUF",
+          "week": 3,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_NE_BUF",
+          "week": 4,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_BUF_LA",
+          "week": 5,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_BUF_LV",
+          "week": 6,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_BAL_BUF",
+          "week": 8,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_BUF_MIN",
+          "week": 9,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_BUF_NYJ",
+          "week": 10,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_MIA_BUF",
+          "week": 11,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_KC_BUF",
+          "week": 12,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_BUF_NE",
+          "week": 13,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_BUF_GB",
+          "week": 14,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_CHI_BUF",
+          "week": 15,
+          "opponent": "CHI",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "CAR",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 905,
+      "defensivePlays": 899
+    },
+    "offense": {
+      "epaPerPlay": 0.10099836971547156,
+      "successRate": 0.4486187845303867,
+      "passEpaPerPlay": 0.10550585557258896,
+      "rushEpaPerPlay": 0.09420592565377653
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.041321869203385805,
+      "successRateAllowed": 0.4460511679644049,
+      "passEpaAllowedPerPlay": 0.044841512110435744,
+      "rushEpaAllowedPerPlay": 0.03592838824159662
+    },
+    "specialTeams": {
+      "plays": 392,
+      "epa": -2.2910249980499247,
+      "epaPerPlay": -0.005844451525637563,
+      "fieldGoalPlays": 46,
+      "puntPlays": 97,
+      "kickoffPlays": 162,
+      "extraPointPlays": 87
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.23118854303921163,
+      "defenseEpaAllowedPerPlay": 0.09552551566012915,
+      "netEpaPerPlay": 0.13566302737908248
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_CHI_CAR",
+          "week": 1,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_CAR_ATL",
+          "week": 2,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_CAR_CLE",
+          "week": 3,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_DET_CAR",
+          "week": 4,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_CAR_PHI",
+          "week": 6,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_TB_CAR",
+          "week": 7,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_CAR_GB",
+          "week": 8,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_DEN_CAR",
+          "week": 9,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_CAR_NO",
+          "week": 10,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_BAL_CAR",
+          "week": 11,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_CAR_TB",
+          "week": 12,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_CAR_MIN",
+          "week": 13,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_NO_CAR",
+          "week": 14,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_CIN_CAR",
+          "week": 15,
+          "opponent": "CIN",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "CHI",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 931,
+      "defensivePlays": 810
+    },
+    "offense": {
+      "epaPerPlay": 0.0530422760981058,
+      "successRate": 0.4564983888292159,
+      "passEpaPerPlay": 0.06681807434674035,
+      "rushEpaPerPlay": 0.036640972771496
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.020894440452713423,
+      "successRateAllowed": 0.4148148148148148,
+      "passEpaAllowedPerPlay": -0.05189770861785144,
+      "rushEpaAllowedPerPlay": 0.026334837219412693
+    },
+    "specialTeams": {
+      "plays": 375,
+      "epa": 33.69119494746028,
+      "epaPerPlay": 0.08984318652656076,
+      "fieldGoalPlays": 55,
+      "puntPlays": 103,
+      "kickoffPlays": 146,
+      "extraPointPlays": 71
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.08396600628076531,
+      "defenseEpaAllowedPerPlay": -0.010643096917762572,
+      "netEpaPerPlay": 0.09460910319852789
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_CHI_CAR",
+          "week": 1,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_MIN_CHI",
+          "week": 2,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_PHI_CHI",
+          "week": 3,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_NYJ_CHI",
+          "week": 4,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_CHI_GB",
+          "week": 5,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_CHI_ATL",
+          "week": 6,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_NE_CHI",
+          "week": 7,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_CHI_SEA",
+          "week": 8,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_TB_CHI",
+          "week": 9,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_NO_CHI",
+          "week": 11,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_CHI_DET",
+          "week": 12,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_JAX_CHI",
+          "week": 13,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_CHI_MIA",
+          "week": 14,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_CHI_BUF",
+          "week": 15,
+          "opponent": "BUF",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "CIN",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 849,
+      "defensivePlays": 857
+    },
+    "offense": {
+      "epaPerPlay": 0.09652223234547382,
+      "successRate": 0.48881036513545345,
+      "passEpaPerPlay": 0.168822795181742,
+      "rushEpaPerPlay": -0.033095553002441436
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.03463874253596138,
+      "successRateAllowed": 0.45040840140023336,
+      "passEpaAllowedPerPlay": 0.03051938131184484,
+      "rushEpaAllowedPerPlay": 0.04043593347214787
+    },
+    "specialTeams": {
+      "plays": 365,
+      "epa": 6.33300803987678,
+      "epaPerPlay": 0.01735070695856652,
+      "fieldGoalPlays": 54,
+      "puntPlays": 84,
+      "kickoffPlays": 157,
+      "extraPointPlays": 70
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.018703486103243634,
+      "defenseEpaAllowedPerPlay": 0.07852609333645874,
+      "netEpaPerPlay": -0.09722957943970237
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_TB_CIN",
+          "week": 1,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_CIN_HOU",
+          "week": 2,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_CIN_PIT",
+          "week": 3,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_JAX_CIN",
+          "week": 4,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_CIN_MIA",
+          "week": 5,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_CIN_BAL",
+          "week": 7,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_TEN_CIN",
+          "week": 8,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_CIN_ATL",
+          "week": 9,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_PIT_CIN",
+          "week": 10,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_CIN_WAS",
+          "week": 11,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_NO_CIN",
+          "week": 12,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_CIN_CLE",
+          "week": 13,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_KC_CIN",
+          "week": 14,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_CIN_CAR",
+          "week": 15,
+          "opponent": "CAR",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "CLE",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 854,
+      "defensivePlays": 852
+    },
+    "offense": {
+      "epaPerPlay": -0.02190148750423461,
+      "successRate": 0.43676814988290397,
+      "passEpaPerPlay": 0.010273787867993295,
+      "rushEpaPerPlay": -0.06521435819761834
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.009700282140298236,
+      "successRateAllowed": 0.4154929577464789,
+      "passEpaAllowedPerPlay": -0.007125728707554919,
+      "rushEpaAllowedPerPlay": -0.013270041101665055
+    },
+    "specialTeams": {
+      "plays": 378,
+      "epa": 1.9370166970683753,
+      "epaPerPlay": 0.005124382796477183,
+      "fieldGoalPlays": 62,
+      "puntPlays": 129,
+      "kickoffPlays": 136,
+      "extraPointPlays": 51
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.04107332603273303,
+      "defenseEpaAllowedPerPlay": -0.01309229418975889,
+      "netEpaPerPlay": 0.054165620222491925
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_CLE_JAX",
+          "week": 1,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_CLE_TB",
+          "week": 2,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_CAR_CLE",
+          "week": 3,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_PIT_CLE",
+          "week": 4,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_CLE_NYJ",
+          "week": 5,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_BAL_CLE",
+          "week": 6,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_CLE_TEN",
+          "week": 7,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_CLE_PIT",
+          "week": 8,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_CLE_NO",
+          "week": 9,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_HOU_CLE",
+          "week": 10,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_LV_CLE",
+          "week": 12,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_CIN_CLE",
+          "week": 13,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_ATL_CLE",
+          "week": 14,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_CLE_NYG",
+          "week": 15,
+          "opponent": "NYG",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "DAL",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 901,
+      "defensivePlays": 866
+    },
+    "offense": {
+      "epaPerPlay": 0.11507645361179082,
+      "successRate": 0.49500554938956715,
+      "passEpaPerPlay": 0.14718434565043034,
+      "rushEpaPerPlay": 0.06962613994851555
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.12436914297735335,
+      "successRateAllowed": 0.4942263279445728,
+      "passEpaAllowedPerPlay": 0.17780365393456865,
+      "rushEpaAllowedPerPlay": 0.06466358916941348
+    },
+    "specialTeams": {
+      "plays": 387,
+      "epa": -7.857022185856964,
+      "epaPerPlay": -0.020302382909191122,
+      "fieldGoalPlays": 56,
+      "puntPlays": 73,
+      "kickoffPlays": 170,
+      "extraPointPlays": 88
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "offenseEpaPerPlay": 0.168056795533522,
+      "defenseEpaAllowedPerPlay": 0.20310490882872764,
+      "netEpaPerPlay": -0.03504811329520563
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_DAL_NYG",
+          "week": 1,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_WAS_DAL",
+          "week": 2,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_BAL_DAL",
+          "week": 3,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_DAL_HOU",
+          "week": 4,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_TB_DAL",
+          "week": 5,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_DAL_GB",
+          "week": 6,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_DAL_PHI",
+          "week": 7,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_ARI_DAL",
+          "week": 8,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_DAL_IND",
+          "week": 9,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_SF_DAL",
+          "week": 10,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_TEN_DAL",
+          "week": 11,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_PHI_DAL",
+          "week": 12,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_DAL_SEA",
+          "week": 13,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_DAL_LA",
+          "week": 15,
+          "opponent": "LA",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "DEN",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 842,
+      "defensivePlays": 897
+    },
+    "offense": {
+      "epaPerPlay": 0.008187225608039542,
+      "successRate": 0.4180522565320665,
+      "passEpaPerPlay": 0.029548043168037004,
+      "rushEpaPerPlay": -0.02213531426161205
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.014500210996704862,
+      "successRateAllowed": 0.4035674470457079,
+      "passEpaAllowedPerPlay": -0.03157437964649274,
+      "rushEpaAllowedPerPlay": 0.00905036645127841
+    },
+    "specialTeams": {
+      "plays": 396,
+      "epa": 12.911004660346897,
+      "epaPerPlay": 0.03260354712208813,
+      "fieldGoalPlays": 61,
+      "puntPlays": 129,
+      "kickoffPlays": 145,
+      "extraPointPlays": 61
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.019689050866948287,
+      "defenseEpaAllowedPerPlay": -0.058778202224640586,
+      "netEpaPerPlay": 0.07846725309158888
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_DEN_KC",
+          "week": 1,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_JAX_DEN",
+          "week": 2,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_LA_DEN",
+          "week": 3,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_DEN_SF",
+          "week": 4,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_DEN_LAC",
+          "week": 5,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_SEA_DEN",
+          "week": 6,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_DEN_ARI",
+          "week": 7,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_KC_DEN",
+          "week": 8,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_DEN_CAR",
+          "week": 9,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_LV_DEN",
+          "week": 11,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_DEN_PIT",
+          "week": 12,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_MIA_DEN",
+          "week": 13,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_DEN_NYJ",
+          "week": 14,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_DEN_LV",
+          "week": 15,
+          "opponent": "LV",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "DET",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 885,
+      "defensivePlays": 908
+    },
+    "offense": {
+      "epaPerPlay": 0.12157293536012954,
+      "successRate": 0.4971751412429379,
+      "passEpaPerPlay": 0.18823200477030702,
+      "rushEpaPerPlay": 0.04074881370028934
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.0359499070384197,
+      "successRateAllowed": 0.4658590308370044,
+      "passEpaAllowedPerPlay": 0.05102135003364562,
+      "rushEpaAllowedPerPlay": 0.0074389607353490105
+    },
+    "specialTeams": {
+      "plays": 383,
+      "epa": 25.37353212206891,
+      "epaPerPlay": 0.06624943112811725,
+      "fieldGoalPlays": 46,
+      "puntPlays": 107,
+      "kickoffPlays": 149,
+      "extraPointPlays": 81
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.12219065042457443,
+      "defenseEpaAllowedPerPlay": 0.014210376788101477,
+      "netEpaPerPlay": 0.10798027363647295
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_NO_DET",
+          "week": 1,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_DET_BUF",
+          "week": 2,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_NYJ_DET",
+          "week": 3,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_DET_CAR",
+          "week": 4,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_DET_ARI",
+          "week": 5,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_GB_DET",
+          "week": 7,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_MIN_DET",
+          "week": 8,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_DET_MIA",
+          "week": 9,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_NE_DET",
+          "week": 10,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_TB_DET",
+          "week": 11,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_CHI_DET",
+          "week": 12,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_DET_ATL",
+          "week": 13,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_TEN_DET",
+          "week": 14,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_DET_MIN",
+          "week": 15,
+          "opponent": "MIN",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "GB",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 841,
+      "defensivePlays": 898
+    },
+    "offense": {
+      "epaPerPlay": 0.044253404137453003,
+      "successRate": 0.43638525564803804,
+      "passEpaPerPlay": 0.12170458058902064,
+      "rushEpaPerPlay": -0.08639905965305099
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.014962053632805044,
+      "successRateAllowed": 0.4521158129175947,
+      "passEpaAllowedPerPlay": -0.008793178444143677,
+      "rushEpaAllowedPerPlay": -0.022471326393323682
+    },
+    "specialTeams": {
+      "plays": 364,
+      "epa": -13.776846947059918,
+      "epaPerPlay": -0.03784848062379098,
+      "fieldGoalPlays": 47,
+      "puntPlays": 105,
+      "kickoffPlays": 142,
+      "extraPointPlays": 70
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.05750884967512053,
+      "defenseEpaAllowedPerPlay": 0.039667923682726654,
+      "netEpaPerPlay": 0.017840925992393876
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_GB_MIN",
+          "week": 1,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_GB_NYJ",
+          "week": 2,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_ATL_GB",
+          "week": 3,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_GB_TB",
+          "week": 4,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_CHI_GB",
+          "week": 5,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_DAL_GB",
+          "week": 6,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_GB_DET",
+          "week": 7,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_CAR_GB",
+          "week": 8,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_GB_NE",
+          "week": 9,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_MIN_GB",
+          "week": 10,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_GB_LA",
+          "week": 12,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_GB_NO",
+          "week": 13,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_BUF_GB",
+          "week": 14,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_MIA_GB",
+          "week": 15,
+          "opponent": "MIA",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "HOU",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 886,
+      "defensivePlays": 862
+    },
+    "offense": {
+      "epaPerPlay": 0.015585805562605122,
+      "successRate": 0.4153498871331828,
+      "passEpaPerPlay": 0.07463450000766297,
+      "rushEpaPerPlay": -0.08200365352024497
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.0075549824313538615,
+      "successRateAllowed": 0.4095127610208817,
+      "passEpaAllowedPerPlay": -0.010842614284740938,
+      "rushEpaAllowedPerPlay": -0.0034044550783901145
+    },
+    "specialTeams": {
+      "plays": 389,
+      "epa": 3.417511886808147,
+      "epaPerPlay": 0.008785377601049221,
+      "fieldGoalPlays": 71,
+      "puntPlays": 111,
+      "kickoffPlays": 148,
+      "extraPointPlays": 59
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.04297459885713003,
+      "defenseEpaAllowedPerPlay": -0.04136701203637926,
+      "netEpaPerPlay": -0.001607586820750767
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_BUF_HOU",
+          "week": 1,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_CIN_HOU",
+          "week": 2,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_HOU_IND",
+          "week": 3,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_DAL_HOU",
+          "week": 4,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_HOU_TEN",
+          "week": 5,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_HOU_JAX",
+          "week": 6,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_NYG_HOU",
+          "week": 7,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_HOU_LAC",
+          "week": 9,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_HOU_CLE",
+          "week": 10,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_IND_HOU",
+          "week": 11,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_BAL_HOU",
+          "week": 12,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_HOU_PIT",
+          "week": 13,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_HOU_WAS",
+          "week": 14,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_JAX_HOU",
+          "week": 15,
+          "opponent": "JAX",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "IND",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 871,
+      "defensivePlays": 816
+    },
+    "offense": {
+      "epaPerPlay": -0.08307204040805022,
+      "successRate": 0.40987370838117104,
+      "passEpaPerPlay": -0.17173731912254,
+      "rushEpaPerPlay": 0.022790282288846865
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.025944014741381728,
+      "successRateAllowed": 0.43504901960784315,
+      "passEpaAllowedPerPlay": 0.022610559873343716,
+      "rushEpaAllowedPerPlay": 0.029922654422588495
+    },
+    "specialTeams": {
+      "plays": 388,
+      "epa": 6.679883861731522,
+      "epaPerPlay": 0.017216195519926602,
+      "fieldGoalPlays": 66,
+      "puntPlays": 108,
+      "kickoffPlays": 148,
+      "extraPointPlays": 66
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.06879688529938552,
+      "defenseEpaAllowedPerPlay": -0.060898906937984824,
+      "netEpaPerPlay": -0.007897978361400694
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_BAL_IND",
+          "week": 1,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_IND_KC",
+          "week": 2,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_HOU_IND",
+          "week": 3,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_IND_WAS",
+          "week": 4,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_IND_PIT",
+          "week": 5,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_TEN_IND",
+          "week": 6,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_IND_MIN",
+          "week": 7,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_IND_JAX",
+          "week": 8,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_DAL_IND",
+          "week": 9,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_MIA_IND",
+          "week": 10,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_IND_HOU",
+          "week": 11,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_NYG_IND",
+          "week": 12,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_IND_PHI",
+          "week": 14,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_IND_TEN",
+          "week": 15,
+          "opponent": "TEN",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "JAX",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 850,
+      "defensivePlays": 823
+    },
+    "offense": {
+      "epaPerPlay": 0.05990359840459481,
+      "successRate": 0.4541176470588235,
+      "passEpaPerPlay": 0.09789254863398852,
+      "rushEpaPerPlay": 0.01716602939652688
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.11367896164164559,
+      "successRateAllowed": 0.39611178614823817,
+      "passEpaAllowedPerPlay": -0.11699389757617884,
+      "rushEpaAllowedPerPlay": -0.10830538714904205
+    },
+    "specialTeams": {
+      "plays": 369,
+      "epa": 10.241859827922067,
+      "epaPerPlay": 0.02775571769084571,
+      "fieldGoalPlays": 61,
+      "puntPlays": 102,
+      "kickoffPlays": 144,
+      "extraPointPlays": 62
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.07957376698967353,
+      "defenseEpaAllowedPerPlay": -0.14854084109804663,
+      "netEpaPerPlay": 0.0689670741083731
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_CLE_JAX",
+          "week": 1,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_JAX_DEN",
+          "week": 2,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_NE_JAX",
+          "week": 3,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_JAX_CIN",
+          "week": 4,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_PHI_JAX",
+          "week": 5,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_HOU_JAX",
+          "week": 6,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_IND_JAX",
+          "week": 8,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_JAX_BAL",
+          "week": 9,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_JAX_TEN",
+          "week": 10,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_JAX_NYG",
+          "week": 11,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_TEN_JAX",
+          "week": 12,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_JAX_CHI",
+          "week": 13,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_PIT_JAX",
+          "week": 14,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_JAX_HOU",
+          "week": 15,
+          "opponent": "HOU",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "KC",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 857,
+      "defensivePlays": 876
+    },
+    "offense": {
+      "epaPerPlay": 0.1000458482980741,
+      "successRate": 0.4830805134189031,
+      "passEpaPerPlay": 0.12304633249677564,
+      "rushEpaPerPlay": 0.06948270489273427
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.0728265066401165,
+      "successRateAllowed": 0.410958904109589,
+      "passEpaAllowedPerPlay": -0.09192230874471122,
+      "rushEpaAllowedPerPlay": -0.04858572158506117
+    },
+    "specialTeams": {
+      "plays": 359,
+      "epa": -34.91960677582282,
+      "epaPerPlay": -0.09726909965410256,
+      "fieldGoalPlays": 64,
+      "puntPlays": 102,
+      "kickoffPlays": 137,
+      "extraPointPlays": 56
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.055726893692151745,
+      "defenseEpaAllowedPerPlay": -0.06436966222062593,
+      "netEpaPerPlay": 0.12009655591277768
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_DEN_KC",
+          "week": 1,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_IND_KC",
+          "week": 2,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_KC_MIA",
+          "week": 3,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_KC_LV",
+          "week": 4,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_LAC_KC",
+          "week": 6,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_KC_SEA",
+          "week": 7,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_KC_DEN",
+          "week": 8,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_NYJ_KC",
+          "week": 9,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_KC_ATL",
+          "week": 10,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_ARI_KC",
+          "week": 11,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_KC_BUF",
+          "week": 12,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_KC_LA",
+          "week": 13,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_KC_CIN",
+          "week": 14,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_NE_KC",
+          "week": 15,
+          "opponent": "NE",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "LA",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 907,
+      "defensivePlays": 805
+    },
+    "offense": {
+      "epaPerPlay": 0.06310326360817918,
+      "successRate": 0.49393605292171994,
+      "passEpaPerPlay": 0.059734917363936296,
+      "rushEpaPerPlay": 0.0672970214320759
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.046568417366151284,
+      "successRateAllowed": 0.42732919254658386,
+      "passEpaAllowedPerPlay": -0.062390758754909445,
+      "rushEpaAllowedPerPlay": -0.024929038702114353
+    },
+    "specialTeams": {
+      "plays": 346,
+      "epa": -23.774209073997948,
+      "epaPerPlay": -0.06871158691906921,
+      "fieldGoalPlays": 64,
+      "puntPlays": 88,
+      "kickoffPlays": 140,
+      "extraPointPlays": 54
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.06450811353583571,
+      "defenseEpaAllowedPerPlay": 0.004564319262384083,
+      "netEpaPerPlay": 0.05994379427345163
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_SF_LA",
+          "week": 1,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_NYG_LA",
+          "week": 2,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_LA_DEN",
+          "week": 3,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_LA_PHI",
+          "week": 4,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_BUF_LA",
+          "week": 5,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_ARI_LA",
+          "week": 6,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_LA_LV",
+          "week": 7,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_LAC_LA",
+          "week": 8,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_LA_WAS",
+          "week": 9,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_LA_ARI",
+          "week": 10,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_GB_LA",
+          "week": 12,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_KC_LA",
+          "week": 13,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_LA_SF",
+          "week": 14,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_DAL_LA",
+          "week": 15,
+          "opponent": "DAL",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "LAC",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 847,
+      "defensivePlays": 863
+    },
+    "offense": {
+      "epaPerPlay": -0.1176916518447884,
+      "successRate": 0.39315230224321135,
+      "passEpaPerPlay": -0.1460727870690676,
+      "rushEpaPerPlay": -0.08314393488329663
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.05184980810006898,
+      "successRateAllowed": 0.44380069524913096,
+      "passEpaAllowedPerPlay": 0.09577995474777805,
+      "rushEpaAllowedPerPlay": 0.0019390721810134692
+    },
+    "specialTeams": {
+      "plays": 368,
+      "epa": 3.155966210805752,
+      "epaPerPlay": 0.008575995138059109,
+      "fieldGoalPlays": 61,
+      "puntPlays": 100,
+      "kickoffPlays": 145,
+      "extraPointPlays": 62
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.033223207846272,
+      "defenseEpaAllowedPerPlay": 0.09751391318862986,
+      "netEpaPerPlay": -0.13073712103490187
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_ARI_LAC",
+          "week": 1,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_LV_LAC",
+          "week": 2,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_LAC_BUF",
+          "week": 3,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_LAC_SEA",
+          "week": 4,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_DEN_LAC",
+          "week": 5,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_LAC_KC",
+          "week": 6,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_LAC_LA",
+          "week": 8,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_HOU_LAC",
+          "week": 9,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_LAC_BAL",
+          "week": 10,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_NYJ_LAC",
+          "week": 11,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_NE_LAC",
+          "week": 12,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_LAC_TB",
+          "week": 13,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_LAC_LV",
+          "week": 14,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_SF_LAC",
+          "week": 15,
+          "opponent": "SF",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "LV",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 865,
+      "defensivePlays": 853
+    },
+    "offense": {
+      "epaPerPlay": -0.009398172182555528,
+      "successRate": 0.4138728323699422,
+      "passEpaPerPlay": 0.05980453944112336,
+      "rushEpaPerPlay": -0.11270366100407057
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.106140095869143,
+      "successRateAllowed": 0.5041031652989449,
+      "passEpaAllowedPerPlay": 0.15822388280253422,
+      "rushEpaAllowedPerPlay": 0.04312680960516962
+    },
+    "specialTeams": {
+      "plays": 388,
+      "epa": 13.965432463542005,
+      "epaPerPlay": 0.035993382637994856,
+      "fieldGoalPlays": 55,
+      "puntPlays": 94,
+      "kickoffPlays": 160,
+      "extraPointPlays": 79
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.04894979548334672,
+      "defenseEpaAllowedPerPlay": 0.12095309392355219,
+      "netEpaPerPlay": -0.1699028894068989
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_MIA_LV",
+          "week": 1,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_LV_LAC",
+          "week": 2,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_LV_NO",
+          "week": 3,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_KC_LV",
+          "week": 4,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_LV_NE",
+          "week": 5,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_BUF_LV",
+          "week": 6,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_LA_LV",
+          "week": 7,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_LV_NYJ",
+          "week": 8,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_LV_SF",
+          "week": 9,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_SEA_LV",
+          "week": 10,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_LV_DEN",
+          "week": 11,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_LV_CLE",
+          "week": 12,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_LAC_LV",
+          "week": 14,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_DEN_LV",
+          "week": 15,
+          "opponent": "DEN",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "MIA",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 792,
+      "defensivePlays": 826
+    },
+    "offense": {
+      "epaPerPlay": -0.09377482938623202,
+      "successRate": 0.36237373737373735,
+      "passEpaPerPlay": -0.13454661411997104,
+      "rushEpaPerPlay": -0.04202153243194446
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.0852579961898734,
+      "successRateAllowed": 0.4854721549636804,
+      "passEpaAllowedPerPlay": 0.16918553427685937,
+      "rushEpaAllowedPerPlay": -0.0015635949345948429
+    },
+    "specialTeams": {
+      "plays": 349,
+      "epa": -46.30096457226862,
+      "epaPerPlay": -0.13266752026438,
+      "fieldGoalPlays": 61,
+      "puntPlays": 94,
+      "kickoffPlays": 137,
+      "extraPointPlays": 57
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.15702022059343593,
+      "defenseEpaAllowedPerPlay": 0.10163943073909812,
+      "netEpaPerPlay": -0.25865965133253405
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_MIA_LV",
+          "week": 1,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_MIA_SF",
+          "week": 2,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_KC_MIA",
+          "week": 3,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_MIA_MIN",
+          "week": 4,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_CIN_MIA",
+          "week": 5,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_MIA_NYJ",
+          "week": 7,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_NE_MIA",
+          "week": 8,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_DET_MIA",
+          "week": 9,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_MIA_IND",
+          "week": 10,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_MIA_BUF",
+          "week": 11,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_NYJ_MIA",
+          "week": 12,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_MIA_DEN",
+          "week": 13,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_CHI_MIA",
+          "week": 14,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_MIA_GB",
+          "week": 15,
+          "opponent": "GB",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "MIN",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 833,
+      "defensivePlays": 816
+    },
+    "offense": {
+      "epaPerPlay": -0.06278282908733032,
+      "successRate": 0.4249699879951981,
+      "passEpaPerPlay": -0.06782106958842352,
+      "rushEpaPerPlay": -0.05562091163083462
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.07199749116483953,
+      "successRateAllowed": 0.39828431372549017,
+      "passEpaAllowedPerPlay": -0.10415637380631362,
+      "rushEpaAllowedPerPlay": -0.031059860615664975
+    },
+    "specialTeams": {
+      "plays": 354,
+      "epa": 37.594814153528056,
+      "epaPerPlay": 0.10620003998171768,
+      "fieldGoalPlays": 60,
+      "puntPlays": 124,
+      "kickoffPlays": 124,
+      "extraPointPlays": 46
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.024821570464872218,
+      "defenseEpaAllowedPerPlay": 0.009252960362950861,
+      "netEpaPerPlay": -0.03407453082782308
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_GB_MIN",
+          "week": 1,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_MIN_CHI",
+          "week": 2,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_MIN_TB",
+          "week": 3,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_MIA_MIN",
+          "week": 4,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_MIN_NO",
+          "week": 5,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_IND_MIN",
+          "week": 7,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_MIN_DET",
+          "week": 8,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_BUF_MIN",
+          "week": 9,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_MIN_GB",
+          "week": 10,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_MIN_SF",
+          "week": 11,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_ATL_MIN",
+          "week": 12,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_CAR_MIN",
+          "week": 13,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_MIN_NE",
+          "week": 14,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_DET_MIN",
+          "week": 15,
+          "opponent": "DET",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "NE",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 843,
+      "defensivePlays": 852
+    },
+    "offense": {
+      "epaPerPlay": 0.014893273455559622,
+      "successRate": 0.4483985765124555,
+      "passEpaPerPlay": 0.04000404237926986,
+      "rushEpaPerPlay": -0.0161455019249416
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.007496694592362024,
+      "successRateAllowed": 0.43896713615023475,
+      "passEpaAllowedPerPlay": 0.03582986386385166,
+      "rushEpaAllowedPerPlay": -0.029237144813531582
+    },
+    "specialTeams": {
+      "plays": 369,
+      "epa": 3.9113082202264184,
+      "epaPerPlay": 0.010599751274326337,
+      "fieldGoalPlays": 53,
+      "puntPlays": 111,
+      "kickoffPlays": 140,
+      "extraPointPlays": 65
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.038934955255470104,
+      "defenseEpaAllowedPerPlay": -0.03675241973277301,
+      "netEpaPerPlay": -0.0021825355226970933
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_NE_SEA",
+          "week": 1,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_PIT_NE",
+          "week": 2,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_NE_JAX",
+          "week": 3,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_NE_BUF",
+          "week": 4,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_LV_NE",
+          "week": 5,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_NYJ_NE",
+          "week": 6,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_NE_CHI",
+          "week": 7,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_NE_MIA",
+          "week": 8,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_GB_NE",
+          "week": 9,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_NE_DET",
+          "week": 10,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_NE_LAC",
+          "week": 12,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_BUF_NE",
+          "week": 13,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_MIN_NE",
+          "week": 14,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_NE_KC",
+          "week": 15,
+          "opponent": "KC",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "NO",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 919,
+      "defensivePlays": 875
+    },
+    "offense": {
+      "epaPerPlay": -0.0315392880297897,
+      "successRate": 0.41458106637649617,
+      "passEpaPerPlay": -0.013075216725226827,
+      "rushEpaPerPlay": -0.060605977310362054
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.043163456897938615,
+      "successRateAllowed": 0.456,
+      "passEpaAllowedPerPlay": 0.039314584210024345,
+      "rushEpaAllowedPerPlay": 0.047449278900664395
+    },
+    "specialTeams": {
+      "plays": 381,
+      "epa": -18.84832416493294,
+      "epaPerPlay": -0.04947066709956152,
+      "fieldGoalPlays": 59,
+      "puntPlays": 101,
+      "kickoffPlays": 152,
+      "extraPointPlays": 69
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.034035667430299704,
+      "defenseEpaAllowedPerPlay": 0.038680227508403595,
+      "netEpaPerPlay": -0.0727158949387033
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_NO_DET",
+          "week": 1,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_NO_BAL",
+          "week": 2,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_LV_NO",
+          "week": 3,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_ATL_NO",
+          "week": 4,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_MIN_NO",
+          "week": 5,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_NO_NYG",
+          "week": 6,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_PIT_NO",
+          "week": 7,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_CLE_NO",
+          "week": 9,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_CAR_NO",
+          "week": 10,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_NO_CHI",
+          "week": 11,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_NO_CIN",
+          "week": 12,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_GB_NO",
+          "week": 13,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_NO_CAR",
+          "week": 14,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_NO_TB",
+          "week": 15,
+          "opponent": "TB",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "NYG",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 864,
+      "defensivePlays": 836
+    },
+    "offense": {
+      "epaPerPlay": 0.014179653636565245,
+      "successRate": 0.4212962962962963,
+      "passEpaPerPlay": 0.035498542989889116,
+      "rushEpaPerPlay": -0.013230346960565393
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.02214756871675724,
+      "successRateAllowed": 0.44019138755980863,
+      "passEpaAllowedPerPlay": 0.03781175171031417,
+      "rushEpaAllowedPerPlay": 0.0026094479936108806
+    },
+    "specialTeams": {
+      "plays": 380,
+      "epa": -1.9054681898842531,
+      "epaPerPlay": -0.005014389973379613,
+      "fieldGoalPlays": 57,
+      "puntPlays": 116,
+      "kickoffPlays": 143,
+      "extraPointPlays": 64
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.015520572862535088,
+      "defenseEpaAllowedPerPlay": 0.06966221774961104,
+      "netEpaPerPlay": -0.05414164488707595
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_DAL_NYG",
+          "week": 1,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_NYG_LA",
+          "week": 2,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_TEN_NYG",
+          "week": 3,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_ARI_NYG",
+          "week": 4,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_NYG_WAS",
+          "week": 5,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_NO_NYG",
+          "week": 6,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_NYG_HOU",
+          "week": 7,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_NYG_PHI",
+          "week": 9,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_WAS_NYG",
+          "week": 10,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_JAX_NYG",
+          "week": 11,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_NYG_IND",
+          "week": 12,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_SF_NYG",
+          "week": 13,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_NYG_SEA",
+          "week": 14,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_CLE_NYG",
+          "week": 15,
+          "opponent": "CLE",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "NYJ",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 839,
+      "defensivePlays": 864
+    },
+    "offense": {
+      "epaPerPlay": 0.0028303961158491534,
+      "successRate": 0.4576877234803337,
+      "passEpaPerPlay": 0.04629081459340919,
+      "rushEpaPerPlay": -0.04941336152909179
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.026641196973962146,
+      "successRateAllowed": 0.4675925925925926,
+      "passEpaAllowedPerPlay": 0.06389548934563392,
+      "rushEpaAllowedPerPlay": -0.017799202555696933
+    },
+    "specialTeams": {
+      "plays": 379,
+      "epa": 15.720675493969104,
+      "epaPerPlay": 0.04147935486535383,
+      "fieldGoalPlays": 63,
+      "puntPlays": 109,
+      "kickoffPlays": 147,
+      "extraPointPlays": 60
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.002845654647015414,
+      "defenseEpaAllowedPerPlay": -0.014030849085980587,
+      "netEpaPerPlay": 0.011185194438965172
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_NYJ_TEN",
+          "week": 1,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_GB_NYJ",
+          "week": 2,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_NYJ_DET",
+          "week": 3,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_NYJ_CHI",
+          "week": 4,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_CLE_NYJ",
+          "week": 5,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_NYJ_NE",
+          "week": 6,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_MIA_NYJ",
+          "week": 7,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_LV_NYJ",
+          "week": 8,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_NYJ_KC",
+          "week": 9,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_BUF_NYJ",
+          "week": 10,
+          "opponent": "BUF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_NYJ_LAC",
+          "week": 11,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_NYJ_MIA",
+          "week": 12,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_DEN_NYJ",
+          "week": 14,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_NYJ_ARI",
+          "week": 15,
+          "opponent": "ARI",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "PHI",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 802,
+      "defensivePlays": 928
+    },
+    "offense": {
+      "epaPerPlay": -0.08517050935008658,
+      "successRate": 0.3778054862842893,
+      "passEpaPerPlay": -0.10253040149799485,
+      "rushEpaPerPlay": -0.05861042199445408
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.08102140692763564,
+      "successRateAllowed": 0.4525862068965517,
+      "passEpaAllowedPerPlay": 0.10183086064987168,
+      "rushEpaAllowedPerPlay": 0.05764053329464278
+    },
+    "specialTeams": {
+      "plays": 378,
+      "epa": 5.239967838744692,
+      "epaPerPlay": 0.013862348779747864,
+      "fieldGoalPlays": 57,
+      "puntPlays": 116,
+      "kickoffPlays": 144,
+      "extraPointPlays": 61
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.044461482704814814,
+      "defenseEpaAllowedPerPlay": 0.08207621825320992,
+      "netEpaPerPlay": -0.12653770095802475
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_WAS_PHI",
+          "week": 1,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_PHI_TEN",
+          "week": 2,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_PHI_CHI",
+          "week": 3,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_LA_PHI",
+          "week": 4,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_PHI_JAX",
+          "week": 5,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_CAR_PHI",
+          "week": 6,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_DAL_PHI",
+          "week": 7,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_PHI_WAS",
+          "week": 8,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_NYG_PHI",
+          "week": 9,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_PIT_PHI",
+          "week": 11,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_PHI_DAL",
+          "week": 12,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_PHI_ARI",
+          "week": 13,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_IND_PHI",
+          "week": 14,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_SEA_PHI",
+          "week": 15,
+          "opponent": "SEA",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "PIT",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 852,
+      "defensivePlays": 847
+    },
+    "offense": {
+      "epaPerPlay": -0.047178999908792284,
+      "successRate": 0.39906103286384975,
+      "passEpaPerPlay": -0.06997168334950107,
+      "rushEpaPerPlay": -0.012175950339132522
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.05517673226108471,
+      "successRateAllowed": 0.4179456906729634,
+      "passEpaAllowedPerPlay": -0.04499766209722709,
+      "rushEpaAllowedPerPlay": -0.07169014639687839
+    },
+    "specialTeams": {
+      "plays": 375,
+      "epa": -0.9122975061265617,
+      "epaPerPlay": -0.0024327933496708313,
+      "fieldGoalPlays": 74,
+      "puntPlays": 117,
+      "kickoffPlays": 138,
+      "extraPointPlays": 46
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": -0.12609445894471882,
+      "defenseEpaAllowedPerPlay": -0.13078749282553356,
+      "netEpaPerPlay": 0.00469303388081474
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_ATL_PIT",
+          "week": 1,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_PIT_NE",
+          "week": 2,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_CIN_PIT",
+          "week": 3,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_PIT_CLE",
+          "week": 4,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_IND_PIT",
+          "week": 5,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_PIT_TB",
+          "week": 6,
+          "opponent": "TB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_PIT_NO",
+          "week": 7,
+          "opponent": "NO",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_CLE_PIT",
+          "week": 8,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_PIT_CIN",
+          "week": 10,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_PIT_PHI",
+          "week": 11,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_DEN_PIT",
+          "week": 12,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_HOU_PIT",
+          "week": 13,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_PIT_JAX",
+          "week": 14,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_BAL_PIT",
+          "week": 15,
+          "opponent": "BAL",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "SEA",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 836,
+      "defensivePlays": 821
+    },
+    "offense": {
+      "epaPerPlay": 0.026435185132165973,
+      "successRate": 0.45095693779904306,
+      "passEpaPerPlay": 0.10019283374113756,
+      "rushEpaPerPlay": -0.051682521522656094
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.07369232552876125,
+      "successRateAllowed": 0.39585870889159563,
+      "passEpaAllowedPerPlay": -0.0870689159067292,
+      "rushEpaAllowedPerPlay": -0.05604580658381487
+    },
+    "specialTeams": {
+      "plays": 359,
+      "epa": 29.050806409523094,
+      "epaPerPlay": 0.08092146632179135,
+      "fieldGoalPlays": 52,
+      "puntPlays": 117,
+      "kickoffPlays": 131,
+      "extraPointPlays": 59
+    },
+    "recentForm": {
+      "weeks": [
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.13034952164464453,
+      "defenseEpaAllowedPerPlay": -0.08259751166902622,
+      "netEpaPerPlay": 0.21294703331367076
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_NE_SEA",
+          "week": 1,
+          "opponent": "NE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_SEA_ARI",
+          "week": 2,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_SEA_WAS",
+          "week": 3,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_LAC_SEA",
+          "week": 4,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_SF_SEA",
+          "week": 5,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_SEA_DEN",
+          "week": 6,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_KC_SEA",
+          "week": 7,
+          "opponent": "KC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_CHI_SEA",
+          "week": 8,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_ARI_SEA",
+          "week": 9,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_SEA_LV",
+          "week": 10,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_SEA_SF",
+          "week": 12,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_DAL_SEA",
+          "week": 13,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_NYG_SEA",
+          "week": 14,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_SEA_PHI",
+          "week": 15,
+          "opponent": "PHI",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "SF",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 832,
+      "defensivePlays": 861
+    },
+    "offense": {
+      "epaPerPlay": 0.18729261189694807,
+      "successRate": 0.5216346153846154,
+      "passEpaPerPlay": 0.28256131749689606,
+      "rushEpaPerPlay": 0.0793214122170071
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.04048470068745543,
+      "successRateAllowed": 0.4332171893147503,
+      "passEpaAllowedPerPlay": -0.01995435828391492,
+      "rushEpaAllowedPerPlay": -0.07624934175349567
+    },
+    "specialTeams": {
+      "plays": 365,
+      "epa": -31.692577577804702,
+      "epaPerPlay": -0.08682897966521837,
+      "fieldGoalPlays": 53,
+      "puntPlays": 86,
+      "kickoffPlays": 149,
+      "extraPointPlays": 77
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.16843751940492505,
+      "defenseEpaAllowedPerPlay": -0.08238899275884777,
+      "netEpaPerPlay": 0.25082651216377283
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_SF_LA",
+          "week": 1,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_MIA_SF",
+          "week": 2,
+          "opponent": "MIA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_ARI_SF",
+          "week": 3,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_DEN_SF",
+          "week": 4,
+          "opponent": "DEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_SF_SEA",
+          "week": 5,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_WAS_SF",
+          "week": 6,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_SF_ATL",
+          "week": 7,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_LV_SF",
+          "week": 9,
+          "opponent": "LV",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_SF_DAL",
+          "week": 10,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_MIN_SF",
+          "week": 11,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_SEA_SF",
+          "week": 12,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_SF_NYG",
+          "week": 13,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_LA_SF",
+          "week": 14,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_SF_LAC",
+          "week": 15,
+          "opponent": "LAC",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "TB",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 889,
+      "defensivePlays": 799
+    },
+    "offense": {
+      "epaPerPlay": -0.04301186639278537,
+      "successRate": 0.4296962879640045,
+      "passEpaPerPlay": -0.12709545251519042,
+      "rushEpaPerPlay": 0.051733035673369496
+    },
+    "defense": {
+      "epaAllowedPerPlay": -0.040556095506436046,
+      "successRateAllowed": 0.41802252816020025,
+      "passEpaAllowedPerPlay": -0.08261648028318691,
+      "rushEpaAllowedPerPlay": 0.02373240400992701
+    },
+    "specialTeams": {
+      "plays": 372,
+      "epa": 4.576699850710887,
+      "epaPerPlay": 0.012302956587932493,
+      "fieldGoalPlays": 60,
+      "puntPlays": 103,
+      "kickoffPlays": 146,
+      "extraPointPlays": 63
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.02141169026029641,
+      "defenseEpaAllowedPerPlay": 0.10490114539631788,
+      "netEpaPerPlay": -0.08348945513602148
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_TB_CIN",
+          "week": 1,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_CLE_TB",
+          "week": 2,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_MIN_TB",
+          "week": 3,
+          "opponent": "MIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_GB_TB",
+          "week": 4,
+          "opponent": "GB",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_TB_DAL",
+          "week": 5,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_PIT_TB",
+          "week": 6,
+          "opponent": "PIT",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_TB_CAR",
+          "week": 7,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_ATL_TB",
+          "week": 8,
+          "opponent": "ATL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_TB_CHI",
+          "week": 9,
+          "opponent": "CHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_TB_DET",
+          "week": 11,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_CAR_TB",
+          "week": 12,
+          "opponent": "CAR",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_LAC_TB",
+          "week": 13,
+          "opponent": "LAC",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_TB_BAL",
+          "week": 14,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_NO_TB",
+          "week": 15,
+          "opponent": "NO",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "TEN",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 843,
+      "defensivePlays": 886
+    },
+    "offense": {
+      "epaPerPlay": -0.012096756853905119,
+      "successRate": 0.46144721233689207,
+      "passEpaPerPlay": -0.03122039614128822,
+      "rushEpaPerPlay": 0.014063951946531972
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.10584637178440937,
+      "successRateAllowed": 0.48306997742663654,
+      "passEpaAllowedPerPlay": 0.16792970415229455,
+      "rushEpaAllowedPerPlay": 0.027965753826731544
+    },
+    "specialTeams": {
+      "plays": 373,
+      "epa": -16.95555133830661,
+      "epaPerPlay": -0.0454572421938515,
+      "fieldGoalPlays": 58,
+      "puntPlays": 98,
+      "kickoffPlays": 148,
+      "extraPointPlays": 69
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.06369068823569152,
+      "defenseEpaAllowedPerPlay": 0.14367807710281502,
+      "netEpaPerPlay": -0.0799873888671235
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_NYJ_TEN",
+          "week": 1,
+          "opponent": "NYJ",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_PHI_TEN",
+          "week": 2,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_TEN_NYG",
+          "week": 3,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_TEN_BAL",
+          "week": 4,
+          "opponent": "BAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_HOU_TEN",
+          "week": 5,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_TEN_IND",
+          "week": 6,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_07_CLE_TEN",
+          "week": 7,
+          "opponent": "CLE",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_TEN_CIN",
+          "week": 8,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_JAX_TEN",
+          "week": 10,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_TEN_DAL",
+          "week": 11,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_TEN_JAX",
+          "week": 12,
+          "opponent": "JAX",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_WAS_TEN",
+          "week": 13,
+          "opponent": "WAS",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_TEN_DET",
+          "week": 14,
+          "opponent": "DET",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_IND_TEN",
+          "week": 15,
+          "opponent": "IND",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
+  },
+  {
+    "contract": "NFLTeamPerformanceEvidence",
+    "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
+    "teamAbbreviation": "WAS",
+    "season": 2026,
+    "throughWeek": 15,
+    "sample": {
+      "gamesPlayed": 14,
+      "offensivePlays": 832,
+      "defensivePlays": 918
+    },
+    "offense": {
+      "epaPerPlay": 0.0008411743437022382,
+      "successRate": 0.43028846153846156,
+      "passEpaPerPlay": -0.024853319546914134,
+      "rushEpaPerPlay": 0.03308114906282251
+    },
+    "defense": {
+      "epaAllowedPerPlay": 0.018098571504425766,
+      "successRateAllowed": 0.4531590413943355,
+      "passEpaAllowedPerPlay": 0.03934687549041861,
+      "rushEpaAllowedPerPlay": -0.011984553612585143
+    },
+    "specialTeams": {
+      "plays": 389,
+      "epa": 1.2479317291873473,
+      "epaPerPlay": 0.003208050717705263,
+      "fieldGoalPlays": 62,
+      "puntPlays": 118,
+      "kickoffPlays": 144,
+      "extraPointPlays": 65
+    },
+    "recentForm": {
+      "weeks": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "offenseEpaPerPlay": 0.026038512889255058,
+      "defenseEpaAllowedPerPlay": -0.01003868101831059,
+      "netEpaPerPlay": 0.03607719390756565
+    },
+    "scheduleContext": {
+      "games": [
+        {
+          "gameId": "2026_01_WAS_PHI",
+          "week": 1,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_02_WAS_DAL",
+          "week": 2,
+          "opponent": "DAL",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_03_SEA_WAS",
+          "week": 3,
+          "opponent": "SEA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_04_IND_WAS",
+          "week": 4,
+          "opponent": "IND",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_05_NYG_WAS",
+          "week": 5,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_06_WAS_SF",
+          "week": 6,
+          "opponent": "SF",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_08_PHI_WAS",
+          "week": 8,
+          "opponent": "PHI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_09_LA_WAS",
+          "week": 9,
+          "opponent": "LA",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_10_WAS_NYG",
+          "week": 10,
+          "opponent": "NYG",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_11_CIN_WAS",
+          "week": 11,
+          "opponent": "CIN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_12_WAS_ARI",
+          "week": 12,
+          "opponent": "ARI",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_13_WAS_TEN",
+          "week": 13,
+          "opponent": "TEN",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_14_HOU_WAS",
+          "week": 14,
+          "opponent": "HOU",
+          "phase": "REG"
+        },
+        {
+          "gameId": "2026_15_ATL_WAS",
+          "week": 15,
+          "opponent": "ATL",
+          "phase": "REG"
+        }
+      ],
+      "regularSeasonGames": 14,
+      "postseasonGames": 0
+    },
+    "phaseScope": "ALL",
+    "provenance": {
+      "source": "nflverse-play-by-play",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "generatedAt": "2026-12-22T16:43:28.688Z"
+    }
   }
 ];
 
