@@ -34,6 +34,9 @@ _DRAFT_TERMS = ("draft", "prospect", "combine", "senior bowl", "declare", "retur
 
 _cache_lock = threading.Lock()
 _cache: dict = {"at": 0.0, "payload": None}
+# One refresh at a time: each one downloads news files, and several at once can exhaust the service's memory.
+_refresh_lock = threading.Lock()
+_failures = {"count": 0}
 
 
 def _read_json(url: str, timeout: float = 12.0):
@@ -142,17 +145,19 @@ def _gkg_slots(now_ts: float, count: int) -> list[str]:
 def _gkg_football_rows(slot: str, fetch_bytes) -> list:
     if slot in _gkg_rows:
         return _gkg_rows[slot]
-    archive = zipfile.ZipFile(io.BytesIO(fetch_bytes(GKG_URL.format(slot=slot))))
-    text = archive.read(archive.namelist()[0]).decode("utf-8", "replace")
     rows = []
-    for line in text.split("\n"):
-        cols = line.split("\t")
-        if len(cols) < 27:
-            continue
-        title_match = re.search(r"<PAGE_TITLE>([^<]*)", cols[26])
-        title = html.unescape(title_match.group(1)).strip() if title_match else ""
-        if title and _FOOTBALL.search(title) and not _NOT_FOOTBALL.search(title):
-            rows.append({"seendate": f"{cols[1][:8]}T{cols[1][8:14]}Z", "domain": cols[3], "url": cols[4], "title": title, "language": "English"})
+    # Read one line at a time: an unpacked file is far larger than its download and is never held whole.
+    with zipfile.ZipFile(io.BytesIO(fetch_bytes(GKG_URL.format(slot=slot)))) as archive, \
+            archive.open(archive.namelist()[0]) as member, \
+            io.TextIOWrapper(member, encoding="utf-8", errors="replace", newline="\n") as lines:
+        for line in lines:
+            cols = line.rstrip("\n").split("\t")
+            if len(cols) < 27:
+                continue
+            title_match = re.search(r"<PAGE_TITLE>([^<]*)", cols[26])
+            title = html.unescape(title_match.group(1)).strip() if title_match else ""
+            if title and _FOOTBALL.search(title) and not _NOT_FOOTBALL.search(title):
+                rows.append({"seendate": f"{cols[1][:8]}T{cols[1][8:14]}Z", "domain": cols[3], "url": cols[4], "title": title, "language": "English"})
     _gkg_rows[slot] = rows
     return rows
 
@@ -222,21 +227,39 @@ def reset_cache() -> None:
 
 
 def fetch_live_wire_feed(reader=_read_json, prospect_index=None, now=None, pause=time.sleep, fetch_bytes=_read_bytes) -> dict:
-    """Serve the cached result within the refresh window; refresh otherwise; on failure keep the last good result."""
+    """Serve the cached result within the refresh window; refresh otherwise; on failure keep the last good result.
+
+    Only one request refreshes at a time. Meanwhile the others get the last good result at once or, when there is
+    none yet (just after a restart), wait for that refresh and share its outcome.
+    """
     current = time.time() if now is None else now
     with _cache_lock:
         cached = _cache["payload"]
         if cached and current - _cache["at"] < REFRESH_SECONDS:
             return cached
+        failures_seen = _failures["count"]
+    if not _refresh_lock.acquire(blocking=not cached):
+        return cached
     try:
-        payload = _fetch_uncached(reader, prospect_index, pause, fetch_bytes, current)
-    except Exception:
-        if cached:
+        with _cache_lock:  # another request may have finished a refresh since the check above
+            cached = _cache["payload"]
+            if cached and current - _cache["at"] < REFRESH_SECONDS:
+                return cached
+            if not cached and _failures["count"] != failures_seen:
+                raise RuntimeError("News refresh failed")
+        try:
+            payload = _fetch_uncached(reader, prospect_index, pause, fetch_bytes, current)
+        except Exception:
+            if cached:
+                return {**cached, "stale": True}
+            with _cache_lock:
+                _failures["count"] += 1
+            raise
+        if not payload["items"] and cached:
             return {**cached, "stale": True}
-        raise
-    if not payload["items"] and cached:
-        return {**cached, "stale": True}
-    with _cache_lock:
-        _cache["at"] = current
-        _cache["payload"] = payload
-    return payload
+        with _cache_lock:
+            _cache["at"] = current
+            _cache["payload"] = payload
+        return payload
+    finally:
+        _refresh_lock.release()
