@@ -142,16 +142,16 @@
      "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
     },
     {
-     "position": "TE",
-     "score": 70,
-     "source": "TEAM_INTELLIGENCE_ENGINE",
-     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
-    },
-    {
      "position": "S",
      "score": 68,
      "source": "TRANSITIONAL_TEAM_CONTEXT",
      "reason": null
+    },
+    {
+     "position": "TE",
+     "score": 60,
+     "source": "TEAM_INTELLIGENCE_ENGINE",
+     "reason": "Roster-derived need score; supporting player-level evaluation completeness is reported separately."
     }
    ]
   },
