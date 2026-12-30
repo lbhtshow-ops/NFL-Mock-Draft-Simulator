@@ -28,7 +28,8 @@ from .apps.draft_access_authorization import draft_owner_for_creation, owned_dra
 from .apps.draft_result_sharing import create_result_share, get_shared_results, revoke_result_shares
 from .apps.draft_evaluation_snapshots import list_snapshots as list_evaluation_snapshots, save_snapshot as save_evaluation_snapshot
 from .apps.evaluation_reads import grade_view, request_current_model_grade, require_owner_of_earlier_draft
-from .apps.live_wire_feed import fetch_live_wire_feed, _read_json as _read_json_default
+from .apps.public_read_cache import cached_list, clear as clear_public_lists
+from .apps.live_wire_feed import current_live_wire_feed
 
 # Initialize FastAPI application
 app = FastAPI()
@@ -44,6 +45,8 @@ _grading_worker = GradingWorker(SessionLocal)
 @app.on_event("startup")
 def _start_grading_worker():
     _grading_worker.start()
+    if os.getenv("RENDER"):  # hosted only: have the news ready before the first visitor asks
+        current_live_wire_feed(_live_wire_prospect_index)
 
 
 @app.on_event("shutdown")
@@ -134,23 +137,22 @@ def shared_draft_results(share_token: str, db: Session = Depends(get_db)):
     return get_shared_results(db, share_token)
 
 
-def _live_wire_prospect_index(db: Session):
+def _live_wire_prospect_index():
     # BETA-13 Package C: stories are linked to prospects only by full name plus school (prospect_news).
     from .apps.prospect_news import build_prospect_index
+    db = SessionLocal()
     try:
         return build_prospect_index(crud.annotate_draftability(crud.get_players(db=db, year=2027)))
     except Exception:
         return {}
+    finally:
+        db.close()
 
 
 @app.get("/live-wire")
-async def live_wire(db: Session = Depends(get_db)):
-    # The database read runs on a worker thread, not on the server's event loop, so it never pauses other requests.
-    index = await run_in_threadpool(_live_wire_prospect_index, db)
-    try:
-        return await run_in_threadpool(fetch_live_wire_feed, _read_json_default, index)
-    except Exception as error:
-        raise HTTPException(status_code=502, detail=f"Live Wire source unavailable: {type(error).__name__}") from error
+async def live_wire():
+    # Answers from memory; the database read and the download run on a background thread.
+    return current_live_wire_feed(_live_wire_prospect_index)
 
 
 @app.get("/runtime/diagnostics/bootstrap")
@@ -375,7 +377,9 @@ def transition_contributor_evidence(evidence_id: int, action: str, db: Session =
 # fail closed (503) when no administrator policy is configured. Reads stay public.
 @app.post("/players/", response_model=schemas.PlayerBase)
 def create_player(player: schemas.PlayerCreate, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
-    return crud.create_player(db=db, player=player)
+    db_player = crud.create_player(db=db, player=player)
+    clear_public_lists()
+    return db_player
 
 # API endpoint to retrieve player by ID
 @app.get("/players/{player_id}", response_model=schemas.PlayerBase)
@@ -390,12 +394,13 @@ def get_player(player_id: int, db: Session = Depends(get_db)):
 def get_players(year: int = 2027, db: Session = Depends(get_db)):
     # Full governed inventory, each row annotated with the backend's own draftability
     # decision (the same check the pick endpoint enforces).
-    return crud.annotate_draftability(crud.get_players(db=db, year=year))
+    return cached_list(("players", year), schemas.PlayerBase, lambda: crud.annotate_draftability(crud.get_players(db=db, year=year)))
 
 # API endpoint to update player information
 @app.put("/players/{player_id}", response_model=schemas.PlayerBase)
 def update_player(player_id: int, player: schemas.PlayerUpdate, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
     db_player = crud.update_player(db=db, player_id=player_id, player=player)
+    clear_public_lists()
     if db_player is None:
         raise HTTPException(status_code=404, detail="Player not found")
     return db_player
@@ -404,6 +409,7 @@ def update_player(player_id: int, player: schemas.PlayerUpdate, db: Session = De
 @app.delete("/players/{player_id}", response_model=schemas.PlayerBase)
 def delete_player(player_id: int, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
     db_player = crud.delete_player(db=db, player_id=player_id)
+    clear_public_lists()
     if db_player is None:
         raise HTTPException(status_code=404, detail="Player not found")
     return db_player
@@ -411,7 +417,9 @@ def delete_player(player_id: int, db: Session = Depends(get_db), identity=Depend
 # API endpoint to create team
 @app.post("/teams/", response_model=schemas.TeamBase)
 def create_team(team: schemas.TeamCreate, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
-    return crud.create_team(db=db, team=team)
+    db_team = crud.create_team(db=db, team=team)
+    clear_public_lists()
+    return db_team
 
 # API endpoint to retrieve team by ID
 @app.get("/teams/{team_id}", response_model=schemas.TeamBase)
@@ -423,15 +431,15 @@ def get_team(team_id: int, db: Session = Depends(get_db)):
 
 # API endpoint to retrieve all teams from specified year with pagination
 @app.get("/teams/", response_model=list[schemas.TeamBase])
-def get_teams(response: Response, year: int = 2026, skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
-    response.headers["Cache-Control"] = "public, max-age=3600"
-    response.headers["ETag"] = f"teams-v1-{year}"
-    return crud.get_teams(db=db, year=year, skip=skip, limit=limit)
+def get_teams(year: int = 2026, skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
+    return cached_list(("teams", year, skip, limit), schemas.TeamBase, lambda: crud.get_teams(db=db, year=year, skip=skip, limit=limit),
+                       headers={"Cache-Control": "public, max-age=3600", "ETag": f"teams-v1-{year}"})
 
 # API endpoint to update team information
 @app.put("/teams/{team_id}", response_model=schemas.TeamBase)
 def update_team(team_id: int, team: schemas.TeamUpdate, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
     db_team = crud.update_team(db=db, team_id=team_id, team=team)
+    clear_public_lists()
     if db_team is None:
         raise HTTPException(status_code=404, detail="Team not found")
     return db_team
@@ -440,6 +448,7 @@ def update_team(team_id: int, team: schemas.TeamUpdate, db: Session = Depends(ge
 @app.delete("/teams/{team_id}", response_model=schemas.TeamBase)
 def delete_team(team_id: int, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
     db_team = crud.delete_team(db=db, team_id=team_id)
+    clear_public_lists()
     if db_team is None:
         raise HTTPException(status_code=404, detail="Team not found")
     return db_team
@@ -447,7 +456,9 @@ def delete_team(team_id: int, db: Session = Depends(get_db), identity=Depends(re
 # API endpoint to create draft pick
 @app.post("/draft_picks/", response_model=schemas.DraftPickBase)
 def create_draft_pick(draft_pick: schemas.DraftPickCreate, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
-    return crud.create_draft_pick(db=db, draft_pick=draft_pick)
+    db_draft_pick = crud.create_draft_pick(db=db, draft_pick=draft_pick)
+    clear_public_lists()
+    return db_draft_pick
 
 # API endpoint to retrieve draft pick by ID
 @app.get("/draft_picks/{draft_pick_id}", response_model=schemas.DraftPickBase)
@@ -465,12 +476,13 @@ def get_draft_picks_by_round(num_rounds: int = 7, year: int = 2026, db: Session 
 # API endpoint to retrieve all draft picks with pagination and optional year filter
 @app.get("/draft_picks/", response_model=list[schemas.DraftPickBase])
 def get_draft_picks(year: int = None, skip: int = 0, limit: int = 300, db: Session = Depends(get_db)):
-    return crud.get_draft_picks(db=db, year=year, skip=skip, limit=limit)
+    return cached_list(("draft_picks", year, skip, limit), schemas.DraftPickBase, lambda: crud.get_draft_picks(db=db, year=year, skip=skip, limit=limit))
 
 # API endpoint to update draft pick information
 @app.put("/draft_picks/{draft_pick_id}", response_model=schemas.DraftPickBase)
 def update_draft_pick(draft_pick_id: int, draft_pick: schemas.DraftPickUpdate, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
     db_draft_pick = crud.update_draft_pick(db=db, draft_pick_id=draft_pick_id, draft_pick=draft_pick)
+    clear_public_lists()
     if db_draft_pick is None:
         raise HTTPException(status_code=404, detail="Draft pick not found")
     return db_draft_pick
@@ -479,6 +491,7 @@ def update_draft_pick(draft_pick_id: int, draft_pick: schemas.DraftPickUpdate, d
 @app.delete("/draft_picks/{draft_pick_id}", response_model=schemas.DraftPickBase)
 def delete_draft_pick(draft_pick_id: int, db: Session = Depends(get_db), identity=Depends(require_content_administrator)):
     db_draft_pick = crud.delete_draft_pick(db=db, draft_pick_id=draft_pick_id)
+    clear_public_lists()
     if db_draft_pick is None:
         raise HTTPException(status_code=404, detail="Draft pick not found")
     return db_draft_pick

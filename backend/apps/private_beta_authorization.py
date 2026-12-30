@@ -1,4 +1,8 @@
-"""Server-authoritative restricted private-beta access for the simulator."""
+"""Server-authoritative access to the simulator.
+
+LBHT_PUBLIC_ACCESS=on opens it to every signed-in LBHT account. Any other value, or none, keeps the private-beta
+allowlist, so turning the setting off closes the simulator to everyone but the owners and testers again.
+"""
 
 import os
 from uuid import UUID
@@ -6,6 +10,10 @@ from uuid import UUID
 from fastapi import Depends, HTTPException
 
 from .promotion_authorization import current_lbht_member
+
+
+def public_access_enabled() -> bool:
+    return os.environ.get("LBHT_PUBLIC_ACCESS", "").strip().lower() == "on"
 
 
 def _configured_user_ids(variable: str) -> set[str]:
@@ -37,7 +45,7 @@ def private_beta_user_ids() -> set[str]:
 
 
 def require_private_beta_member(identity=Depends(current_lbht_member)):
-    if identity.user_id not in private_beta_user_ids():
+    if not public_access_enabled() and identity.user_id not in private_beta_user_ids():
         raise HTTPException(
             status_code=403,
             detail="This LBHT account is not authorized for the private beta",

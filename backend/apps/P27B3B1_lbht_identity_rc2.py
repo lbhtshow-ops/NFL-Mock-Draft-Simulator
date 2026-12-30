@@ -3,9 +3,14 @@
 Standalone security foundation. Not connected to production routes.
 """
 
+import base64
+import hashlib
 import json
 import os
 import re
+import ssl
+import threading
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -149,6 +154,53 @@ class RejectRedirects(urllib.request.HTTPRedirectHandler):
         return None
 
 
+# A draft saves each pick separately, so the same sign-in is checked hundreds of times in a few minutes. A sign-in the
+# provider has just accepted is remembered for IDENTITY_TTL_SECONDS (never past the token's own expiry), keyed by a
+# hash of the token. Rejections and provider errors are never remembered. Signing out or removing an account
+# therefore takes effect here within a minute.
+IDENTITY_TTL_SECONDS = 60.0
+IDENTITY_CACHE_MAX = 10000
+_identity_lock = threading.Lock()
+_identities: dict = {}
+_tls_context = None
+
+
+def reset_identity_cache() -> None:
+    with _identity_lock:
+        _identities.clear()
+
+
+def _provider_opener():
+    """The TLS settings are built once: loading the certificate list for every request is slow."""
+    global _tls_context
+    if _tls_context is None:
+        _tls_context = ssl.create_default_context()
+    return urllib.request.build_opener(RejectRedirects(), urllib.request.HTTPSHandler(context=_tls_context))
+
+
+def _token_seconds_left(token) -> float:
+    """Seconds until the token's own expiry; 0 (do not remember) when it cannot be read."""
+    try:
+        part = token.split(".")[1]
+        return float(json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))["exp"]) - time.time()
+    except (IndexError, KeyError, TypeError, ValueError):
+        return 0.0
+
+
+def _remember(key, identity, token) -> None:
+    lifetime = min(IDENTITY_TTL_SECONDS, _token_seconds_left(token))
+    if lifetime <= 0:
+        return
+    now = time.monotonic()
+    with _identity_lock:
+        if len(_identities) >= IDENTITY_CACHE_MAX:
+            for old in [k for k, (until, _) in _identities.items() if until <= now]:
+                del _identities[old]
+            if len(_identities) >= IDENTITY_CACHE_MAX:
+                _identities.clear()
+        _identities[key] = (now + lifetime, identity)
+
+
 def verify_lbht_identity(
     authorization,
     provider_url=None,
@@ -187,13 +239,19 @@ def verify_lbht_identity(
 
         return parse_verified_user(payload)
 
+    cache_key = hashlib.sha256(f"{origin}\n{key}\n{token}".encode("utf-8")).digest()
+    with _identity_lock:
+        remembered = _identities.get(cache_key)
+    if remembered and time.monotonic() < remembered[0]:
+        return remembered[1]
+
     request = urllib.request.Request(
         endpoint,
         headers=headers,
         method="GET",
     )
 
-    opener = urllib.request.build_opener(RejectRedirects())
+    opener = _provider_opener()
 
     try:
         with opener.open(request, timeout=5) as response:
@@ -227,4 +285,6 @@ def verify_lbht_identity(
     except (ValueError, UnicodeError) as exc:
         raise AuthenticationProviderUnavailable("Invalid authentication response") from exc
 
-    return parse_verified_user(payload)
+    identity = parse_verified_user(payload)
+    _remember(cache_key, identity, token)
+    return identity

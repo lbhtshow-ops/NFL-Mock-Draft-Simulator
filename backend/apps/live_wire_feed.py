@@ -14,6 +14,7 @@ import io
 import re
 import zipfile
 import json
+import logging
 import threading
 import time
 from datetime import datetime, timezone
@@ -37,6 +38,8 @@ _cache: dict = {"at": 0.0, "payload": None}
 # One refresh at a time: each one downloads news files, and several at once can exhaust the service's memory.
 _refresh_lock = threading.Lock()
 _failures = {"count": 0}
+_background = {"running": False}
+log = logging.getLogger("lbht.draft_wire")
 
 
 def _read_json(url: str, timeout: float = 12.0):
@@ -224,6 +227,39 @@ def reset_cache() -> None:
     with _cache_lock:
         _cache["at"] = 0.0
         _cache["payload"] = None
+
+
+def _refresh_in_background(build_index) -> None:
+    def work():
+        try:
+            fetch_live_wire_feed(prospect_index=build_index())
+        except Exception:
+            log.warning("Draft Wire refresh failed", exc_info=True)
+        finally:
+            _background["running"] = False
+
+    with _cache_lock:
+        if _background["running"]:
+            return
+        _background["running"] = True
+    try:
+        threading.Thread(target=work, daemon=True, name="lbht-draft-wire").start()
+    except RuntimeError:  # no thread available right now; the next request tries again
+        _background["running"] = False
+
+
+def current_live_wire_feed(build_index) -> dict:
+    """The latest stories, at once. A due refresh (which can take half a minute) runs in the background, so no
+    request ever waits for the news source. Just after a restart the list is empty until the first refresh ends;
+    the page then keeps the stories it showed last."""
+    with _cache_lock:
+        payload, at = _cache["payload"], _cache["at"]
+    if payload is None or time.time() - at >= REFRESH_SECONDS:
+        _refresh_in_background(build_index)
+    if payload is None:
+        return {"generatedAt": datetime.now(timezone.utc).isoformat(), "publisher": "GDELT", "sources": [GDELT_DOC_API],
+                "items": [], "stale": True}
+    return payload
 
 
 def fetch_live_wire_feed(reader=_read_json, prospect_index=None, now=None, pause=time.sleep, fetch_bytes=_read_bytes) -> dict:

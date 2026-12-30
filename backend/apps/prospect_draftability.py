@@ -93,9 +93,20 @@ class DraftabilityIndex:
         return True, "AUTHORIZED"
 
 
+_runtime_index = None
+
+
+def runtime_draftability_index():
+    """The index for the inventory shipped with this release. It cannot change while the process runs."""
+    global _runtime_index
+    if _runtime_index is None:
+        _runtime_index = DraftabilityIndex()
+    return _runtime_index
+
+
 def annotate_draftability(players):
     """Set transient ``draftable`` / ``draftability_reason`` on player rows (no DB writes)."""
-    index = DraftabilityIndex()
+    index = runtime_draftability_index()
     for player in players:
         draftable, reason = index.evaluate(player)
         player.draftable = draftable

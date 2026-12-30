@@ -15,7 +15,7 @@ from . import models, schemas
 from .runtime_draft_order import resolve_runtime_draft_order
 from .draft_capital_materializer import ensure_session_draft_capital, materialize_session_draft_capital
 from .projected_draft_order import resolve_projected_assignments
-from .prospect_draftability import DraftabilityIndex, NOT_AUTHORIZED_DETAIL, annotate_draftability
+from .prospect_draftability import NOT_AUTHORIZED_DETAIL, annotate_draftability, runtime_draftability_index
 from fastapi import HTTPException
 from .application_inventory_2027 import (
     RUNTIME_INVENTORY_SOURCE,
@@ -502,7 +502,7 @@ def update_mock_draft_pick(db: Session, mock_draft_pick_id: int, mock_draft_pick
             raise HTTPException(status_code=422, detail="Prospect draft year mismatch")
 
         # Single backend authority (also exposed as Player.draftable by the inventory API).
-        draftable, _reason = DraftabilityIndex().evaluate(player)
+        draftable, _reason = runtime_draftability_index().evaluate(player)
         if not draftable:
             raise HTTPException(status_code=422, detail=NOT_AUTHORIZED_DETAIL)
 
