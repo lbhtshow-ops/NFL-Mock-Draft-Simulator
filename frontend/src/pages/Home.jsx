@@ -258,7 +258,7 @@ const handleResetSettings = () => {
                 // not a sign-in failure, so the member session is kept.
                 setError("The simulator could not verify your account right now. You are still signed in; try again in a moment.");
             } else if (err?.response?.status === 403) {
-                setError("This LBHT account doesn't have access to the private beta yet.");
+                setError("This LBHT account can't use the simulator right now.");
             } else if (err?.response?.status === 401) {
                 setMemberSession(null);
                 setError("Your LBHT session has expired. Sign in again.");

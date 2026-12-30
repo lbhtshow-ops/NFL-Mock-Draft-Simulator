@@ -155,6 +155,7 @@ export default function LBHTMemberSignIn({
           <p className="mds_member_access_eyebrow">LBHT MEMBER ACCESS</p>
           <h2>Sign in to enter the Draft Room</h2>
           <p>Use your existing LBHT account. Sign-in is required to use the Mock Draft Simulator; no separate simulator account is needed.</p>
+          <p className="mds_member_access_signup">New to LBHT? <a href="https://members.lbhtshow.com/">Create a free account</a>, then come back here to sign in.</p>
         </div>
       </div>
 
