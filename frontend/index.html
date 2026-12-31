@@ -2,6 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // One-tap sign-in from LBHT Members: take the one-time code out of the address bar first
+      // (see src/auth/lbhtHandoff.js).
+      (function () {
+        var hash = location.hash;
+        var code = hash.match(/(?:^#|&)lbht_handoff=([^&]+)/);
+        var classic = /(?:^#|&)lbht_signin=classic(?:&|$)/.test(hash);
+        if (!code && !classic) return;
+        if (code) { try { window.__lbhtHandoff = decodeURIComponent(code[1]); } catch (e) { classic = true; } }
+        if (classic) window.__lbhtClassicSignIn = true;
+        history.replaceState(null, "", location.pathname + location.search);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="./icon_logo.ico" />
     <!-- <link rel="apple-touch-icon" href="./site_logo/main_logo.png" /> -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

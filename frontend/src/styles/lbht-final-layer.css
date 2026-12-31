@@ -686,6 +686,9 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
 #root .mds_member_access h2 {margin:0 0 8px; color:#f5f7fa; font-size:clamp(1.25rem,1.7vw,1.75rem); line-height:1.2;}
 #root .mds_member_access p {margin:0; color:#b9c6d4; font-size:.97rem; line-height:1.55;}
 #root .mds_member_access p.mds_member_access_signup {margin-top:8px;}
+#root .mds_member_access_highlight {border-color:#60d6e8; box-shadow:0 0 0 3px rgba(96,214,232,.28),0 0 44px rgba(96,214,232,.22);}
+#root .mds_member_access_highlight strong {color:#f5f7fa;}
+#root .lbht-handoff-status {display:grid; place-items:center; min-height:100vh; margin:0; color:#cbd5e1; font-weight:600;}
 #root .mds_member_access_signup a {color:#60d6e8; font-weight:700; text-decoration:underline; text-underline-offset:3px;}
 #root .mds_member_access_form {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:12px; align-items:end; min-width:0;}
 #root .mds_member_access_field {display:flex; flex-direction:column; gap:8px; min-width:0;}

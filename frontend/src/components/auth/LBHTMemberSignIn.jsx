@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LBHT_MEMBERS_CONTINUE_URL, LBHT_MEMBERS_SIGN_UP_URL, needsClassicSignIn } from "../../auth/lbhtHandoff.js";
 
 export default function LBHTMemberSignIn({
   auth,
@@ -147,15 +148,21 @@ export default function LBHTMemberSignIn({
     );
   }
 
+  // The member came from LBHT Members but could not be signed in automatically.
+  const highlighted = needsClassicSignIn();
+
   return (
-    <section className="mds_member_access mds_member_access_signed_out" aria-label="LBHT member authentication">
+    <section className={`mds_member_access mds_member_access_signed_out${highlighted ? " mds_member_access_highlight" : ""}`} aria-label="LBHT member authentication">
       <div className="mds_member_access_intro">
         <span className="mds_member_access_symbol" aria-hidden="true">✦</span>
         <div>
           <p className="mds_member_access_eyebrow">LBHT MEMBER ACCESS</p>
           <h2>Sign in to enter the Draft Room</h2>
-          <p>Use your existing LBHT account. Sign-in is required to use the Mock Draft Simulator; no separate simulator account is needed.</p>
-          <p className="mds_member_access_signup">New to LBHT? <a href="https://members.lbhtshow.com/">Create a free account</a>, then come back here to sign in.</p>
+          {highlighted
+            ? <p role="status"><strong>One more step:</strong> we couldn't carry your sign-in over from LBHT Members. Sign in here with the same username and password.</p>
+            : <p>Use your existing LBHT account. Sign-in is required to use the Mock Draft Simulator; no separate simulator account is needed.</p>}
+          {!highlighted && <p className="mds_member_access_signup">Already signed in to LBHT Members? <a href={LBHT_MEMBERS_CONTINUE_URL}>Continue with that account</a>.</p>}
+          <p className="mds_member_access_signup">New to LBHT? <a href={LBHT_MEMBERS_SIGN_UP_URL}>Create a free account</a>.</p>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import LBHTMemberSignIn from "../auth/LBHTMemberSignIn.jsx";
+import { needsClassicSignIn } from "../../auth/lbhtHandoff.js";
 import P28DraftOrderPreview from "./P28DraftOrderPreview.jsx";
 import LBHTGuidedTour, { LBHTTourPrompt } from "../tutorial/LBHTGuidedTour.jsx";
 import { useTutorial } from "../tutorial/useTutorial.js";
@@ -92,7 +93,7 @@ export default function P28LandingPage({
   // Links such as the draft page's "Go to sign in" arrive with #lbht-member-access;
   // client-side navigation does not scroll to a hash on its own.
   useEffect(() => {
-    if (window.location.hash !== "#lbht-member-access") return;
+    if (window.location.hash !== "#lbht-member-access" && !needsClassicSignIn()) return;
     const frame = window.requestAnimationFrame(() => document.getElementById("lbht-member-access")?.scrollIntoView({ block: "start" }));
     return () => window.cancelAnimationFrame(frame);
   }, []);
@@ -130,7 +131,7 @@ export default function P28LandingPage({
       <P28DraftOrderPreview />
 
       <section id="lbht-member-access" className="p28-access-section">
-        <div className="p28-section-heading"><span>MEMBER ACCESS</span><h2>Your simulator lives inside LBHT.</h2><p>A free LBHT account is required to create, save and resume drafts. The simulator uses the existing LBHT session contract.</p></div>
+        <div className="p28-section-heading"><span>MEMBER ACCESS</span><h2>Your simulator lives inside LBHT.</h2><p>A free LBHT account is required to create, save and resume drafts. It's the same account you use for LBHT Members and Pick'em.</p></div>
         <LBHTMemberSignIn auth={auth} onAuthenticated={onAuthenticated} />
         {authChecking && <p role="status">Checking LBHT member session…</p>}
         {authError && <p role="alert">{authError}</p>}

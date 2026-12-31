@@ -90,6 +90,26 @@ export const lbhtMemberAuth = Object.freeze({
     return usernameEmailAuth.signIn({ identifier, password });
   },
 
+  // One-time code from LBHT Members (see lbhtHandoff.js).
+  async signInWithHandoff(code) {
+    if (!authClient) {
+      throw new Error("LBHT member authentication unavailable");
+    }
+
+    const { data, error } = await authClient.auth.verifyOtp({
+      token_hash: code,
+      type: "email",
+    });
+
+    if (error) throw error;
+
+    if (!data?.session?.user?.id || !data.session.access_token) {
+      throw new Error("LBHT sign-in session unavailable");
+    }
+
+    return data.session;
+  },
+
   configured: authConfigured,
 
   async getSession() {
