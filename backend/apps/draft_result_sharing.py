@@ -36,11 +36,15 @@ def revoke_result_shares(db: Session, draft_id: int, identity):
 def _team(team):
     return {key: getattr(team, key) for key in ("id","name","qb","rb","wr","te","ot","iol","de","dt","lb","cb","s","year")}
 
-def get_shared_results(db: Session, token: str):
+def active_share(db: Session, token: str):
     if not isinstance(token, str) or len(token) < 32 or len(token) > 128:
         raise HTTPException(status_code=404, detail="Shared draft results not found")
     share = db.query(models.DraftResultShare).filter(models.DraftResultShare.token_hash == _digest(token), models.DraftResultShare.revoked_at.is_(None)).first()
     if share is None: raise HTTPException(status_code=404, detail="Shared draft results not found")
+    return share
+
+def get_shared_results(db: Session, token: str):
+    share = active_share(db, token)
     draft = db.query(models.MockDraft).filter(models.MockDraft.id == share.mock_draft_id).first()
     picks = _completed_picks(db, share.mock_draft_id)
     controlled = db.query(models.UserControlledTeam).filter(models.UserControlledTeam.mock_draft_id == share.mock_draft_id).all()

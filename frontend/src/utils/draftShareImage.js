@@ -1,5 +1,7 @@
 // The results picture offered by "Share Draft": team, draft grade and every pick with its grade.
 // Drawn on this device from what the results page already shows; it isn't uploaded anywhere.
+// Used on phones, where the picture itself is handed to the chosen app. On computers, sites show the
+// server-made picture from the link instead (backend/apps/share_preview.py).
 
 const FONT = '"Saira Condensed", "Bahnschrift Condensed", "Bahnschrift", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, sans-serif';
 const TONES = { A: "#3cc47f", B: "#9bd35f", C: "#e6b54a", D: "#ee8a3c", F: "#ef5b52" };

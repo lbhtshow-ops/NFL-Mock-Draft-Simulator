@@ -10,6 +10,7 @@ import LBHTGuidedTour, { LBHTTourPrompt } from "../tutorial/LBHTGuidedTour.jsx";
 import { useTutorial } from "../tutorial/useTutorial.js";
 import P28DraftReplay from "./P28DraftReplay.jsx";
 import P28ShareDialog from "./P28ShareDialog.jsx";
+import { PHONE, useDraftPicture, usePhoneShare } from "./draftShareHooks.js";
 import { buildDraftClasses, buildDraftShareText } from "../../utils/draftSharing.js";
 // V25.5 grade colors: one tone per letter band (A green, B light green, C amber, D orange, F red).
 // Letters come from the engine; category meters use the same score bands. "Limited" and missing grades stay neutral.
@@ -315,7 +316,7 @@ function ShareGraphic({ format, draft, evaluation }) {
 }
 
 // eslint-disable-next-line no-unused-vars -- onExportPNG is kept for the graphic export (not a primary action).
-export default function P28DraftRecap({ draft, picks = [], controlledTeams = [], evaluations = [], onNewDraft, onExportCSV, onExportJSON, onExportPNG, createShareLink, getBoardRank = () => "", shared = false, transactions = [], tradeHistoryAvailable = true, gradeNotice = null }) {
+export default function P28DraftRecap({ draft, picks = [], controlledTeams = [], evaluations = [], onNewDraft, onExportCSV, onExportJSON, onExportPNG, createShareLink, sitePictureURL, getBoardRank = () => "", shared = false, transactions = [], tradeHistoryAvailable = true, gradeNotice = null }) {
   const resultsTour = useTutorial(TUTORIAL_IDS.DRAFT_RESULTS);
   const [tourPhase, setTourPhase] = useState(null);
   const [promptDismissed, setPromptDismissed] = useState(false);
@@ -347,6 +348,8 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
   const controlledIds = useMemo(() => new Set(controlledTeams.map((item) => item.team?.id).filter((id) => id !== undefined && id !== null)), [controlledTeams]);
   const draftYear = draft?.year || 2027;
   const shareText = useMemo(() => buildDraftShareText({ year: draftYear, classes: buildDraftClasses({ picks, controlledTeams, evaluations }), shared }), [draftYear, picks, controlledTeams, evaluations, shared]);
+  const picture = useDraftPicture({ shareText, year: draftYear, enabled: PHONE || shareOpen });
+  const { sharing, prepareLink, shareDraft } = usePhoneShare({ picture, shareText, createShareLink, openOptions: () => setShareOpen(true) });
   const rounds = Math.max(0, ...picks.map(round).filter(Number.isFinite));
   const subtitle = [rounds ? `${rounds} round${rounds === 1 ? "" : "s"}` : null, `${picks.length} pick${picks.length === 1 ? "" : "s"}`, primaryTeam ? `${primaryTeam.name} draft class` : null].filter(Boolean).join(" · ");
 
@@ -356,9 +359,9 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
         {primaryTeam ? <span className="p28-recap-team-logo"><img src={teamLogo(primaryTeam.name)} alt="" onError={(event) => { event.currentTarget.hidden = true; }} /><b>{nflTeamAbbreviation(primaryTeam)}</b></span> : <span className="p28-recap-team-logo"><b>LBHT</b></span>}
         <div><h1>{draftYear} NFL Mock Draft</h1><p>{subtitle}</p></div>
       </div>
-      <div className="p28-recap-actions" data-tour="recap-actions">{tourAvailable ? <button type="button" className="lbht-help-button" onClick={startResultsTour}>Help &amp; Tutorial</button> : null}<P28DraftReplay picks={picks} /><button type="button" aria-haspopup="dialog" onClick={() => setShareOpen(true)}>Share Draft</button><button className="is-primary" onClick={onNewDraft}>New Mock Draft</button></div>
+      <div className="p28-recap-actions" data-tour="recap-actions">{tourAvailable ? <button type="button" className="lbht-help-button" onClick={startResultsTour}>Help &amp; Tutorial</button> : null}<P28DraftReplay picks={picks} /><button type="button" aria-haspopup="dialog" onPointerDown={prepareLink} onClick={shareDraft} aria-busy={sharing || undefined}>Share Draft</button><button className="is-primary" onClick={onNewDraft}>New Mock Draft</button></div>
     </section>
-    {shareOpen ? <P28ShareDialog createLink={createShareLink} shareText={shareText} year={draftYear} fileName={`lbht-${draftYear}-mock-draft.png`} onClose={() => setShareOpen(false)} /> : null}
+    {shareOpen ? <P28ShareDialog createLink={createShareLink} sitePictureURL={sitePictureURL} shareText={shareText} picture={picture} onClose={() => setShareOpen(false)} /> : null}
 
     {/* V25.7: where this grade came from, or why there isn't one yet (text from ResultsGradePlan). */}
     {gradeNotice ? <p className="p28-recap-grade-note" role="status" aria-live="polite" aria-busy={gradeNotice.busy ? "true" : undefined}><span>{gradeNotice.text}</span>{gradeNotice.detail ? <span> {gradeNotice.detail}</span> : null}{gradeNotice.action ? <button type="button" onClick={gradeNotice.action.onClick}>{gradeNotice.action.label}</button> : null}</p> : null}

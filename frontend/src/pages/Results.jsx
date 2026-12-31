@@ -191,8 +191,10 @@ export default function Results({ apiURL, shared = false }) {
     }
     return shareLink.current.link;
   }, [draftId, shared]);
+  // The picture social sites show for a shared link.
+  const sitePictureURL = useCallback((link) => `${apiURL}/shared-draft-results/${encodeURIComponent(link.split("/").pop())}/picture.png`, [apiURL]);
 
   if (status === "loading") return <main className="p28-route-state" role="status"><span>Draft Operations Center</span><h1>Building your draft recap…</h1><p>Retrieving the authoritative selection sequence.</p></main>;
   if (status === "error") return <main className="p28-route-state"><span>Results unavailable</span><h1>The draft recap could not be loaded.</h1><p>Your saved draft was not modified.</p><button onClick={() => navigate("/")}>Return to simulator</button></main>;
-  return <div ref={resultsRef}><P28DraftRecap draft={draft} picks={picks} controlledTeams={controlledTeams} evaluations={evaluations} onNewDraft={() => navigate("/")} onExportCSV={exportCSV} onExportJSON={exportJSON} onExportPNG={exportPNG} createShareLink={createShareLink} getBoardRank={boardRank} shared={shared} transactions={applicableTransactions} tradeHistoryAvailable={tradeHistoryAvailable} gradeNotice={gradeNotice} /></div>;
+  return <div ref={resultsRef}><P28DraftRecap draft={draft} picks={picks} controlledTeams={controlledTeams} evaluations={evaluations} onNewDraft={() => navigate("/")} onExportCSV={exportCSV} onExportJSON={exportJSON} onExportPNG={exportPNG} createShareLink={createShareLink} sitePictureURL={sitePictureURL} getBoardRank={boardRank} shared={shared} transactions={applicableTransactions} tradeHistoryAvailable={tradeHistoryAvailable} gradeNotice={gradeNotice} /></div>;
 }

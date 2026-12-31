@@ -5,6 +5,21 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/shared-results/:token/picture.png",
+      "destination": "https://lbht-mds-api.onrender.com/shared-draft-results/:token/picture.png"
+    },
+    {
+      "source": "/shared-results/:token",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Tt]witterbot|facebookexternalhit|[Ff]acebot|meta-external|[Rr]edditbot|[Bb]luesky|[Cc]ardyb|[Ww]hats[Aa]pp|[Ll]inked[Ii]n[Bb]ot|[Ss]lackbot|[Dd]iscordbot|[Tt]elegram[Bb]ot|[Pp]interest|[Aa]pplebot|[Ii]framely|[Gg]oogle-PageRenderer|[Ss]kype[Uu]ri[Pp]review).*"
+        }
+      ],
+      "destination": "https://lbht-mds-api.onrender.com/shared-draft-results/:token/preview"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

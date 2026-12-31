@@ -1,18 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { buildDraftShareLinks, composeDraftMessage } from "../../utils/draftSharing.js";
-import { createDraftShareImage } from "../../utils/draftShareImage.js";
+import { useEffect, useRef, useState } from "react";
+import { buildDraftShareLinks } from "../../utils/draftSharing.js";
+import { canSharePicture, sharePicture } from "./draftShareHooks.js";
 
-// Opened by "Share Draft". The read-only link is created first, so every option is an ordinary link
-// (no blocked pop-ups) and nothing is posted or sent until the member does it on the site they chose.
-export default function P28ShareDialog({ createLink, shareText, year, fileName, onClose }) {
+// Opened by "Share Draft" on computers, and on phones that can't open their own share menu. The read-only link
+// is created first, so every option is an ordinary link (no blocked pop-ups) and the site adds the picture from it.
+// Nothing is posted or sent until the member does it on the site they chose.
+export default function P28ShareDialog({ createLink, sitePictureURL, shareText, picture, onClose }) {
   const dialogRef = useRef(null);
   const [url, setUrl] = useState("");
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [notice, setNotice] = useState("");
-  const [picture, setPicture] = useState(null); // null while it is drawn, false if it can't be
-  const hasPicks = shareText.classes.some((item) => item.picks.length > 0);
-  const canUseDeviceShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  const [sitePictureFailed, setSitePictureFailed] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -29,22 +28,6 @@ export default function P28ShareDialog({ createLink, shareText, year, fileName, 
     return () => { active = false; };
   }, [createLink, attempt]);
 
-  // Made up front, because phones only open their share menu straight from a tap.
-  useEffect(() => {
-    let active = true;
-    let preview = null;
-    createDraftShareImage({ year, classes: shareText.classes }).then((blob) => {
-      if (!active) return;
-      if (!blob) { setPicture(false); return; }
-      preview = URL.createObjectURL(blob);
-      setPicture({ preview, file: new File([blob], fileName, { type: "image/png" }) });
-    }).catch((error) => { console.error("Draft share picture failed", error); if (active) setPicture(false); });
-    return () => { active = false; setPicture(null); if (preview) URL.revokeObjectURL(preview); };
-  }, [shareText, year, fileName]);
-  const canSharePicture = useMemo(() => {
-    try { return Boolean(picture && canUseDeviceShare && navigator.canShare?.({ files: [picture.file] })); } catch { return false; }
-  }, [picture, canUseDeviceShare]);
-
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(url);
@@ -54,22 +37,21 @@ export default function P28ShareDialog({ createLink, shareText, year, fileName, 
       setNotice("Press Ctrl+C (or tap and hold) to copy the selected link.");
     }
   };
-  const message = composeDraftMessage(shareText);
-  const copyText = async () => {
-    try {
-      await navigator.clipboard.writeText(`${message} ${url}`);
-      setNotice("Picks and link copied.");
-    } catch {
-      setNotice("Your browser blocked copying. Pick an option above or use the link.");
-    }
+  // Email links can't carry a picture, so it is put on the clipboard as the email opens.
+  const copyPicture = () => {
+    if (!picture || typeof ClipboardItem === "undefined" || !navigator.clipboard?.write) return;
+    navigator.clipboard.write([new ClipboardItem({ "image/png": picture.file })])
+      .then(() => setNotice("Picture copied. Paste it into your email to include it."))
+      .catch(() => setNotice("To include the picture, save it and attach it to your email."));
   };
-  const deviceShare = async (files) => {
+  const deviceShare = async () => {
     try {
-      await navigator.share(files ? { files, title: shareText.subject, text: `${shareText.lead} ${url}` } : { title: shareText.subject, text: message, url });
+      await sharePicture({ picture, shareText, url });
     } catch (error) {
       if (error?.name !== "AbortError") setNotice("Your device couldn't open its share menu. Pick an option above or copy the link.");
     }
   };
+  const preview = sitePictureFailed ? picture?.preview : url && sitePictureURL(url);
 
   return <dialog ref={dialogRef} className="p28-share-dialog" aria-labelledby="p28-share-title" onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
     <div className="p28-share-dialog__body">
@@ -77,20 +59,16 @@ export default function P28ShareDialog({ createLink, shareText, year, fileName, 
       {failed ? <div role="alert"><p>We couldn't create your share link. Your draft is saved.</p><button type="button" onClick={() => setAttempt((value) => value + 1)}>Try again</button></div>
         : !url ? <p role="status">Creating your link…</p>
           : <>
-            {hasPicks ? <div className="p28-share-dialog__picture">
-              <span>{picture ? <img src={picture.preview} alt="Picture of this draft's picks and grade" /> : picture === null ? "Making your picture…" : "Picture unavailable"}</span>
-              <div>
-                {canSharePicture ? <button type="button" onClick={() => deviceShare([picture.file])}>Share picture</button> : null}
-                {picture ? <a href={picture.preview} download={fileName}>Save picture</a> : <button type="button" disabled>Save picture</button>}
-                <button type="button" onClick={copyText}>Copy picks as text</button>
-              </div>
-            </div> : null}
+            <div className="p28-share-dialog__picture">{preview ? <img src={preview} alt="Picture of this draft's picks" onError={() => setSitePictureFailed(true)} /> : <span>{picture === null ? "Making your picture…" : "Picture unavailable"}</span>}</div>
             <div className="p28-share-dialog__options">
-              {buildDraftShareLinks({ url, text: shareText }).map((option) => <a key={option.id} href={option.href} {...(option.id === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{option.label}</a>)}
-              {canUseDeviceShare ? <button type="button" onClick={() => deviceShare()}>More apps…</button> : null}
+              {canSharePicture(picture) ? <button type="button" className="is-primary" onClick={deviceShare}>Share picture</button> : null}
+              {buildDraftShareLinks({ url, text: shareText }).map((option) => option.id === "email"
+                ? <a key={option.id} href={option.href} onClick={copyPicture}>{option.label}</a>
+                : <a key={option.id} href={option.href} target="_blank" rel="noopener noreferrer">{option.label}</a>)}
+              {picture ? <a href={picture.preview} download={picture.fileName}>Save picture</a> : <button type="button" disabled>Save picture</button>}
             </div>
             <div className="p28-share-dialog__link"><input type="text" readOnly value={url} aria-label="Draft results link" onFocus={(event) => event.currentTarget.select()} /><button type="button" onClick={copyLink}>Copy link</button></div>
-            <p className="p28-share-dialog__note">Posts start with your picks filled in, and short posts may leave some out. Facebook only accepts the link, so add the picture or paste the picks there.</p>
+            <p className="p28-share-dialog__note">The site adds this picture from your link, so keep the link in your post. It may only appear once you've posted.</p>
             <p className="p28-share-dialog__note">Anyone with this link can view these results. They can't change your draft.</p>
           </>}
       <p className="p28-share-dialog__notice" role="status">{notice}</p>

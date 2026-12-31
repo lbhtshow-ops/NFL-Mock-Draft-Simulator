@@ -26,6 +26,7 @@ from .apps.promotion_authorization import require_promotion_administrator, requi
 from .apps.private_beta_authorization import require_private_beta_member
 from .apps.draft_access_authorization import draft_owner_for_creation, owned_drafts_query, require_child_access, require_draft_access
 from .apps.draft_result_sharing import create_result_share, get_shared_results, revoke_result_shares
+from .apps import share_preview
 from .apps.draft_evaluation_snapshots import list_snapshots as list_evaluation_snapshots, save_snapshot as save_evaluation_snapshot
 from .apps.evaluation_reads import grade_view, request_current_model_grade, require_owner_of_earlier_draft
 from .apps.public_read_cache import cached_list, clear as clear_public_lists
@@ -135,6 +136,17 @@ def private_beta_access(identity=Depends(require_private_beta_member)):
 @app.get("/shared-draft-results/{share_token}")
 def shared_draft_results(share_token: str, db: Session = Depends(get_db)):
     return get_shared_results(db, share_token)
+
+
+@app.get("/shared-draft-results/{share_token}/picture.png")
+def shared_draft_picture(share_token: str, db: Session = Depends(get_db)):
+    return share_preview.picture(db, share_token)
+
+
+# What social sites read when a shared link is posted; frontend/vercel.json sends only them here.
+@app.get("/shared-draft-results/{share_token}/preview")
+def shared_draft_preview(share_token: str, db: Session = Depends(get_db)):
+    return share_preview.preview_page(db, share_token)
 
 
 def _live_wire_prospect_index():
