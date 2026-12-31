@@ -25,9 +25,10 @@ from . import models
 from .draft_result_sharing import active_share, get_shared_results
 
 SITE = "https://draft.lbhtshow.com"
-# Decision D2: shared links show only grades made by LBHT's grader. When True, a draft without one shows the grade
-# its owner already sees on their own results page (saved by their browser, or made at their request).
-SHOW_OWNER_GRADE = False
+# Owner decision 2026-12-31: the picture and card show LBHT's grade or, until there is one, the grade the member sees
+# on their own results page (worked out in their browser, or made at their request). The shared results page itself
+# still shows only grades made by LBHT's grader (decision D2).
+SHOW_OWNER_GRADE = True
 
 WIDTH, HEIGHT, MARGIN = 1200, 630, 56
 MAX_ROWS = 16

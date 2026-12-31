@@ -84,6 +84,7 @@ saved = bundle()["grade"]["verified"]
 evaluation_reads.grade_view = lambda db, draft: {"verified": None, "saved_original": saved, "current_model": None}
 client = TestClient(main.app)
 base = f"/shared-draft-results/{TOKEN}"
+check("the owner's grade is on by default", sp.SHOW_OWNER_GRADE is True)
 sp.SHOW_OWNER_GRADE = False
 check("without LBHT's grade, none is shown", "grade" not in client.get(f"{base}/preview").text.lower())
 sp.SHOW_OWNER_GRADE = True
