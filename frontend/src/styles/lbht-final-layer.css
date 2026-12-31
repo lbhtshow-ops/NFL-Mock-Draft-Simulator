@@ -891,6 +891,13 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
 #root .p28-share-dialog__options > :last-child:nth-child(odd) {grid-column:1/-1;}
 #root .p28-share-dialog__options > *:is(:hover,:focus-visible) {border-color:#60d6e8; background:#1b3049;}
 #root .p28-share-dialog :is(a,button,input):focus-visible {outline:2px solid #a8f0fa; outline-offset:2px;}
+#root .p28-share-dialog__picture {display:grid; grid-template-columns:150px minmax(0,1fr); gap:14px; align-items:center;}
+#root .p28-share-dialog__picture > span {display:grid; place-items:center; height:166px; border:1px solid rgba(153,184,216,.3); color:#b9c6d4; font-size:.9rem; text-align:center;}
+#root .p28-share-dialog__picture img {display:block; width:100%; height:164px; object-fit:contain;}
+#root .p28-share-dialog__picture button:disabled {opacity:.55; cursor:default;}
+#root .p28-share-dialog__picture > div {display:grid; gap:10px;}
+#root .p28-share-dialog__picture :is(a,button) {display:flex; align-items:center; justify-content:center; min-height:44px; padding:8px 12px; border:1px solid rgba(153,184,216,.3); background:#152537; color:#f4f8fc; font:inherit; font-size:1rem; font-weight:700; text-align:center; text-decoration:none; cursor:pointer;}
+#root .p28-share-dialog__picture > div > :first-child {border-color:#85e6f2; background:#60d6e8; color:#08151d; font-weight:800;}
 #root .p28-share-dialog__link {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px;}
 #root .p28-share-dialog__link input {min-width:0; min-height:46px; padding:0 12px; border:1px solid #435467; background:#101923; color:#d9e2eb; font:inherit; font-size:1rem;}
 #root .p28-share-dialog__link button {border-color:#85e6f2; background:#60d6e8; color:#08151d; font-weight:800;}

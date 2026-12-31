@@ -10,7 +10,7 @@ import LBHTGuidedTour, { LBHTTourPrompt } from "../tutorial/LBHTGuidedTour.jsx";
 import { useTutorial } from "../tutorial/useTutorial.js";
 import P28DraftReplay from "./P28DraftReplay.jsx";
 import P28ShareDialog from "./P28ShareDialog.jsx";
-import { buildDraftShareText } from "../../utils/draftSharing.js";
+import { buildDraftClasses, buildDraftShareText } from "../../utils/draftSharing.js";
 // V25.5 grade colors: one tone per letter band (A green, B light green, C amber, D orange, F red).
 // Letters come from the engine; category meters use the same score bands. "Limited" and missing grades stay neutral.
 function gradeTone(grade) {
@@ -346,6 +346,7 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
   const primaryEvaluation = evaluations.find((item) => item.team?.id === primaryTeam?.id) || evaluations[0] || null;
   const controlledIds = useMemo(() => new Set(controlledTeams.map((item) => item.team?.id).filter((id) => id !== undefined && id !== null)), [controlledTeams]);
   const draftYear = draft?.year || 2027;
+  const shareText = useMemo(() => buildDraftShareText({ year: draftYear, classes: buildDraftClasses({ picks, controlledTeams, evaluations }), shared }), [draftYear, picks, controlledTeams, evaluations, shared]);
   const rounds = Math.max(0, ...picks.map(round).filter(Number.isFinite));
   const subtitle = [rounds ? `${rounds} round${rounds === 1 ? "" : "s"}` : null, `${picks.length} pick${picks.length === 1 ? "" : "s"}`, primaryTeam ? `${primaryTeam.name} draft class` : null].filter(Boolean).join(" · ");
 
@@ -357,7 +358,7 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
       </div>
       <div className="p28-recap-actions" data-tour="recap-actions">{tourAvailable ? <button type="button" className="lbht-help-button" onClick={startResultsTour}>Help &amp; Tutorial</button> : null}<P28DraftReplay picks={picks} /><button type="button" aria-haspopup="dialog" onClick={() => setShareOpen(true)}>Share Draft</button><button className="is-primary" onClick={onNewDraft}>New Mock Draft</button></div>
     </section>
-    {shareOpen ? <P28ShareDialog createLink={createShareLink} shareText={buildDraftShareText({ year: draftYear, teamNames: controlledTeams.map((item) => item.team?.name).filter(Boolean), grade: primaryEvaluation?.grade, shared })} onClose={() => setShareOpen(false)} /> : null}
+    {shareOpen ? <P28ShareDialog createLink={createShareLink} shareText={shareText} year={draftYear} fileName={`lbht-${draftYear}-mock-draft.png`} onClose={() => setShareOpen(false)} /> : null}
 
     {/* V25.7: where this grade came from, or why there isn't one yet (text from ResultsGradePlan). */}
     {gradeNotice ? <p className="p28-recap-grade-note" role="status" aria-live="polite" aria-busy={gradeNotice.busy ? "true" : undefined}><span>{gradeNotice.text}</span>{gradeNotice.detail ? <span> {gradeNotice.detail}</span> : null}{gradeNotice.action ? <button type="button" onClick={gradeNotice.action.onClick}>{gradeNotice.action.label}</button> : null}</p> : null}
