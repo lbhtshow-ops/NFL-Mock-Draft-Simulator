@@ -41,6 +41,8 @@ def bundle(count=7, teams=1, verified=True):
     return {"draft": {"name": "x", "year": 2027}, "controlled_teams": controlled, "picks": picks, "grade": {"verified": grade if verified else None}}
 
 
+check("the owner's grade is on by default", sp.SHOW_OWNER_GRADE is True)
+sp.SHOW_OWNER_GRADE = False  # the samples below have no database behind them
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 for label, args in {"seven": (7,), "three": (3,), "one": (1,), "twelve": (12,), "many": (40,), "teams": (3, 3), "all32": (1, 32), "none": (0,), "ungraded": (7, 1, False)}.items():
     data = bundle(*args)
@@ -84,8 +86,6 @@ saved = bundle()["grade"]["verified"]
 evaluation_reads.grade_view = lambda db, draft: {"verified": None, "saved_original": saved, "current_model": None}
 client = TestClient(main.app)
 base = f"/shared-draft-results/{TOKEN}"
-check("the owner's grade is on by default", sp.SHOW_OWNER_GRADE is True)
-sp.SHOW_OWNER_GRADE = False
 check("without LBHT's grade, none is shown", "grade" not in client.get(f"{base}/preview").text.lower())
 sp.SHOW_OWNER_GRADE = True
 page = client.get(f"{base}/preview")
