@@ -870,14 +870,13 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
 #root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active .p28-good-fits-label small { color: #171109; }
 #root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active .p28-good-fits-state { background: #171109; border-color: #171109; color: var(--p28-gold, #f5b544); }
 
-/* Header: ways back to LBHTShow.com and the Members Dashboard (phones too, except during a draft). */
+/* Header: the LBHT Home / My Dashboard pair every LBHT app shows (phones too, except during a draft). */
 #root .p28-app-shell:not(.is-draft) .p28-site-nav a.p28-site-nav__exit {border:1px solid rgba(145,166,187,.34); color:#d9e2eb;}
 #root .p28-app-shell:not(.is-draft) .p28-site-nav a.p28-site-nav__exit:is(:hover,:focus-visible) {border-color:#60d6e8; color:#fff;}
 @media (max-width:760px) {
   #root .p28-app-shell:not(.is-draft) .p28-site-nav {gap:6px;}
   #root .p28-app-shell:not(.is-draft) .p28-site-nav a.p28-site-nav__exit {display:inline-flex; align-items:center; min-height:40px; padding:8px 9px; white-space:nowrap;}
   #root .p28-app-shell:not(.is-draft) .p28-site-nav a:not(.p28-site-nav__exit) {display:none;}
-  #root .p28-site-nav__long {display:none;}
 }
 
 /* Results: share options */
