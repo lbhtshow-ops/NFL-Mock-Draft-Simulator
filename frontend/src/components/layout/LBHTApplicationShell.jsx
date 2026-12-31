@@ -21,7 +21,8 @@ export default function LBHTApplicationShell({ children }) {
             </Link>
 
             <nav className="p28-site-nav" aria-label="LBHT product navigation">
-              <a href="https://lbhtshow.com/">LBHTShow.com</a>
+              <a className="p28-site-nav__exit" href="https://lbhtshow.com/">LBHTShow.com</a>
+              {!inDraft && <a className="p28-site-nav__exit" href="https://members.lbhtshow.com/" aria-label="Members Dashboard"><span className="p28-site-nav__long">Members </span>Dashboard</a>}
               <Link className={!inDraft && !inResults ? "is-active" : ""} to="/">Simulator</Link>
               <span className="p28-site-nav__status"><i aria-hidden="true" /> 2027 cycle</span>
             </nav>

@@ -869,3 +869,31 @@ body .p28-recap-identity img:not([hidden]) ~ b { visibility: hidden; }
 #root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active .p28-good-fits-label strong,
 #root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active .p28-good-fits-label small { color: #171109; }
 #root .p28-doc .p28-board-tools .p28-good-fits-toggle.is-active .p28-good-fits-state { background: #171109; border-color: #171109; color: var(--p28-gold, #f5b544); }
+
+/* Header: ways back to LBHTShow.com and the Members Dashboard (phones too, except during a draft). */
+#root .p28-app-shell:not(.is-draft) .p28-site-nav a.p28-site-nav__exit {border:1px solid rgba(145,166,187,.34); color:#d9e2eb;}
+#root .p28-app-shell:not(.is-draft) .p28-site-nav a.p28-site-nav__exit:is(:hover,:focus-visible) {border-color:#60d6e8; color:#fff;}
+@media (max-width:760px) {
+  #root .p28-app-shell:not(.is-draft) .p28-site-nav {gap:6px;}
+  #root .p28-app-shell:not(.is-draft) .p28-site-nav a.p28-site-nav__exit {display:inline-flex; align-items:center; min-height:40px; padding:8px 9px; white-space:nowrap;}
+  #root .p28-app-shell:not(.is-draft) .p28-site-nav a:not(.p28-site-nav__exit) {display:none;}
+  #root .p28-site-nav__long {display:none;}
+}
+
+/* Results: share options */
+#root .p28-share-dialog {width:min(520px,calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 24px); margin:auto; padding:0; border:1px solid rgba(96,214,232,.4); background:#0d1a29; color:#f4f8fc; overflow:auto;}
+#root .p28-share-dialog::backdrop {background:rgba(3,8,14,.76);}
+#root .p28-share-dialog__body {display:grid; gap:16px; padding:20px;}
+#root .p28-share-dialog header {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+#root .p28-share-dialog h2 {margin:0; font-size:1.4rem;}
+#root .p28-share-dialog p {margin:0; color:#b9c6d4; font-size:.92rem; line-height:1.5;}
+#root .p28-share-dialog__options {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
+#root .p28-share-dialog__options > * {display:flex; align-items:center; justify-content:center; min-height:46px; padding:10px 14px; border:1px solid rgba(153,184,216,.3); background:#152537; color:#f4f8fc; font:inherit; font-size:1rem; font-weight:700; text-decoration:none; cursor:pointer;}
+#root .p28-share-dialog__options > :last-child:nth-child(odd) {grid-column:1/-1;}
+#root .p28-share-dialog__options > *:is(:hover,:focus-visible) {border-color:#60d6e8; background:#1b3049;}
+#root .p28-share-dialog :is(a,button,input):focus-visible {outline:2px solid #a8f0fa; outline-offset:2px;}
+#root .p28-share-dialog__link {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px;}
+#root .p28-share-dialog__link input {min-width:0; min-height:46px; padding:0 12px; border:1px solid #435467; background:#101923; color:#d9e2eb; font:inherit; font-size:1rem;}
+#root .p28-share-dialog__link button {border-color:#85e6f2; background:#60d6e8; color:#08151d; font-weight:800;}
+#root .p28-share-dialog p.p28-share-dialog__notice {color:#8ee5f0; font-weight:700;}
+#root .p28-share-dialog__notice:empty {display:none;}

@@ -9,6 +9,8 @@ import { resolveSchoolLogo } from "../../data/schools/schoolLogos.js";
 import LBHTGuidedTour, { LBHTTourPrompt } from "../tutorial/LBHTGuidedTour.jsx";
 import { useTutorial } from "../tutorial/useTutorial.js";
 import P28DraftReplay from "./P28DraftReplay.jsx";
+import P28ShareDialog from "./P28ShareDialog.jsx";
+import { buildDraftShareText } from "../../utils/draftSharing.js";
 // V25.5 grade colors: one tone per letter band (A green, B light green, C amber, D orange, F red).
 // Letters come from the engine; category meters use the same score bands. "Limited" and missing grades stay neutral.
 function gradeTone(grade) {
@@ -237,7 +239,7 @@ const DRAFT_RESULTS_STEPS = [
   { id: "grade", target: "recap-grade", title: "Your draft grade", body: ["See how your draft decisions addressed team needs, found value and managed draft capital.", "Open How this grade works for what each category measures."] },
   { id: "class", target: "recap-class", title: "Your draft class", body: ["Each pick gets its own grade for value, need and fit, alongside the prospect's board rank."], unavailable: "This draft has no controlled team, so there is no draft class to show." },
   { id: "results", target: "recap-results", title: "Full Draft Results", body: ["Browse every selection in the draft. Search or filter by team and round; your picks are highlighted."] },
-  { id: "share", target: "recap-actions", title: "Share and export", body: ["Share your draft or start a new mock draft. Download the full results as CSV or JSON from Export Results."] },
+  { id: "share", target: "recap-actions", title: "Share and export", body: ["Share your draft on social media, by email or with a link, or start a new mock draft. Download the full results as CSV or JSON from Export Results."] },
 ];
 
 function GradeExplanation({ evaluation }) {
@@ -313,7 +315,7 @@ function ShareGraphic({ format, draft, evaluation }) {
 }
 
 // eslint-disable-next-line no-unused-vars -- onExportPNG is kept for the graphic export (not a primary action).
-export default function P28DraftRecap({ draft, picks = [], controlledTeams = [], evaluations = [], onNewDraft, onExportCSV, onExportJSON, onExportPNG, onShare, getBoardRank = () => "", shared = false, transactions = [], tradeHistoryAvailable = true, gradeNotice = null }) {
+export default function P28DraftRecap({ draft, picks = [], controlledTeams = [], evaluations = [], onNewDraft, onExportCSV, onExportJSON, onExportPNG, createShareLink, getBoardRank = () => "", shared = false, transactions = [], tradeHistoryAvailable = true, gradeNotice = null }) {
   const resultsTour = useTutorial(TUTORIAL_IDS.DRAFT_RESULTS);
   const [tourPhase, setTourPhase] = useState(null);
   const [promptDismissed, setPromptDismissed] = useState(false);
@@ -326,6 +328,7 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
     setPromptDismissed(true);
     if (result === "completed") resultsTour.markCompleted(); else resultsTour.markSkipped();
   };
+  const [shareOpen, setShareOpen] = useState(false);
   const [teamFilter, setTeamFilter] = useState("all");
   const [roundFilter, setRoundFilter] = useState("all");
   const [query, setQuery] = useState("");
@@ -352,8 +355,9 @@ export default function P28DraftRecap({ draft, picks = [], controlledTeams = [],
         {primaryTeam ? <span className="p28-recap-team-logo"><img src={teamLogo(primaryTeam.name)} alt="" onError={(event) => { event.currentTarget.hidden = true; }} /><b>{nflTeamAbbreviation(primaryTeam)}</b></span> : <span className="p28-recap-team-logo"><b>LBHT</b></span>}
         <div><h1>{draftYear} NFL Mock Draft</h1><p>{subtitle}</p></div>
       </div>
-      <div className="p28-recap-actions" data-tour="recap-actions">{tourAvailable ? <button type="button" className="lbht-help-button" onClick={startResultsTour}>Help &amp; Tutorial</button> : null}<P28DraftReplay picks={picks} /><button onClick={onShare}>Share Draft</button><button className="is-primary" onClick={onNewDraft}>New Mock Draft</button></div>
+      <div className="p28-recap-actions" data-tour="recap-actions">{tourAvailable ? <button type="button" className="lbht-help-button" onClick={startResultsTour}>Help &amp; Tutorial</button> : null}<P28DraftReplay picks={picks} /><button type="button" aria-haspopup="dialog" onClick={() => setShareOpen(true)}>Share Draft</button><button className="is-primary" onClick={onNewDraft}>New Mock Draft</button></div>
     </section>
+    {shareOpen ? <P28ShareDialog createLink={createShareLink} shareText={buildDraftShareText({ year: draftYear, teamNames: controlledTeams.map((item) => item.team?.name).filter(Boolean), grade: primaryEvaluation?.grade, shared })} onClose={() => setShareOpen(false)} /> : null}
 
     {/* V25.7: where this grade came from, or why there isn't one yet (text from ResultsGradePlan). */}
     {gradeNotice ? <p className="p28-recap-grade-note" role="status" aria-live="polite" aria-busy={gradeNotice.busy ? "true" : undefined}><span>{gradeNotice.text}</span>{gradeNotice.detail ? <span> {gradeNotice.detail}</span> : null}{gradeNotice.action ? <button type="button" onClick={gradeNotice.action.onClick}>{gradeNotice.action.label}</button> : null}</p> : null}
