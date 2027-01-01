@@ -5248,23 +5248,23 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "ARI",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 946,
       "defensivePlays": 914
     },
     "offense": {
-      "epaPerPlay": -0.07480551582792908,
+      "epaPerPlay": -0.0748054205485804,
       "successRate": 0.4376321353065539,
       "passEpaPerPlay": -0.09496294603123556,
-      "rushEpaPerPlay": -0.044649149270475856
+      "rushEpaPerPlay": -0.0446489114491992
     },
     "defense": {
-      "epaAllowedPerPlay": 0.10541493981659887,
+      "epaAllowedPerPlay": 0.1054149398165989,
       "successRateAllowed": 0.4617067833698031,
-      "passEpaAllowedPerPlay": 0.21445154363087499,
-      "rushEpaAllowedPerPlay": -0.007013913894121426
+      "passEpaAllowedPerPlay": 0.21446154842446713,
+      "rushEpaAllowedPerPlay": -0.007024229947958639
     },
     "specialTeams": {
       "plays": 412,
@@ -5283,9 +5283,9 @@ export const generatedNFLTeamPerformanceSource = [
         15,
         16
       ],
-      "offenseEpaPerPlay": -0.1345792195894058,
+      "offenseEpaPerPlay": -0.13457893069753446,
       "defenseEpaAllowedPerPlay": 0.11723306531989591,
-      "netEpaPerPlay": -0.25181228490930174
+      "netEpaPerPlay": -0.2518119960174304
     },
     "scheduleContext": {
       "games": [
@@ -5387,7 +5387,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -5395,28 +5395,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "ATL",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 885,
       "defensivePlays": 939
     },
     "offense": {
-      "epaPerPlay": -0.07893099219784516,
+      "epaPerPlay": -0.07892786422970227,
       "successRate": 0.42033898305084744,
-      "passEpaPerPlay": -0.1401698337122658,
-      "rushEpaPerPlay": 0.0017054928329233404
+      "passEpaPerPlay": -0.14016628830949862,
+      "rushEpaPerPlay": 0.0017080711423855834
     },
     "defense": {
-      "epaAllowedPerPlay": 0.045667736934568416,
+      "epaAllowedPerPlay": 0.0456677369345684,
       "successRateAllowed": 0.4589989350372737,
       "passEpaAllowedPerPlay": 0.10962617457843866,
-      "rushEpaAllowedPerPlay": -0.035438977468890194
+      "rushEpaAllowedPerPlay": -0.03543897746889021
     },
     "specialTeams": {
       "plays": 388,
-      "epa": -14.490503092763328,
-      "epaPerPlay": -0.03734665745557559,
+      "epa": -14.492504758300905,
+      "epaPerPlay": -0.03735181638737347,
       "fieldGoalPlays": 53,
       "puntPlays": 120,
       "kickoffPlays": 146,
@@ -5534,7 +5534,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -5542,44 +5542,44 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "BAL",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
-      "gamesPlayed": 15,
-      "offensivePlays": 903,
-      "defensivePlays": 965
+      "gamesPlayed": 16,
+      "offensivePlays": 966,
+      "defensivePlays": 1038
     },
     "offense": {
-      "epaPerPlay": -0.023879586883135427,
-      "successRate": 0.43964562569213733,
-      "passEpaPerPlay": -0.016787202209189344,
-      "rushEpaPerPlay": -0.03248431828902588
+      "epaPerPlay": -0.011620839250489512,
+      "successRate": 0.44824016563146996,
+      "passEpaPerPlay": 0.004571743218832377,
+      "rushEpaPerPlay": -0.03130448307787622
     },
     "defense": {
-      "epaAllowedPerPlay": 0.010230353927930967,
-      "successRateAllowed": 0.44248704663212435,
-      "passEpaAllowedPerPlay": 0.038157214426216016,
-      "rushEpaAllowedPerPlay": -0.026625046104661543
+      "epaAllowedPerPlay": 0.021945476398560246,
+      "successRateAllowed": 0.44508670520231214,
+      "passEpaAllowedPerPlay": 0.057811364091375016,
+      "rushEpaAllowedPerPlay": -0.02876722061825691
     },
     "specialTeams": {
-      "plays": 441,
-      "epa": -12.543829373665192,
-      "epaPerPlay": -0.028444057536655763,
-      "fieldGoalPlays": 67,
-      "puntPlays": 144,
-      "kickoffPlays": 160,
-      "extraPointPlays": 70
+      "plays": 474,
+      "epa": -12.91842620094266,
+      "epaPerPlay": -0.027254063715068902,
+      "fieldGoalPlays": 74,
+      "puntPlays": 147,
+      "kickoffPlays": 176,
+      "extraPointPlays": 77
     },
     "recentForm": {
       "weeks": [
-        11,
         12,
         14,
         15,
-        16
+        16,
+        17
       ],
-      "offenseEpaPerPlay": -0.0634560812470414,
-      "defenseEpaAllowedPerPlay": -0.012560397831255423,
-      "netEpaPerPlay": -0.05089568341578597
+      "offenseEpaPerPlay": -0.03897866970393182,
+      "defenseEpaAllowedPerPlay": 0.01198818786782687,
+      "netEpaPerPlay": -0.05096685757175869
     },
     "scheduleContext": {
       "games": [
@@ -5672,16 +5672,22 @@ export const generatedNFLTeamPerformanceSource = [
           "week": 16,
           "opponent": "CLE",
           "phase": "REG"
+        },
+        {
+          "gameId": "2026_17_BAL_CIN",
+          "week": 17,
+          "opponent": "CIN",
+          "phase": "REG"
         }
       ],
-      "regularSeasonGames": 15,
+      "regularSeasonGames": 16,
       "postseasonGames": 0
     },
     "phaseScope": "ALL",
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -5689,28 +5695,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "BUF",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 940,
       "defensivePlays": 925
     },
     "offense": {
-      "epaPerPlay": 0.12689037656786323,
-      "successRate": 0.48404255319148937,
-      "passEpaPerPlay": 0.14832160472428152,
-      "rushEpaPerPlay": 0.10355415035309683
+      "epaPerPlay": 0.12688362994467833,
+      "successRate": 0.4829787234042553,
+      "passEpaPerPlay": 0.14831282491922532,
+      "rushEpaPerPlay": 0.10354961763906077
     },
     "defense": {
-      "epaAllowedPerPlay": 0.02019207584091036,
+      "epaAllowedPerPlay": 0.020192497433064647,
       "successRateAllowed": 0.4562162162162162,
-      "passEpaAllowedPerPlay": 0.013244063691609726,
-      "rushEpaAllowedPerPlay": 0.03192694519772325
+      "passEpaAllowedPerPlay": 0.013243678853640972,
+      "rushEpaAllowedPerPlay": 0.03192872881284699
     },
     "specialTeams": {
       "plays": 409,
-      "epa": 34.6906543206298,
-      "epaPerPlay": 0.08481822572281124,
+      "epa": 34.691126538561186,
+      "epaPerPlay": 0.08481938028988065,
       "fieldGoalPlays": 67,
       "puntPlays": 90,
       "kickoffPlays": 173,
@@ -5725,8 +5731,8 @@ export const generatedNFLTeamPerformanceSource = [
         16
       ],
       "offenseEpaPerPlay": 0.12080647776457566,
-      "defenseEpaAllowedPerPlay": 0.12606100179296398,
-      "netEpaPerPlay": -0.005254524028388316
+      "defenseEpaAllowedPerPlay": 0.12606258641689483,
+      "netEpaPerPlay": -0.005256108652319166
     },
     "scheduleContext": {
       "games": [
@@ -5828,7 +5834,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -5836,7 +5842,7 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "CAR",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 980,
@@ -5849,15 +5855,15 @@ export const generatedNFLTeamPerformanceSource = [
       "rushEpaPerPlay": 0.06233701874605217
     },
     "defense": {
-      "epaAllowedPerPlay": 0.014799487459624066,
+      "epaAllowedPerPlay": 0.01479668206006194,
       "successRateAllowed": 0.4399164054336468,
-      "passEpaAllowedPerPlay": 0.009469339717935744,
-      "rushEpaAllowedPerPlay": 0.022963920111575314
+      "passEpaAllowedPerPlay": 0.00946397414123224,
+      "rushEpaAllowedPerPlay": 0.022965036253190022
     },
     "specialTeams": {
       "plays": 417,
-      "epa": -2.6966097315530746,
-      "epaPerPlay": -0.0064666900037244,
+      "epa": -2.6997164004644,
+      "epaPerPlay": -0.006474140049075299,
       "fieldGoalPlays": 48,
       "puntPlays": 112,
       "kickoffPlays": 168,
@@ -5872,8 +5878,8 @@ export const generatedNFLTeamPerformanceSource = [
         16
       ],
       "offenseEpaPerPlay": 0.17485070463112445,
-      "defenseEpaAllowedPerPlay": 0.015002102976901955,
-      "netEpaPerPlay": 0.1598486016542225
+      "defenseEpaAllowedPerPlay": 0.014991984940349883,
+      "netEpaPerPlay": 0.15985871969077456
     },
     "scheduleContext": {
       "games": [
@@ -5975,7 +5981,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -5983,28 +5989,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "CHI",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 997,
       "defensivePlays": 867
     },
     "offense": {
-      "epaPerPlay": 0.04867275696739387,
+      "epaPerPlay": 0.04866576971311287,
       "successRate": 0.45536609829488467,
-      "passEpaPerPlay": 0.05532089739558848,
-      "rushEpaPerPlay": 0.0409117756414361
+      "passEpaPerPlay": 0.05532222943619515,
+      "rushEpaPerPlay": 0.04089507651464496
     },
     "defense": {
-      "epaAllowedPerPlay": -0.018285340976313208,
+      "epaAllowedPerPlay": -0.01828597123404736,
       "successRateAllowed": 0.4129181084198385,
-      "passEpaAllowedPerPlay": -0.038062898961134455,
-      "rushEpaAllowedPerPlay": 0.012668292674486884
+      "passEpaAllowedPerPlay": -0.03805902091506993,
+      "rushEpaAllowedPerPlay": 0.012660606521162465
     },
     "specialTeams": {
       "plays": 396,
-      "epa": 34.275877928910575,
-      "epaPerPlay": 0.08655524729522872,
+      "epa": 34.27490137369084,
+      "epaPerPlay": 0.08655278124669404,
       "fieldGoalPlays": 57,
       "puntPlays": 110,
       "kickoffPlays": 154,
@@ -6018,9 +6024,9 @@ export const generatedNFLTeamPerformanceSource = [
         15,
         16
       ],
-      "offenseEpaPerPlay": 0.09697050022768718,
+      "offenseEpaPerPlay": 0.09697198987415846,
       "defenseEpaAllowedPerPlay": 0.019520641498390577,
-      "netEpaPerPlay": 0.0774498587292966
+      "netEpaPerPlay": 0.07745134837576789
     },
     "scheduleContext": {
       "games": [
@@ -6122,7 +6128,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -6130,44 +6136,44 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "CIN",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
-      "gamesPlayed": 15,
-      "offensivePlays": 906,
-      "defensivePlays": 921
+      "gamesPlayed": 16,
+      "offensivePlays": 979,
+      "defensivePlays": 984
     },
     "offense": {
-      "epaPerPlay": 0.09996752613712732,
-      "successRate": 0.4922737306843267,
-      "passEpaPerPlay": 0.17171985659629074,
-      "rushEpaPerPlay": -0.021755177320382246
+      "epaPerPlay": 0.10566271079656772,
+      "successRate": 0.491317671092952,
+      "passEpaPerPlay": 0.17813619663555155,
+      "rushEpaPerPlay": -0.02458249661120631
     },
     "defense": {
-      "epaAllowedPerPlay": 0.02580459774356852,
-      "successRateAllowed": 0.4571118349619978,
-      "passEpaAllowedPerPlay": 0.011723597013651459,
-      "rushEpaAllowedPerPlay": 0.04540827668184265
+      "epaAllowedPerPlay": 0.03465863026729327,
+      "successRateAllowed": 0.4644308943089431,
+      "passEpaAllowedPerPlay": 0.02980129071601938,
+      "rushEpaAllowedPerPlay": 0.04137422562752907
     },
     "specialTeams": {
-      "plays": 392,
-      "epa": 9.392911951290547,
-      "epaPerPlay": 0.023961510079822824,
-      "fieldGoalPlays": 57,
-      "puntPlays": 88,
-      "kickoffPlays": 169,
-      "extraPointPlays": 78
+      "plays": 425,
+      "epa": 9.769560491561442,
+      "epaPerPlay": 0.022987201156615157,
+      "fieldGoalPlays": 64,
+      "puntPlays": 91,
+      "kickoffPlays": 185,
+      "extraPointPlays": 85
     },
     "recentForm": {
       "weeks": [
-        12,
         13,
         14,
         15,
-        16
+        16,
+        17
       ],
-      "offenseEpaPerPlay": 0.0028211556077969847,
-      "defenseEpaAllowedPerPlay": 0.04565323692779559,
-      "netEpaPerPlay": -0.042832081319998605
+      "offenseEpaPerPlay": 0.038419732072333,
+      "defenseEpaAllowedPerPlay": 0.10643119896606479,
+      "netEpaPerPlay": -0.06801146689373179
     },
     "scheduleContext": {
       "games": [
@@ -6260,16 +6266,22 @@ export const generatedNFLTeamPerformanceSource = [
           "week": 16,
           "opponent": "IND",
           "phase": "REG"
+        },
+        {
+          "gameId": "2026_17_BAL_CIN",
+          "week": 17,
+          "opponent": "BAL",
+          "phase": "REG"
         }
       ],
-      "regularSeasonGames": 15,
+      "regularSeasonGames": 16,
       "postseasonGames": 0
     },
     "phaseScope": "ALL",
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -6277,28 +6289,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "CLE",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 920,
       "defensivePlays": 928
     },
     "offense": {
-      "epaPerPlay": -0.028926570417832313,
+      "epaPerPlay": -0.028926557816038277,
       "successRate": 0.4326086956521739,
-      "passEpaPerPlay": -0.001970541107882124,
+      "passEpaPerPlay": -0.001970519396926108,
       "rushEpaPerPlay": -0.06621807210569089
     },
     "defense": {
-      "epaAllowedPerPlay": -0.022536107080115116,
+      "epaAllowedPerPlay": -0.02253526359921732,
       "successRateAllowed": 0.4170258620689655,
-      "passEpaAllowedPerPlay": -0.015496796725367136,
+      "passEpaAllowedPerPlay": -0.015495333640744428,
       "rushEpaAllowedPerPlay": -0.032118883262787334
     },
     "specialTeams": {
       "plays": 415,
-      "epa": 0.5584285259808947,
-      "epaPerPlay": 0.0013456109059780594,
+      "epa": 0.559211276254045,
+      "epaPerPlay": 0.0013474970512145662,
       "fieldGoalPlays": 67,
       "puntPlays": 147,
       "kickoffPlays": 146,
@@ -6313,8 +6325,8 @@ export const generatedNFLTeamPerformanceSource = [
         16
       ],
       "offenseEpaPerPlay": 0.014564249962065822,
-      "defenseEpaAllowedPerPlay": -0.04289855677106935,
-      "netEpaPerPlay": 0.057462806733135176
+      "defenseEpaAllowedPerPlay": -0.042895930092300395,
+      "netEpaPerPlay": 0.05746018005436622
     },
     "scheduleContext": {
       "games": [
@@ -6416,7 +6428,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -6424,28 +6436,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "DAL",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 965,
       "defensivePlays": 925
     },
     "offense": {
-      "epaPerPlay": 0.10567810375759303,
+      "epaPerPlay": 0.10567879358349182,
       "successRate": 0.49119170984455957,
-      "passEpaPerPlay": 0.13615741586223565,
-      "rushEpaPerPlay": 0.06150630880391043
+      "passEpaPerPlay": 0.13615926995792627,
+      "rushEpaPerPlay": 0.061505311325110786
     },
     "defense": {
-      "epaAllowedPerPlay": 0.1232605599433824,
+      "epaAllowedPerPlay": 0.12326082864388242,
       "successRateAllowed": 0.4972972972972973,
-      "passEpaAllowedPerPlay": 0.1620341511234923,
-      "rushEpaAllowedPerPlay": 0.08089032342756099
+      "passEpaAllowedPerPlay": 0.1620293260121635,
+      "rushEpaAllowedPerPlay": 0.08089615844279698
     },
     "specialTeams": {
       "plays": 413,
-      "epa": -9.508627696608096,
-      "epaPerPlay": -0.023023311614063187,
+      "epa": -9.509044830637906,
+      "epaPerPlay": -0.023024321623820596,
       "fieldGoalPlays": 60,
       "puntPlays": 78,
       "kickoffPlays": 181,
@@ -6563,7 +6575,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -6571,7 +6583,7 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "DEN",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 909,
@@ -6580,13 +6592,13 @@ export const generatedNFLTeamPerformanceSource = [
     "offense": {
       "epaPerPlay": 0.009706069891441899,
       "successRate": 0.41804180418041803,
-      "passEpaPerPlay": 0.030078818241397437,
-      "rushEpaPerPlay": -0.02010770818166376
+      "passEpaPerPlay": 0.03007842940412725,
+      "rushEpaPerPlay": -0.020107139151512275
     },
     "defense": {
-      "epaAllowedPerPlay": -0.0038739894569039335,
+      "epaAllowedPerPlay": -0.003872298943372717,
       "successRateAllowed": 0.404786680541103,
-      "passEpaAllowedPerPlay": -0.01369651534098584,
+      "passEpaAllowedPerPlay": -0.013693629757498287,
       "rushEpaAllowedPerPlay": 0.010020689117814941
     },
     "specialTeams": {
@@ -6607,8 +6619,8 @@ export const generatedNFLTeamPerformanceSource = [
         16
       ],
       "offenseEpaPerPlay": 0.01278221896817518,
-      "defenseEpaAllowedPerPlay": -0.022004193628044195,
-      "netEpaPerPlay": 0.034786412596219375
+      "defenseEpaAllowedPerPlay": -0.021998533058345593,
+      "netEpaPerPlay": 0.03478075202652077
     },
     "scheduleContext": {
       "games": [
@@ -6710,7 +6722,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -6718,23 +6730,23 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "DET",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 950,
       "defensivePlays": 962
     },
     "offense": {
-      "epaPerPlay": 0.10941530284422392,
+      "epaPerPlay": 0.10941785910322255,
       "successRate": 0.4926315789473684,
-      "passEpaPerPlay": 0.17975940248494737,
-      "rushEpaPerPlay": 0.024348019557767622
+      "passEpaPerPlay": 0.17974988460698,
+      "rushEpaPerPlay": 0.024365177098678636
     },
     "defense": {
-      "epaAllowedPerPlay": 0.023244179371662916,
+      "epaAllowedPerPlay": 0.023237458210013634,
       "successRateAllowed": 0.4594594594594595,
-      "passEpaAllowedPerPlay": 0.04095820610791301,
-      "rushEpaAllowedPerPlay": -0.010062433773142658
+      "passEpaAllowedPerPlay": 0.04094810765919679,
+      "rushEpaAllowedPerPlay": -0.01006280482617512
     },
     "specialTeams": {
       "plays": 408,
@@ -6754,8 +6766,8 @@ export const generatedNFLTeamPerformanceSource = [
         16
       ],
       "offenseEpaPerPlay": 0.05537704799247809,
-      "defenseEpaAllowedPerPlay": -0.029882459479377756,
-      "netEpaPerPlay": 0.08525950747185584
+      "defenseEpaAllowedPerPlay": -0.029882840807724964,
+      "netEpaPerPlay": 0.08525988880020305
     },
     "scheduleContext": {
       "games": [
@@ -6857,7 +6869,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -6865,28 +6877,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "GB",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 898,
       "defensivePlays": 964
     },
     "offense": {
-      "epaPerPlay": 0.04263721494413398,
+      "epaPerPlay": 0.042637943467645205,
       "successRate": 0.43318485523385303,
-      "passEpaPerPlay": 0.12236395161037347,
+      "passEpaPerPlay": 0.12236510339578384,
       "rushEpaPerPlay": -0.09458941059048445
     },
     "defense": {
-      "epaAllowedPerPlay": -0.014825253644298472,
+      "epaAllowedPerPlay": -0.014819379390741893,
       "successRateAllowed": 0.4512448132780083,
-      "passEpaAllowedPerPlay": -0.016102405898821445,
-      "rushEpaAllowedPerPlay": -0.013304281413912015
+      "passEpaAllowedPerPlay": -0.016104767504389484,
+      "rushEpaAllowedPerPlay": -0.013288599000852486
     },
     "specialTeams": {
       "plays": 385,
-      "epa": -14.36152992851022,
-      "epaPerPlay": -0.037302675138987586,
+      "epa": -14.363203295995275,
+      "epaPerPlay": -0.03730702154803967,
       "fieldGoalPlays": 49,
       "puntPlays": 112,
       "kickoffPlays": 150,
@@ -7004,7 +7016,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -7012,23 +7024,23 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "HOU",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 951,
       "defensivePlays": 919
     },
     "offense": {
-      "epaPerPlay": 0.010224687964329147,
+      "epaPerPlay": 0.01022460148148092,
       "successRate": 0.41219768664563616,
       "passEpaPerPlay": 0.06850855810214944,
-      "rushEpaPerPlay": -0.08089295268239798
+      "rushEpaPerPlay": -0.08089317436754263
     },
     "defense": {
-      "epaAllowedPerPlay": -0.022613742154105432,
+      "epaAllowedPerPlay": -0.022613952509093628,
       "successRateAllowed": 0.40369967355821545,
-      "passEpaAllowedPerPlay": -0.031681892002828255,
-      "rushEpaAllowedPerPlay": -0.011306269237605077
+      "passEpaAllowedPerPlay": -0.03168101310405295,
+      "rushEpaAllowedPerPlay": -0.011307837830782484
     },
     "specialTeams": {
       "plays": 421,
@@ -7151,7 +7163,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -7159,7 +7171,7 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "IND",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 935,
@@ -7172,15 +7184,15 @@ export const generatedNFLTeamPerformanceSource = [
       "rushEpaPerPlay": 0.02848529642041545
     },
     "defense": {
-      "epaAllowedPerPlay": 0.034127742781096884,
+      "epaAllowedPerPlay": 0.03412822059785498,
       "successRateAllowed": 0.44215349369988544,
-      "passEpaAllowedPerPlay": 0.0339253378882749,
+      "passEpaAllowedPerPlay": 0.03392622729985232,
       "rushEpaAllowedPerPlay": 0.03436271281756604
     },
     "specialTeams": {
       "plays": 415,
-      "epa": 3.619979950317752,
-      "epaPerPlay": 0.008722843253777715,
+      "epa": 3.620397084347562,
+      "epaPerPlay": 0.008723848396018221,
       "fieldGoalPlays": 69,
       "puntPlays": 112,
       "kickoffPlays": 160,
@@ -7298,7 +7310,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -7306,17 +7318,17 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "JAX",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 909,
       "defensivePlays": 887
     },
     "offense": {
-      "epaPerPlay": 0.06295973462392335,
+      "epaPerPlay": 0.06295981676250115,
       "successRate": 0.4598459845984598,
-      "passEpaPerPlay": 0.08625603367614229,
-      "rushEpaPerPlay": 0.037349946289382416
+      "passEpaPerPlay": 0.08625622965451621,
+      "rushEpaPerPlay": 0.03734990328305736
     },
     "defense": {
       "epaAllowedPerPlay": -0.1073983089168214,
@@ -7326,8 +7338,8 @@ export const generatedNFLTeamPerformanceSource = [
     },
     "specialTeams": {
       "plays": 395,
-      "epa": 11.893465338673197,
-      "epaPerPlay": 0.030110038832084043,
+      "epa": 11.893473113718239,
+      "epaPerPlay": 0.030110058515742374,
       "fieldGoalPlays": 65,
       "puntPlays": 107,
       "kickoffPlays": 155,
@@ -7445,7 +7457,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -7453,7 +7465,7 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "KC",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 921,
@@ -7466,10 +7478,10 @@ export const generatedNFLTeamPerformanceSource = [
       "rushEpaPerPlay": 0.06593575582467942
     },
     "defense": {
-      "epaAllowedPerPlay": -0.08579218316098675,
+      "epaAllowedPerPlay": -0.08579039128378772,
       "successRateAllowed": 0.4073275862068966,
       "passEpaAllowedPerPlay": -0.10763573746168756,
-      "rushEpaAllowedPerPlay": -0.05721081609091569
+      "rushEpaAllowedPerPlay": -0.05720667961817766
     },
     "specialTeams": {
       "plays": 382,
@@ -7592,7 +7604,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -7600,7 +7612,7 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "LA",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 965,
@@ -7613,15 +7625,15 @@ export const generatedNFLTeamPerformanceSource = [
       "rushEpaPerPlay": 0.06606148183506513
     },
     "defense": {
-      "epaAllowedPerPlay": -0.040778681318490176,
+      "epaAllowedPerPlay": -0.04077869849018914,
       "successRateAllowed": 0.4300578034682081,
-      "passEpaAllowedPerPlay": -0.053200235592253835,
-      "rushEpaAllowedPerPlay": -0.02462405355287722
+      "passEpaAllowedPerPlay": -0.053200300394422084,
+      "rushEpaAllowedPerPlay": -0.024624008779630793
     },
     "specialTeams": {
       "plays": 367,
-      "epa": -24.83851214905608,
-      "epaPerPlay": -0.06767986961595662,
+      "epa": -24.83848964641025,
+      "epaPerPlay": -0.06767980830084537,
       "fieldGoalPlays": 68,
       "puntPlays": 94,
       "kickoffPlays": 148,
@@ -7636,8 +7648,8 @@ export const generatedNFLTeamPerformanceSource = [
         16
       ],
       "offenseEpaPerPlay": -0.011673164272687078,
-      "defenseEpaAllowedPerPlay": 0.07344933895193799,
-      "netEpaPerPlay": -0.08512250322462507
+      "defenseEpaAllowedPerPlay": 0.07344922697928687,
+      "netEpaPerPlay": -0.08512239125197395
     },
     "scheduleContext": {
       "games": [
@@ -7739,7 +7751,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -7747,23 +7759,23 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "LAC",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 911,
       "defensivePlays": 923
     },
     "offense": {
-      "epaPerPlay": -0.1073926435165629,
+      "epaPerPlay": -0.10739119656013903,
       "successRate": 0.3929747530186608,
       "passEpaPerPlay": -0.13238085693723997,
-      "rushEpaPerPlay": -0.07699335711671237
+      "rushEpaPerPlay": -0.07699014987266818
     },
     "defense": {
-      "epaAllowedPerPlay": 0.03978170736075841,
-      "successRateAllowed": 0.4387865655471289,
-      "passEpaAllowedPerPlay": 0.07773080975546504,
-      "rushEpaAllowedPerPlay": -0.003727379803405143
+      "epaAllowedPerPlay": 0.03978185142753481,
+      "successRateAllowed": 0.437703141928494,
+      "passEpaAllowedPerPlay": 0.07773521684461482,
+      "rushEpaAllowedPerPlay": -0.0037321233413498754
     },
     "specialTeams": {
       "plays": 395,
@@ -7886,7 +7898,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -7894,28 +7906,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "LV",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 932,
       "defensivePlays": 914
     },
     "offense": {
-      "epaPerPlay": -0.007678213215375563,
+      "epaPerPlay": -0.007678381499598156,
       "successRate": 0.41738197424892703,
-      "passEpaPerPlay": 0.05923827553069166,
+      "passEpaPerPlay": 0.059237992934483626,
       "rushEpaPerPlay": -0.10618922449937387
     },
     "defense": {
-      "epaAllowedPerPlay": 0.08928349136957438,
+      "epaAllowedPerPlay": 0.08928348664761333,
       "successRateAllowed": 0.4934354485776805,
-      "passEpaAllowedPerPlay": 0.13415481481002073,
-      "rushEpaAllowedPerPlay": 0.033634252004706953
+      "passEpaAllowedPerPlay": 0.1341543998453451,
+      "rushEpaAllowedPerPlay": 0.0336347560641518
     },
     "specialTeams": {
       "plays": 408,
-      "epa": 12.535895933303925,
-      "epaPerPlay": 0.030725235130646875,
+      "epa": 12.53612485420412,
+      "epaPerPlay": 0.030725796211284608,
       "fieldGoalPlays": 60,
       "puntPlays": 100,
       "kickoffPlays": 167,
@@ -8033,7 +8045,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -8041,28 +8053,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "MIA",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 852,
       "defensivePlays": 890
     },
     "offense": {
-      "epaPerPlay": -0.09659334902614469,
+      "epaPerPlay": -0.09659131558562845,
       "successRate": 0.3626760563380282,
-      "passEpaPerPlay": -0.136783773741998,
-      "rushEpaPerPlay": -0.04547112878757939
+      "passEpaPerPlay": -0.1367806100209434,
+      "rushEpaPerPlay": -0.04547053306390788
     },
     "defense": {
-      "epaAllowedPerPlay": 0.08120588283346339,
+      "epaAllowedPerPlay": 0.08120520793342174,
       "successRateAllowed": 0.4786516853932584,
-      "passEpaAllowedPerPlay": 0.15998097124126895,
+      "passEpaAllowedPerPlay": 0.1599796511071216,
       "rushEpaAllowedPerPlay": -0.0011910487195286763
     },
     "specialTeams": {
       "plays": 376,
-      "epa": -43.745617193422625,
-      "epaPerPlay": -0.11634472657825166,
+      "epa": -43.745662810181706,
+      "epaPerPlay": -0.11634484789941943,
       "fieldGoalPlays": 68,
       "puntPlays": 100,
       "kickoffPlays": 148,
@@ -8076,9 +8088,9 @@ export const generatedNFLTeamPerformanceSource = [
         15,
         16
       ],
-      "offenseEpaPerPlay": -0.13049349911026986,
+      "offenseEpaPerPlay": -0.13048785819532713,
       "defenseEpaAllowedPerPlay": 0.10420896226234755,
-      "netEpaPerPlay": -0.2347024613726174
+      "netEpaPerPlay": -0.23469682045767468
     },
     "scheduleContext": {
       "games": [
@@ -8180,7 +8192,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -8188,28 +8200,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "MIN",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 897,
       "defensivePlays": 870
     },
     "offense": {
-      "epaPerPlay": -0.06387092764474582,
+      "epaPerPlay": -0.06387273345791082,
       "successRate": 0.43032329988851725,
-      "passEpaPerPlay": -0.07354717604746042,
-      "rushEpaPerPlay": -0.05008881167655515
+      "passEpaPerPlay": -0.07354999044370521,
+      "rushEpaPerPlay": -0.050089180940306476
     },
     "defense": {
-      "epaAllowedPerPlay": -0.061049400310036354,
+      "epaAllowedPerPlay": -0.06104959009892722,
       "successRateAllowed": 0.4068965517241379,
-      "passEpaAllowedPerPlay": -0.0895644574190166,
+      "passEpaAllowedPerPlay": -0.08956480141138129,
       "rushEpaAllowedPerPlay": -0.025953945406676008
     },
     "specialTeams": {
       "plays": 378,
-      "epa": 39.4044439948461,
-      "epaPerPlay": 0.10424456083292619,
+      "epa": 39.406119308400655,
+      "epaPerPlay": 0.10424899287936681,
       "fieldGoalPlays": 63,
       "puntPlays": 135,
       "kickoffPlays": 131,
@@ -8327,7 +8339,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -8335,7 +8347,7 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "NE",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 877,
@@ -8350,8 +8362,8 @@ export const generatedNFLTeamPerformanceSource = [
     "defense": {
       "epaAllowedPerPlay": 0.023818086646334585,
       "successRateAllowed": 0.44660194174757284,
-      "passEpaAllowedPerPlay": 0.06380737990137812,
-      "rushEpaAllowedPerPlay": -0.025518101658683
+      "passEpaAllowedPerPlay": 0.06380743593927111,
+      "rushEpaAllowedPerPlay": -0.025518170794589533
     },
     "specialTeams": {
       "plays": 392,
@@ -8474,7 +8486,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -8482,28 +8494,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "NO",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 981,
       "defensivePlays": 937
     },
     "offense": {
-      "epaPerPlay": -0.01507315990868183,
+      "epaPerPlay": -0.015076429447506506,
       "successRate": 0.42099898063200814,
-      "passEpaPerPlay": 0.0038637275267718934,
+      "passEpaPerPlay": 0.0038583095916587128,
       "rushEpaPerPlay": -0.043892279090657675
     },
     "defense": {
-      "epaAllowedPerPlay": 0.022957376438851682,
+      "epaAllowedPerPlay": 0.022952836964196633,
       "successRateAllowed": 0.45144076840981856,
-      "passEpaAllowedPerPlay": 0.005758210477657738,
+      "passEpaAllowedPerPlay": 0.005749617573108683,
       "rushEpaAllowedPerPlay": 0.04221888582978154
     },
     "specialTeams": {
       "plays": 412,
-      "epa": -25.765457380081386,
-      "epaPerPlay": -0.0625375179128189,
+      "epa": -25.762249962494366,
+      "epaPerPlay": -0.06252973291867564,
       "fieldGoalPlays": 64,
       "puntPlays": 109,
       "kickoffPlays": 164,
@@ -8517,9 +8529,9 @@ export const generatedNFLTeamPerformanceSource = [
         15,
         16
       ],
-      "offenseEpaPerPlay": 0.036886001903182156,
+      "offenseEpaPerPlay": 0.03687600994808244,
       "defenseEpaAllowedPerPlay": 0.004033021558026933,
-      "netEpaPerPlay": 0.03285298034515522
+      "netEpaPerPlay": 0.032842988390055505
     },
     "scheduleContext": {
       "games": [
@@ -8621,7 +8633,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -8629,28 +8641,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "NYG",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 918,
       "defensivePlays": 901
     },
     "offense": {
-      "epaPerPlay": 0.002145539985454239,
+      "epaPerPlay": 0.002146287408535748,
       "successRate": 0.41721132897603486,
-      "passEpaPerPlay": 0.02436031424782685,
-      "rushEpaPerPlay": -0.026878788196540087
+      "passEpaPerPlay": 0.024361185818396726,
+      "rushEpaPerPlay": -0.02687820297620718
     },
     "defense": {
-      "epaAllowedPerPlay": 0.016501506498897985,
+      "epaAllowedPerPlay": 0.016501697736118533,
       "successRateAllowed": 0.43951165371809103,
-      "passEpaAllowedPerPlay": 0.039533105755830605,
-      "rushEpaAllowedPerPlay": -0.012087468698140327
+      "passEpaAllowedPerPlay": 0.03953348837401589,
+      "rushEpaAllowedPerPlay": -0.012087515020873537
     },
     "specialTeams": {
       "plays": 405,
-      "epa": -0.7985040209714956,
-      "epaPerPlay": -0.0019716148665962856,
+      "epa": -0.7991144665089399,
+      "epaPerPlay": -0.0019731221395282465,
       "fieldGoalPlays": 61,
       "puntPlays": 127,
       "kickoffPlays": 150,
@@ -8664,9 +8676,9 @@ export const generatedNFLTeamPerformanceSource = [
         15,
         16
       ],
-      "offenseEpaPerPlay": 0.01027352629712402,
+      "offenseEpaPerPlay": 0.010275930744424412,
       "defenseEpaAllowedPerPlay": 0.08002304872831587,
-      "netEpaPerPlay": -0.06974952243119184
+      "netEpaPerPlay": -0.06974711798389145
     },
     "scheduleContext": {
       "games": [
@@ -8768,7 +8780,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -8776,28 +8788,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "NYJ",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 914,
       "defensivePlays": 898
     },
     "offense": {
-      "epaPerPlay": 0.019766832461331676,
+      "epaPerPlay": 0.01976623461291206,
       "successRate": 0.4638949671772429,
-      "passEpaPerPlay": 0.07492107786252424,
-      "rushEpaPerPlay": -0.04369299342380517
+      "passEpaPerPlay": 0.07493448703022748,
+      "rushEpaPerPlay": -0.043709707580187294
     },
     "defense": {
-      "epaAllowedPerPlay": 0.01366704782737337,
+      "epaAllowedPerPlay": 0.013658864780395978,
       "successRateAllowed": 0.46325167037861914,
-      "passEpaAllowedPerPlay": 0.04281099191092045,
-      "rushEpaAllowedPerPlay": -0.02086604406724311
+      "passEpaAllowedPerPlay": 0.04281149106466665,
+      "rushEpaAllowedPerPlay": -0.020884514782717738
     },
     "specialTeams": {
       "plays": 402,
-      "epa": 18.894886570900766,
-      "epaPerPlay": 0.047002205400250664,
+      "epa": 18.895390908189107,
+      "epaPerPlay": 0.04700345997061967,
       "fieldGoalPlays": 65,
       "puntPlays": 118,
       "kickoffPlays": 155,
@@ -8812,8 +8824,8 @@ export const generatedNFLTeamPerformanceSource = [
         16
       ],
       "offenseEpaPerPlay": 0.06823316015622356,
-      "defenseEpaAllowedPerPlay": -0.10305515359897115,
-      "netEpaPerPlay": 0.1712883137551947
+      "defenseEpaAllowedPerPlay": -0.10305483622480266,
+      "netEpaPerPlay": 0.1712879963810262
     },
     "scheduleContext": {
       "games": [
@@ -8915,7 +8927,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -8923,7 +8935,7 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "PHI",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 859,
@@ -9062,7 +9074,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -9070,22 +9082,22 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "PIT",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 910,
       "defensivePlays": 922
     },
     "offense": {
-      "epaPerPlay": -0.06943050421678527,
+      "epaPerPlay": -0.0694296580962863,
       "successRate": 0.3956043956043956,
-      "passEpaPerPlay": -0.09984831851131543,
-      "rushEpaPerPlay": -0.022744666678384026
+      "passEpaPerPlay": -0.09984826643980685,
+      "rushEpaPerPlay": -0.02274260183645409
     },
     "defense": {
       "epaAllowedPerPlay": -0.06409129781258276,
       "successRateAllowed": 0.41431670281995664,
-      "passEpaAllowedPerPlay": -0.04777253229174873,
+      "passEpaAllowedPerPlay": -0.047772532291748715,
       "rushEpaAllowedPerPlay": -0.08945093065797846
     },
     "specialTeams": {
@@ -9209,7 +9221,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -9217,28 +9229,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "SEA",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 896,
       "defensivePlays": 879
     },
     "offense": {
-      "epaPerPlay": 0.027135972555522934,
+      "epaPerPlay": 0.027136064255960567,
       "successRate": 0.45200892857142855,
-      "passEpaPerPlay": 0.10149715005530817,
+      "passEpaPerPlay": 0.10149733103238333,
       "rushEpaPerPlay": -0.04924406044199397
     },
     "defense": {
-      "epaAllowedPerPlay": -0.07514304359289861,
+      "epaAllowedPerPlay": -0.07514324377796991,
       "successRateAllowed": 0.4050056882821388,
-      "passEpaAllowedPerPlay": -0.09250585495725099,
+      "passEpaAllowedPerPlay": -0.09250620202367638,
       "rushEpaAllowedPerPlay": -0.05147921197535388
     },
     "specialTeams": {
       "plays": 380,
-      "epa": 30.115109484581225,
-      "epaPerPlay": 0.07925028811731902,
+      "epa": 30.114911019257725,
+      "epaPerPlay": 0.0792497658401519,
       "fieldGoalPlays": 56,
       "puntPlays": 123,
       "kickoffPlays": 139,
@@ -9252,9 +9264,9 @@ export const generatedNFLTeamPerformanceSource = [
         15,
         16
       ],
-      "offenseEpaPerPlay": 0.11348049138005512,
+      "offenseEpaPerPlay": 0.11348038019317698,
       "defenseEpaAllowedPerPlay": -0.06888979586619062,
-      "netEpaPerPlay": 0.18237028724624574
+      "netEpaPerPlay": 0.18237017605936762
     },
     "scheduleContext": {
       "games": [
@@ -9356,7 +9368,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -9364,7 +9376,7 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "SF",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 884,
@@ -9377,15 +9389,15 @@ export const generatedNFLTeamPerformanceSource = [
       "rushEpaPerPlay": 0.06574061878797605
     },
     "defense": {
-      "epaAllowedPerPlay": -0.0398604918542254,
+      "epaAllowedPerPlay": -0.03985831548606255,
       "successRateAllowed": 0.4335135135135135,
-      "passEpaAllowedPerPlay": -0.023103920344095502,
-      "rushEpaAllowedPerPlay": -0.06842505673845264
+      "passEpaAllowedPerPlay": -0.023100857859873553,
+      "rushEpaAllowedPerPlay": -0.06842439091316248
     },
     "specialTeams": {
       "plays": 388,
-      "epa": -28.075796807328985,
-      "epaPerPlay": -0.07236030104981697,
+      "epa": -28.073895890467107,
+      "epaPerPlay": -0.07235540177955439,
       "fieldGoalPlays": 59,
       "puntPlays": 92,
       "kickoffPlays": 158,
@@ -9503,7 +9515,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -9511,28 +9523,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "TB",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 957,
       "defensivePlays": 844
     },
     "offense": {
-      "epaPerPlay": -0.02933750289543003,
+      "epaPerPlay": -0.029338359040098946,
       "successRate": 0.43051201671891326,
-      "passEpaPerPlay": -0.09731012321112158,
+      "passEpaPerPlay": -0.0973117553434884,
       "rushEpaPerPlay": 0.04565646501331087
     },
     "defense": {
-      "epaAllowedPerPlay": -0.05203810577372955,
+      "epaAllowedPerPlay": -0.052038092037176804,
       "successRateAllowed": 0.41706161137440756,
-      "passEpaAllowedPerPlay": -0.09310309374563616,
+      "passEpaAllowedPerPlay": -0.09310307136407146,
       "rushEpaAllowedPerPlay": 0.013212396586539436
     },
     "specialTeams": {
       "plays": 400,
-      "epa": 1.85690037148987,
-      "epaPerPlay": 0.004642250928724675,
+      "epa": 1.8568910839569157,
+      "epaPerPlay": 0.0046422277098922896,
       "fieldGoalPlays": 67,
       "puntPlays": 111,
       "kickoffPlays": 157,
@@ -9650,7 +9662,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -9658,23 +9670,23 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "TEN",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 904,
       "defensivePlays": 953
     },
     "offense": {
-      "epaPerPlay": -0.021161456518174818,
+      "epaPerPlay": -0.0211613822887554,
       "successRate": 0.45353982300884954,
-      "passEpaPerPlay": -0.04032804162684478,
-      "rushEpaPerPlay": 0.005509505828810443
+      "passEpaPerPlay": -0.040332344716914464,
+      "rushEpaPerPlay": 0.005515671248841703
     },
     "defense": {
-      "epaAllowedPerPlay": 0.09942624304529615,
+      "epaAllowedPerPlay": 0.09939851676035255,
       "successRateAllowed": 0.48163693599160545,
-      "passEpaAllowedPerPlay": 0.15978836912474187,
-      "rushEpaAllowedPerPlay": 0.02379521036892205
+      "passEpaAllowedPerPlay": 0.15973849434995116,
+      "rushEpaAllowedPerPlay": 0.023795235146907557
     },
     "specialTeams": {
       "plays": 393,
@@ -9797,7 +9809,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   },
   {
@@ -9805,28 +9817,28 @@ export const generatedNFLTeamPerformanceSource = [
     "version": "NFL-TEAM-PERFORMANCE-EVIDENCE-1.0.0",
     "teamAbbreviation": "WAS",
     "season": 2026,
-    "throughWeek": 16,
+    "throughWeek": 17,
     "sample": {
       "gamesPlayed": 15,
       "offensivePlays": 886,
       "defensivePlays": 982
     },
     "offense": {
-      "epaPerPlay": 0.00715218010692743,
+      "epaPerPlay": 0.007152374581798434,
       "successRate": 0.4367945823927765,
-      "passEpaPerPlay": -0.014194575477086203,
+      "passEpaPerPlay": -0.014194220940592974,
       "rushEpaPerPlay": 0.033088488141503974
     },
     "defense": {
-      "epaAllowedPerPlay": 0.011833363720439945,
+      "epaAllowedPerPlay": 0.011826357091670533,
       "successRateAllowed": 0.45621181262729127,
-      "passEpaAllowedPerPlay": 0.02703777823884146,
-      "rushEpaAllowedPerPlay": -0.009737431261331631
+      "passEpaAllowedPerPlay": 0.027025260803028313,
+      "rushEpaAllowedPerPlay": -0.009736619602275448
     },
     "specialTeams": {
       "plays": 413,
-      "epa": -0.5616981121307034,
-      "epaPerPlay": -0.0013600438550380228,
+      "epa": -0.5639299049048823,
+      "epaPerPlay": -0.0013654477116340975,
       "fieldGoalPlays": 65,
       "puntPlays": 129,
       "kickoffPlays": 151,
@@ -9944,7 +9956,7 @@ export const generatedNFLTeamPerformanceSource = [
     "provenance": {
       "source": "nflverse-play-by-play",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
-      "generatedAt": "2026-12-29T20:35:43.012Z"
+      "generatedAt": "2027-01-01T20:40:17.573Z"
     }
   }
 ];
